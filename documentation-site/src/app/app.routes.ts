@@ -3,6 +3,7 @@ import { SpinnerPageComponent } from './pages/components/spinner/spinner-page.co
 import { SwitchPageComponent } from './pages/components/switch/switch-page.component';
 import { CheckboxPageComponent } from './pages/components/checkbox/checkbox-page.component';
 import { RadioGroupPageComponent } from './pages/components/radio-group/radio-group-page.component';
+import { MenuPageComponent } from './pages/components/menu/menu-page.component';
 import { FabPageComponent } from './pages/components/fab/fab-page.component';
 import { AngularUiKitPageComponent } from './pages/documents/angular-ui-kit/angular-ui-kit-page.component';
 import { DesignPageComponent } from './pages/documents/design/design-page.component';
@@ -55,6 +56,7 @@ export const routes: Routes = [
     component: RadioGroupPageComponent,
     title: 'Radio group — Aurora',
   },
+  { path: 'components/menu', component: MenuPageComponent, title: 'Menu — Aurora' },
   { path: 'components/fab', component: FabPageComponent, title: 'FAB — Aurora' },
   {
     path: '',

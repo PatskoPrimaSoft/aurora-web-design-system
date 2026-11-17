@@ -1,0 +1,332 @@
+<aurora-article-layout title="Menu"
+  subtitle="Компактный список действий или одиночный выбор в раскрывающейся панели.">
+  <div class="guide-content">
+    <section aria-labelledby="examples">
+      <h2 id="examples" tabindex="-1">Живые примеры</h2>
+      <section class="example" aria-labelledby="basic">
+        <h3 id="basic" tabindex="-1">Выбор периода</h3>
+        <p>
+          Нажмите на кнопку или откройте меню стрелкой вниз. Стрелки перемещают фокус, Space и Enter
+          выбирают вариант, Escape закрывает панель и возвращает фокус на кнопку. Отметка выбранного
+          варианта — часть состояния приложения.
+        </p>
+        <aurora-example-block class="demo"
+          id="menu-basic-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <button dsButton type="button" [dsMenuTrigger]="periodMenu">Период</button>
+          <ds-menu #periodMenu>
+            @for (option of periodOptions; track option.value) {
+              <button dsMenuItem
+                type="button"
+                [checked]="period() === option.value"
+                (click)="period.set(option.value)">
+                {{ option.label }}
+              </button>
+            }
+            <div dsMenuDivider></div>
+            <button dsMenuItem type="button" disabled>Произвольный период</button>
+          </ds-menu>
+          <p role="status">Отчёт за период: {{ periodName() }}.</p>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.basic" collapsible></aurora-code-block>
+      </section>
+      <section class="example" aria-labelledby="actions">
+        <h3 id="actions" tabindex="-1">Меню действий</h3>
+        <p>
+          Пункты — обычные кнопки: обработчик задаёт приложение, а меню после выполнения закрывает
+          панель и возвращает фокус. Разделитель отделяет удаление от остальных действий.
+        </p>
+        <aurora-example-block class="demo"
+          id="menu-actions-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <button dsButton tone="secondary" type="button" [dsMenuTrigger]="objectMenu">
+            Объект «Насос-4»
+          </button>
+          <ds-menu #objectMenu>
+            <button dsMenuItem type="button" (click)="runAction('Переименование')">
+              Переименовать
+            </button>
+            <button dsMenuItem type="button" (click)="runAction('Дублирование')">
+              Дублировать
+            </button>
+            <div dsMenuDivider></div>
+            <button dsMenuItem type="button" (click)="runAction('Удаление')">Удалить</button>
+          </ds-menu>
+          <p role="status">{{ action() }}</p>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.actions" collapsible></aurora-code-block>
+      </section>
+      <section class="example" aria-labelledby="disabled">
+        <h3 id="disabled" tabindex="-1">Недоступные пункты</h3>
+        <p>
+          Недоступный пункт использует нативную блокировку кнопки: он виден, исключён из Tab,
+          стрелок и ввода первых букв; aria-disabled="true" равнозначен. Причину ограничения
+          объясняет приложение рядом с меню, а не сам пункт.
+        </p>
+        <aurora-example-block class="demo"
+          id="menu-disabled-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <button dsButton tone="secondary" type="button" [dsMenuTrigger]="exportMenu">
+            Экспорт списка
+          </button>
+          <ds-menu #exportMenu>
+            @for (format of exportFormats; track format.value) {
+              <button dsMenuItem
+                type="button"
+                [disabled]="isFormatDisabled(format.value)"
+                (click)="runExport(format.value)">
+                {{ format.label }}
+              </button>
+            }
+          </ds-menu>
+          <p role="status">{{ exportNote() }} Отчёты XLSX и PDF недоступны для вашей роли.</p>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.disabled" collapsible></aurora-code-block>
+      </section>
+      <section class="example" aria-labelledby="overflow">
+        <h3 id="overflow" tabindex="-1">Длинный список прокручивается</h3>
+        <p>
+          Высота панели ограничена 320 px и доступным местом экрана: длинный список прокручивается
+          внутри панели, страница под ней не двигается. Когда триггер у нижнего края экрана, панель
+          раскрывается вверх — это поведение триггера и окна, а не самой области примера.
+        </p>
+        <aurora-example-block class="demo"
+          id="menu-overflow-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <button dsButton tone="secondary" type="button" [dsMenuTrigger]="monthMenu">
+            Отчётный месяц
+          </button>
+          <ds-menu #monthMenu>
+            @for (option of months; track option.value) {
+              <button dsMenuItem
+                type="button"
+                [checked]="month() === option.value"
+                (click)="month.set(option.value)">
+                {{ option.label }}
+              </button>
+            }
+          </ds-menu>
+          <p role="status">Выбран месяц: {{ monthName() }}.</p>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.overflow" collapsible></aurora-code-block>
+      </section>
+    </section>
+    <section aria-labelledby="rules">
+      <h2 id="rules" tabindex="-1">Правила применения</h2>
+      <ul>
+        <li>
+          Используйте Menu для компактного списка действий или выбора варианта, когда не нужно
+          показывать все варианты сразу. Важное основное действие оставляйте видимой кнопкой,
+          длинный список значений в форме — полем Select, когда он появится в библиотеке.
+        </li>
+        <li>
+          Триггер — нативная кнопка, обычно DsButton. Доступное имя панели берётся от кнопки:
+          подпись «Период» полезнее, чем «Открыть меню». Задайте menuLabel, если имя панели должно
+          отличаться.
+        </li>
+        <li>
+          Состояние выбора хранит приложение: привяжите [checked] каждого варианта к своему значению
+          и обрабатывайте выбор нативным (click). В одном меню используйте одну логическую группу
+          checked-пунктов.
+        </li>
+        <li>
+          Клавиатура: Enter, Space и стрелка вниз открывают панель с фокусом на первом доступном
+          пункте, стрелка вверх — на последнем. Стрелки перемещают фокус по кругу и пропускают
+          недоступные пункты, Home и End ведут к краям, Enter и Space активируют пункт, ввод первых
+          букв переводит фокус на совпадающую подпись. Escape закрывает панель и возвращает фокус на
+          кнопку, Tab закрывает меню и продолжает обход страницы, клик мимо тоже закрывает.
+        </li>
+        <li>
+          Панель раскрывается в верхнем слое браузера (Popover API): контейнеры с overflow и
+          transform её не обрезают, а первый Escape всегда достаётся меню, даже когда меню открыто
+          поверх диалога. Панель привязана к экрану: если триггер у нижнего края окна, меню
+          раскрывается вверх; позицию пересчитывает прокрутка страницы, а скролл внутри панели
+          позицию не меняет.
+        </li>
+        <li>
+          Разделитель отделяет связанные группы действий. Недоступный пункт объясняется текстом
+          рядом с меню.
+        </li>
+        <li>
+          Минимальная ширина панели равна ширине триггера; высота ограничена 320 px и доступным
+          местом экрана, длинный список прокручивается внутри панели.
+        </li>
+      </ul>
+    </section>
+    <section aria-labelledby="usage">
+      <h2 id="usage" tabindex="-1">Пример подключения</h2>
+      <p>
+        Импортируйте DsMenuComponent, DsMenuTriggerDirective, DsMenuItemDirective и
+        DsMenuDividerDirective из публичного Angular-входа и подключите общий styles.css. Триггером
+        служит обычная кнопка, включая DsButton.
+      </p>
+      <aurora-code-block [snippet]="snippets.usage"></aurora-code-block>
+    </section>
+    <section aria-labelledby="parameters">
+      <h2 id="parameters" tabindex="-1">Параметры</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Параметры Menu">
+        <table class="parameters-table">
+          <colgroup>
+            <col class="parameter-column" />
+            <col class="type-column" />
+            <col class="default-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Сущность</th>
+              <th scope="col">Параметр</th>
+              <th scope="col">По умолчанию</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>ds-menu</code></th>
+              <td><code>align</code></td>
+              <td><code>'start'</code></td>
+              <td>
+                Край привязки панели к триггеру:
+                <code>'start'</code>
+                или
+                <code>'end'</code>.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>ds-menu</code></th>
+              <td><code>maxHeight</code></td>
+              <td>320</td>
+              <td>Предел высоты панели в px; панель также ограничивается доступным местом.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>ds-menu</code></th>
+              <td><code>menuLabel</code></td>
+              <td>Нет</td>
+              <td>Доступное имя панели; по умолчанию берётся от триггера.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>dsMenuTrigger</code></th>
+              <td>ссылка на ds-menu</td>
+              <td>Обязательна</td>
+              <td>
+                Ставится на нативную кнопку привязкой
+                <code>[dsMenuTrigger]="menu"</code>: атрибуты раскрытия (aria-haspopup, aria-expanded, aria-controls) и клавиатура
+                триггера.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>dsMenuItem</code></th>
+              <td><code>checked</code></td>
+              <td>Нет</td>
+              <td>
+                Привязанный checked переводит пункт в menuitemradio с aria-checked; без привязки
+                пункт остаётся обычным действием menuitem.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>dsMenuItem</code></th>
+              <td><code>tone</code></td>
+              <td><code>'default'</code></td>
+              <td>
+                <code>'danger'</code>
+                выделяет действия с существенными последствиями.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>dsMenuDivider</code></th>
+              <td>Нет</td>
+              <td>Нет</td>
+              <td>Разделитель связанных действий внутри панели.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Состояние пунктов принадлежит приложению: [checked] привязывается к значению приложения,
+        выбор обрабатывается нативным (click) на пункте. Панель получает id автоматически и
+        связывается с триггером через aria-labelledby.
+      </p>
+    </section>
+    <section aria-labelledby="tokens">
+      <h2 id="tokens" tabindex="-1">Токены</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Токены Menu">
+        <table class="tokens-table">
+          <colgroup>
+            <col class="token-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Токены</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>--ds-surface-raised, --ds-shadow-md</code></th>
+              <td>Поверхность и тень панели</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-border, --ds-border-width</code></th>
+              <td>Рамка панели</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-radius-md, --ds-radius-sm</code></th>
+              <td>Скругление панели и пунктов</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-surface-hover</code></th>
+              <td>Наведение и клавиатурный фокус пункта</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-brand</code></th>
+              <td>Отметка выбранного варианта</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-danger-fg</code></th>
+              <td>Тон danger</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-fg-subtle</code></th>
+              <td>Недоступные пункты</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-type-body, --ds-fg</code></th>
+              <td>Подписи пунктов</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-gap-xs, --ds-gap-sm</code></th>
+              <td>Отступы панели и внутри пунктов</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>--ds-focus-width, --ds-focus-color, --ds-focus-offset</code>
+              </th>
+              <td>Клавиатурный фокус</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-transition-control</code></th>
+              <td>Переходы состояний</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Панель следует оформлению и плотности ближайшей области AuroraScope; минимальная ширина
+        равна ширине триггера, высота ограничена лимитом и экраном.
+      </p>
+    </section>
+  </div>
+</aurora-article-layout>

@@ -26,7 +26,7 @@ export async function checkAngular({root=toolRoot,tarball,workRoot,consumerNames
   for(const name of consumerNames){
    const consumer=join(work,name);copy(join(root,'ng-ui-kit/tests/consumers/angular-'+name),consumer);
    if(name==='19'||name==='base'){
-    for(const file of ['button-demo.ts','button-example.ts','icon-demo.ts','icon-demo.html','fab-demo.ts','checkbox-demo.ts','radio-group-demo.ts','switch-demo.ts','spinner-demo.ts','spinner-demo.html','form-field-demo.ts','form-field-demo.html','form-field-demo.css']){
+    for(const file of ['button-demo.ts','button-example.ts','icon-demo.ts','icon-demo.html','fab-demo.ts','checkbox-demo.ts','radio-group-demo.ts','menu-demo.ts','switch-demo.ts','spinner-demo.ts','spinner-demo.html','form-field-demo.ts','form-field-demo.html','form-field-demo.css']){
      copyFileSync(join(root,'ng-ui-kit/tests/consumers/shared',file),join(consumer,'src',file));
     }
    }
@@ -54,6 +54,7 @@ export async function assertConsumers(page,consumers){
  await assertAngularFab(page,url);
  await assertAngularCheckbox(page,url);
  await assertAngularRadioGroup(page,url);
+ await assertAngularMenu(page,url);
  await assertAngularSwitch(page,url);
  await assertAngularSpinner(page,url);
  await assertAngularFormField(page,url);
@@ -573,4 +574,77 @@ export async function assertAngularFormField(page, url) {
     await expect(shell).toHaveCSS('background-color', expectedColor);
   }
   assert.ok(heights.get('cozy') > heights.get('compact'), 'Compact fields must be shorter');
+}
+
+// Exercise the public menu contract in both independently compiled Angular consumers.
+export async function assertAngularMenu(page, url) {
+  await page.goto(url + '/index.html');
+  const demo = page.locator('menu-demo');
+  const trigger = demo.getByRole('button', { name: 'Период', exact: true });
+  const panel = demo.getByRole('menu', { name: 'Период', exact: true });
+  const value = demo.locator('#menu-value');
+
+  await trigger.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(panel).toBeVisible();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  await expect(demo.getByRole('menuitemradio', { name: 'Сегодня', exact: true })).toBeFocused();
+  // The disabled option and the divider are skipped on the way down; Enter chooses.
+  await page.keyboard.press('ArrowDown');
+  await expect(demo.getByRole('menuitemradio', { name: 'За неделю', exact: true })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(panel).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(value).toHaveText('За неделю');
+
+  // Escape closes without choosing and keeps the previous value.
+  await trigger.press('ArrowDown');
+  await expect(demo.getByRole('menuitemradio', { name: 'Сегодня', exact: true })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(panel).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+  await expect(value).toHaveText('За неделю');
+
+  // The panel uses the Popover API top layer.
+  await trigger.press('ArrowDown');
+  await expect(demo.getByRole('menuitemradio', { name: 'Сегодня', exact: true })).toBeFocused();
+  assert.equal(await panel.evaluate((el) => el.matches(':popover-open')), true);
+  // Outside click light-dismisses and keeps the value.
+  await page.mouse.click(10, 300);
+  await expect(panel).toHaveCount(0);
+  await expect(value).toHaveText('За неделю');
+
+  // Arrows wrap past the disabled option back to the first one.
+  await trigger.focus();
+  await trigger.press('ArrowDown');
+  const week = demo.getByRole('menuitemradio', { name: 'За неделю', exact: true });
+  await expect(week).toBeFocused();
+  await week.press('ArrowDown');
+  await expect(demo.getByRole('menuitemradio', { name: 'Сегодня', exact: true })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(panel).toHaveCount(0);
+
+  // A real Space press activates the focused option through the native keyup path.
+  await trigger.focus();
+  await trigger.press('ArrowDown');
+  await page.keyboard.press('Space');
+  await expect(panel).toHaveCount(0);
+  await expect(value).toHaveText('Сегодня');
+  await expect(trigger).toBeFocused();
+
+  // A menu inside a dialog consumes the first Escape; the dialog closes on the second.
+  await demo.locator('#menu-dialog-open').click();
+  const dialog = demo.locator('dialog');
+  await expect(dialog).toBeVisible();
+  const dialogTrigger = dialog.getByRole('button', { name: 'Период в диалоге', exact: true });
+  await dialogTrigger.click();
+  const dialogMenu = page.getByRole('menu', { name: 'Период в диалоге', exact: true });
+  await expect(dialogMenu.getByRole('menuitemradio', { name: 'Сегодня', exact: true })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(dialogMenu).toHaveCount(0);
+  await expect(dialog).toBeVisible();
+  await expect(dialogTrigger).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
 }

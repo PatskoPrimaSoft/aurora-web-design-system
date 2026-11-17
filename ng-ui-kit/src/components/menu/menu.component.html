@@ -1,0 +1,14 @@
+<div
+  #layer
+  data-ds-menu-layer
+  role="menu"
+  popover="auto"
+  [attr.id]="panelId"
+  [attr.aria-label]="menuLabel() || null"
+  [attr.aria-labelledby]="menuLabel() ? null : triggerId()"
+  (toggle)="onNativeToggle($event)"
+  (keydown)="onLayerKeydown($event)"
+  (click)="onLayerClick($event)"
+>
+  <ng-content />
+</div>

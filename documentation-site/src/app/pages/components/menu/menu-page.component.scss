@@ -1,0 +1,9 @@
+@use '../../../../styles/article';
+@include article.document;
+@include article.example-layout;
+@include article.component-tables;
+// Первая колонка таблицы токенов на этой странице уже, чем в общем шаблоне,
+// пока узкая колонка не согласована для всех страниц компонентов.
+.tokens-table .token-column {
+  width: 33%;
+}

@@ -1,0 +1,76 @@
+/* Инкапсуляция отключена: пункты проецируются из шаблонов приложений,
+   поэтому стили адресуются через data-атрибуты, а не через _ngcontent. */
+[data-ds-menu-layer] {
+  box-sizing: border-box;
+  position: fixed;
+  left: 0;
+  top: 0;
+  min-width: 0;
+  max-width: calc(100vw - 16px);
+  margin: 0;
+  padding: var(--ds-gap-xs);
+  border: var(--ds-border-width) solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface-raised);
+  box-shadow: var(--ds-shadow-md);
+  color: var(--ds-fg);
+  font: var(--ds-type-body);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+[data-ds-menu-item] {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-gap-sm);
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  padding: var(--ds-gap-xs) 10px;
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: var(--ds-transition-control);
+}
+/* Проверка резервирует место справа: подписи всех пунктов начинаются с одного края. */
+[data-ds-menu-item]::after {
+  content: '';
+  flex: none;
+  width: 12px;
+  height: 6px;
+  margin-left: var(--ds-gap-xs);
+  border-left: var(--ds-border-width-control) solid transparent;
+  border-bottom: var(--ds-border-width-control) solid transparent;
+}
+[data-ds-menu-item][data-ds-menu-checked]::after {
+  border-color: var(--ds-brand);
+  transform: rotate(-45deg) translate(-1px, -3px);
+}
+@media (hover: hover) {
+  [data-ds-menu-item]:hover:not([disabled]) {
+    background: var(--ds-surface-hover);
+  }
+}
+[data-ds-menu-item]:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-focus-color);
+  outline-offset: var(--ds-focus-offset);
+  background: var(--ds-surface-hover);
+}
+[data-ds-menu-item][data-ds-menu-danger] {
+  color: var(--ds-danger-fg);
+}
+[data-ds-menu-item][disabled] {
+  color: var(--ds-fg-subtle);
+  cursor: not-allowed;
+}
+[data-ds-menu-divider] {
+  box-sizing: border-box;
+  height: 1px;
+  margin: var(--ds-gap-xs) 0;
+  border: 0;
+  background: var(--ds-border);
+}
