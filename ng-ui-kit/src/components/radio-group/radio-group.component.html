@@ -1,0 +1,39 @@
+<fieldset class="group" [attr.id]="nativeGroupId()"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-labelledby]="ariaLabelledBy() || null"
+  [attr.aria-describedby]="groupDescribedBy()">
+  @if (label()) {
+    <legend class="legend">{{ label() }}@if (required()) {<span class="required" aria-hidden="true"> *</span>}</legend>
+  }
+  <div class="options" [class.horizontal]="orientation() === 'horizontal'">
+    @for (option of options(); track option.value; let index = $index) {
+      <label class="option">
+        <input #radio type="radio"
+          [name]="groupName()"
+          [value]="option.value"
+          [checked]="isSelected(option)"
+          [disabled]="isOptionDisabled(option)"
+          [required]="required()"
+          [attr.aria-labelledby]="optionLabelId(index)"
+          [attr.aria-describedby]="optionDescribedBy(option, index)"
+          [attr.aria-invalid]="error() ? true : null"
+          (change)="change($event)"
+          (blur)="onTouched()" />
+        <span class="hit" aria-hidden="true">
+          <span class="mark" [class.selected]="isSelected(option)">
+            @if (isSelected(option)) {<span class="dot"></span>}
+          </span>
+        </span>
+        <span class="text">
+          <span class="label" [id]="optionLabelId(index)">{{ option.label }}</span>
+          @if (option.description) {
+            <span class="description" [id]="optionDescriptionId(index)">{{ option.description }}</span>
+          }
+        </span>
+      </label>
+    }
+  </div>
+  @if (message()) {
+    <div class="help" [class.error]="error()" [id]="messageId()">{{ message() }}</div>
+  }
+</fieldset>

@@ -1,0 +1,390 @@
+<aurora-article-layout title="Radio group"
+  subtitle="Один выбор из небольшого известного набора вариантов.">
+  <div class="guide-content">
+    <section aria-labelledby="examples">
+      <h2 id="examples" tabindex="-1">Живые примеры</h2>
+      <section class="example" aria-labelledby="basic">
+        <h3 id="basic" tabindex="-1">Обычный выбор</h3>
+        <p>
+          Нажмите на символ, подпись или пояснение. В фокусе стрелки перемещают выбор, Space
+          выбирает вариант; снять выбор нельзя.
+        </p>
+        <aurora-example-block class="demo"
+          id="radio-basic-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-radio-group label="Какие уведомления получать"
+            [options]="notifyOptions"
+            [value]="notify()"
+            (valueChange)="notify.set($event)"></ds-radio-group>
+          <p role="status">Уведомления: {{ notifyName() }}.</p>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.basic" collapsible></aurora-code-block>
+      </section>
+      <section class="example" aria-labelledby="required">
+        <h3 id="required" tabindex="-1">Обязательный выбор и ошибка</h3>
+        <p>
+          Момент показа ошибки задаёт приложение. Ошибка заменяет подсказку и добавляет
+          aria-invalid; после выбора сообщения исчезают.
+        </p>
+        <aurora-example-block class="demo"
+          id="radio-required-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-radio-group label="Способ отправки отчёта"
+            required
+            hint="Отчёт формируется раз в сутки."
+            [options]="deliveryOptions"
+            [value]="delivery()"
+            (valueChange)="onDeliveryChange($event)"
+            [error]="deliveryError()"></ds-radio-group>
+          <div class="row">
+            <button dsButton type="button" (click)="sendReport()">Отправить отчёт</button>
+          </div>
+          <p role="status">
+            @if (deliverySent() && delivery()) {
+              Отчёт будет отправлен: {{ deliveryName() }}.
+            } @else {
+              Выберите способ и отправьте отчёт.
+            }
+          </p>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.required" collapsible></aurora-code-block>
+      </section>
+      <section class="example" aria-labelledby="horizontal">
+        <h3 id="horizontal" tabindex="-1">Горизонтальная раскладка</h3>
+        <p>
+          Короткие варианты удобно размещать в строку. Длинные подписи переносятся, пояснение
+          остаётся под подписью своего варианта.
+        </p>
+        <aurora-example-block class="demo"
+          id="radio-horizontal-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-radio-group label="Область отчёта"
+            orientation="horizontal"
+            [options]="areaOptions"
+            [value]="area()"
+            (valueChange)="area.set($event)"></ds-radio-group>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.horizontal" collapsible></aurora-code-block>
+      </section>
+      <section class="example" aria-labelledby="disabled">
+        <h3 id="disabled" tabindex="-1">Недоступный вариант</h3>
+        <p>
+          Disabled отдельного варианта использует нативную блокировку: вариант виден, но исключён из
+          Tab и стрелок. Причина ограничения остаётся в пояснении.
+        </p>
+        <aurora-example-block class="demo"
+          id="radio-disabled-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-radio-group label="Что выгружать в отчёт"
+            [options]="exportOptions"
+            [value]="exportValue()"
+            (valueChange)="exportValue.set($event)"></ds-radio-group>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.disabled" collapsible></aurora-code-block>
+      </section>
+      <section class="example" aria-labelledby="forms">
+        <h3 id="forms" tabindex="-1">Reactive Forms</h3>
+        <p>
+          Значение формы — строка выбранной опции или null. Формы управляют значением, touched,
+          disabled и reset. Не задавайте value одновременно с formControl или formControlName.
+        </p>
+        <aurora-example-block class="demo"
+          id="radio-forms-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <form (submit)="submitFormat($event)">
+            <ds-radio-group label="Формат отчёта"
+              hint="XLSX открывается в программах работы с таблицами."
+              [options]="formatOptions"
+              [formControl]="format"
+              [error]="formatError()"></ds-radio-group>
+            <div class="row form-actions">
+              <button dsButton type="submit">Сохранить</button>
+              <button dsButton tone="secondary" type="button" (click)="resetFormat()">
+                Сбросить
+              </button>
+              <button dsButton tone="ghost" type="button" (click)="format.setValue(null)">
+                Очистить выбор
+              </button>
+              <button dsButton tone="ghost" type="button" (click)="toggleFormatDisabled()">
+                {{ format.disabled ? 'Разрешить' : 'Заблокировать' }}
+              </button>
+            </div>
+          </form>
+          <p>
+            Значение:
+            <code>{{ format.value }}</code>, touched:
+            <code>{{ format.touched }}</code>
+          </p>
+          <p role="status">{{ formMessage() }}</p>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.forms" collapsible></aurora-code-block>
+      </section>
+      <section class="example" aria-labelledby="states">
+        <h3 id="states" tabindex="-1">Сравнение состояний</h3>
+        <p>
+          Слева доступная группа: можно выбирать любой вариант. Справа группа заблокирована целиком;
+          выбранный вариант сохраняется.
+        </p>
+        <aurora-example-block class="demo"
+          id="radio-states-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="columns">
+            <ds-radio-group label="Доступная группа"
+              [options]="statesOptions"
+              [value]="statesValue()"
+              (valueChange)="statesValue.set($event)"></ds-radio-group>
+            <ds-radio-group label="Заблокированная группа"
+              [options]="statesOptions"
+              [value]="'chosen'"
+              disabled></ds-radio-group>
+          </div>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.states" collapsible></aurora-code-block>
+      </section>
+    </section>
+    <section aria-labelledby="rules">
+      <h2 id="rules" tabindex="-1">Правила применения</h2>
+      <ul>
+        <li>
+          Используйте Radio group для одного выбора из 2–7 заранее известных вариантов, когда все
+          варианты полезно показывать сразу. Независимые опции — Checkbox, мгновенно применяемая
+          настройка — Switch, длинный или динамический список — нативный select до появления
+          библиотечного Select.
+        </li>
+        <li>
+          Снять выбор нельзя. Предусмотрите нейтральный вариант вроде «Не получать» или значение по
+          умолчанию.
+        </li>
+        <li>
+          Момент показа ошибки задаёт приложение: error заменяет hint и добавляет aria-invalid на
+          input. Сама ошибка валидации вычисляется в форме приложения.
+        </li>
+        <li>
+          Клавиатура нативная: Tab останавливается на группе один раз — на выбранной или первой
+          доступной опции, стрелки перемещают выбор. Не перехватывайте стрелки, пока фокус в группе.
+        </li>
+        <li>
+          Description поясняет вариант, но доступное имя остаётся коротким label. Заголовок группы
+          задаёт label; без него укажите aria-label или aria-labelledby.
+        </li>
+        <li>
+          В Reactive Forms используйте FormControl со строковым значением; disabled задаётся формой
+          или параметром. Программные setValue и reset не создают valueChange; выбор пользователя
+          создаёт событие и передаёт touched при blur.
+        </li>
+      </ul>
+    </section>
+    <section aria-labelledby="usage">
+      <h2 id="usage" tabindex="-1">Пример подключения</h2>
+      <p>
+        Импортируйте DsRadioGroupComponent из публичного Angular-входа и подключите общий
+        styles.css. Для Reactive Forms добавьте ReactiveFormsModule.
+      </p>
+      <aurora-code-block [snippet]="snippets.usage"></aurora-code-block>
+    </section>
+    <section aria-labelledby="parameters">
+      <h2 id="parameters" tabindex="-1">Параметры</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Параметры Radio group">
+        <table class="parameters-table">
+          <colgroup>
+            <col class="parameter-column" />
+            <col class="type-column" />
+            <col class="default-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Тип</th>
+              <th scope="col">По умолчанию</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>options</code></th>
+              <td><code>DsRadioOption[]</code></td>
+              <td><code>[]</code></td>
+              <td>
+                Варианты:
+                <code>value</code>,
+                <code>label</code>, необязательные
+                <code>description</code>
+                и
+                <code>disabled</code>.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>value</code></th>
+              <td><code>string | null</code></td>
+              <td>null</td>
+              <td>Выбранное значение вне Angular Forms.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>label</code></th>
+              <td><code>string | undefined</code></td>
+              <td>Нет</td>
+              <td>Видимый заголовок группы.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>hint</code></th>
+              <td><code>string | undefined</code></td>
+              <td>Нет</td>
+              <td>Подсказка под группой.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>error</code></th>
+              <td><code>string | undefined</code></td>
+              <td>Нет</td>
+              <td>Сообщение об ошибке; заменяет hint.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>required</code></th>
+              <td><code>boolean</code></td>
+              <td>false</td>
+              <td>Звёздочка в заголовке и нативный атрибут на input.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>disabled</code></th>
+              <td><code>boolean</code></td>
+              <td>false</td>
+              <td>Блокирует всю группу, дополняя disabled формы.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>orientation</code></th>
+              <td><code>'vertical' | 'horizontal'</code></td>
+              <td>vertical</td>
+              <td>Раскладка вариантов.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>name</code></th>
+              <td><code>string | undefined</code></td>
+              <td>Генерируется</td>
+              <td>Имя нативной группы и FormData.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>groupId</code></th>
+              <td><code>string | undefined</code></td>
+              <td>Генерируется</td>
+              <td>ID fieldset для внешних ссылок.</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>aria-label</code>
+                /
+                <code>aria-labelledby</code>
+              </th>
+              <td><code>string | undefined</code></td>
+              <td>Из label</td>
+              <td>Доступное имя группы; задайте явно, если нет видимого заголовка.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>aria-describedby</code></th>
+              <td><code>string | undefined</code></td>
+              <td>Нет</td>
+              <td>Внешние ID описаний группы; ID сообщения добавляется автоматически.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Событие valueChange передаёт строку выбранной опции; поддерживается [(value)]. При
+        подключённом CVA значение принадлежит Angular Forms. Disabled формы, параметр группы и
+        disabled отдельной опции объединяются: любой из них запрещает выбор варианта.
+      </p>
+    </section>
+    <section aria-labelledby="tokens">
+      <h2 id="tokens" tabindex="-1">Токены</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Токены Radio group">
+        <table class="tokens-table">
+          <colgroup>
+            <col class="token-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Токены</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>--ds-surface, --ds-border-control</code></th>
+              <td>Невыбранный вариант</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-brand, --ds-on-brand</code></th>
+              <td>Выбранный вариант и внутренняя точка</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-border-control-hover, --ds-overlay-hover</code></th>
+              <td>Наведение</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>
+                  --ds-surface-disabled, --ds-border-control-disabled, --ds-fg-control-disabled
+                </code>
+              </th>
+              <td>Недоступный вариант</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-border-width-control, --ds-radius-circle</code></th>
+              <td>Граница 2 px и круглый символ</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-control-h, --ds-gap-sm, --ds-gap-xs</code></th>
+              <td>Область нажатия и интервалы</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-type-body-strong, --ds-fg</code></th>
+              <td>Заголовок группы</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>--ds-type-body, --ds-type-caption, --ds-fg-subtle</code>
+              </th>
+              <td>Подпись и пояснение варианта</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-type-caption, --ds-fg-muted, --ds-danger-fg</code></th>
+              <td>Подсказка и ошибка под группой</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>--ds-focus-width, --ds-focus-color, --ds-focus-offset</code>
+              </th>
+              <td>Клавиатурный фокус</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-transition-control</code></th>
+              <td>Переходы состояний</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Символ — кружок 18 × 18 px с внутренней точкой 8 px при любой плотности. Область нажатия
+        следует --ds-control-h и меняется плотностью.
+      </p>
+    </section>
+  </div>
+</aurora-article-layout>

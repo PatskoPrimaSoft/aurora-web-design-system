@@ -5,6 +5,7 @@ export * from './components/button/button.component';
 export * from './components/icon/icon.component';
 export * from './components/fab/fab.component';
 export * from './components/checkbox/checkbox.component';
+export * from './components/radio-group/radio-group.component';
 export * from './components/switch/switch.component';
 export * from './components/spinner/spinner.component';
 export * from './components/form-field/form-field.component';

@@ -26,7 +26,7 @@ export async function checkAngular({root=toolRoot,tarball,workRoot,consumerNames
   for(const name of consumerNames){
    const consumer=join(work,name);copy(join(root,'ng-ui-kit/tests/consumers/angular-'+name),consumer);
    if(name==='19'||name==='base'){
-    for(const file of ['button-demo.ts','button-example.ts','icon-demo.ts','icon-demo.html','fab-demo.ts','checkbox-demo.ts','switch-demo.ts','spinner-demo.ts','spinner-demo.html','form-field-demo.ts','form-field-demo.html','form-field-demo.css']){
+    for(const file of ['button-demo.ts','button-example.ts','icon-demo.ts','icon-demo.html','fab-demo.ts','checkbox-demo.ts','radio-group-demo.ts','switch-demo.ts','spinner-demo.ts','spinner-demo.html','form-field-demo.ts','form-field-demo.html','form-field-demo.css']){
      copyFileSync(join(root,'ng-ui-kit/tests/consumers/shared',file),join(consumer,'src',file));
     }
    }
@@ -53,6 +53,7 @@ export async function assertConsumers(page,consumers){
  await assertAngularIcon(page,url);
  await assertAngularFab(page,url);
  await assertAngularCheckbox(page,url);
+ await assertAngularRadioGroup(page,url);
  await assertAngularSwitch(page,url);
  await assertAngularSpinner(page,url);
  await assertAngularFormField(page,url);
@@ -294,6 +295,67 @@ export async function assertAngularCheckbox(page, url) {
   assert.equal(await mark.evaluate(el => el.getBoundingClientRect().width), 18);
   assert.equal(await page.locator('#checkbox-compact .hit').evaluate(el => el.getBoundingClientRect().height), 24);
   await expect(page.locator('#checkbox-disabled input')).toBeDisabled();
+}
+
+export async function assertAngularRadioGroup(page, url) {
+  await page.goto(url + '/index.html');
+  const demo = page.locator('radio-group-demo');
+  const notify = demo.locator('ds-radio-group').first();
+  const allRadio = notify.locator('input').first();
+  const importantRadio = notify.locator('input').nth(1);
+  const noneRadio = notify.locator('input').nth(2);
+  const value = demo.locator('#radio-value');
+
+  await expect(allRadio).toHaveAccessibleName('Все события');
+  await expect(importantRadio).toBeChecked();
+  // The option description and the group hint are both linked via aria-describedby.
+  await expect(importantRadio)
+    .toHaveAccessibleDescription('Тревоги и потеря связи Настройка применяется сразу');
+  await expect(importantRadio).toHaveAttribute('aria-describedby', /-help/);
+  await expect(value).toHaveText('important');
+
+  // The whole option text selects the option; hidden space right of the row must not.
+  await notify.locator('.label').first().click();
+  await expect(allRadio).toBeChecked();
+  await expect(value).toHaveText('all');
+  const optionsBox = await notify.locator('.options').boundingBox();
+  const firstBox = await notify.locator('.option').first().boundingBox();
+  await page.mouse.click(optionsBox.x + optionsBox.width - 6, firstBox.y + firstBox.height / 2);
+  await expect(allRadio).toBeChecked();
+  await expect(value).toHaveText('all');
+
+  // Native keyboard: arrows move the selection and skip the disabled option.
+  await allRadio.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(importantRadio).toBeChecked();
+  await expect(value).toHaveText('important');
+  await page.keyboard.press('ArrowDown');
+  // The disabled option is skipped: wrapping past it lands back on the first option.
+  await expect(allRadio).toBeChecked();
+  await expect(value).toHaveText('all');
+
+  await expect(noneRadio).toBeDisabled();
+  // A real click on a disabled row reaches the native input, so Playwright skips
+  // its enabled-only click actionability and clicks the row by coordinates.
+  const noneBox = await notify.locator('.option').nth(2).boundingBox();
+  await page.mouse.click(noneBox.x + noneBox.width / 2, noneBox.y + noneBox.height / 2);
+  await expect(allRadio).toBeChecked();
+  const mark = notify.locator('.mark').first();
+  assert.equal(await mark.evaluate((el) => el.getBoundingClientRect().width), 18);
+
+  // Forms own the value: programmatic set, disable and reset.
+  const form = demo.locator('ds-radio-group').nth(1);
+  const formValue = demo.locator('#radio-form-value');
+  await expect(form.locator('input').first()).toBeChecked();
+  await expect(formValue).toHaveText('csv');
+  await demo.locator('#radio-set').click();
+  await expect(form.locator('input').nth(1)).toBeChecked();
+  await expect(formValue).toHaveText('xlsx');
+  await demo.locator('#radio-reset').click();
+  await expect(form.locator('input').first()).toBeChecked();
+  await expect(formValue).toHaveText('csv');
+  await demo.locator('#radio-disable').click();
+  await expect(form.locator('input').first()).toBeDisabled();
 }
 
 export async function assertAngularSpinner(page, url) {

@@ -5,6 +5,14 @@ Policy: [Versions and publishing](docs/release.md#versioning).
 
 ## [Unreleased]
 
+- Angular: у Checkbox убран host-атрибут `data-ds-disabled` — он не
+  документировался и не потреблялся; состояние доступности отражается нативным
+  атрибутом на input. Внутренний `data-ds-compact` сохранён.
+- Angular: добавлена Radio group — выбор одного варианта из набора с нативной
+  клавиатурой и семантикой fieldset/legend. Поддержаны Angular Forms, двусторонняя
+  привязка [(value)], подсказка и ошибка под группой, горизонтальная раскладка
+  и блокировка отдельных вариантов. Добавлена страница /components/radio-group.
+
 - Angular: добавлен Switch с поддержкой Angular Forms, двусторонней привязки
   и размещением подписи с пояснением справа или слева.
 

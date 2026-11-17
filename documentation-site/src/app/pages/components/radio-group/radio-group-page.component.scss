@@ -1,0 +1,18 @@
+@use '../../../../styles/article';
+@include article.document;
+@include article.example-layout;
+@include article.component-tables;
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-gap-sm);
+}
+.form-actions {
+  margin-top: var(--ds-gap-md);
+}
+.columns {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-gap-xl);
+  flex-wrap: wrap;
+}

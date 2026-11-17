@@ -2,6 +2,7 @@ import { FormFieldPageComponent } from './pages/components/form-field/form-field
 import { SpinnerPageComponent } from './pages/components/spinner/spinner-page.component';
 import { SwitchPageComponent } from './pages/components/switch/switch-page.component';
 import { CheckboxPageComponent } from './pages/components/checkbox/checkbox-page.component';
+import { RadioGroupPageComponent } from './pages/components/radio-group/radio-group-page.component';
 import { FabPageComponent } from './pages/components/fab/fab-page.component';
 import { AngularUiKitPageComponent } from './pages/documents/angular-ui-kit/angular-ui-kit-page.component';
 import { DesignPageComponent } from './pages/documents/design/design-page.component';
@@ -49,6 +50,11 @@ export const routes: Routes = [
   { path: 'components/spinner', component: SpinnerPageComponent, title: 'Spinner — Aurora' },
   { path: 'components/switch', component: SwitchPageComponent, title: 'Switch — Aurora' },
   { path: 'components/checkbox', component: CheckboxPageComponent, title: 'Checkbox — Aurora' },
+  {
+    path: 'components/radio-group',
+    component: RadioGroupPageComponent,
+    title: 'Radio group — Aurora',
+  },
   { path: 'components/fab', component: FabPageComponent, title: 'FAB — Aurora' },
   {
     path: '',

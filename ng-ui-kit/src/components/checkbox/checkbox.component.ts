@@ -23,7 +23,6 @@ let nextCheckboxId = 0;
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => DsCheckboxComponent), multi: true },
   ],
   host: {
-    '[attr.data-ds-disabled]': 'isDisabled()',
     '[attr.data-ds-compact]': 'compact()',
     // Accessible names/descriptions belong to the native input, not a second control on the host.
     '[attr.aria-label]': 'null',
