@@ -8,7 +8,7 @@
                                                            "type":  "command",
                                                            "timeout":  10,
                                                            "command":  "mise exec -- node \"$(git rev-parse --show-toplevel)/tools/guard-command.mjs\"",
-                                                           "commandWindows":  "powershell -NoProfile -Command \"\u0026 mise exec -- node ((git rev-parse --show-toplevel) + \u0027/tools/guard-command.mjs\u0027); exit $LASTEXITCODE\""
+                                                           "commandWindows":  "powershell -NoProfile -Command \"[Console]::OutputEncoding = [Text.Encoding]::UTF8; \u0026 mise exec -- node ((git rev-parse --show-toplevel) + \u0027/tools/guard-command.mjs\u0027); exit $LASTEXITCODE\""
                                                        }
                                                    ]
                                      }

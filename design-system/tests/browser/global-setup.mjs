@@ -23,6 +23,9 @@ export default async function setup(config) {
     for (const folder of ['design-system', 'ng-ui-kit', 'docs']) {
       copyTree(join(root, folder), join(source, folder), excluded);
     }
+    // The root README links here; the real build sees the file, so the isolated copy must too.
+    mkdirSync(join(source, 'documentation-site'), {recursive: true});
+    copyFileSync(join(root, 'documentation-site', 'README.md'), join(source, 'documentation-site', 'README.md'));
     for (const name of readdirSync(root).filter(name => name.endsWith('.md') || name === 'package.json')) {
       copyFileSync(join(root, name), join(source, name));
     }

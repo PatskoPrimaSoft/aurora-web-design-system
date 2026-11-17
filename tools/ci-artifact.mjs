@@ -39,7 +39,7 @@ export function sealPackage({root,bundle}){
  mkdirSync(bundle,{recursive:true});
  const sourceSha=git(root,'rev-parse','HEAD').toString().trim(),pkg=JSON.parse(readFileSync(join(root,'.tmp/package/package.json')));
  const manifest={schema:1,sourceSha,fingerprint:sourceFingerprint(root),name:pkg.name,version:pkg.version,files:files(join(root,'.tmp/package'))};
- tar(root,'-cf',join(bundle,'package.tar'),'.tmp/package');
+ tar(bundle,'-cf','package.tar','-C',root,'.tmp/package');
  manifest.archiveDigest=digest(readFileSync(join(bundle,'package.tar')));
  writeFileSync(join(bundle,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
  return manifest;
@@ -51,12 +51,13 @@ export function restorePackage({root,bundle,expectedSha}){
  assert.equal(manifest.sourceSha,expectedSha,'Artifact source SHA differs from successful workflow');
  assert.equal(manifest.fingerprint,sourceFingerprint(root),'Artifact source fingerprint differs');
  assert.equal(digest(readFileSync(archive)),manifest.archiveDigest,'Artifact archive digest differs');
- const entries=tar(root,'-tf',archive).split(/\r?\n/).filter(Boolean);
+ const entries=tar(bundle,'-tf','package.tar').split(/\r?\n/).filter(Boolean);
  assert.ok(entries.length>0&&entries.every(path=>/^\.tmp\/package(?:\/|$)/.test(path)&&!path.split('/').includes('..')&&!path.includes('\\')),'Unsafe artifact archive path');
- assert.ok(tar(root,'-tvf',archive).split(/\r?\n/).filter(Boolean).every(line=>/^[d-]/.test(line)),'Archive must contain only files and directories');
+ assert.ok(tar(bundle,'-tvf','package.tar').split(/\r?\n/).filter(Boolean).every(line=>/^[d-]/.test(line)),'Archive must contain only files and directories');
  const temporary=mkdtempSync(join(root,'.tmp/restore-package-'));
  try{
-  tar(root,'-xf',archive,'-C',temporary);
+  cpSync(archive,join(temporary,'package.tar'));
+  tar(temporary,'-xf','package.tar');
   const stage=join(temporary,'.tmp/package');
   assert.deepEqual(files(stage),manifest.files,'Artifact package files differ');
   const pkg=JSON.parse(readFileSync(join(stage,'package.json'))),expected=JSON.parse(readFileSync(join(root,'package.json')));
