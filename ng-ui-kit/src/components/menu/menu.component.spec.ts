@@ -291,6 +291,17 @@ describe('DsMenuComponent', () => {
     expect(activeElement()).toBe(items()[2]);
   });
 
+  it('стрелки отсчитывают шаг от реального фокуса, даже если его установили мимо меню', () => {
+    bootHost();
+    key(trigger(), 'ArrowDown');
+    // Программная установка фокуса на пункт: позиция стрелок следует за ней.
+    items()[1].focus();
+    key(items()[1], 'ArrowDown');
+    expect(activeElement()).toBe(items()[2]);
+    key(items()[2], 'ArrowUp');
+    expect(activeElement()).toBe(items()[1]);
+  });
+
   it('новая буква после паузы начинает новый поиск', async () => {
     bootHost();
     key(trigger(), 'ArrowDown');

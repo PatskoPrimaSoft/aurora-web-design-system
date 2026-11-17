@@ -227,11 +227,15 @@ export class DsMenuComponent {
       };
       document.addEventListener('scroll', reposition, true);
       window.addEventListener('resize', reposition);
+      // Позиция для стрелок следует за реальным фокусом: любой способ установки
+      // фокуса на пункт синхронизирует активный индекс.
+      layer.addEventListener('focusin', this.onLayerFocusin);
       // Первый Escape достаётся меню и не доходит до слоёв под ним.
       document.addEventListener('keydown', this.onDocumentKeydown, true);
       this.detachViewport = () => {
         document.removeEventListener('scroll', reposition, true);
         window.removeEventListener('resize', reposition);
+        layer.removeEventListener('focusin', this.onLayerFocusin);
         document.removeEventListener('keydown', this.onDocumentKeydown, true);
       };
     });
@@ -241,6 +245,11 @@ export class DsMenuComponent {
     this.detachViewport?.();
     this.detachViewport = null;
   }
+
+  private readonly onLayerFocusin = (event: FocusEvent): void => {
+    const index = this.items().findIndex((item) => item.nativeElement === event.target);
+    if (index >= 0) this.activeIndex.set(index);
+  };
 
   private readonly onDocumentKeydown = (event: KeyboardEvent): void => {
     if (event.key !== 'Escape') return;
