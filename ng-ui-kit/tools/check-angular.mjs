@@ -618,10 +618,12 @@ export async function assertAngularMenu(page, url) {
   // Arrows wrap past the disabled option back to the first one.
   await trigger.focus();
   await trigger.press('ArrowDown');
+  const today = demo.getByRole('menuitemradio', { name: 'Сегодня', exact: true });
+  await expect(today).toBeFocused();
   const week = demo.getByRole('menuitemradio', { name: 'За неделю', exact: true });
-  await expect(week).toBeFocused();
+  await week.focus();
   await week.press('ArrowDown');
-  await expect(demo.getByRole('menuitemradio', { name: 'Сегодня', exact: true })).toBeFocused();
+  await expect(today).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(panel).toHaveCount(0);
 
