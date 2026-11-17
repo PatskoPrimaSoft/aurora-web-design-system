@@ -29,3 +29,4 @@ site/
 /docs/tokens.md
 /docs/migration.md
 coverage/
+.mcp.json
