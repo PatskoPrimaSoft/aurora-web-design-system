@@ -137,7 +137,7 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         /React|DsAppHeader|DsUserMenu|DsPageLayout|DsFilterMenu|DsIconButton|onApply|onClear/,
         `${slug}: do not expose legacy API or promise unapproved components`,
       );
-      if (['hover', 'theme-colors', 'accessibility', 'spacing'].includes(slug)) {
+      if (['hover', 'theme-colors', 'accessibility', 'spacing', 'sorting'].includes(slug)) {
         await expect(page.locator('[data-migration-placeholder]')).toHaveCount(0);
       } else {
         await expect(page.locator('[data-migration-placeholder]').first()).toBeVisible();
@@ -558,10 +558,34 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
           await expect(page.locator('#sorting-reference')).toContainText(
             'При постраничной загрузке передавайте выбор серверу',
           );
+          // The scene: menu options combine field and direction; the trigger shows the order.
+          const scene = page.locator('#ready-interface');
+          const trigger = scene.getByRole('button', { name: /^Сортировка:/ });
+          await expect(trigger).toBeVisible();
+          await expect(scene.getByRole('status')).toContainText('Дата · Сначала новые');
+          await expect(scene.getByRole('button', { name: 'Сбросить' })).toBeDisabled();
+          await trigger.click();
+          const menu = page.getByRole('menu');
+          const options = menu.getByRole('menuitemradio');
+          await expect(options).toHaveCount(6);
+          await options.filter({ hasText: 'Скорость · Сначала больше' }).click();
+          await expect(menu).toHaveCount(0);
+          await expect(scene.getByRole('status')).toContainText('Скорость · Сначала больше');
+          await expect(scene.locator('.objects li').first()).toContainText('Бензовоз-2');
+          // Keyboard: ArrowDown opens on the first option; Escape returns focus without changes.
+          await trigger.focus();
+          await trigger.press('ArrowDown');
           await expect(
-            page.locator('section[aria-labelledby="пример-кода"] [data-migration-placeholder]'),
-          ).toBeVisible();
-          await expect(page.locator('#ready-interface button')).toHaveCount(0);
+            menu.getByRole('menuitemradio', { name: 'Дата · Сначала новые' }),
+          ).toBeFocused();
+          await page.keyboard.press('Escape');
+          await expect(menu).toHaveCount(0);
+          await expect(trigger).toBeFocused();
+          // Reset returns the initial order and is disabled while it is active.
+          await scene.getByRole('button', { name: 'Сбросить' }).click();
+          await expect(scene.getByRole('status')).toContainText('Дата · Сначала новые');
+          await expect(scene.locator('.objects li').first()).toContainText('Самосвал-3');
+          await expect(scene.getByRole('button', { name: 'Сбросить' })).toBeDisabled();
         }
       }
       if (slug === 'themes' || slug === 'theme-colors') {

@@ -13,9 +13,37 @@
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
-        <p class="migration-placeholder" role="note" data-migration-placeholder>
-          Пример сортировки списка появится при наполнении Angular-примеров.
-        </p>
+        <div class="controls">
+          <button dsButton tone="secondary" type="button" [dsMenuTrigger]="sortMenu">
+            Сортировка: {{ sortLabel() }}
+          </button>
+          <button dsButton
+            tone="ghost"
+            type="button"
+            (click)="reset()"
+            [disabled]="sort() === defaultSort">
+            Сбросить
+          </button>
+        </div>
+        <ds-menu #sortMenu>
+          @for (option of sortOptions; track option.value) {
+            <button dsMenuItem
+              type="button"
+              [checked]="sort() === option.value"
+              (click)="sort.set(option.value)">
+              {{ option.label }}
+            </button>
+          }
+        </ds-menu>
+        <ul class="objects">
+          @for (object of sorted(); track object.name) {
+            <li>
+              <span class="name">{{ object.name }}</span>
+              <span class="caption">{{ object.seenLabel }} · {{ object.speed }} км/ч</span>
+            </li>
+          }
+        </ul>
+        <p role="status">Порядок: {{ sortLabel() }}.</p>
       </aurora-example-block>
     </section>
     <section aria-labelledby="choosing">
@@ -58,7 +86,9 @@
       <p>
         Интерфейс сортировки позволяет выбрать поле и направление и применить их вместе. Приложение
         перестраивает полностью загруженный список либо запрашивает отсортированные данные с
-        сервера. Публичный API отдельного компонента меню пока не определён.
+        сервера. Готового составного контрола сортировки в библиотеке нет: сборку из меню, подписи и
+        списка выполняет приложение, меню —
+        <a routerLink="/components/menu" [queryParams]="settings.queryParams()">Menu</a>.
       </p>
       <details id="sorting-reference">
         <summary>Показать технические подробности</summary>
@@ -89,9 +119,9 @@
             <h3>Клавиатура и собственная кнопка</h3>
             <p>
               Кнопка открытия должна иметь понятное доступное имя и работать с клавиатуры. Enter или
-              Space открывает меню, стрелки перемещают фокус, Space выбирает пункт. Escape отменяет
-              черновик и возвращает фокус на кнопку открытия. Точное поведение составного контрола
-              согласуется при его реализации.
+              Space открывает меню, стрелки перемещают фокус, Space выбирает пункт. Escape закрывает
+              меню без изменений и возвращает фокус на кнопку открытия; клавиатура меню определяется
+              компонентом Menu и одинакова во всех списках.
             </p>
           </div>
         </div>
@@ -100,16 +130,14 @@
     <section aria-labelledby="пример-кода">
       <h2 id="пример-кода" tabindex="-1">Пример кода</h2>
       <p>
-        Пример покажет выбор поля и направления для полностью загруженного списка. Сброс вернёт
-        исходный порядок; реализация Angular-примера пока ожидает подготовки.
+        Выбор поля и направления для полностью загруженного списка: меню хранит отметку выбранного
+        порядка, сброс возвращает исходный.
       </p>
+      <aurora-code-block [snippet]="snippets.markup"></aurora-code-block>
       <details>
         <summary>Показать полный код работающего примера</summary>
-        <aurora-example-block class="pending-code">
-          <p class="migration-placeholder" role="note" data-migration-placeholder>
-            Код будет добавлен вместе с работающим Angular-примером.
-          </p>
-        </aurora-example-block>
+        <p>Код воспроизводит пример выше: сортировка списка наблюдаемых объектов и сброс.</p>
+        <aurora-code-block [snippet]="snippets.component"></aurora-code-block>
       </details>
     </section>
     <section aria-labelledby="дальше">
