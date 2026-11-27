@@ -138,7 +138,15 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         `${slug}: do not expose legacy API or promise unapproved components`,
       );
       if (
-        ['hover', 'theme-colors', 'accessibility', 'spacing', 'sorting', 'density'].includes(slug)
+        [
+          'hover',
+          'focus',
+          'theme-colors',
+          'accessibility',
+          'spacing',
+          'sorting',
+          'density',
+        ].includes(slug)
       ) {
         await expect(page.locator('[data-migration-placeholder]')).toHaveCount(0);
       } else {
@@ -344,10 +352,31 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
           assert.notEqual(images[1], images[2]);
           await expect(page.locator('#state-comparison button')).toHaveCount(0);
         } else {
-          await expect(
-            page.locator('#keyboard-navigation[data-migration-placeholder]'),
-          ).toBeVisible();
-          await expect(page.locator('.try-it kbd').first()).toHaveText('Tab');
+          const demo = page.locator('#keyboard-navigation');
+          const objects = demo.getByRole('tab', { name: 'Объекты', selected: true });
+          await expect(demo.getByRole('tabpanel')).toHaveText('Объект МАЗ 5440');
+          await objects.press('ArrowRight');
+          const events = demo.getByRole('tab', { name: 'События', selected: true });
+          await expect(events).toBeFocused();
+          const panel = demo.getByRole('tabpanel', { name: 'События' });
+          await expect(panel).toHaveText('Последнее сообщение — 14:32');
+          await events.press('Tab');
+          await expect(panel).toBeFocused();
+          await panel.press('Tab');
+          const trigger = demo.getByRole('button', { name: 'Действия' });
+          await expect(trigger).toBeFocused();
+          await trigger.press('ArrowDown');
+          const menu = page.getByRole('menu', { name: 'Действия' });
+          await expect(menu.getByRole('menuitem', { name: 'Экспортировать' })).toBeFocused();
+          await page.keyboard.press('Escape');
+          await expect(trigger).toBeFocused();
+          await trigger.press('Enter');
+          await page.keyboard.press('ArrowDown');
+          await expect(menu.getByRole('menuitem', { name: 'Копировать' })).toBeFocused();
+          await page.keyboard.press('Enter');
+          await expect(demo.getByRole('status')).toHaveText('Выбрано копирование.');
+          await expect(trigger).toBeFocused();
+          await expect(events).toHaveAttribute('aria-selected', 'true');
         }
       }
       if (slug === 'shape') {
@@ -494,21 +523,28 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
           await form.getByRole('button', { name: 'Сохранить', exact: true }).click();
           await expect(form.getByRole('status')).toContainText('Тестовый объект');
         } else {
-          await expect(page.locator('#demo h3')).toHaveText([
+          const demo = page.locator('#demo');
+          const panel = demo.getByRole('tabpanel');
+          await expect(panel).toHaveAccessibleName('Ничего не найдено');
+          await expect(panel.getByRole('heading')).toHaveText([
             'Слишком общее',
             'Понятно, что дальше',
           ]);
-          await expect(page.locator('#demo .comparison p')).toHaveText([
+          await expect(panel.locator('p')).toHaveText([
             'Нет данных',
             'Объекты не найдены',
             'Измените запрос или сбросьте фильтры.',
           ]);
-          const demo = page.locator('#demo');
-          await demo.getByRole('button', { name: 'Ошибка', exact: true }).click();
-          await expect(demo.getByRole('status')).toContainText('Не удалось загрузить объекты');
-          await demo.getByRole('button', { name: 'Нет объектов', exact: true }).click();
-          await expect(demo.getByRole('status')).toContainText('Добавьте первый объект');
-          await demo.getByRole('button', { name: 'Ничего не найдено', exact: true }).click();
+          const error = demo.getByRole('tab', { name: 'Ошибка', exact: true });
+          await error.click();
+          await expect(panel).toContainText('Не удалось загрузить объекты');
+          await error.press('Home');
+          await expect(
+            demo.getByRole('tab', { name: 'Нет объектов', selected: true }),
+          ).toBeFocused();
+          await expect(panel).toContainText('Добавьте первый объект');
+          await page.keyboard.press('ArrowRight');
+          await expect(panel).toHaveAccessibleName('Ничего не найдено');
           await expect(page.locator('section[aria-labelledby="data"] li')).toHaveCount(4);
         }
       }

@@ -26,7 +26,7 @@ export async function checkAngular({root=toolRoot,tarball,workRoot,consumerNames
   for(const name of consumerNames){
    const consumer=join(work,name);copy(join(root,'ng-ui-kit/tests/consumers/angular-'+name),consumer);
    if(name==='19'||name==='base'){
-    for(const file of ['button-demo.ts','button-example.ts','icon-demo.ts','icon-demo.html','fab-demo.ts','checkbox-demo.ts','radio-group-demo.ts','menu-demo.ts','switch-demo.ts','spinner-demo.ts','spinner-demo.html','form-field-demo.ts','form-field-demo.html','form-field-demo.css']){
+    for(const file of ['button-demo.ts','button-example.ts','icon-demo.ts','icon-demo.html','fab-demo.ts','checkbox-demo.ts','radio-group-demo.ts','menu-demo.ts','tabs-demo.ts','switch-demo.ts','spinner-demo.ts','spinner-demo.html','form-field-demo.ts','form-field-demo.html','form-field-demo.css']){
      copyFileSync(join(root,'ng-ui-kit/tests/consumers/shared',file),join(consumer,'src',file));
     }
    }
@@ -55,6 +55,7 @@ export async function assertConsumers(page,consumers){
  await assertAngularCheckbox(page,url);
  await assertAngularRadioGroup(page,url);
  await assertAngularMenu(page,url);
+ await assertAngularTabs(page,url);
  await assertAngularSwitch(page,url);
  await assertAngularSpinner(page,url);
  await assertAngularFormField(page,url);
@@ -66,6 +67,17 @@ export async function assertConsumers(page,consumers){
  await page.goto(consumers.chartsUrl+'/global.html');await page.waitForFunction(()=>window.globalCheck);assert.equal(await page.evaluate(()=>window.globalCheck.registered),true);assert.ok(await page.evaluate(()=>window.globalCheck.option.color.length>0&&window.globalCheck.read.fg));assert.deepEqual(errors,[]);
 }
 // Exercise the public icon contract in both independently compiled Angular consumers.
+export async function assertAngularTabs(page, url) {
+  await page.goto(url + '/index.html');
+  const demo = page.locator('tabs-demo');
+  const first = demo.getByRole('tab', { name: 'План 2' });
+  await expect(first).toHaveAttribute('aria-selected', 'true');
+  await first.press('ArrowRight');
+  await expect(demo.getByRole('tab', { name: 'Архив 3' })).toBeFocused();
+  await expect(demo.getByRole('tabpanel', { name: 'Архив 3' })).toHaveText('Завершённые рейсы');
+  await expect(demo.locator('output')).toHaveText('done');
+}
+
 export async function assertAngularIcon(page, url) {
   await page.goto(url + '/index.html');
   await page.locator('#icon-consumer').waitFor();

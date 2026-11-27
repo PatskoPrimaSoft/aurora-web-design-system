@@ -142,6 +142,13 @@ export const componentNavigation: NavigationGroup[] = [
     items: [{ title: 'Menu', path: '/components/menu' }],
   },
   {
+    id: 'component-navigation',
+    section: 'components',
+    level: 2,
+    title: 'Навигация',
+    items: [{ title: 'Tabs', path: '/components/tabs' }],
+  },
+  {
     id: 'buttons-icons',
     section: 'components',
     level: 2,

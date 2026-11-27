@@ -6,6 +6,11 @@ import {
   DsInputDirective,
   DsButtonComponent,
   DsCheckboxComponent,
+  DsMenuComponent,
+  DsMenuItemDirective,
+  DsMenuTriggerDirective,
+  DsTabPanelComponent,
+  DsTabsComponent,
 } from '@primasoftllc/design-system/angular';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -22,6 +27,11 @@ import { SiteSettingsService } from '../../../site-settings.service';
     DsInputDirective,
     DsButtonComponent,
     DsCheckboxComponent,
+    DsMenuComponent,
+    DsMenuItemDirective,
+    DsMenuTriggerDirective,
+    DsTabPanelComponent,
+    DsTabsComponent,
     RouterLink,
     ArticleLayoutComponent,
     ExampleBlockComponent,
@@ -31,6 +41,12 @@ import { SiteSettingsService } from '../../../site-settings.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FocusPageComponent {
+  protected readonly views = [
+    { id: 'objects', label: 'Объекты' },
+    { id: 'events', label: 'События' },
+  ];
+  protected readonly actionMessage = signal('Выберите действие в меню.');
+
   protected readonly name = signal('МАЗ 5440');
   protected readonly checked = signal(false);
   protected readonly message = signal('Изменения ещё не сохранены.');

@@ -1,0 +1,230 @@
+<aurora-article-layout title="Tabs" subtitle="Переключение между разделами одного контекста.">
+  <div class="guide-content">
+    <section aria-labelledby="examples">
+      <h2 id="examples" tabindex="-1">Живые примеры</h2>
+      <section class="example" aria-labelledby="period">
+        <h3 id="period" tabindex="-1">Период отчёта</h3>
+        <p>
+          Родитель передаёт массив вкладок и по выбранному периоду показывает число поездок. Годовой
+          отчёт пока недоступен.
+        </p>
+        <aurora-example-block class="demo"
+          id="tabs-period-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-tabs aria-label="Период отчёта"
+            variant="segmented"
+            [items]="periods"
+            [(active)]="period" />
+          <p role="status">Поездок за период: {{ period() === 'day' ? 12 : 86 }}</p>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.period" collapsible />
+      </section>
+      <section class="example" aria-labelledby="panels">
+        <h3 id="panels" tabindex="-1">Карточка с черновиком</h3>
+        <p>Введите заметку, откройте «Сведения» и вернитесь к заметке. Текст сохранится в поле.</p>
+        <aurora-example-block class="demo"
+          id="tabs-details-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-tabs aria-label="Карточка объекта" [items]="sections">
+            <ds-tab-panel value="details"><p>Объект 104 · Минск · На линии</p></ds-tab-panel>
+            <ds-tab-panel value="note">
+              <ds-form-field label="Заметка диспетчера" collapseEmptyMessages>
+                <input dsInput placeholder="Например, уточнить время прибытия" />
+              </ds-form-field>
+            </ds-tab-panel>
+          </ds-tabs>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.details" collapsible />
+      </section>
+      <section class="example" aria-labelledby="mail">
+        <h3 id="mail" tabindex="-1">Почтовые папки с непрочитанными сообщениями</h3>
+        <p>
+          Отметьте сообщение прочитанным или верните его в непрочитанные. Счётчик рядом с названием
+          папки обновится.
+        </p>
+        <aurora-example-block class="demo"
+          id="tabs-mail-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-tabs aria-label="Почтовые папки" [items]="folders">
+            <ng-template [dsTabLabel]="folders" let-folder>
+              <ds-icon [name]="folder.icon" size="sm" />
+              {{ folder.label }}
+              @if (unread(folder.messages); as count) {
+                <span class="count">
+                  {{ count }}
+                  <span class="sr-only">непрочитано</span>
+                </span>
+              }
+            </ng-template>
+            @for (folder of folders; track folder.id) {
+              <ds-tab-panel [value]="folder.id">
+                <ul class="messages">
+                  @for (message of folder.messages; track message.id) {
+                    <li>
+                      <span>{{ message.subject }}</span>
+                      @let action =
+                        read().includes(message.id)
+                          ? 'Вернуть в непрочитанные'
+                          : 'Отметить прочитанным';
+                      <button dsButton
+                        tone="secondary"
+                        size="sm"
+                        [attr.aria-label]="action + ': ' + message.subject"
+                        (click)="toggleRead(message.id)">
+                        {{ action }}
+                      </button>
+                    </li>
+                  }
+                </ul>
+              </ds-tab-panel>
+            }
+          </ds-tabs>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.mail" collapsible />
+      </section>
+    </section>
+    <section aria-labelledby="rules">
+      <h2 id="rules" tabindex="-1">Правила применения</h2>
+      <ul>
+        <li>
+          Используйте подчёркивание для разделов страницы, сегменты — для двух–трёх коротких
+          вариантов.
+        </li>
+        <li>
+          Стрелки выбирают соседнюю доступную вкладку, Home и End — первую и последнюю. Дайте каждой
+          группе своё доступное имя.
+        </li>
+        <li>
+          Заголовок уже является кнопкой. Поместите дополнительные действия в содержимое панели.
+        </li>
+        <li>
+          Если активная вкладка стала недоступна или удалена, компонент выбирает первую доступную и
+          сообщает её id. Если выбор пуст, значение равно
+          <code>null</code>.
+        </li>
+      </ul>
+    </section>
+    <section aria-labelledby="usage">
+      <h2 id="usage" tabindex="-1">Пример подключения</h2>
+      <p>
+        Для полосы из массива импортируйте
+        <code>DsTabsComponent</code>. Родитель может менять выбор программно через двустороннюю привязку.
+      </p>
+      <aurora-code-block [snippet]="snippets.usage" />
+    </section>
+    <section aria-labelledby="parameters">
+      <h2 id="parameters" tabindex="-1">Параметры</h2>
+      <div class="table-scroll" role="region" aria-label="Параметры Tabs" tabindex="0">
+        <table class="parameters-table">
+          <colgroup>
+            <col class="parameter-column" />
+            <col class="type-column" />
+            <col class="default-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Тип</th>
+              <th scope="col">По умолчанию</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>items</code></th>
+              <td><code>readonly DsTabItem[]</code></td>
+              <td>Обязателен</td>
+              <td>
+                Массив вкладок с уникальным id, текстовой подписью label и необязательным disabled.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>active / activeChange</code></th>
+              <td><code>string | null</code></td>
+              <td>Первая доступная</td>
+              <td>Активный id и событие смены выбора. Поддерживает [(active)].</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>variant</code></th>
+              <td><code>'underline' | 'segmented'</code></td>
+              <td>'underline'</td>
+              <td>Подчёркивание или группа сегментов.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>aria-label</code></th>
+              <td><code>string</code></td>
+              <td>—</td>
+              <td>Доступное имя полосы вкладок.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>ds-tab-panel: value</code></th>
+              <td><code>string</code></td>
+              <td>Обязателен</td>
+              <td>id вкладки, показывающей эту панель.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>dsTabLabel</code></th>
+              <td><code>ng-template</code></td>
+              <td>item.label</td>
+              <td>
+                Шаблон подписи получает весь пункт и признак active. Привязка массива типизирует
+                дополнительные поля пункта.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="tokens">
+      <h2 id="tokens" tabindex="-1">Токены</h2>
+      <div class="table-scroll" role="region" aria-label="Токены Tabs" tabindex="0">
+        <table class="tokens-table">
+          <colgroup>
+            <col class="token-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Токены</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>--ds-brand, --ds-brand-text</code></th>
+              <td>Индикатор и текст выбранной вкладки.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-fg-muted, --ds-fg-disabled</code></th>
+              <td>Текст обычной и недоступной вкладок.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-bg-sunken, --ds-surface, --ds-shadow-xs</code></th>
+              <td>Фон группы и выделение выбранного сегмента.</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>--ds-focus-width, --ds-focus-color, --ds-focus-offset</code>
+              </th>
+              <td>Кольцо клавиатурного фокуса.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-dur-fast, --ds-ease</code></th>
+              <td>Перемещение индикатора между подписями.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</aurora-article-layout>

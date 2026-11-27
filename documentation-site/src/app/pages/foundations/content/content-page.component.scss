@@ -10,10 +10,6 @@
   padding: var(--ds-pad-xl);
   min-width: 0;
 }
-.stack {
-  display: grid;
-  gap: var(--ds-gap-md);
-}
 @include article.choices;
 .rules {
   padding-left: 20px;
@@ -48,6 +44,7 @@ details p {
   }
 }
 .comparison {
+  margin-top: var(--ds-gap-md);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--ds-gap-xl);
@@ -63,12 +60,6 @@ details p {
 @include article.migration-note;
 .pending-code {
   margin: 20px 0;
-}
-
-.situation-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ds-gap-sm);
 }
 
 aurora-code-block {

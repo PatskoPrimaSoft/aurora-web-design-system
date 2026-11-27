@@ -87,15 +87,31 @@
           закрывает меню и возвращает фокус на кнопку.
         </p>
       </div>
-      <aurora-example-block class="scene migration-placeholder"
+      <aurora-example-block class="scene"
         id="keyboard-navigation"
         background="subtle"
-        [attr.data-ds-theme]="settings.theme()"
-        [attr.data-ds-appearance]="settings.appearance()"
-        [attr.data-ds-density]="settings.density()"
-        role="note"
-        data-migration-placeholder>
-        Пример навигации появится при наполнении Angular-примеров.
+        auroraScope
+        [theme]="settings.theme()"
+        [appearance]="settings.appearance()"
+        [density]="settings.density()">
+        <div class="navigation-demo">
+          <ds-tabs [items]="views" aria-label="Представление">
+            <ds-tab-panel value="objects">Объект МАЗ 5440</ds-tab-panel>
+            <ds-tab-panel value="events">Последнее сообщение — 14:32</ds-tab-panel>
+          </ds-tabs>
+          <div>
+            <button dsButton tone="secondary" [dsMenuTrigger]="actions">Действия</button>
+            <ds-menu #actions>
+              <button ds-menu-item (click)="actionMessage.set('Выбран экспорт.')">
+                Экспортировать
+              </button>
+              <button ds-menu-item (click)="actionMessage.set('Выбрано копирование.')">
+                Копировать
+              </button>
+            </ds-menu>
+          </div>
+          <p role="status">{{ actionMessage() }}</p>
+        </div>
       </aurora-example-block>
     </section>
     <section aria-labelledby="rules">
@@ -179,19 +195,12 @@
       </p>
       <aurora-code-block [snippet]="snippets.form"></aurora-code-block>
       <details>
-        <summary>Полный код формы и навигации</summary>
+        <summary>Код примера «Вкладки и меню»</summary>
         <p>
           Форма подтверждает сохранение локально. В приложении показывайте результат после ответа
           сервера. Вкладки и меню используют встроенное управление с клавиатуры.
         </p>
-        <aurora-example-block class="pending-code migration-placeholder"
-          role="note"
-          data-migration-placeholder>
-          <p>
-            Код будет добавлен вместе с Angular-демонстрацией после подготовки необходимых
-            компонентов.
-          </p>
-        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.navigation"></aurora-code-block>
       </details>
     </section>
     <section aria-labelledby="дальше">
@@ -207,14 +216,15 @@
           <a routerLink="/components/button" [queryParams]="settings.queryParams()">Кнопка</a>
           — готовое действие с клавиатурным фокусом.
         </li>
-        <li>Поле — обводка вокруг оболочки ввода.</li>
         <li>
-          <span data-migration-placeholder
-            class="migration-placeholder"
-            title="Страница компонента ещё не перенесена">
-            Вкладки
-          </span>
-          и меню — навигация внутри группы.
+          <a routerLink="/components/form-field" [queryParams]="settings.queryParams()">Поле</a>
+          — обводка вокруг оболочки ввода.
+        </li>
+        <li>
+          <a routerLink="/components/tabs" [queryParams]="settings.queryParams()">Вкладки</a>
+          и
+          <a routerLink="/components/menu" [queryParams]="settings.queryParams()">меню</a>
+          — навигация внутри группы.
         </li>
       </ul>
     </section>

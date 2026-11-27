@@ -1,0 +1,39 @@
+@use '../../../../styles/article';
+@include article.document;
+@include article.example-layout;
+@include article.component-tables;
+
+ds-tab-panel {
+  padding: var(--ds-gap-md) var(--ds-gap-sm);
+}
+.count {
+  min-width: 16px;
+  padding: 1px 5px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-surface-active);
+  color: var(--ds-fg);
+  font: var(--ds-type-eyebrow);
+  text-align: center;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.messages {
+  display: grid;
+  gap: var(--ds-gap-sm);
+  padding: 0;
+  list-style: none;
+}
+.messages li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--ds-gap-sm);
+}

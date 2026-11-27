@@ -14,29 +14,23 @@
         [theme]="settings.theme()"
         [appearance]="settings.appearance()"
         [density]="settings.density()">
-        <div class="stack">
-          <div class="situation-options" role="group" aria-label="Ситуация">
-            @for (situation of situations; track situation.id) {
-              <button dsButton
-                [tone]="mode() === situation.id ? 'subtle' : 'secondary'"
-                [attr.aria-pressed]="mode() === situation.id"
-                (click)="mode.set(situation.id)">
-                {{ situation.label }}
-              </button>
-            }
-          </div>
-          <div class="comparison" role="status">
-            <div>
-              <h3>Слишком общее</h3>
-              <p>{{ example()[0] }}</p>
-            </div>
-            <div>
-              <h3>Понятно, что дальше</h3>
-              <p style="font: var(--ds-type-body-strong)">{{ example()[1] }}</p>
-              <p>{{ example()[2] }}</p>
-            </div>
-          </div>
-        </div>
+        <ds-tabs [items]="situations" active="search" aria-label="Ситуация">
+          @for (situation of situations; track situation.id) {
+            <ds-tab-panel [value]="situation.id">
+              <div class="comparison">
+                <div>
+                  <h3>Слишком общее</h3>
+                  <p>{{ situation.general }}</p>
+                </div>
+                <div>
+                  <h3>Понятно, что дальше</h3>
+                  <p style="font: var(--ds-type-body-strong)">{{ situation.title }}</p>
+                  <p>{{ situation.advice }}</p>
+                </div>
+              </div>
+            </ds-tab-panel>
+          }
+        </ds-tabs>
       </aurora-example-block>
       <aurora-code-block [snippet]="snippets.situations" collapsible></aurora-code-block>
     </section>

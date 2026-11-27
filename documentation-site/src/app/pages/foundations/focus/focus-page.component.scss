@@ -79,9 +79,15 @@ details > div {
   }
 }
 
-@include article.migration-note;
-.pending-code {
-  margin: 20px 0;
+.navigation-demo {
+  display: grid;
+  gap: var(--ds-gap-md);
+}
+.navigation-demo ds-tab-panel {
+  padding-top: var(--ds-gap-md);
+}
+.navigation-demo p {
+  margin: 0;
 }
 
 @include article.field-demo;

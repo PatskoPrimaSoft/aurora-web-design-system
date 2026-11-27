@@ -1,0 +1,23 @@
+<div #viewport class="viewport" [class.segmented]="variant() === 'segmented'">
+  <div class="rail" role="tablist" [attr.aria-label]="ariaLabel()">
+    @for (item of items(); track item.id) {
+      <button #tab type="button" role="tab"
+        [id]="tabId(item.id)" [disabled]="item.disabled === true"
+        [attr.aria-selected]="selected() === item.id"
+        [attr.aria-controls]="panelValues().has(item.id) ? panelId(item.id) : null"
+        [tabIndex]="selected() === item.id ? 0 : -1"
+        (click)="select(item)" (focus)="reveal(tab)" (keydown)="onKey($event, item)">
+        @if (label(); as custom) {
+          <ng-container [ngTemplateOutlet]="custom.template"
+            [ngTemplateOutletContext]="{ $implicit: item, active: selected() === item.id }" />
+        } @else {
+          {{ item.label }}
+        }
+      </button>
+    }
+    @if (variant() === 'underline' && selected() !== null) {
+      <span #indicator class="indicator" aria-hidden="true"></span>
+    }
+  </div>
+</div>
+<ng-content select="ds-tab-panel" />

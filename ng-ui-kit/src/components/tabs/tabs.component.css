@@ -1,0 +1,124 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.viewport {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: calc(var(--ds-focus-width) + var(--ds-focus-offset));
+  scrollbar-width: thin;
+  scrollbar-color: var(--ds-border-strong) var(--ds-surface);
+}
+
+.rail {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  gap: var(--ds-gap-md);
+  border-bottom: 1px solid var(--ds-border);
+}
+
+button {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-gap-sm);
+  padding: 6px 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--ds-fg-muted);
+  font: var(--ds-type-ui);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: var(--ds-transition-control);
+}
+
+button[aria-selected='true'] {
+  color: var(--ds-brand-text);
+}
+
+button:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-focus-color);
+  outline-offset: var(--ds-focus-offset);
+}
+
+.indicator {
+  position: absolute;
+  bottom: 0;
+  height: 2px;
+  border-radius: var(--ds-radius-pill);
+  pointer-events: none;
+  background: var(--ds-brand);
+}
+
+.indicator.moving {
+  transition: left var(--ds-dur-fast) var(--ds-ease), width var(--ds-dur-fast) var(--ds-ease);
+}
+
+.segmented {
+  width: fit-content;
+}
+
+.segmented .rail {
+  padding: 2px;
+  gap: 2px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-bg-sunken);
+}
+
+.segmented button {
+  height: var(--ds-control-h-sm);
+  padding: 0 12px;
+  border-radius: calc(var(--ds-radius-md) - 2px);
+}
+
+.segmented button[aria-selected='true'] {
+  background: var(--ds-surface);
+  color: var(--ds-fg-strong);
+  box-shadow: var(--ds-shadow-xs);
+}
+
+@media (hover: hover) {
+  button:enabled:hover {
+    color: var(--ds-fg-strong);
+  }
+  .viewport:not(.segmented) button[aria-selected='false']:enabled:hover {
+    box-shadow: inset 0 -2px var(--ds-border-strong);
+  }
+  .segmented button:enabled:hover {
+    background: var(--ds-surface-hover);
+  }
+}
+
+.viewport button:enabled:active {
+  background: var(--ds-surface-active);
+}
+
+button:disabled {
+  color: var(--ds-fg-disabled);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button, .indicator.moving {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  button[aria-selected='true'] {
+    outline: 1px solid Highlight;
+    outline-offset: -2px;
+  }
+  button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+}

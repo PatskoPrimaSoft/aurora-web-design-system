@@ -89,6 +89,61 @@ export async function checkComponents({ page, url, modes }) {
   await checkCheckboxPage({ page, url, modes });
   await checkSpinnerPage({ page, url, modes });
   await checkFormFieldPage({ page, url, modes });
+  await checkTabsPage({ page, url, modes });
+}
+
+export async function checkTabsPage({ page, url, modes }) {
+  for (const width of [390, 1472]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const [theme, appearance, density] of modes) {
+      await page.goto(
+        url + `components/tabs?theme=${theme}&appearance=${appearance}&density=${density}`,
+      );
+      const period = page.locator('#tabs-period-demo');
+      await expect(period).toHaveAttribute('data-ds-density', density);
+      await expect(period).toHaveAttribute('data-ds-theme', theme);
+      await expect(period).toHaveAttribute('data-ds-appearance', appearance);
+      await expect(period.getByRole('tab', { name: 'Год' })).toBeDisabled();
+      await period.getByRole('tab', { name: 'День' }).click();
+      await expect(period.getByRole('status')).toContainText('12');
+
+      const details = page.locator('#tabs-details-demo');
+      const note = details.getByRole('tab', { name: 'Заметка' });
+      await note.click();
+      await details.getByRole('textbox').fill('Проверить маршрут');
+      await note.press('Home');
+      await expect(details.getByRole('tabpanel')).toContainText('Объект 104');
+      await details.getByRole('tab', { name: 'Сведения' }).press('End');
+      await expect(details.getByRole('textbox')).toHaveValue('Проверить маршрут');
+
+      const mail = page.locator('#tabs-mail-demo');
+      const inbox = mail.getByRole('tab', { name: /Входящие/ });
+      await expect(inbox).toHaveAccessibleName(/2 непрочитано/);
+      await mail.getByRole('button', { name: /Отметить прочитанным: Подтверждён/ }).click();
+      await expect(inbox).toHaveAccessibleName(/1 непрочитано/);
+      const alerts = mail.getByRole('tab', { name: /Оповещения/ });
+      await alerts.click();
+      await mail.getByRole('button', { name: /Отметить прочитанным: Изменено/ }).click();
+      await expect(alerts).toHaveAccessibleName('Оповещения');
+      const undo = mail.getByRole('button', { name: /Вернуть в непрочитанные: Изменено/ });
+      await expect(undo).toBeFocused();
+      await undo.press('Enter');
+      await expect(alerts).toHaveAccessibleName(/1 непрочитано/);
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        true,
+      );
+    }
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  try {
+    const mail = page.locator('#tabs-mail-demo');
+    await mail.getByRole('tab', { name: /Входящие/ }).click();
+    await expect(mail.locator('.indicator')).toHaveCSS('transition-duration', '0s');
+    assert.deepEqual(await pageViolations(page), []);
+  } finally {
+    await page.emulateMedia({ reducedMotion: null });
+  }
 }
 
 async function checkButtonPage({ page, url, modes }) {
