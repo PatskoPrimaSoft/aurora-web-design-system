@@ -1,0 +1,53 @@
+.object-picker-field {
+  max-width: 420px;
+}
+
+.object-picker-field input {
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.object-picker-panel {
+  width: min(420px, calc(100vw - 16px));
+}
+
+.object-picker-panel:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+
+.object-picker-search {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ds-gap-sm);
+  flex: none;
+  padding: 0 var(--ds-gap-xs) var(--ds-gap-sm);
+  border-bottom: var(--ds-border-width) solid var(--ds-divider);
+}
+
+.object-picker-list {
+  display: grid;
+  align-content: start;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--ds-gap-xs);
+  scroll-padding-block: var(--ds-gap-xs);
+}
+
+.object-picker-list p {
+  margin: var(--ds-gap-sm) 0;
+  color: var(--ds-fg-muted);
+}
+
+.object-picker-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--ds-gap-sm);
+  flex: none;
+  padding: var(--ds-gap-sm) var(--ds-gap-xs) 0;
+  border-top: var(--ds-border-width) solid var(--ds-divider);
+}

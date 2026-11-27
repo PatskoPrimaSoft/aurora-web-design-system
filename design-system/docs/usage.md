@@ -82,7 +82,7 @@ CSS пакета должен идти перед стилями приложе�
 
 | Импорт от `@primasoftllc/design-system` | Что подключает |
 |---|---|
-| `/angular` | `provideAurora`, `AuroraThemeService`, `AuroraScopeDirective`, Button, Icon, FAB, Checkbox, Radio group, Menu, Switch, Spinner, Form field/dsInput, директивы областей и их типы |
+| `/angular` | `provideAurora`, `AuroraThemeService`, `AuroraScopeDirective`, Button, Icon, FAB, Checkbox, Radio group, Select, Menu, Switch, Spinner, Form field/dsInput, Panel с триггером, директивы областей и их типы |
 | `/angular/echarts` | Angular-интеграция графиков; требует отдельной установки ECharts |
 | `/styles.css` | Общие стили, токены, шрифты и иконки; физический путь для `angular.json` показан выше |
 | `/tokens.css`, `/tokens.json` | Отдельные CSS-токены и JSON-справочник; для обычного UI kit достаточно `styles.css` |

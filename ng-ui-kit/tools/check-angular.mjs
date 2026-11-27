@@ -589,7 +589,7 @@ export async function assertAngularMenu(page, url) {
   await expect(panel).toBeVisible();
   await expect(trigger).toHaveAttribute('aria-expanded', 'true');
   await expect(demo.getByRole('menuitemradio', { name: 'Сегодня', exact: true })).toBeFocused();
-  // The disabled option and the divider are skipped on the way down; Enter chooses.
+  // Enter chooses the focused option.
   await page.keyboard.press('ArrowDown');
   await expect(demo.getByRole('menuitemradio', { name: 'За неделю', exact: true })).toBeFocused();
   await page.keyboard.press('Enter');
@@ -609,13 +609,15 @@ export async function assertAngularMenu(page, url) {
   // The panel uses the Popover API top layer.
   await trigger.press('ArrowDown');
   await expect(demo.getByRole('menuitemradio', { name: 'Сегодня', exact: true })).toBeFocused();
-  assert.equal(await panel.evaluate((el) => el.matches(':popover-open')), true);
+  await expect(demo.locator('ds-panel:popover-open').filter({
+    has: page.getByRole('menu', { name: 'Период', exact: true }),
+  })).toHaveCount(1);
   // Outside click light-dismisses and keeps the value.
-  await page.mouse.click(10, 300);
+  await page.getByRole('heading', { name: 'Angular core', exact: true }).click();
   await expect(panel).toHaveCount(0);
   await expect(value).toHaveText('За неделю');
 
-  // Arrows wrap past the disabled option back to the first one.
+  // After moving focus directly, ArrowDown wraps past the disabled option.
   await trigger.focus();
   await trigger.press('ArrowDown');
   const today = demo.getByRole('menuitemradio', { name: 'Сегодня', exact: true });
@@ -649,4 +651,17 @@ export async function assertAngularMenu(page, url) {
   await expect(dialogTrigger).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
+
+  // Exercise the public Panel and Select exports with a projected option.
+  const filter = demo.getByRole('button', { name: 'Фильтр', exact: true });
+  await filter.click();
+  const select = demo.getByRole('combobox', { name: 'Формат', exact: true });
+  await select.click();
+  await page.getByRole('option', { name: 'CSV', exact: true }).click();
+  await expect(demo.locator('#popup-format')).toHaveText('csv');
+  await expect(select).toContainText('CSV');
+  await expect(select).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(select).toBeHidden();
+  await expect(filter).toBeFocused();
 }

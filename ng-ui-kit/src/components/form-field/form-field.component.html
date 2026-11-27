@@ -1,7 +1,7 @@
 @if (hasLabel() || !collapseEmptyLabel()) {
   <div class="ds-field-label-row">
     @if (hasLabel()) {
-      <label [attr.for]="control()?.controlId()">
+      <label [attr.for]="control()?.controlId()" [attr.id]="hasLabel() ? labelId : null">
         {{ label() }}
         @if (control()?.required()) {
           <span class="ds-field-required" aria-hidden="true">*</span>
@@ -20,6 +20,7 @@
     <div class="ds-field-adornment"><ng-content select="[dsPrefix]"></ng-content></div>
   }
   <ng-content select="[dsInput]"></ng-content>
+  <ng-content select="ds-select"></ng-content>
   @if (suffix()) {
     <div class="ds-field-adornment"><ng-content select="[dsSuffix]"></ng-content></div>
   }

@@ -1,0 +1,29 @@
+@use '../../../../styles/article';
+@include article.document;
+@include article.example-layout;
+@include article.component-tables;
+.parameters-table {
+  min-width: 672px;
+
+  .parameter-column {
+    width: 176px;
+  }
+}
+.panel-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-gap-sm);
+  min-width: 220px;
+}
+.panel-check {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-gap-sm);
+  min-height: 28px;
+}
+.panel-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ds-gap-sm);
+  margin-top: var(--ds-gap-sm);
+}

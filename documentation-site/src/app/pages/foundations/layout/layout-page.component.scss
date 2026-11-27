@@ -56,6 +56,28 @@ li + li {
   align-items: center;
   flex-wrap: wrap;
 }
+.form-example {
+  max-width: 560px;
+}
+.settings-form {
+  position: relative;
+}
+.settings-form > p {
+  margin: 0;
+}
+.settings-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--layout-grid-gutter);
+}
+.settings-name {
+  grid-column: 1 / -1;
+}
+@container (max-width: 420px) {
+  .settings-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .table-scroll {
   overflow-x: auto;
   min-width: 0;
@@ -124,6 +146,9 @@ li + li {
   border-radius: var(--ds-radius-md);
   background: var(--ds-surface);
   min-width: 0;
+}
+.form-grid-canvas {
+  padding-block: var(--ds-pad-md);
 }
 .column-sheet {
   position: absolute;

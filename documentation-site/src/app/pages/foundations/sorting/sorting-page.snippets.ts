@@ -13,7 +13,7 @@ export const sortingSnippets = {
 </div>
 <ds-menu #sortMenu>
   @for (option of sortOptions; track option.value) {
-    <button dsMenuItem type="button" [checked]="sort() === option.value"
+    <button ds-menu-item [id]="option.value" [checked]="sort() === option.value"
       (click)="sort.set(option.value)">{{ option.label }}</button>
   }
 </ds-menu>
@@ -68,7 +68,7 @@ interface MonitorObject {
     </div>
     <ds-menu #sortMenu>
       @for (option of sortOptions; track option.value) {
-        <button dsMenuItem type="button" [checked]="sort() === option.value"
+        <button ds-menu-item [id]="option.value" [checked]="sort() === option.value"
           (click)="sort.set(option.value)">{{ option.label }}</button>
       }
     </ds-menu>

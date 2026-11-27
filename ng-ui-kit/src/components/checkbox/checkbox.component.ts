@@ -46,7 +46,7 @@ export class DsCheckboxComponent implements ControlValueAccessor {
   readonly checkedChange = output<boolean>();
   readonly indeterminateChange = output<boolean>();
 
-  // Local interaction state also supports standalone usage; input updates resynchronise it.
+  // Local interaction state also supports standalone usage; input updates resynchronize it.
   protected readonly currentChecked = signal(false);
   protected readonly currentMixed = signal(false);
   private readonly formAttached = signal(false);

@@ -6,9 +6,8 @@
       <section class="example" aria-labelledby="basic">
         <h3 id="basic" tabindex="-1">Выбор периода</h3>
         <p>
-          Нажмите на кнопку или откройте меню стрелкой вниз. Стрелки перемещают фокус, Space и Enter
-          выбирают вариант, Escape закрывает панель и возвращает фокус на кнопку. Отметка выбранного
-          варианта — часть состояния приложения.
+          Клик по кнопке или стрелка вниз раскрывают меню. Стрелки двигают подсветку, Enter выбирает
+          вариант, Escape закрывает. Отметка выбранного варианта — часть состояния приложения.
         </p>
         <aurora-example-block class="demo"
           id="menu-basic-demo"
@@ -17,18 +16,9 @@
           [appearance]="settings.appearance()"
           [density]="settings.density()">
           <button dsButton type="button" [dsMenuTrigger]="periodMenu">Период</button>
-          <ds-menu #periodMenu>
-            @for (option of periodOptions; track option.value) {
-              <button dsMenuItem
-                type="button"
-                [checked]="period() === option.value"
-                (click)="period.set(option.value)">
-                {{ option.label }}
-              </button>
-            }
-            <div dsMenuDivider></div>
-            <button dsMenuItem type="button" disabled>Произвольный период</button>
-          </ds-menu>
+          <ds-menu #periodMenu
+            [items]="periodItems()"
+            (itemActivated)="period.set($event)"></ds-menu>
           <p role="status">Отчёт за период: {{ periodName() }}.</p>
         </aurora-example-block>
         <aurora-code-block [snippet]="snippets.basic" collapsible></aurora-code-block>
@@ -36,8 +26,11 @@
       <section class="example" aria-labelledby="actions">
         <h3 id="actions" tabindex="-1">Меню действий</h3>
         <p>
-          Пункты — обычные кнопки: обработчик задаёт приложение, а меню после выполнения закрывает
-          панель и возвращает фокус. Разделитель отделяет удаление от остальных действий.
+          Соберите пункты из кнопок с
+          <code>ds-menu-item</code>, если нужна своя разметка. Приложение задаёт иконки и обрабатывает клики, а меню
+          закрывается после выбора. Атрибут
+          <code>danger</code>
+          выделяет удаление.
         </p>
         <aurora-example-block class="demo"
           id="menu-actions-demo"
@@ -49,14 +42,18 @@
             Объект «Насос-4»
           </button>
           <ds-menu #objectMenu>
-            <button dsMenuItem type="button" (click)="runAction('Переименование')">
-              Переименовать
+            <button ds-menu-item type="button" (click)="runAction('Переименовать')">
+              <span>Переименовать</span>
+              <ds-icon class="action-icon" name="edit" />
             </button>
-            <button dsMenuItem type="button" (click)="runAction('Дублирование')">
-              Дублировать
+            <button ds-menu-item type="button" (click)="runAction('Дублировать')">
+              <span>Дублировать</span>
+              <ds-icon class="action-icon" name="content_copy" />
             </button>
-            <div dsMenuDivider></div>
-            <button dsMenuItem type="button" (click)="runAction('Удаление')">Удалить</button>
+            <button ds-menu-item type="button" danger (click)="runAction('Удалить')">
+              <span>Удалить</span>
+              <ds-icon class="action-icon" name="delete" />
+            </button>
           </ds-menu>
           <p role="status">{{ action() }}</p>
         </aurora-example-block>
@@ -65,9 +62,8 @@
       <section class="example" aria-labelledby="disabled">
         <h3 id="disabled" tabindex="-1">Недоступные пункты</h3>
         <p>
-          Недоступный пункт использует нативную блокировку кнопки: он виден, исключён из Tab,
-          стрелок и ввода первых букв; aria-disabled="true" равнозначен. Причину ограничения
-          объясняет приложение рядом с меню, а не сам пункт.
+          Недоступный пункт виден, но исключён из Tab, стрелок и ввода первых букв. Причину
+          ограничения объясняет приложение рядом с меню, а не сам пункт.
         </p>
         <aurora-example-block class="demo"
           id="menu-disabled-demo"
@@ -78,16 +74,9 @@
           <button dsButton tone="secondary" type="button" [dsMenuTrigger]="exportMenu">
             Экспорт списка
           </button>
-          <ds-menu #exportMenu>
-            @for (format of exportFormats; track format.value) {
-              <button dsMenuItem
-                type="button"
-                [disabled]="isFormatDisabled(format.value)"
-                (click)="runExport(format.value)">
-                {{ format.label }}
-              </button>
-            }
-          </ds-menu>
+          <ds-menu #exportMenu
+            [items]="exportItems()"
+            (itemActivated)="runExport($event)"></ds-menu>
           <p role="status">{{ exportNote() }} Отчёты XLSX и PDF недоступны для вашей роли.</p>
         </aurora-example-block>
         <aurora-code-block [snippet]="snippets.disabled" collapsible></aurora-code-block>
@@ -97,7 +86,7 @@
         <p>
           Высота панели ограничена 320 px и доступным местом экрана: длинный список прокручивается
           внутри панели, страница под ней не двигается. Когда триггер у нижнего края экрана, панель
-          раскрывается вверх — это поведение триггера и окна, а не самой области примера.
+          раскрывается вверх.
         </p>
         <aurora-example-block class="demo"
           id="menu-overflow-demo"
@@ -108,16 +97,7 @@
           <button dsButton tone="secondary" type="button" [dsMenuTrigger]="monthMenu">
             Отчётный месяц
           </button>
-          <ds-menu #monthMenu>
-            @for (option of months; track option.value) {
-              <button dsMenuItem
-                type="button"
-                [checked]="month() === option.value"
-                (click)="month.set(option.value)">
-                {{ option.label }}
-              </button>
-            }
-          </ds-menu>
+          <ds-menu #monthMenu [items]="monthItems()" (itemActivated)="month.set($event)"></ds-menu>
           <p role="status">Выбран месяц: {{ monthName() }}.</p>
         </aurora-example-block>
         <aurora-code-block [snippet]="snippets.overflow" collapsible></aurora-code-block>
@@ -128,36 +108,31 @@
       <ul>
         <li>
           Используйте Menu для компактного списка действий или выбора варианта, когда не нужно
-          показывать все варианты сразу. Важное основное действие оставляйте видимой кнопкой,
-          длинный список значений в форме — полем Select, когда он появится в библиотеке.
+          показывать все варианты сразу. Важное основное действие оставляйте видимой кнопкой, выбор
+          значения в форме — Select.
         </li>
         <li>
           Триггер — нативная кнопка, обычно DsButton. Доступное имя панели берётся от кнопки:
-          подпись «Период» полезнее, чем «Открыть меню». Задайте menuLabel, если имя панели должно
-          отличаться.
+          подпись «Период» полезнее, чем «Открыть меню».
         </li>
         <li>
-          Состояние выбора хранит приложение: привяжите [checked] каждого варианта к своему значению
-          и обрабатывайте выбор нативным (click). В одном меню используйте одну логическую группу
-          checked-пунктов.
+          Состояние выбора хранит приложение: поле checked варианта привязывается к значению
+          приложения, выбор обрабатывается в обработчике itemActivated по id пункта.
         </li>
         <li>
-          Клавиатура: Enter, Space и стрелка вниз открывают панель с фокусом на первом доступном
+          Клавиатура: Enter, Space и стрелка вниз открывают меню с фокусом на первом доступном
           пункте, стрелка вверх — на последнем. Стрелки перемещают фокус по кругу и пропускают
           недоступные пункты, Home и End ведут к краям, Enter и Space активируют пункт, ввод первых
-          букв переводит фокус на совпадающую подпись. Escape закрывает панель и возвращает фокус на
-          кнопку, Tab закрывает меню и продолжает обход страницы, клик мимо тоже закрывает.
+          букв переводит фокус на совпадающую подпись. Escape закрывает меню и возвращает фокус на
+          кнопку, Tab закрывает и продолжает обход страницы, клик мимо тоже закрывает.
         </li>
         <li>
-          Панель раскрывается в верхнем слое браузера (Popover API): контейнеры с overflow и
-          transform её не обрезают, а первый Escape всегда достаётся меню, даже когда меню открыто
-          поверх диалога. Панель привязана к экрану: если триггер у нижнего края окна, меню
-          раскрывается вверх; позицию пересчитывает прокрутка страницы, а скролл внутри панели
-          позицию не меняет.
+          Панель раскрывается в верхнем слое браузера: контейнеры с overflow и transform её не
+          обрезают, первый Escape достаётся меню, даже когда меню открыто поверх диалога.
         </li>
         <li>
-          Разделитель отделяет связанные группы действий. Недоступный пункт объясняется текстом
-          рядом с меню.
+          Недоступный пункт — нативная блокировка кнопки; причина ограничения объясняется текстом
+          рядом с меню. Тон danger оставьте действиям с существенными последствиями.
         </li>
         <li>
           Минимальная ширина панели равна ширине триггера; высота ограничена 320 px и доступным
@@ -168,9 +143,8 @@
     <section aria-labelledby="usage">
       <h2 id="usage" tabindex="-1">Пример подключения</h2>
       <p>
-        Импортируйте DsMenuComponent, DsMenuTriggerDirective, DsMenuItemDirective и
-        DsMenuDividerDirective из публичного Angular-входа и подключите общий styles.css. Триггером
-        служит обычная кнопка, включая DsButton.
+        Импортируйте DsMenuComponent и DsMenuTriggerDirective из публичного Angular-входа и
+        подключите общий styles.css. Триггером служит обычная кнопка, включая DsButton.
       </p>
       <aurora-code-block [snippet]="snippets.usage"></aurora-code-block>
     </section>
@@ -186,77 +160,50 @@
           </colgroup>
           <thead>
             <tr>
-              <th scope="col">Сущность</th>
               <th scope="col">Параметр</th>
+              <th scope="col">Тип</th>
               <th scope="col">По умолчанию</th>
               <th scope="col">Назначение</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row"><code>ds-menu</code></th>
-              <td><code>align</code></td>
-              <td><code>'start'</code></td>
+              <th scope="row"><code>items</code></th>
+              <td><code>DsMenuItem[]</code></td>
+              <td><code>[]</code></td>
               <td>
-                Край привязки панели к триггеру:
-                <code>'start'</code>
-                или
-                <code>'end'</code>.
+                Пункты:
+                <code>id</code>,
+                <code>label</code>, необязательные
+                <code>icon</code>,
+                <code>disabled</code>,
+                <code>danger</code>
+                и
+                <code>checked</code>.
               </td>
             </tr>
             <tr>
-              <th scope="row"><code>ds-menu</code></th>
-              <td><code>maxHeight</code></td>
-              <td>320</td>
-              <td>Предел высоты панели в px; панель также ограничивается доступным местом.</td>
-            </tr>
-            <tr>
-              <th scope="row"><code>ds-menu</code></th>
-              <td><code>menuLabel</code></td>
+              <th scope="row"><code>itemActivated</code></th>
+              <td><code>output&lt;string&gt;</code></td>
               <td>Нет</td>
-              <td>Доступное имя панели; по умолчанию берётся от триггера.</td>
+              <td>Активация пункта: передаёт id действия или выбранного варианта.</td>
             </tr>
             <tr>
-              <th scope="row"><code>dsMenuTrigger</code></th>
+              <th scope="row"><code>[dsMenuTrigger]="menu"</code></th>
               <td>ссылка на ds-menu</td>
               <td>Обязательна</td>
               <td>
-                Ставится на нативную кнопку привязкой
-                <code>[dsMenuTrigger]="menu"</code>: атрибуты раскрытия (aria-haspopup, aria-expanded, aria-controls) и клавиатура
-                триггера.
+                Ставится на нативную кнопку: атрибуты раскрытия (aria-haspopup, aria-expanded,
+                aria-controls) и клавиатура триггера.
               </td>
-            </tr>
-            <tr>
-              <th scope="row"><code>dsMenuItem</code></th>
-              <td><code>checked</code></td>
-              <td>Нет</td>
-              <td>
-                Привязанный checked переводит пункт в menuitemradio с aria-checked; без привязки
-                пункт остаётся обычным действием menuitem.
-              </td>
-            </tr>
-            <tr>
-              <th scope="row"><code>dsMenuItem</code></th>
-              <td><code>tone</code></td>
-              <td><code>'default'</code></td>
-              <td>
-                <code>'danger'</code>
-                выделяет действия с существенными последствиями.
-              </td>
-            </tr>
-            <tr>
-              <th scope="row"><code>dsMenuDivider</code></th>
-              <td>Нет</td>
-              <td>Нет</td>
-              <td>Разделитель связанных действий внутри панели.</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p>
-        Состояние пунктов принадлежит приложению: [checked] привязывается к значению приложения,
-        выбор обрабатывается нативным (click) на пункте. Панель получает id автоматически и
-        связывается с триггером через aria-labelledby.
+        Один способ наполнения на экземпляр: массив items или проекция пунктов ds-menu-item (кнопки
+        со своей разметкой; нативный id кнопки становится идентификатором действия). Состояние
+        отмеченных пунктов принадлежит приложению.
       </p>
     </section>
     <section aria-labelledby="tokens">
@@ -277,14 +224,6 @@
             <tr>
               <th scope="row"><code>--ds-surface-raised, --ds-shadow-md</code></th>
               <td>Поверхность и тень панели</td>
-            </tr>
-            <tr>
-              <th scope="row"><code>--ds-border, --ds-border-width</code></th>
-              <td>Рамка панели</td>
-            </tr>
-            <tr>
-              <th scope="row"><code>--ds-radius-md, --ds-radius-sm</code></th>
-              <td>Скругление панели и пунктов</td>
             </tr>
             <tr>
               <th scope="row"><code>--ds-surface-hover</code></th>
@@ -315,10 +254,6 @@
                 <code>--ds-focus-width, --ds-focus-color, --ds-focus-offset</code>
               </th>
               <td>Клавиатурный фокус</td>
-            </tr>
-            <tr>
-              <th scope="row"><code>--ds-transition-control</code></th>
-              <td>Переходы состояний</td>
             </tr>
           </tbody>
         </table>

@@ -21,15 +21,10 @@ Peer range — `^19.2.25 || >=20.3.34`: поддержка ветки 19.2 до�
 прежнего диапазона. Реально проверяются 19.2.25 и 20.3.34, не все будущие major.
 Версия 5.1.0 была собрана на Angular 20; описанный переход относится к Unreleased.
 
-В исходниках экспортируются `DsButtonComponent`, `DsIconComponent`, `DsFabComponent`,
-`DsCheckboxComponent`, `DsSwitchComponent`, `DsSpinnerComponent`, `DsFormFieldComponent`, `DsInputDirective`,
-директивы областей `DsPrefixDirective`, `DsSuffixDirective`, `DsHintDirective`,
-`DsErrorDirective`, сервис темы,
-директива скоупа и отдельная интеграция ECharts. Для иконки добавлены сценарии
-независимых потребителей Angular 19/20 и страница `/components/icon` с примерами,
-API и токенами. Результат этих сценариев подтверждается запуском проверок.
-React-компоненты пока
-поставляются из корневого входа и будут удалены после завершения миграции. Tarball устанавливается
+Компоненты и директивы Angular экспортируются через `@primasoftllc/design-system/angular`.
+Список компонентов и ссылки на их API находятся в [README библиотеки](../README.md).
+Интеграция ECharts доступна через отдельный вход `@primasoftllc/design-system/angular/echarts`.
+React-компоненты поставляются из корневого входа до завершения миграции. Tarball устанавливается
 в четыре независимых consumer-приложения: Angular 19 core/components, Angular 20 core/components,
 Angular 20 charts и Angular 20 legacy. Проверки графиков и старых импортов сохраняются
 на Angular 20; отдельная такая матрица для Angular 19 пока не добавлена.

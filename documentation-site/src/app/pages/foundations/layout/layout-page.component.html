@@ -484,9 +484,49 @@
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
-        <p class="migration-placeholder" role="note" data-migration-placeholder>
-          Пример формы появится при наполнении Angular-примеров.
-        </p>
+        <div class="stack form-example">
+          <ds-switch label="Сетка формы"
+            [checked]="showFormGuides()"
+            (checkedChange)="showFormGuides.set($event)"></ds-switch>
+          <div class="grid-canvas form-grid-canvas">
+            @if (showFormGuides()) {
+              <div class="column-sheet" aria-hidden="true">
+                @for (column of formGridColumns; track column) {
+                  <span></span>
+                }
+              </div>
+            }
+            <form class="stack settings-form"
+              (submit)="saveSettings($event)"
+              (input)="formSaved.set(false)"
+              (reset)="formSaved.set(false)">
+              <div class="settings-fields">
+                <ds-form-field class="settings-name"
+                  label="Название автопарка"
+                  collapseEmptyMessages>
+                  <input dsInput name="fleet" required value="Основной автопарк" />
+                </ds-form-field>
+                <ds-form-field label="Лимит скорости, км/ч" collapseEmptyMessages>
+                  <input dsInput name="speed" type="number" min="1" required value="90" />
+                </ds-form-field>
+                <ds-form-field label="Интервал отчёта, мин" collapseEmptyMessages>
+                  <input dsInput name="interval" type="number" min="1" required value="30" />
+                </ds-form-field>
+              </div>
+              <div class="row">
+                <button dsButton type="submit" icon="save">Сохранить настройки</button>
+                <button dsButton type="reset" tone="secondary">Сбросить</button>
+              </div>
+              <p role="status">
+                {{
+                  formSaved()
+                    ? 'Настройки примера сохранены локально.'
+                    : 'Измените значения и сохраните форму.'
+                }}
+              </p>
+            </form>
+          </div>
+        </div>
       </aurora-example-block>
       <p>
         Внешнюю ширину и расположение полей задаёт родитель. Готовые поля и кнопки сами оформляют

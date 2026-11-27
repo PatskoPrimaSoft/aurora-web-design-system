@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { NgControl, Validators } from '@angular/forms';
 import type { Subscription } from 'rxjs';
+import { DsFieldControl } from './field-control';
 
 let nextInputId = 0;
 
@@ -26,7 +27,7 @@ let nextInputId = 0;
     '[style.max-height]': 'maximumHeight()',
   },
 })
-export class DsInputDirective implements DoCheck {
+export class DsInputDirective implements DoCheck, DsFieldControl {
   readonly id = input<string>();
   readonly mono = input(false, { transform: booleanAttribute });
   /** Maximum visible textarea lines during native resizing; zero leaves height unrestricted. */
@@ -84,7 +85,7 @@ export class DsInputDirective implements DoCheck {
   }
 
   /** @internal Called only by the containing field; external ARIA references are preserved. */
-  connect(descriptionId: string | null, invalid: boolean): void {
+  connect(descriptionId: string | null, invalid: boolean, _labelId: string | null): void {
     this.descriptionId = descriptionId;
     this.invalid = invalid;
     this.refresh();

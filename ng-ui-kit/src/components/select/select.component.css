@@ -1,0 +1,145 @@
+/* Инкапсуляция отключена: строки проекции приходят из шаблонов приложений,
+   селект внутри ds-form-field делит стили с оболочкой поля. Правила адресуются
+   через data-атрибуты. */
+
+[data-ds-select] {
+  display: inline-block;
+  min-width: 0;
+  max-width: 100%;
+}
+/* Внутри ds-form-field селект заполняет оболочку и не рисует собственную коробку. */
+[data-ds-form-field] [data-ds-select] {
+  display: block;
+  width: 100%;
+}
+
+[data-ds-select] .field {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-gap-sm);
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ds-field-h);
+  padding: 0 10px;
+  border: var(--ds-border-width-control) solid var(--ds-border-field);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface);
+  color: var(--ds-fg);
+  font: var(--ds-type-body);
+  cursor: pointer;
+  transition: var(--ds-transition-control);
+}
+/* В оболочке поля рамку и фон рисует оболочка; селект прозрачен, как dsInput. */
+[data-ds-form-field] [data-ds-select] .field {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+[data-ds-select] .field:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-focus-color);
+  outline-offset: var(--ds-focus-offset);
+}
+[data-ds-select] .field[data-ds-select-open] {
+  border-color: var(--ds-border-field-hover);
+}
+[data-ds-select] .field[data-ds-select-disabled] {
+  background: var(--ds-surface-disabled);
+  border-color: var(--ds-border-control-disabled);
+  color: var(--ds-fg-disabled);
+  cursor: not-allowed;
+}
+[data-ds-select] .field .value {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-ds-select] .field .value.placeholder {
+  color: var(--ds-fg-subtle);
+}
+[data-ds-select] .field .arrow {
+  box-sizing: border-box;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 2px;
+  border-right: var(--ds-border-width-strong) solid var(--ds-fg-muted);
+  border-bottom: var(--ds-border-width-strong) solid var(--ds-fg-muted);
+  transform: rotate(45deg);
+  transition: var(--ds-transition-control);
+}
+[data-ds-select] .field[data-ds-select-open] .arrow {
+  transform: rotate(225deg);
+}
+[data-ds-select] .field[data-ds-select-disabled] .arrow {
+  border-color: var(--ds-fg-disabled);
+}
+@media (hover: hover) {
+  [data-ds-select] .field:not([data-ds-select-disabled]):hover {
+    border-color: var(--ds-border-field-hover);
+  }
+}
+
+/* Строки панели: общие правила для строк массива и проекции. */
+[data-ds-select] .options {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+[data-ds-select] .row,
+[data-ds-select] [data-ds-select-item] {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-gap-sm);
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  padding: var(--ds-gap-xs) 10px;
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+[data-ds-select] .row[data-ds-select-active],
+[data-ds-select] [data-ds-select-item][data-ds-select-active] {
+  background: var(--ds-surface-hover);
+}
+@media (hover: hover) {
+  [data-ds-select] .row:not(.disabled):hover,
+  [data-ds-select] [data-ds-select-item]:not([data-ds-select-disabled]):hover {
+    background: var(--ds-surface-hover);
+  }
+}
+[data-ds-select] .row.disabled,
+[data-ds-select] [data-ds-select-item][data-ds-select-disabled] {
+  color: var(--ds-fg-subtle);
+  cursor: not-allowed;
+}
+[data-ds-select] .row[data-ds-select-checked] .row-label,
+[data-ds-select] [data-ds-select-item][data-ds-select-checked] {
+  color: var(--ds-brand);
+  font-weight: var(--ds-weight-medium);
+}
+[data-ds-select] .row .row-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-ds-select] .row .row-mark {
+  box-sizing: border-box;
+  flex: none;
+  width: 12px;
+  height: 6px;
+  margin-left: auto;
+  border-left: var(--ds-border-width-control) solid transparent;
+  border-bottom: var(--ds-border-width-control) solid transparent;
+}
+[data-ds-select] .row[data-ds-select-checked] .row-mark {
+  border-color: var(--ds-brand);
+  transform: rotate(-45deg) translate(-1px, -3px);
+}

@@ -4,27 +4,15 @@ export const menuSnippets = {
   basic: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import {
-  DsMenuComponent,
-  DsMenuDividerDirective,
-  DsMenuItemDirective,
-  DsMenuTriggerDirective,
-} from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, DsMenuComponent, DsMenuItem, DsMenuTriggerDirective } from '@primasoftllc/design-system/angular';
 
 @Component({
   selector: 'app-menu-example',
-  imports: [DsMenuComponent, DsMenuDividerDirective, DsMenuItemDirective, DsMenuTriggerDirective],
+  imports: [DsButtonComponent, DsMenuComponent, DsMenuTriggerDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: \`
     <button dsButton type="button" [dsMenuTrigger]="periodMenu">Период</button>
-    <ds-menu #periodMenu>
-      @for (option of options; track option.value) {
-        <button dsMenuItem type="button" [checked]="period() === option.value"
-          (click)="period.set(option.value)">{{ option.label }}</button>
-      }
-      <div dsMenuDivider></div>
-      <button dsMenuItem type="button" disabled>Произвольный период</button>
-    </ds-menu>
+    <ds-menu #periodMenu [items]="items()" (itemActivated)="period.set($event)"></ds-menu>
     <p role="status">Отчёт за период: {{ periodName() }}.</p>
   \`,
   styles: \`
@@ -34,15 +22,16 @@ import {
   \`,
 })
 export class MenuExampleComponent {
-  readonly options = [
-    { value: 'day', label: 'Сегодня' },
-    { value: 'week', label: 'За неделю' },
-    { value: 'month', label: 'За месяц' },
-  ];
   readonly period = signal<string | null>('week');
   readonly periodName = computed(
-    () => this.options.find((option) => option.value === this.period())?.label ?? 'Не выбран',
+    () => ({ day: 'Сегодня', week: 'За неделю', month: 'За месяц' })[this.period() ?? ''] ?? 'Не выбран',
   );
+  readonly items = computed<DsMenuItem[]>(() => [
+    { id: 'day', label: 'Сегодня', checked: this.period() === 'day' },
+    { id: 'week', label: 'За неделю', checked: this.period() === 'week' },
+    { id: 'month', label: 'За месяц', checked: this.period() === 'month' },
+    { id: 'custom', label: 'Произвольный период', disabled: true },
+  ]);
 }
 `,
   },
@@ -51,27 +40,40 @@ export class MenuExampleComponent {
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
   DsButtonComponent,
+  DsIconComponent,
   DsMenuComponent,
-  DsMenuDividerDirective,
   DsMenuItemDirective,
   DsMenuTriggerDirective,
 } from '@primasoftllc/design-system/angular';
 
 @Component({
   selector: 'app-menu-example',
-  imports: [DsButtonComponent, DsMenuComponent, DsMenuDividerDirective, DsMenuItemDirective, DsMenuTriggerDirective],
+  imports: [DsButtonComponent, DsIconComponent, DsMenuComponent, DsMenuItemDirective, DsMenuTriggerDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: \`
-    <button dsButton tone="secondary" type="button" [dsMenuTrigger]="objectMenu">Объект «Насос-4»</button>
+    <button dsButton tone="secondary" type="button" [dsMenuTrigger]="objectMenu">
+      Объект «Насос-4»
+    </button>
     <ds-menu #objectMenu>
-      <button dsMenuItem type="button" (click)="run('Переименование')">Переименовать</button>
-      <button dsMenuItem type="button" (click)="run('Дублирование')">Дублировать</button>
-      <div dsMenuDivider></div>
-      <button dsMenuItem type="button" (click)="run('Удаление')">Удалить</button>
+      <button ds-menu-item type="button" (click)="runAction('Переименовать')">
+        <span>Переименовать</span>
+        <ds-icon class="action-icon" name="edit" />
+      </button>
+      <button ds-menu-item type="button" (click)="runAction('Дублировать')">
+        <span>Дублировать</span>
+        <ds-icon class="action-icon" name="content_copy" />
+      </button>
+      <button ds-menu-item type="button" danger (click)="runAction('Удалить')">
+        <span>Удалить</span>
+        <ds-icon class="action-icon" name="delete" />
+      </button>
     </ds-menu>
     <p role="status">{{ action() }}</p>
   \`,
   styles: \`
+    .action-icon {
+      order: -1;
+    }
     p {
       margin: var(--ds-gap-md) 0 0;
     }
@@ -80,8 +82,8 @@ import {
 export class MenuExampleComponent {
   readonly action = signal('Действий пока не было.');
 
-  run(action: string): void {
-    this.action.set(action + ' — действие выполнено.');
+  runAction(label: string): void {
+    this.action.set(label + ' — действие выполнено.');
   }
 }
 `,
@@ -89,25 +91,17 @@ export class MenuExampleComponent {
   disabled: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import {
-  DsButtonComponent,
-  DsMenuComponent,
-  DsMenuItemDirective,
-  DsMenuTriggerDirective,
-} from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, DsMenuComponent, DsMenuItem, DsMenuTriggerDirective } from '@primasoftllc/design-system/angular';
 
 @Component({
   selector: 'app-menu-example',
-  imports: [DsButtonComponent, DsMenuComponent, DsMenuItemDirective, DsMenuTriggerDirective],
+  imports: [DsButtonComponent, DsMenuComponent, DsMenuTriggerDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: \`
-    <button dsButton tone="secondary" type="button" [dsMenuTrigger]="exportMenu">Экспорт списка</button>
-    <ds-menu #exportMenu>
-      @for (format of formats; track format.value) {
-        <button dsMenuItem type="button" [disabled]="format.disabled"
-          (click)="run(format.label)">{{ format.label }}</button>
-      }
-    </ds-menu>
+    <button dsButton tone="secondary" type="button" [dsMenuTrigger]="exportMenu">
+      Экспорт списка
+    </button>
+    <ds-menu #exportMenu [items]="formats" (itemActivated)="run($event)"></ds-menu>
     <p role="status">{{ note() }} Отчёты XLSX и PDF недоступны для вашей роли.</p>
   \`,
   styles: \`
@@ -117,15 +111,15 @@ import {
   \`,
 })
 export class MenuExampleComponent {
-  readonly formats = [
-    { value: 'csv', label: 'Значения для таблиц', disabled: false },
-    { value: 'xlsx', label: 'Отчёт XLSX', disabled: true },
-    { value: 'pdf', label: 'Печатная форма PDF', disabled: true },
+  readonly formats: DsMenuItem[] = [
+    { id: 'csv', label: 'Значения для таблиц' },
+    { id: 'xlsx', label: 'Отчёт XLSX', disabled: true },
+    { id: 'pdf', label: 'Печатная форма PDF', disabled: true },
   ];
   readonly note = signal('Экспорт не запускался.');
 
-  run(label: string): void {
-    this.note.set(label + ' — экспорт запущен.');
+  run(id: string): void {
+    this.note.set((this.formats.find((item) => item.id === id)?.label ?? id) + ' — экспорт запущен.');
   }
 }
 `,
@@ -133,25 +127,17 @@ export class MenuExampleComponent {
   overflow: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import {
-  DsButtonComponent,
-  DsMenuComponent,
-  DsMenuItemDirective,
-  DsMenuTriggerDirective,
-} from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, DsMenuComponent, DsMenuItem, DsMenuTriggerDirective } from '@primasoftllc/design-system/angular';
 
 @Component({
   selector: 'app-menu-example',
   imports: [DsButtonComponent, DsMenuComponent, DsMenuItemDirective, DsMenuTriggerDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: \`
-    <button dsButton tone="secondary" type="button" [dsMenuTrigger]="monthMenu">Отчётный месяц</button>
-    <ds-menu #monthMenu>
-      @for (option of months; track option.value) {
-        <button dsMenuItem type="button" [checked]="month() === option.value"
-          (click)="month.set(option.value)">{{ option.label }}</button>
-      }
-    </ds-menu>
+    <button dsButton tone="secondary" type="button" [dsMenuTrigger]="monthMenu">
+      Отчётный месяц
+    </button>
+    <ds-menu #monthMenu [items]="months" (itemActivated)="month.set($event)"></ds-menu>
     <p role="status">Выбран месяц: {{ monthName() }}.</p>
   \`,
   styles: \`
@@ -161,40 +147,36 @@ import {
   \`,
 })
 export class MenuExampleComponent {
-  readonly months = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+  readonly months: DsMenuItem[] = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
     'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь']
-    .map((label, index) => ({ value: \`m-\${index + 1}\`, label }));
+    .map((label, index) => ({ id: \`m-\${index + 1}\`, label }));
   readonly month = signal<string | null>(null);
   readonly monthName = computed(
-    () => this.months.find((option) => option.value === this.month())?.label ?? 'Не выбран',
+    () => this.months.find((option) => option.id === this.month())?.label ?? 'Не выбран',
   );
 }
 `,
   },
   usage: {
     language: 'typescript',
-    code: `import { Component, computed, signal } from '@angular/core';
-import {
-  DsMenuComponent,
-  DsMenuItemDirective,
-  DsMenuTriggerDirective,
-} from '@primasoftllc/design-system/angular';
+    code: `import { Component, signal } from '@angular/core';
+import { DsMenuComponent, DsMenuTriggerDirective } from '@primasoftllc/design-system/angular';
 
 @Component({
   selector: 'app-report-period',
-  imports: [DsMenuComponent, DsMenuItemDirective, DsMenuTriggerDirective],
+  imports: [DsMenuComponent, DsMenuTriggerDirective],
   template: \`
-    <button dsButton type="button" [dsMenuTrigger]="periodMenu">Период</button>
-    <ds-menu #periodMenu>
-      <button dsMenuItem type="button" [checked]="period() === 'day'" (click)="period.set('day')">Сегодня</button>
-      <button dsMenuItem type="button" [checked]="period() === 'week'" (click)="period.set('week')">За неделю</button>
-    </ds-menu>
-    <p role="status">Период: {{ label() }}.</p>
+    <button dsButton type="button" [dsMenuTrigger]="menu">Период</button>
+    <ds-menu #menu [items]="items" (itemActivated)="period.set($event)"></ds-menu>
+    <p role="status">Период: {{ period() }}.</p>
   \`,
 })
 export class ReportPeriodComponent {
+  readonly items = [
+    { id: 'day', label: 'Сегодня' },
+    { id: 'week', label: 'За неделю' },
+  ];
   readonly period = signal<string | null>('week');
-  readonly label = computed(() => (this.period() === 'day' ? 'Сегодня' : 'За неделю'));
 }
 `,
   },

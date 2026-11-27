@@ -137,7 +137,9 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         /React|DsAppHeader|DsUserMenu|DsPageLayout|DsFilterMenu|DsIconButton|onApply|onClear/,
         `${slug}: do not expose legacy API or promise unapproved components`,
       );
-      if (['hover', 'theme-colors', 'accessibility', 'spacing', 'sorting'].includes(slug)) {
+      if (
+        ['hover', 'theme-colors', 'accessibility', 'spacing', 'sorting', 'density'].includes(slug)
+      ) {
         await expect(page.locator('[data-migration-placeholder]')).toHaveCount(0);
       } else {
         await expect(page.locator('[data-migration-placeholder]').first()).toBeVisible();
@@ -279,6 +281,25 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
           await expect(reference.locator('tbody tr')).toHaveCount(5);
           await expect(reference.locator('tbody tr').first()).toContainText('36');
           await expect(reference.locator('tbody tr').first()).toContainText('30');
+          const cozy = samples.nth(0);
+          const compact = samples.nth(1);
+          await expect(cozy.locator('tbody tr').first()).toHaveCSS('height', '44px');
+          await expect(compact.locator('tbody tr').first()).toHaveCSS('height', '34px');
+          await cozy.getByRole('textbox', { name: 'Поиск объекта' }).fill('Volvo');
+          await expect(compact.locator('tbody tr td:first-child')).toHaveText(['Volvo FH16']);
+          await compact.getByRole('button', { name: 'Сбросить' }).click();
+          await cozy.getByRole('button', { name: 'Скорость, км/ч' }).press('Enter');
+          await expect(
+            compact.getByRole('columnheader', { name: 'Скорость, км/ч' }),
+          ).toHaveAttribute('aria-sort', 'ascending');
+          for (const sample of [cozy, compact]) {
+            await expect(sample.locator('tbody tr td:first-child')).toHaveText([
+              'Volvo FH16',
+              'Renault T',
+              'ГАЗ Next',
+              'МАЗ 5440',
+            ]);
+          }
         } else {
           assert.notEqual(
             await samples.nth(0).evaluate((el) => getComputedStyle(el).backgroundColor),

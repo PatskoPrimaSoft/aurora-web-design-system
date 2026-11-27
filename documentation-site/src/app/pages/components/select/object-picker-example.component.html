@@ -1,0 +1,73 @@
+<ds-form-field class="object-picker-field" label="Объекты" collapseEmptyMessages>
+  <input dsInput
+    #anchor
+    readonly
+    role="combobox"
+    aria-haspopup="dialog"
+    [attr.aria-expanded]="panel.open()"
+    [attr.aria-controls]="panel.actualId()"
+    placeholder="Выберите объекты"
+    [value]="summary()"
+    [attr.title]="summary() || null"
+    (click)="open(panel, anchor)"
+    (keydown)="open(panel, anchor, $event)" />
+  <button dsSuffix
+    dsButton
+    type="button"
+    tone="ghost"
+    size="sm"
+    icon="expand_more"
+    tabindex="-1"
+    aria-label="Открыть выбор объектов"
+    (click)="open(panel, anchor)"></button>
+</ds-form-field>
+<ds-panel class="object-picker-panel"
+  #panel
+  role="dialog"
+  aria-label="Выбор объектов"
+  [maxHeight]="panelHeight"
+  [style.height.px]="panelHeight"
+  (opened)="list.scrollTop = 0; search.focus({ preventScroll: true })"
+  (closed)="discardDraft()">
+  <div class="object-picker-search">
+    <ds-checkbox aria-label="Выбрать все найденные"
+      [checked]="allVisibleChecked()"
+      [indeterminate]="someVisibleChecked()"
+      [disabled]="visibleObjects().length === 0"
+      (checkedChange)="toggleVisible($event)"></ds-checkbox>
+    <ds-form-field collapseEmptyLabel collapseEmptyMessages>
+      <ds-icon dsPrefix name="search"></ds-icon>
+      <input dsInput
+        #search
+        inputmode="search"
+        autocomplete="off"
+        aria-label="Поиск объектов"
+        placeholder="Поиск по названию"
+        [value]="query()"
+        (input)="filter(search.value, list)" />
+      @if (query()) {
+        <button dsSuffix
+          dsButton
+          type="button"
+          tone="ghost"
+          size="sm"
+          icon="close"
+          aria-label="Очистить поиск"
+          (click)="filter('', list); search.focus({ preventScroll: true })"></button>
+      }
+    </ds-form-field>
+  </div>
+  <div class="object-picker-list" #list role="group" aria-label="Найденные объекты">
+    @for (object of visibleObjects(); track object.id) {
+      <ds-checkbox [label]="object.label"
+        [checked]="draft().has(object.id)"
+        (checkedChange)="toggleObject(object.id, $event)"></ds-checkbox>
+    } @empty {
+      <p role="status">Объекты не найдены.</p>
+    }
+  </div>
+  <div class="object-picker-actions">
+    <button dsButton type="button" tone="ghost" (click)="panel.close()">Отмена</button>
+    <button dsButton type="button" (click)="apply(panel)">Применить</button>
+  </div>
+</ds-panel>

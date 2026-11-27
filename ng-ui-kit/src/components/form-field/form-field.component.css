@@ -28,6 +28,10 @@
   background: var(--ds-surface);
   transition: var(--ds-transition-control);
 }
+[data-ds-form-field] > .ds-field-shell:focus-within {
+  outline: var(--ds-focus-width) solid var(--ds-focus-color);
+  outline-offset: var(--ds-focus-offset);
+}
 [data-ds-form-field] > .ds-field-shell[data-ds-field-readonly] {
   background: var(--ds-bg);
 }

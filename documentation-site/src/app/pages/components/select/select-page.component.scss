@@ -1,0 +1,23 @@
+@use '../../../../styles/article';
+@include article.document;
+@include article.example-layout;
+@include article.component-tables;
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-gap-sm);
+}
+.form-actions {
+  margin-top: var(--ds-gap-md);
+}
+
+.sensor-copy {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sensor-detail {
+  font: var(--ds-type-caption);
+  color: var(--ds-fg-muted);
+}

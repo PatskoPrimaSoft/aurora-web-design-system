@@ -1,0 +1,293 @@
+<aurora-article-layout title="Select"
+  subtitle="Выбор одного варианта из списка, который раскрывается по клику.">
+  <div class="guide-content">
+    <section aria-labelledby="examples">
+      <h2 id="examples" tabindex="-1">Живые примеры</h2>
+      <section class="example" aria-labelledby="basic">
+        <h3 id="basic" tabindex="-1">Обычный выбор</h3>
+        <p>
+          Клик по полю раскрывает список вариантов. Стрелки двигают подсветку, Enter выбирает,
+          Escape закрывает. Выбранный вариант отмечается; недоступные варианты не выбираются.
+        </p>
+        <aurora-example-block class="demo"
+          id="select-basic-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-form-field label="Группа объектов">
+            <ds-select [options]="transportOptions" [(value)]="transport" />
+          </ds-form-field>
+          <p role="status">Выбрано: {{ transportName() }}.</p>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.basic" collapsible></aurora-code-block>
+      </section>
+      <section class="example" aria-labelledby="placeholder">
+        <h3 id="placeholder" tabindex="-1">Плейсхолдер и пустое значение</h3>
+        <p>
+          Пока вариант не выбран, поле показывает плейсхолдер. Значение хранит приложение: очистка —
+          это установка пустого значения в вашем состоянии.
+        </p>
+        <aurora-example-block class="demo"
+          id="select-placeholder-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-form-field label="Тип отчёта">
+            <ds-select [options]="transportOptions"
+              [(value)]="emptyValue"
+              placeholder="Выберите вариант" />
+          </ds-form-field>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.placeholder" collapsible></aurora-code-block>
+      </section>
+      <section class="example" aria-labelledby="forms">
+        <h3 id="forms" tabindex="-1">Reactive Forms</h3>
+        <p>
+          Нажмите «Сохранить» с пустым полем, чтобы увидеть ошибку обязательности. Выбор формата
+          убирает ошибку, а «Сбросить» очищает поле. Момент показа ошибки задаёт приложение.
+        </p>
+        <aurora-example-block class="demo"
+          id="select-forms-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <form (submit)="submitFormat($event)">
+            <ds-form-field label="Формат отчёта">
+              <ds-select [options]="formatOptions"
+                [formControl]="format"
+                placeholder="Выберите формат" />
+              @if (formatError()) {
+                <div dsError>{{ formatError() }}</div>
+              }
+            </ds-form-field>
+            <div class="row form-actions">
+              <button dsButton type="submit">Сохранить</button>
+              <button dsButton tone="secondary" type="button" (click)="resetFormat()">
+                Сбросить
+              </button>
+            </div>
+          </form>
+          <p role="status">{{ formatMessage() }}</p>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.forms" collapsible></aurora-code-block>
+      </section>
+      <section class="example" aria-labelledby="custom-rows">
+        <h3 id="custom-rows" tabindex="-1">Кастомные строки</h3>
+        <p>
+          Варианты с
+          <code>dsSelectItem</code>
+          могут показывать иконку и уточнение под названием. После выбора в закрытом поле видна
+          короткая подпись из обязательного параметра
+          <code>label</code>.
+        </p>
+        <aurora-example-block class="demo"
+          id="select-custom-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-form-field label="Объект наблюдения">
+            <ds-select [(value)]="sensor">
+              @for (sensorOption of sensors; track sensorOption.id) {
+                <div dsSelectItem [value]="sensorOption.id" [label]="sensorOption.label">
+                  <ds-icon [name]="sensorOption.icon" />
+                  <span class="sensor-copy">
+                    <span>{{ sensorOption.label }}</span>
+                    <span class="sensor-detail">{{ sensorOption.detail }}</span>
+                  </span>
+                </div>
+              }
+            </ds-select>
+          </ds-form-field>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.customRows" collapsible></aurora-code-block>
+      </section>
+      <section class="example" aria-labelledby="multiple">
+        <h3 id="multiple" tabindex="-1">Множественный выбор с поиском и подтверждением</h3>
+        <p>
+          Чекбокс рядом с поиском меняет все найденные варианты. Кнопка «Применить» записывает
+          выбранные объекты в форму.
+        </p>
+        <aurora-example-block class="demo"
+          id="select-multiple-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <aurora-object-picker-example />
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.multiple" collapsible></aurora-code-block>
+      </section>
+    </section>
+    <section aria-labelledby="rules">
+      <h2 id="rules" tabindex="-1">Правила применения</h2>
+      <ul>
+        <li>
+          Используйте Select для выбора одного значения из списка, когда показывать все варианты
+          сразу не нужно. Небольшой известный набор — Radio group; включение настройки — Switch.
+        </li>
+        <li>
+          Вариант — объект с уникальным id и подписью label; значение селекта и событие valueChange
+          передают id. В закрытом поле видна короткая подпись из label. В открытом списке доступное
+          имя пункта определяется его разметкой.
+        </li>
+        <li>
+          Клавиатура: клик или Enter открывают панель, стрелки двигают подсветку по кругу и
+          пропускают недоступные варианты, Enter выбирает, Escape закрывает и возвращает фокус.
+          Фокус остаётся на поле, подсветка видима — то, что выбирается, озвучивается.
+        </li>
+        <li>
+          Подпись и ошибки подключаются через ds-form-field; момент показа ошибки задаёт приложение.
+          Селект поддерживает reactive forms и ngModel.
+        </li>
+        <li>
+          Панель вариантов раскрывается в верхнем слое браузера и не обрезается контейнерами. Высота
+          панели ограничена, длинный список прокручивается внутри.
+        </li>
+        <li>
+          Для множественного выбора с поиском и подтверждением можно собрать своё поле из Panel и
+          Checkbox. Черновик выбора хранится отдельно от значения формы.
+        </li>
+      </ul>
+    </section>
+    <section aria-labelledby="usage">
+      <h2 id="usage" tabindex="-1">Пример подключения</h2>
+      <p>
+        Импортируйте DsSelectComponent из публичного Angular-входа и подключите общий styles.css.
+        Для Reactive Forms добавьте ReactiveFormsModule.
+      </p>
+      <aurora-code-block [snippet]="snippets.usage"></aurora-code-block>
+    </section>
+    <section aria-labelledby="parameters">
+      <h2 id="parameters" tabindex="-1">Параметры</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Параметры Select">
+        <table class="parameters-table">
+          <colgroup>
+            <col class="parameter-column" />
+            <col class="type-column" />
+            <col class="default-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Тип</th>
+              <th scope="col">По умолчанию</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>options</code></th>
+              <td><code>DsSelectOption[]</code></td>
+              <td><code>[]</code></td>
+              <td>
+                Варианты:
+                <code>id</code>,
+                <code>label</code>, необязательный
+                <code>disabled</code>.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>value</code></th>
+              <td><code>T | null</code></td>
+              <td>null</td>
+              <td>Выбранный id; поддерживается [(value)].</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>placeholder</code></th>
+              <td><code>string</code></td>
+              <td>Нет</td>
+              <td>Текст поля, когда вариант не выбран.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>disabled</code></th>
+              <td><code>boolean</code></td>
+              <td>false</td>
+              <td>Блокирует поле, дополняя disabled формы.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>dsSelectItem</code></th>
+              <td>
+                <code>value</code>,
+                <code>label</code>,
+                <code>disabled</code>
+              </td>
+              <td>Нет</td>
+              <td>Свой пункт выбора с любой разметкой внутри; label обязателен.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Событие valueChange передаёт id выбранного варианта и работает без форм. Не задавайте value
+        одновременно с formControl или formControlName. Тип id — любой уникальный идентификатор:
+        строка или число.
+      </p>
+    </section>
+    <section aria-labelledby="tokens">
+      <h2 id="tokens" tabindex="-1">Токены</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Токены Select">
+        <table class="tokens-table">
+          <colgroup>
+            <col class="token-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Токены</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>--ds-surface, --ds-border-field</code></th>
+              <td>Закрытое поле</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-border-field-hover</code></th>
+              <td>Наведение и открытая панель</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-surface-raised, --ds-shadow-md</code></th>
+              <td>Поверхность и тень панели вариантов</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-surface-hover, --ds-brand</code></th>
+              <td>Подсветка пунктов и отметка выбранного</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-fg-subtle</code></th>
+              <td>Плейсхолдер и недоступные варианты</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-type-body, --ds-fg</code></th>
+              <td>Подписи поля и вариантов</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-field-h, --ds-radius-sm</code></th>
+              <td>Высота поля и скругление</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>--ds-focus-width, --ds-focus-color, --ds-focus-offset</code>
+              </th>
+              <td>Клавиатурный фокус</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-transition-control</code></th>
+              <td>Переходы состояний</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Селект следует оформлению и плотности ближайшей области AuroraScope; панель вариантов
+        ограничена по высоте и не выходит за экран.
+      </p>
+    </section>
+  </div>
+</aurora-article-layout>

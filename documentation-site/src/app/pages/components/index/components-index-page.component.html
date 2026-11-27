@@ -26,6 +26,14 @@
       — один выбор из небольшого набора вариантов.
     </li>
     <li>
+      <a routerLink="/components/select" [queryParams]="settings.queryParams()">Select</a>
+      — выпадающий выбор значения из списка.
+    </li>
+    <li>
+      <a routerLink="/components/panel" [queryParams]="settings.queryParams()">Panel</a>
+      — всплывающая область для своих попапов.
+    </li>
+    <li>
       <a routerLink="/components/menu" [queryParams]="settings.queryParams()">Menu</a>
       — список действий или одиночный выбор в раскрывающейся панели.
     </li>

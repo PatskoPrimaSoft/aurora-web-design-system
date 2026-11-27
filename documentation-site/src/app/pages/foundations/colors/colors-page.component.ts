@@ -13,8 +13,11 @@ import {
   DsCheckboxComponent,
   AuroraScopeDirective,
   DsFormFieldComponent,
+  DsHintDirective,
   DsInputDirective,
   DsButtonComponent,
+  DsMenuComponent,
+  DsMenuTriggerDirective,
 } from '@primasoftllc/design-system/angular';
 import { RouterLink } from '@angular/router';
 import { neutralPalette } from '../../../data/reference-samples';
@@ -29,8 +32,11 @@ import { SiteSettingsService } from '../../../site-settings.service';
     DsButtonComponent,
     AuroraScopeDirective,
     DsFormFieldComponent,
+    DsHintDirective,
     DsInputDirective,
     DsCheckboxComponent,
+    DsMenuComponent,
+    DsMenuTriggerDirective,
     RouterLink,
     ArticleLayoutComponent,
     ExampleBlockComponent,
@@ -64,6 +70,25 @@ export class NeutralColorsPageComponent {
     if (event.key === ' ' || event.key === 'Enter') this.leave();
   }
   protected readonly showTracks = signal(false);
+  protected readonly surfaceActions = [
+    {
+      id: 'info',
+      label: 'Сведения об объекте',
+      detail: 'Госномер: AB 1234-7 · Группа: Междугородние перевозки',
+    },
+    {
+      id: 'route',
+      label: 'Последний маршрут',
+      detail: 'Последний маршрут: Минск — Брест · 347 км',
+    },
+  ];
+  protected readonly surfaceDetail = signal(this.surfaceActions[1].detail);
+
+  protected showSurfaceDetail(id: string): void {
+    const action = this.surfaceActions.find((item) => item.id === id);
+    if (action) this.surfaceDetail.set(action.detail);
+  }
+
   protected readonly neutralPalette = neutralPalette;
   protected readonly snippets = colorsSnippets;
   protected readonly settings = inject(SiteSettingsService);

@@ -2,6 +2,12 @@
 @include article.document;
 @include article.example-layout;
 @include article.component-tables;
+
+// Подпись остаётся первой в разметке для поиска по начальным буквам.
+.action-icon {
+  order: -1;
+}
+
 // Первая колонка таблицы токенов на этой странице уже, чем в общем шаблоне,
 // пока узкая колонка не согласована для всех страниц компонентов.
 .tokens-table .token-column {

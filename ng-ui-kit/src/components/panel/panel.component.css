@@ -1,0 +1,25 @@
+/* Хост — сама всплывающая область в верхнем слое браузера (Popover API).
+   Позицию и пределы выставляет компонент в px; вид — из токенов системы.
+   Инкапсуляция у компонента отключена, поэтому селектор — по имени тега. */
+ds-panel {
+  box-sizing: border-box;
+  position: fixed;
+  left: 0;
+  top: 0;
+  min-width: 0;
+  margin: 0;
+  padding: var(--ds-gap-sm);
+  border: var(--ds-border-width) solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface-raised);
+  box-shadow: var(--ds-shadow-md);
+  color: var(--ds-fg);
+  font: var(--ds-type-body);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* До первого позиционирования панель скрыта, чтобы не мелькала в углу. */
+  visibility: hidden;
+}
+ds-panel[data-positioned] {
+  visibility: visible;
+}

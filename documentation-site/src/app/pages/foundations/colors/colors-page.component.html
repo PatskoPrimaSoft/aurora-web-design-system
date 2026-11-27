@@ -5,23 +5,38 @@
       <h2 id="in-interface" tabindex="-1">Нейтрали в интерфейсе</h2>
       <p>
         В готовых компонентах цвета заголовков, подписей и элементов управления задаются их стилями.
-        При смене оформления компоненты получают значения через токены. Здесь будет пример панели и
-        поля без отдельных настроек цвета текста.
+        При смене оформления компоненты получают значения через токены. Сравните заголовок карточки,
+        значение поля и подсказку.
       </p>
-      <aurora-example-block class="scene migration-placeholder"
+      <aurora-example-block class="scene"
         id="ready-interface"
-        aria-label="Будущий пример панели объекта"
-        role="note"
-        data-migration-placeholder=""
         background="subtle"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
-        Демонстрация панели объекта ожидает подготовки Angular-примера.
+        <div class="layer-panel">
+          <p class="sample-label">Объект</p>
+          <h3 class="object-title">МАЗ 5440</h3>
+          <div class="ready-panel-content">
+            <p>Маршрут Минск — Брест</p>
+            <ds-form-field label="Водитель">
+              <input dsInput value="Андрей Иванов" readonly />
+              <p dsHint>Последнее сообщение — 14:32</p>
+            </ds-form-field>
+            <details id="object-details">
+              <summary>Показать сведения об объекте</summary>
+              <p>
+                Госномер: AB 1234-7
+                <br />
+                Группа: Междугородние перевозки
+              </p>
+            </details>
+          </div>
+        </div>
       </aurora-example-block>
       <p style="margin-top: 16px">
-        Вы задаёте содержимое и параметры компонентов. Панель оформляет свой заголовок, поле —
-        подпись, значение и подсказку; обычный текст наследует цвет страницы.
+        В собственной карточке заголовку можно задать роль основного акцента
+        <code>--ds-fg-strong</code>. Form field оформляет подпись и подсказку, а текст маршрута наследует основной цвет.
       </p>
     </section>
 
@@ -77,15 +92,36 @@
         Выстраивайте глубину от фона страницы к панели и всплывающему слою. В светлом режиме панель
         и поднятая поверхность совпадают по цвету; в тёмном поднятый слой становится светлее.
       </p>
-      <aurora-example-block class="scene migration-placeholder"
+      <aurora-example-block class="scene"
         id="surface-demo"
-        role="note"
-        data-migration-placeholder=""
         background="subtle"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
-        Демонстрация поверхностей и меню действий ожидает подготовки Angular-примера.
+        <p class="sample-label">Фон страницы · --ds-bg</p>
+        <div class="layer-panel">
+          <div class="layer-header">
+            <div>
+              <p class="object-title">МАЗ 5440</p>
+              <p class="layer-caption">Панель · --ds-surface</p>
+            </div>
+            <button dsButton
+              type="button"
+              tone="secondary"
+              iconRight="expand_more"
+              [dsMenuTrigger]="objectMenu">
+              Действия объекта
+            </button>
+            <ds-menu #objectMenu
+              [items]="surfaceActions"
+              (itemActivated)="showSurfaceDetail($event)" />
+          </div>
+          <p>Водитель: Андрей Иванов</p>
+          <div class="layer-sunken">
+            <p class="layer-caption">Углублённая область · --ds-bg-sunken</p>
+            <p role="status">{{ surfaceDetail() }}</p>
+          </div>
+        </div>
       </aurora-example-block>
       <p style="margin-top: 16px">
         Откройте меню «Действия объекта»: оно появляется над панелью на

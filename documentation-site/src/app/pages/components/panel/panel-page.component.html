@@ -1,0 +1,181 @@
+<aurora-article-layout title="Panel"
+  subtitle="Всплывающая область поверх всего контента для ваших собственных попапов.">
+  <div class="guide-content">
+    <section aria-labelledby="examples">
+      <h2 id="examples" tabindex="-1">Живые примеры</h2>
+      <section class="example" aria-labelledby="compose">
+        <h3 id="compose" tabindex="-1">Сборка панели фильтра</h3>
+        <p>
+          Панель — деталь для своих попапов: триггер вешается на вашу кнопку, а внутрь панели
+          кладётся что угодно — поиск, галочки, кнопки. Панель отвечает за появление поверх всего,
+          позицию у кнопки и закрытие; логика применения — ваша.
+        </p>
+        <aurora-example-block class="demo"
+          id="panel-compose-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <button dsButton tone="secondary" type="button" [dsTrigger]="filterPanel">
+            Фильтр: статус
+          </button>
+          <ds-panel #filterPanel>
+            <div class="panel-form">
+              @for (name of demoFilters; track name) {
+                <ds-checkbox [label]="name"
+                  [checked]="draft().includes(name)"
+                  (checkedChange)="toggleDraft(name, $event)"></ds-checkbox>
+              }
+              <div class="panel-actions">
+                <button dsButton
+                  tone="ghost"
+                  type="button"
+                  (click)="filterPanel.close({ returnFocus: true })">
+                  Отмена
+                </button>
+                <button dsButton
+                  type="button"
+                  (click)="applyDraft(); filterPanel.close({ returnFocus: true })">
+                  Применить
+                </button>
+              </div>
+            </div>
+          </ds-panel>
+          <p role="status">{{ applied() }}</p>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.compose" collapsible></aurora-code-block>
+      </section>
+    </section>
+    <section aria-labelledby="rules">
+      <h2 id="rules" tabindex="-1">Правила применения</h2>
+      <ul>
+        <li>
+          Panel — инструмент для нестандартных попапов: панель фильтра, выбор цвета, любые области
+          со своим содержимым. Типовые случаи проще: выбор значения — Select, список действий —
+          Menu.
+        </li>
+        <li>
+          Триггер вешается на любой элемент и делает его нативным инвокером панели: клик открывает и
+          закрывает без мерцания. Панель запоминает триггер как якорь и раскрывается рядом с ним.
+        </li>
+        <li>
+          Панель закрывается по Escape, по клику мимо панели и якоря и программным close(). Клик
+          внутри панели её не закрывает — сценарии вроде «Применить» работают естественно.
+        </li>
+        <li>
+          Позицию панель считает сама: сторона по placement, переворот при нехватке места, пределы
+          высоты и ширины. Содержимое не ограничено — разметка и стили ваши.
+        </li>
+        <li>
+          Панель можно открыть через
+          <code>openAt(anchor)</code>
+          и закрыть через
+          <code>close()</code>.
+        </li>
+      </ul>
+    </section>
+    <section aria-labelledby="usage">
+      <h2 id="usage" tabindex="-1">Пример подключения</h2>
+      <p>
+        Импортируйте DsPanelComponent и DsTriggerDirective из публичного Angular-входа и подключите
+        общий styles.css. Стилизация содержимого — ваша; сама коробка панели оформлена токенами
+        системы.
+      </p>
+      <aurora-code-block [snippet]="snippets.usage"></aurora-code-block>
+    </section>
+    <section aria-labelledby="parameters">
+      <h2 id="parameters" tabindex="-1">Параметры</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Параметры Panel">
+        <table class="parameters-table">
+          <colgroup>
+            <col class="parameter-column" />
+            <col class="type-column" />
+            <col class="default-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Тип</th>
+              <th scope="col">По умолчанию</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>placement</code></th>
+              <td><code>'auto' | 'bottom' | 'top' | 'left' | 'right'</code></td>
+              <td><code>'auto'</code></td>
+              <td>Сторона раскрытия; auto — снизу, не влезла — на противоположную.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>maxHeight</code></th>
+              <td><code>number</code></td>
+              <td>Ограничено</td>
+              <td>Предел высоты в px; содержимое прокручивается внутри.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>maxWidth</code></th>
+              <td><code>number</code></td>
+              <td>Ограничено</td>
+              <td>Предел ширины панели в px.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>[dsTrigger]="panel"</code></th>
+              <td>ссылка на ds-panel</td>
+              <td>Обязательна</td>
+              <td>Делает элемент инвокером панели и её якорем.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Для программного управления используйте
+        <code>openAt(anchor)</code>,
+        <code>close()</code>
+        и
+        <code>toggle(anchor)</code>. События
+        <code>opened</code>
+        и
+        <code>closed</code>
+        сообщают об изменении состояния. Содержимое передаётся проекцией.
+      </p>
+    </section>
+    <section aria-labelledby="tokens">
+      <h2 id="tokens" tabindex="-1">Токены</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Токены Panel">
+        <table class="tokens-table">
+          <colgroup>
+            <col class="token-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Токены</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>--ds-surface-raised, --ds-shadow-md</code></th>
+              <td>Поверхность и тень панели</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-border, --ds-border-width</code></th>
+              <td>Рамка панели</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-radius-md, --ds-gap-sm</code></th>
+              <td>Скругление и внутренние отступы</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-type-body, --ds-fg</code></th>
+              <td>Базовая типографика содержимого</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Содержимое стилизует проект; коробка панели оформлена токенами системы.</p>
+    </section>
+  </div>
+</aurora-article-layout>

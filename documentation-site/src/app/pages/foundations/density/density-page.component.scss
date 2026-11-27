@@ -26,6 +26,93 @@
   font: var(--ds-type-body-strong);
   margin-bottom: 16px;
 }
+.object-list {
+  display: grid;
+  gap: var(--ds-gap-md);
+}
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--ds-gap-sm);
+}
+.list-header h3 {
+  margin: 0;
+}
+.object-table-frame {
+  min-width: 0;
+  overflow: auto;
+  border: var(--ds-border-width) solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+.object-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: start;
+}
+.object-table th {
+  padding: 0;
+  border-bottom: var(--ds-border-width) solid var(--ds-border);
+  background: var(--ds-bg);
+  color: var(--ds-fg-muted);
+  font: var(--ds-type-body-strong);
+}
+.sort-header {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-gap-xs);
+  width: 100%;
+  min-height: var(--ds-row-h);
+  padding: var(--ds-cell-pad-y) var(--ds-cell-pad-x);
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: var(--ds-transition-control);
+}
+.object-table th:last-child .sort-header {
+  justify-content: flex-end;
+  text-align: end;
+}
+.sort-header ds-icon {
+  flex: none;
+  color: var(--ds-fg-subtle);
+}
+.object-table th[aria-sort] .sort-header,
+.object-table th[aria-sort] ds-icon {
+  color: var(--ds-brand-text);
+}
+@media (hover: hover) {
+  .sort-header:hover {
+    background: var(--ds-surface-hover);
+  }
+}
+.sort-header:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-focus-color);
+  outline-offset: calc(-1 * var(--ds-focus-width));
+}
+.object-table td {
+  box-sizing: border-box;
+  height: var(--ds-row-h);
+  padding: var(--ds-cell-pad-y) var(--ds-cell-pad-x);
+  overflow-wrap: anywhere;
+}
+.object-table tbody tr + tr td {
+  border-top: var(--ds-border-width) solid var(--ds-divider);
+}
+.object-speed {
+  font: var(--ds-type-mono);
+  text-align: end;
+}
+.table-empty {
+  color: var(--ds-fg-subtle);
+}
 @include article.choices;
 .rules {
   padding-left: 20px;
@@ -84,11 +171,6 @@ details > div {
   .choices dd {
     padding-top: 0;
   }
-}
-
-@include article.migration-note;
-.pending-code {
-  margin: 20px 0;
 }
 
 @include article.field-demo;

@@ -1,175 +1,58 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DsMenuDividerDirective } from './menu-divider.directive';
-import { DsMenuItemDirective } from './menu-item.directive';
-import { DsMenuComponent } from './menu.component';
-import { DsMenuTriggerDirective } from './menu-trigger.directive';
 import {
-  computeMenuPlacement,
-  DS_MENU_GAP_PX,
-  DS_MENU_MAX_HEIGHT_PX,
-  DS_MENU_VIEWPORT_MARGIN_PX,
-} from './menu-placement';
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  signal,
+} from "@angular/core";
+import { ComponentFixture, TestBed } from "@angular/core/testing";
+import { DsMenuItemDirective } from "./menu-item.directive";
+import { DsMenuComponent, DsMenuItem } from "./menu.component";
+import { DsMenuTriggerDirective } from "./menu-trigger.directive";
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DsMenuComponent, DsMenuItemDirective, DsMenuDividerDirective, DsMenuTriggerDirective],
+  imports: [DsMenuComponent, DsMenuTriggerDirective],
   template: `
-    <button #trigger type="button" data-testid="trigger" [dsMenuTrigger]="menu">Период</button>
-    <ds-menu #menu>
-      <button dsMenuItem type="button" [checked]="period() === 'day'" (click)="period.set('day')">Сегодня</button>
-      <button dsMenuItem type="button" [checked]="period() === 'week'" (click)="period.set('week')">За неделю</button>
-      <button dsMenuItem type="button" [checked]="period() === 'month'" (click)="period.set('month')">За месяц</button>
-      <div dsMenuDivider></div>
-      <button dsMenuItem type="button" [checked]="period() === 'custom'" disabled>Произвольный</button>
-      <button dsMenuItem type="button" (click)="period.set('settings')">Настроить…</button>
+    <button type="button" data-testid="trigger" [dsMenuTrigger]="menu">
+      Период
+    </button>
+    <ds-menu #menu [items]="items()" (itemActivated)="activated.set($event)">
     </ds-menu>
-    <output data-testid="period">{{ period() }}</output>
+    <output data-testid="activated">{{ activated() }}</output>
   `,
 })
 class MenuHost {
-  readonly period = signal('week');
-}
-
-@Component({
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DsMenuComponent, DsMenuItemDirective],
-  template: `<ds-menu><button dsMenuItem type="button">Пункт</button></ds-menu>`,
-})
-class NoTriggerHost {}
-
-@Component({
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DsMenuComponent, DsMenuItemDirective, DsMenuTriggerDirective],
-  template: `
-    <button type="button" [dsMenuTrigger]="menu">Фильтр</button>
-    <ds-menu #menu menuLabel="Фильтры отчёта">
-      <button dsMenuItem type="button">Применить</button>
-    </ds-menu>
-  `,
-})
-class MenuLabelHost {}
-
-@Component({
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DsMenuComponent, DsMenuItemDirective, DsMenuTriggerDirective],
-  template: `
-    <button type="button" data-testid="trigger" [dsMenuTrigger]="menu">Действия</button>
-    <ds-menu #menu>
-      <button dsMenuItem type="button" aria-disabled="true" (click)="done.set(true)">
-        Архивировать
-      </button>
-    </ds-menu>
-    <output data-testid="done">{{ done() }}</output>
-  `,
-})
-class AriaDisabledHost {
-  readonly done = signal(false);
+  readonly period = signal("week");
+  readonly activated = signal("");
+  readonly items = computed<DsMenuItem[]>(() => [
+    { id: "day", label: "Сегодня", checked: this.period() === "day" },
+    { id: "week", label: "За неделю", checked: this.period() === "week" },
+    { id: "month", label: "За месяц", checked: this.period() === "month" },
+    { id: "custom", label: "Произвольный", disabled: true },
+    { id: "settings", label: "Настроить…" },
+  ]);
 }
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [DsMenuComponent, DsMenuItemDirective, DsMenuTriggerDirective],
   template: `
-    <button
-      type="button"
-      data-testid="trigger"
-      [dsMenuTrigger]="current() === 'first' ? firstMenu : secondMenu"
-    >
-      Триггер
+    <button type="button" data-testid="trigger" [dsMenuTrigger]="menu">
+      Действия
     </button>
-    <ds-menu #firstMenu>
-      <button dsMenuItem type="button">Первый пункт</button>
+    <ds-menu #menu (itemActivated)="activated.set($event)">
+      <button ds-menu-item id="rename">Переименовать</button>
+      <button ds-menu-item>Дублировать</button>
+      <button ds-menu-item id="delete" disabled>Удалить</button>
     </ds-menu>
-    <ds-menu #secondMenu menuLabel="Второе меню">
-      <button dsMenuItem type="button">Второй пункт</button>
-    </ds-menu>
-    <button type="button" data-testid="switch" (click)="current.set('second')">
-      На второе меню
-    </button>
+    <output data-testid="activated">{{ activated() }}</output>
   `,
 })
-class SwitchTriggerHost {
-  readonly current = signal<'first' | 'second'>('first');
+class ProjectionHost {
+  readonly activated = signal("");
 }
 
-function key(element: Element, keyName: string): KeyboardEvent {
-  const event = new KeyboardEvent('keydown', { key: keyName, bubbles: true, cancelable: true });
-  element.dispatchEvent(event);
-  return event;
-}
-
-describe('computeMenuPlacement', () => {
-  const anchor = new DOMRect(100, 300, 120, 40);
-  const viewport = { width: 1024, height: 768 };
-
-  it('открывается под триггером, пока снизу хватает места', () => {
-    const placement = computeMenuPlacement({
-      anchor, viewport, align: 'start', gapPx: DS_MENU_GAP_PX, marginPx: DS_MENU_VIEWPORT_MARGIN_PX,
-      panel: { width: 200, height: 100 },
-    });
-    expect(placement.expandedUp).toBe(false);
-    expect(placement.top).toBe(anchor.bottom + DS_MENU_GAP_PX);
-    expect(placement.left).toBe(anchor.left);
-    expect(placement.maxHeight).toBe(DS_MENU_MAX_HEIGHT_PX);
-  });
-
-  it('раскрывается вверх, когда снизу не хватает, а сверху места больше', () => {
-    const lowAnchor = new DOMRect(100, 700, 120, 40);
-    const placement = computeMenuPlacement({
-      anchor: lowAnchor, viewport, align: 'start', gapPx: DS_MENU_GAP_PX, marginPx: DS_MENU_VIEWPORT_MARGIN_PX,
-      panel: { width: 200, height: 100 },
-    });
-    expect(placement.expandedUp).toBe(true);
-    expect(placement.maxHeight).toBe(DS_MENU_MAX_HEIGHT_PX);
-  });
-
-  it('не раскрывается вверх, если сверху места меньше', () => {
-    const tightAnchor = new DOMRect(100, 120, 120, 40);
-    const placement = computeMenuPlacement({
-      anchor: tightAnchor, viewport, align: 'start', gapPx: DS_MENU_GAP_PX, marginPx: DS_MENU_VIEWPORT_MARGIN_PX,
-      panel: { width: 200, height: 400 },
-    });
-    expect(placement.expandedUp).toBe(false);
-    expect(placement.top).toBe(tightAnchor.bottom + DS_MENU_GAP_PX);
-  });
-
-  it('выравнивание по концу привязывает панель правым краем и не выходит за экран', () => {
-    const rightAnchor = new DOMRect(880, 300, 120, 40);
-    const placement = computeMenuPlacement({
-      anchor: rightAnchor, viewport, align: 'end', gapPx: DS_MENU_GAP_PX, marginPx: DS_MENU_VIEWPORT_MARGIN_PX,
-      panel: { width: 300, height: 100 },
-    });
-    expect(placement.left).toBe(rightAnchor.right - 300);
-  });
-
-  it('сдвигает панель в пределы окна при нехватке места по горизонтали', () => {
-    const rightAnchor = new DOMRect(980, 300, 40, 40);
-    const placement = computeMenuPlacement({
-      anchor: rightAnchor, viewport, align: 'start', gapPx: DS_MENU_GAP_PX, marginPx: DS_MENU_VIEWPORT_MARGIN_PX,
-      panel: { width: 200, height: 100 },
-    });
-    expect(placement.left).toBe(viewport.width - DS_MENU_VIEWPORT_MARGIN_PX - 200);
-  });
-
-  it('ограничивает высоту лимитом приложения и доступным местом', () => {
-    const placement = computeMenuPlacement({
-      anchor, viewport, align: 'start', gapPx: DS_MENU_GAP_PX, marginPx: DS_MENU_VIEWPORT_MARGIN_PX,
-      panel: { width: 200, height: 100 }, maxHeightPx: 100,
-    });
-    expect(placement.maxHeight).toBe(100);
-    const cramped = new DOMRect(100, 700, 120, 40);
-    const tight = computeMenuPlacement({
-      anchor: cramped, viewport, align: 'start', gapPx: DS_MENU_GAP_PX, marginPx: DS_MENU_VIEWPORT_MARGIN_PX,
-      panel: { width: 200, height: 100 }, maxHeightPx: 4000,
-    });
-    expect(tight.maxHeight).toBe(cramped.top - DS_MENU_GAP_PX - DS_MENU_VIEWPORT_MARGIN_PX);
-  });
-});
-
-describe('DsMenuComponent', () => {
-  // Каждый тест создаёт свой хост: TestBed сбрасывает модуль только перед тестом,
-  // переопределения после создания первого fixture невозможны.
+describe("DsMenuComponent", () => {
   let fixture: ComponentFixture<unknown>;
 
   function bootHost(): void {
@@ -177,239 +60,225 @@ describe('DsMenuComponent', () => {
     fixture.detectChanges();
   }
 
-  // Синтетические события не запускают действия браузера: нативную активацию
-  // кнопки (Enter/Space -> click) имитирует явный click(), привязки — detectChanges.
-  function refresh(): void {
-    fixture.detectChanges();
+  function settle(): Promise<void> {
+    return new Promise<void>((resolve) => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => resolve());
+      });
+    });
   }
 
-  // Пункты: 0 Сегодня, 1 За неделю, 2 За месяц, 3 Произвольный (disabled), 4 Настроить…
-  const layer = (): HTMLElement =>
-    fixture.nativeElement.querySelector('[data-ds-menu-layer]') as HTMLElement;
+  function key(element: Element, keyName: string): KeyboardEvent {
+    const event = new KeyboardEvent("keydown", {
+      key: keyName,
+      bubbles: true,
+      cancelable: true,
+    });
+    element.dispatchEvent(event);
+    return event;
+  }
+
+  const panel = (): HTMLElement =>
+    fixture.nativeElement.querySelector("ds-panel") as HTMLElement;
   const trigger = (): HTMLButtonElement =>
-    fixture.nativeElement.querySelector('[data-testid="trigger"]') as HTMLButtonElement;
+    fixture.nativeElement.querySelector(
+      '[data-testid="trigger"]',
+    ) as HTMLButtonElement;
   const items = (): HTMLButtonElement[] =>
-    Array.from(fixture.nativeElement.querySelectorAll('[data-ds-menu-item]')) as HTMLButtonElement[];
-  const isOpen = (): boolean => layer().matches(':popover-open');
+    Array.from(
+      fixture.nativeElement.querySelectorAll(
+        "[data-ds-menu-row], [data-ds-menu-item]",
+      ),
+    ) as HTMLButtonElement[];
+  const isOpen = (): boolean => panel().matches(":popover-open");
   const activeElement = (): Element | null => document.activeElement;
+  const activated = (): string =>
+    fixture.nativeElement.querySelector('[data-testid="activated"]')
+      ?.textContent ?? "";
 
-  it('панель скрыта, пока меню не открыто, и связана с триггером', () => {
+  it("панель скрыта, пока меню не открыто, и связана с триггером", () => {
     bootHost();
-    expect(layer().getAttribute('popover')).toBe('auto');
-    expect(layer().getAttribute('role')).toBe('menu');
+    expect(panel().getAttribute("popover")).toBe("auto");
     expect(isOpen()).toBe(false);
-    expect(trigger().getAttribute('aria-haspopup')).toBe('menu');
-    expect(trigger().getAttribute('aria-expanded')).toBe('false');
-    expect(trigger().getAttribute('aria-controls')).toBe(layer().id);
-    expect(layer().getAttribute('aria-labelledby')).toBe(trigger().id);
-    expect(layer().getAttribute('aria-label')).toBe(null);
+    expect(trigger().getAttribute("aria-haspopup")).toBe("menu");
+    expect(trigger().getAttribute("aria-expanded")).toBe("false");
+    expect(trigger().getAttribute("aria-controls")).toBe(
+      panel().querySelector("[data-ds-menu-items]")?.id ?? null,
+    );
+    expect(trigger().getAttribute("aria-controls")).not.toBe(panel().id);
+    const itemsHost = panel().querySelector("[data-ds-menu-items]");
+    expect(itemsHost?.getAttribute("aria-labelledby")).toBe(trigger().id);
   });
 
-  it('ArrowDown открывает меню и ставит фокус на первый доступный пункт', () => {
+  it("ArrowDown открывает меню и ставит фокус на первый доступный пункт", () => {
     bootHost();
-    key(trigger(), 'ArrowDown');
-    refresh();
+    key(trigger(), "ArrowDown");
+    fixture.detectChanges();
     expect(isOpen()).toBe(true);
-    expect(trigger().getAttribute('aria-expanded')).toBe('true');
+    expect(trigger().getAttribute("aria-expanded")).toBe("true");
+    // Пункты: 0 Сегодня, 1 За неделю, 2 За месяц, 3 Произвольный (disabled), 4 Настроить…
     expect(activeElement()).toBe(items()[0]);
-    // Крайние пункты списка ведут на края, недоступный пропускается.
-    key(items()[0], 'End');
+    key(items()[0], "End");
+    fixture.detectChanges();
     expect(activeElement()).toBe(items()[4]);
-    key(items()[4], 'Home');
+    key(items()[4], "Home");
+    fixture.detectChanges();
     expect(activeElement()).toBe(items()[0]);
   });
 
-  it('стрелки перемещают фокус по кругу, пропуская недоступный пункт', () => {
+  it("стрелки перемещают фокус по кругу, пропуская недоступный пункт", () => {
     bootHost();
-    key(trigger(), 'ArrowDown');
+    key(trigger(), "ArrowDown");
+    fixture.detectChanges();
     const [today, week, month, custom, settings] = items();
-    key(today, 'ArrowDown');
+    key(today, "ArrowDown");
     expect(activeElement()).toBe(week);
-    key(week, 'ArrowDown');
+    key(week, "ArrowDown");
     expect(activeElement()).toBe(month);
-    // Произвольный недоступен: дальше идёт последнее действие.
-    key(month, 'ArrowDown');
+    // Произвольный недоступен: движение по кругу возвращает к началу.
+    key(month, "ArrowDown");
     expect(activeElement()).toBe(settings);
-    // С последнего пункта стрелка замыкает круг на первый.
-    key(settings, 'ArrowDown');
+    key(settings, "ArrowDown");
     expect(activeElement()).toBe(today);
-    // Обратная стрелка замыкает круг через недоступный пункт.
-    key(today, 'ArrowUp');
+    key(today, "ArrowUp");
     expect(activeElement()).toBe(settings);
-    expect(custom?.hasAttribute('disabled')).toBe(true);
+    expect(custom?.hasAttribute("disabled")).toBe(true);
   });
 
-  it('клик по пункту выбирает: приложение получает состояние, меню закрывается, фокус на триггере', () => {
+  it("продолжает навигацию с программно сфокусированного пункта массива", () => {
     bootHost();
-    key(trigger(), 'ArrowDown');
-    refresh();
+    key(trigger(), "ArrowDown");
+    fixture.detectChanges();
+    const [, week, month] = items();
+    week.focus();
+    expect(activeElement()).toBe(week);
+    key(week, "ArrowDown");
+    expect(activeElement()).toBe(month);
+  });
+
+  it("учитывает фокус пункта проекции без заданного id", () => {
+    fixture = TestBed.createComponent(ProjectionHost);
+    fixture.detectChanges();
+    key(trigger(), "ArrowDown");
+    fixture.detectChanges();
+    const [rename, duplicate] = items();
+    duplicate.focus();
+    expect(activeElement()).toBe(duplicate);
+    key(duplicate, "ArrowDown");
+    expect(activeElement()).toBe(rename);
+  });
+
+  it("активация пункта: событие с id, закрытие, фокус на триггере", () => {
+    bootHost();
+    key(trigger(), "ArrowDown");
+    fixture.detectChanges();
     items()[0].click();
-    refresh();
-    expect(fixture.nativeElement.querySelector('[data-testid="period"]')?.textContent).toContain('day');
+    fixture.detectChanges();
+    expect(activated()).toBe("day");
     expect(isOpen()).toBe(false);
     expect(activeElement()).toBe(trigger());
-    expect(trigger().getAttribute('aria-expanded')).toBe('false');
+    expect(trigger().getAttribute("aria-expanded")).toBe("false");
   });
 
-  it('Space на пункте не отменяется: выбор выполняет нативный click с keyup', () => {
+  it("клик по пункту выбирает и закрывает, клик по краям панели оставляет меню открытым", () => {
     bootHost();
-    key(trigger(), 'ArrowDown');
-    // preventDefault на keydown отменил бы нативную активацию кнопки на keyup.
-    const event = key(items()[1], ' ');
-    expect(event.defaultPrevented).toBe(false);
-    // Синтетические события не запускают действия браузера: keyup имитирует click().
-    items()[0].click();
-    refresh();
-    expect(fixture.nativeElement.querySelector('[data-testid="period"]')?.textContent).toContain('day');
+    key(trigger(), "ArrowDown");
+    fixture.detectChanges();
+    items()[1].click();
+    expect(isOpen()).toBe(false);
+    expect(activeElement()).toBe(trigger());
+    key(trigger(), "ArrowDown");
+    fixture.detectChanges();
+    fixture.detectChanges();
+    (panel().querySelector("[data-ds-menu-items]") as HTMLElement).click();
+    expect(isOpen()).toBe(true);
+    key(trigger(), "Escape");
+    fixture.detectChanges();
+  });
+
+  it("Escape закрывает меню и возвращает фокус на триггер", () => {
+    bootHost();
+    key(trigger(), "ArrowDown");
+    fixture.detectChanges();
+    key(items()[1], "Escape");
+    fixture.detectChanges();
+    expect(isOpen()).toBe(false);
+    expect(activeElement()).toBe(trigger());
+    expect(activated()).toBe("");
+  });
+
+  it("Tab закрывает меню и возвращает фокус на триггер", () => {
+    bootHost();
+    key(trigger(), "ArrowDown");
+    fixture.detectChanges();
+    key(items()[1], "Tab");
+    fixture.detectChanges();
     expect(isOpen()).toBe(false);
     expect(activeElement()).toBe(trigger());
   });
 
-  it('Escape закрывает меню и возвращает фокус на триггер', () => {
+  it("ввод первых букв переводит фокус, повтор буквы перебирает совпадения", () => {
     bootHost();
-    key(trigger(), 'ArrowDown');
-    key(items()[1], 'Escape');
-    expect(isOpen()).toBe(false);
-    expect(activeElement()).toBe(trigger());
-    expect(fixture.nativeElement.querySelector('[data-testid="period"]')?.textContent).toContain('week');
-  });
-
-  it('Tab закрывает меню и возвращает фокус на триггер', () => {
-    bootHost();
-    key(trigger(), 'ArrowDown');
-    key(items()[1], 'Tab');
-    expect(isOpen()).toBe(false);
-    expect(activeElement()).toBe(trigger());
-  });
-
-  it('ввод первых букв переводит фокус, повтор буквы перебирает совпадения', () => {
-    bootHost();
-    key(trigger(), 'ArrowDown');
-    key(items()[0], 'з');
+    key(trigger(), "ArrowDown");
+    fixture.detectChanges();
+    key(items()[0], "з");
     expect(activeElement()).toBe(items()[1]);
-    key(items()[1], 'з');
+    key(items()[1], "з");
     expect(activeElement()).toBe(items()[2]);
   });
 
-  it('стрелки отсчитывают шаг от реального фокуса, даже если его установили мимо меню', () => {
+  it("новая буква после паузы начинает новый поиск", async () => {
     bootHost();
-    key(trigger(), 'ArrowDown');
-    // Программная установка фокуса на пункт: позиция стрелок следует за ней.
-    items()[1].focus();
-    key(items()[1], 'ArrowDown');
-    expect(activeElement()).toBe(items()[2]);
-    key(items()[2], 'ArrowUp');
-    expect(activeElement()).toBe(items()[1]);
-  });
-
-  it('новая буква после паузы начинает новый поиск', async () => {
-    bootHost();
-    key(trigger(), 'ArrowDown');
-    key(items()[0], 'з');
+    key(trigger(), "ArrowDown");
+    fixture.detectChanges();
+    key(items()[0], "з");
     expect(activeElement()).toBe(items()[1]);
     await new Promise((resolve) => setTimeout(resolve, 520));
-    key(items()[1], 'н');
+    key(items()[1], "н");
     expect(activeElement()).toBe(items()[4]);
   });
 
-  it('клик по пункту выбирает и закрывает, клик по разделителю оставляет меню открытым', () => {
-    bootHost();
-    key(trigger(), 'ArrowDown');
-    items()[0].click();
-    expect(isOpen()).toBe(false);
-    expect(activeElement()).toBe(trigger());
-    key(trigger(), 'ArrowDown');
-    (fixture.nativeElement.querySelector('[data-ds-menu-divider]') as HTMLElement).click();
-    expect(isOpen()).toBe(true);
-  });
-
-  it('обычное действие остаётся menuitem без aria-checked, выбор — menuitemradio', () => {
+  it("обычное действие остаётся menuitem без aria-checked, выбор — menuitemradio", () => {
     bootHost();
     const [today, week, , custom, settings] = items();
-    expect(today.getAttribute('role')).toBe('menuitemradio');
-    expect(today.getAttribute('aria-checked')).toBe('false');
-    expect(week.getAttribute('aria-checked')).toBe('true');
-    expect(custom.getAttribute('aria-checked')).toBe('false');
-    expect(settings.getAttribute('role')).toBe('menuitem');
-    expect(settings.hasAttribute('aria-checked')).toBe(false);
+    expect(today.getAttribute("role")).toBe("menuitemradio");
+    expect(today.getAttribute("aria-checked")).toBe("false");
+    expect(week.getAttribute("aria-checked")).toBe("true");
+    expect(custom.getAttribute("aria-checked")).toBe(null);
+    expect(settings.getAttribute("role")).toBe("menuitem");
+    expect(settings.hasAttribute("aria-checked")).toBe(false);
   });
 
-  it('панель позиционируется под триггером и уважает лимит высоты', () => {
-    bootHost();
-    key(trigger(), 'ArrowDown');
-    const anchor = trigger().getBoundingClientRect();
-    expect(Math.abs(parseFloat(layer().style.minWidth) - anchor.width)).toBeLessThan(0.5);
-    expect(layer().style.maxHeight).toBe(DS_MENU_MAX_HEIGHT_PX + 'px');
-    expect(parseFloat(layer().style.top)).toBeGreaterThan(anchor.bottom);
-    key(trigger(), 'Escape');
-  });
-
-  it('внешний скролл пересчитывает позицию, скролл внутри панели — нет', () => {
-    bootHost();
-    key(trigger(), 'ArrowDown');
-    // Триггер сместился, как при прокрутке страницы: скролл документа ведёт панель за триггером.
-    trigger().style.marginTop = '200px';
-    document.dispatchEvent(new Event('scroll'));
-    const topAfterPageScroll = layer().style.top;
-    expect(parseFloat(topAfterPageScroll)).toBeGreaterThan(trigger().getBoundingClientRect().top);
-    // Событие скролла самой панели позицию не меняет: иначе прокрутка внутри дёргается.
-    trigger().style.marginTop = '400px';
-    layer().dispatchEvent(new Event('scroll', { bubbles: true }));
-    expect(layer().style.top).toBe(topAfterPageScroll);
-    key(trigger(), 'Escape');
-  });
-
-  it('меню без триггера не открывается', () => {
+  it("меню без триггера не открывается", () => {
     fixture = TestBed.createComponent(NoTriggerHost);
     fixture.detectChanges();
-    const panel = fixture.nativeElement.querySelector('[data-ds-menu-layer]') as HTMLElement;
-    const component = fixture.debugElement.query((node) => node.name === 'ds-menu')!;
-    (component.componentInstance as DsMenuComponent).openAt('first');
-    expect(panel.matches(':popover-open')).toBe(false);
+    const component = fixture.debugElement.query(
+      (node) => node.name === "ds-menu",
+    )!;
+    (component.componentInstance as DsMenuComponent).openAt("first");
+    const panelEl = fixture.nativeElement.querySelector(
+      "ds-panel",
+    ) as HTMLElement;
+    expect(panelEl.matches(":popover-open")).toBe(false);
   });
 
-  it('menuLabel задаёт доступное имя панели вместо имени триггера', () => {
-    fixture = TestBed.createComponent(MenuLabelHost);
+  it("одна активация пункта массива отправляет ровно одно событие", () => {
+    bootHost();
+    const component = fixture.debugElement.query(
+      (node) => node.name === "ds-menu",
+    )!.componentInstance as DsMenuComponent;
+    const activatedSpy = jasmine.createSpy("activated");
+    component.itemActivated.subscribe(activatedSpy);
+    trigger().click();
     fixture.detectChanges();
-    const panel = fixture.nativeElement.querySelector('[data-ds-menu-layer]') as HTMLElement;
-    expect(panel.getAttribute('aria-label')).toBe('Фильтры отчёта');
-    expect(panel.getAttribute('aria-labelledby')).toBe(null);
-  });
-
-  it('aria-disabled пункт пропускается навигацией и игнорирует клик', () => {
-    fixture = TestBed.createComponent(AriaDisabledHost);
-    fixture.detectChanges();
-    const triggerEl = fixture.nativeElement.querySelector('[data-testid="trigger"]') as HTMLButtonElement;
-    const panel = fixture.nativeElement.querySelector('[data-ds-menu-layer]') as HTMLElement;
-    const item = fixture.nativeElement.querySelector('[data-ds-menu-item]') as HTMLButtonElement;
-    triggerEl.focus();
-    key(triggerEl, 'ArrowDown');
-    // Включённых пунктов нет: фокус остаётся на триггере, панель открыта.
-    expect(panel.matches(':popover-open')).toBe(true);
-    expect(document.activeElement).toBe(triggerEl);
-    item.click();
-    expect(panel.matches(':popover-open')).toBe(true);
-    expect(fixture.nativeElement.querySelector('[data-testid="done"]')?.textContent).toContain('false');
-  });
-
-  it('смена [dsMenuTrigger] переносит точку привязки на новое меню', () => {
-    fixture = TestBed.createComponent(SwitchTriggerHost);
-    fixture.detectChanges();
-    const triggerEl = fixture.nativeElement.querySelector('[data-testid="trigger"]') as HTMLButtonElement;
-    const panels = fixture.nativeElement.querySelectorAll('[data-ds-menu-layer]');
-    const first = panels[0] as HTMLElement;
-    const second = panels[1] as HTMLElement;
-    key(triggerEl, 'ArrowDown');
-    expect(first.matches(':popover-open')).toBe(true);
-    expect(second.matches(':popover-open')).toBe(false);
-    expect(triggerEl.getAttribute('aria-controls')).toBe(first.id);
-    key(triggerEl, 'Escape');
-    (fixture.nativeElement.querySelector('[data-testid="switch"]') as HTMLButtonElement).click();
-    fixture.detectChanges();
-    expect(triggerEl.getAttribute('aria-controls')).toBe(second.id);
-    key(triggerEl, 'ArrowDown');
-    expect(second.matches(':popover-open')).toBe(true);
-    expect(first.matches(':popover-open')).toBe(false);
-    key(triggerEl, 'Escape');
+    items()[0].click();
+    expect(activatedSpy).toHaveBeenCalledOnceWith("day");
   });
 });
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [DsMenuComponent, DsMenuItemDirective],
+  template: `<ds-menu><button ds-menu-item id="only">Пункт</button></ds-menu>`,
+})
+class NoTriggerHost {}

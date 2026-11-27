@@ -1,14 +1,36 @@
-<div
-  #layer
-  data-ds-menu-layer
-  role="menu"
-  popover="auto"
-  [attr.id]="panelId"
-  [attr.aria-label]="menuLabel() || null"
-  [attr.aria-labelledby]="menuLabel() ? null : triggerId()"
-  (toggle)="onNativeToggle($event)"
-  (keydown)="onLayerKeydown($event)"
-  (click)="onLayerClick($event)"
->
-  <ng-content />
-</div>
+<ds-panel placement="auto" (closed)="onPanelClosed()">
+  <div
+    class="items"
+    data-ds-menu-items
+    role="menu"
+    [attr.id]="listId"
+    [attr.aria-labelledby]="triggerId()"
+    (click)="onItemsClick($event)"
+    (focusin)="onItemsFocusIn($event)"
+    (keydown)="onItemsKeydown($event)"
+  >
+    @if (projected().length === 0) {
+      @for (row of rows(); track row.id) {
+        <button
+          type="button"
+          class="row"
+          [attr.role]="row.checked === undefined ? 'menuitem' : 'menuitemradio'"
+          [attr.id]="row.elementId"
+          [attr.data-ds-menu-row]="$index"
+          [attr.aria-checked]="row.checked === undefined ? null : row.checked"
+          [attr.data-ds-menu-checked]="row.checked ? '' : null"
+          [attr.data-ds-menu-danger]="row.danger ? '' : null"
+          [class.disabled]="row.disabled"
+          [disabled]="row.disabled"
+        >
+          @if (row.icon) {
+            <ds-icon [name]="row.icon" />
+          }
+          <span class="row-label">{{ row.label }}</span>
+        </button>
+      }
+    } @else {
+      <ng-content select="button[ds-menu-item]" />
+    }
+  </div>
+</ds-panel>

@@ -123,8 +123,16 @@ export const componentNavigation: NavigationGroup[] = [
       { title: 'Form field', path: '/components/form-field' },
       { title: 'Checkbox', path: '/components/checkbox' },
       { title: 'Radio group', path: '/components/radio-group' },
+      { title: 'Select', path: '/components/select' },
       { title: 'Switch', path: '/components/switch' },
     ],
+  },
+  {
+    id: 'popups',
+    section: 'components',
+    level: 2,
+    title: 'Панели и попапы',
+    items: [{ title: 'Panel', path: '/components/panel' }],
   },
   {
     id: 'menus',

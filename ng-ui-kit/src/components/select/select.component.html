@@ -1,0 +1,58 @@
+<div
+  #field
+  class="field"
+  role="combobox"
+  aria-haspopup="listbox"
+  [attr.tabindex]="isDisabled() ? -1 : 0"
+  [attr.id]="controlId()"
+  [attr.aria-expanded]="open()"
+  [attr.aria-controls]="open() ? listId : null"
+  [attr.aria-activedescendant]="activeDescendant()"
+  [attr.aria-labelledby]="labelId()"
+  [attr.aria-disabled]="isDisabled() ? 'true' : null"
+  [attr.aria-required]="required() ? 'true' : null"
+  [attr.aria-describedby]="descriptionId()"
+  [attr.aria-invalid]="invalid() ? 'true' : null"
+  [attr.data-ds-select-open]="open() ? '' : null"
+  [attr.data-ds-select-disabled]="isDisabled() ? '' : null"
+  (click)="togglePanel()"
+  (keydown)="onFieldKeydown($event)"
+  (blur)="onTouched()"
+>
+  <span class="value" [class.placeholder]="!displayLabel()">{{
+    displayLabel()
+  }}</span>
+  <span class="arrow" aria-hidden="true"></span>
+</div>
+
+<ds-panel placement="auto" (closed)="onPanelClosed()">
+  <div
+    class="options"
+    role="listbox"
+    [attr.id]="listId"
+    (click)="onListClick($event)"
+  >
+    @if (items().length === 0) {
+      @for (row of rows(); track row.elementId) {
+        <div
+          class="row"
+          role="option"
+          [attr.id]="row.elementId"
+          [attr.data-ds-select-row]="$index"
+          [attr.aria-selected]="row.value === currentValue()"
+          [attr.aria-disabled]="row.disabled ? 'true' : null"
+          [attr.data-ds-select-active]="activeIndex() === $index ? '' : null"
+          [attr.data-ds-select-checked]="
+            row.value === currentValue() ? '' : null
+          "
+          [class.disabled]="row.disabled"
+        >
+          <span class="row-label">{{ row.label }}</span>
+          <span class="row-mark" aria-hidden="true"></span>
+        </div>
+      }
+    } @else {
+      <ng-content select="[dsSelectItem]" />
+    }
+  </div>
+</ds-panel>

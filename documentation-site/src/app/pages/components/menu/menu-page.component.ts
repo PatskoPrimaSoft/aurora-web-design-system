@@ -2,8 +2,9 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import {
   AuroraScopeDirective,
   DsButtonComponent,
+  DsIconComponent,
   DsMenuComponent,
-  DsMenuDividerDirective,
+  DsMenuItem,
   DsMenuItemDirective,
   DsMenuTriggerDirective,
 } from '@primasoftllc/design-system/angular';
@@ -14,7 +15,7 @@ import { SiteSettingsService } from '../../../site-settings.service';
 import { menuSnippets } from './menu-page.snippets';
 
 interface PeriodOption {
-  readonly value: string;
+  readonly id: string;
   readonly label: string;
 }
 
@@ -26,8 +27,8 @@ interface PeriodOption {
     ExampleBlockComponent,
     AuroraScopeDirective,
     DsButtonComponent,
+    DsIconComponent,
     DsMenuComponent,
-    DsMenuDividerDirective,
     DsMenuItemDirective,
     DsMenuTriggerDirective,
   ],
@@ -39,25 +40,46 @@ export class MenuPageComponent {
   protected readonly settings = inject(SiteSettingsService);
   protected readonly snippets = menuSnippets;
 
-  protected readonly periodOptions: PeriodOption[] = [
-    { value: 'day', label: 'Сегодня' },
-    { value: 'week', label: 'За неделю' },
-    { value: 'month', label: 'За месяц' },
-  ];
-  protected readonly period = signal<string | null>('week');
-  protected readonly periodName = computed(
-    () => this.periodOptions.find((option) => option.value === this.period())?.label ?? 'Не выбран',
-  );
-
   protected readonly action = signal('Действий пока не было.');
 
+  protected readonly periodOptions: PeriodOption[] = [
+    { id: 'day', label: 'Сегодня' },
+    { id: 'week', label: 'За неделю' },
+    { id: 'month', label: 'За месяц' },
+  ];
+  protected readonly period = signal<string | null>('week');
+  protected readonly periodItems = computed<DsMenuItem[]>(() =>
+    this.periodOptions.map((option) => ({
+      id: option.id,
+      label: option.label,
+      checked: this.period() === option.id,
+    })),
+  );
+  protected readonly periodName = computed(
+    () => this.periodOptions.find((option) => option.id === this.period())?.label ?? 'Не выбран',
+  );
+
   protected readonly exportFormats: PeriodOption[] = [
-    { value: 'csv', label: 'Значения для таблиц' },
-    { value: 'xlsx', label: 'Отчёт XLSX' },
-    { value: 'pdf', label: 'Печатная форма PDF' },
+    { id: 'csv', label: 'Значения для таблиц' },
+    { id: 'xlsx', label: 'Отчёт XLSX' },
+    { id: 'pdf', label: 'Печатная форма PDF' },
   ];
   protected readonly disabledFormats = signal<ReadonlySet<string>>(new Set(['xlsx', 'pdf']));
   protected readonly exportNote = signal('Экспорт не запускался.');
+  protected readonly exportItems = computed<DsMenuItem[]>(() =>
+    this.exportFormats.map((format) => ({
+      id: format.id,
+      label: format.label,
+      disabled: this.disabledFormats().has(format.id),
+    })),
+  );
+  protected readonly monthItems = computed<DsMenuItem[]>(() =>
+    this.months.map((option) => ({
+      id: option.id,
+      label: option.label,
+      checked: this.month() === option.id,
+    })),
+  );
 
   protected readonly months: PeriodOption[] = [
     'Январь',
@@ -72,26 +94,23 @@ export class MenuPageComponent {
     'Октябрь',
     'Ноябрь',
     'Декабрь',
-  ].map((label, index) => ({ value: `m-${index + 1}`, label }));
+  ].map((label, index) => ({ id: `m-${index + 1}`, label }));
   protected readonly month = signal<string | null>(null);
   protected readonly monthName = computed(
-    () => this.months.find((option) => option.value === this.month())?.label ?? 'Не выбран',
+    () => this.months.find((option) => option.id === this.month())?.label ?? 'Не выбран',
   );
 
-  protected isFormatDisabled(value: string): boolean {
-    return this.disabledFormats().has(value);
+  protected isFormatDisabled(format: PeriodOption): boolean {
+    return this.disabledFormats().has(format.id);
   }
 
-  protected runAction(action: string): void {
-    this.action.set(action + ' — действие выполнено.');
+  protected runAction(label: string): void {
+    this.action.set(`${label} — действие выполнено.`);
   }
 
-  protected runExport(value: string): void {
-    if (this.isFormatDisabled(value)) {
-      this.exportNote.set('Формат недоступен для вашей роли.');
-      return;
-    }
-    const label = this.exportFormats.find((format) => format.value === value)?.label ?? value;
-    this.exportNote.set(label + ' — экспорт запущен.');
+  protected runExport(id: string): void {
+    const format = this.exportFormats.find((option) => option.id === id);
+    if (!format || this.disabledFormats().has(id)) return;
+    this.exportNote.set(`${format.label} — экспорт запущен.`);
   }
 }

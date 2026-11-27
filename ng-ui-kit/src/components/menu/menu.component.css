@@ -1,24 +1,16 @@
-/* Инкапсуляция отключена: пункты проецируются из шаблонов приложений,
-   поэтому стили адресуются через data-атрибуты, а не через _ngcontent. */
-[data-ds-menu-layer] {
-  box-sizing: border-box;
-  position: fixed;
-  left: 0;
-  top: 0;
+/* Инкапсуляция отключена: пункты проекции приходят из шаблонов приложений,
+   панель — общий компонент. Правила адресуются через data-атрибуты. */
+
+[data-ds-menu] .items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   min-width: 0;
-  max-width: calc(100vw - 16px);
-  margin: 0;
   padding: var(--ds-gap-xs);
-  border: var(--ds-border-width) solid var(--ds-border);
-  border-radius: var(--ds-radius-md);
-  background: var(--ds-surface-raised);
-  box-shadow: var(--ds-shadow-md);
-  color: var(--ds-fg);
-  font: var(--ds-type-body);
-  overflow-y: auto;
-  overscroll-behavior: contain;
 }
-[data-ds-menu-item] {
+
+[data-ds-menu] .row,
+[data-ds-menu] [data-ds-menu-item] {
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -34,10 +26,11 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: var(--ds-transition-control);
 }
-/* Проверка резервирует место справа: подписи всех пунктов начинаются с одного края. */
-[data-ds-menu-item]::after {
+
+/* Место под отметку резервируется справа: подписи всех пунктов с одного края. */
+[data-ds-menu] .row::after,
+[data-ds-menu] [data-ds-menu-item]::after {
   content: '';
   flex: none;
   width: 12px;
@@ -46,31 +39,37 @@
   border-left: var(--ds-border-width-control) solid transparent;
   border-bottom: var(--ds-border-width-control) solid transparent;
 }
-[data-ds-menu-item][data-ds-menu-checked]::after {
+[data-ds-menu] .row[data-ds-menu-checked]::after,
+[data-ds-menu] [data-ds-menu-item][data-ds-menu-checked]::after {
   border-color: var(--ds-brand);
   transform: rotate(-45deg) translate(-1px, -3px);
 }
-@media (hover: hover) {
-  [data-ds-menu-item]:hover:not([disabled]) {
-    background: var(--ds-surface-hover);
-  }
+[data-ds-menu] .row .row-label,
+[data-ds-menu] [data-ds-menu-item] {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
-[data-ds-menu-item]:focus-visible {
-  outline: var(--ds-focus-width) solid var(--ds-focus-color);
-  outline-offset: var(--ds-focus-offset);
-  background: var(--ds-surface-hover);
+[data-ds-menu] .row .row-label {
+  flex: 1;
 }
-[data-ds-menu-item][data-ds-menu-danger] {
+[data-ds-menu] .row[data-ds-menu-danger],
+[data-ds-menu] [data-ds-menu-item][data-ds-menu-danger] {
   color: var(--ds-danger-fg);
 }
-[data-ds-menu-item][disabled] {
+[data-ds-menu] .row.disabled,
+[data-ds-menu] [data-ds-menu-item][disabled] {
   color: var(--ds-fg-subtle);
   cursor: not-allowed;
 }
-[data-ds-menu-divider] {
-  box-sizing: border-box;
-  height: 1px;
-  margin: var(--ds-gap-xs) 0;
-  border: 0;
-  background: var(--ds-border);
+@media (hover: hover) {
+  [data-ds-menu] .row:not(.disabled):hover,
+  [data-ds-menu] [data-ds-menu-item]:not([disabled]):hover {
+    background: var(--ds-surface-hover);
+  }
+}
+[data-ds-menu] .row:focus-visible,
+[data-ds-menu] [data-ds-menu-item]:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-focus-color);
+  outline-offset: var(--ds-focus-offset);
+  background: var(--ds-surface-hover);
 }
