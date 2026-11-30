@@ -221,9 +221,10 @@ async function checkButtonPage({ page, url, modes }) {
 
       const save = page.getByRole('button', { name: 'Сохранить изменения', exact: true });
       const before = await save.boundingBox();
-      const clockTime = new Date();
-      await page.clock.install({ time: clockTime });
-      await page.clock.pauseAt(clockTime);
+      const saveTime = new Date();
+      // The clock starts ticking on install. Start an hour earlier so pauseAt moves forward.
+      await page.clock.install({ time: new Date(saveTime.getTime() - 60 * 60 * 1000) });
+      await page.clock.pauseAt(saveTime);
       await save.click();
       await expect(save).toHaveAttribute('aria-busy', 'true');
       await expect(save).toHaveAttribute('aria-disabled', 'true');

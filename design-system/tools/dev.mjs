@@ -4,6 +4,7 @@ import { join, resolve, relative, extname, sep, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { buildCatalogue } from './catalog/build.mjs';
+import { listenForBrowser } from '../../tools/listen-for-browser.mjs';
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2'};
 export async function startDev({root,port=5173}){
  const scratch=resolve(root,'.tmp/dev');mkdirSync(scratch,{recursive:true});
@@ -50,7 +51,7 @@ export async function startDev({root,port=5173}){
 </script></head>`);res.end(bytes);
   }catch{res.writeHead(404);res.end();}
  });
- await new Promise(r=>server.listen(port,'127.0.0.1',r));
+ await listenForBrowser(server, port);
  const excluded=/^(?:\.git|node_modules|dist|site|\.tmp|\.worktrees|\.superpowers|components|fonts|assets|templates|lint)(?:\/|$)|(?:^|\/)(?:node_modules|\.angular)(?:\/|$)|^(?:tokens\.json|tokens\.css|design-system\/tokens\/scoped\.css|design-system\/lint\/tokens\.allowed\.json|design-system\/components\/bundle\.(?:js|css)|docs\/(?:usage|design|tokens|migration)\.md|lint\/tokens.allowed.json|runtime\.js|components\.js)$/;
  const watcher=watch(root,{recursive:true},(_,filename)=>{if(!filename||closed)return;const name=String(filename).replaceAll('\\','/');if(excluded.test(name))return;clearTimeout(timer);timer=setTimeout(()=>{rebuild().catch(error=>{lastError=error.message;});},80);});
  return{url:`http://127.0.0.1:${server.address().port}`,close:async()=>{closed=true;clearTimeout(timer);watcher.close();while(running)await new Promise(r=>setTimeout(r,20));await new Promise(r=>{server.close(r);server.closeAllConnections();});}};

@@ -5,6 +5,7 @@ import { extname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 import { checkPaletteCalculator } from './palette-calculator.mjs';
+import { listenForBrowser } from '../../tools/listen-for-browser.mjs';
 
 export async function createSiteFixture() {
   const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -60,7 +61,7 @@ export async function createSiteFixture() {
       }[extname(file)] ?? 'application/octet-stream';
     response.writeHead(200, { 'Content-Type': type }).end(readFileSync(file));
   });
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  await listenForBrowser(server);
   let browser;
   async function close() {
     try {

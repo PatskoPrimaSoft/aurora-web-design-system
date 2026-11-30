@@ -8,6 +8,7 @@ import { exportBaseline } from './export.mjs';
 import { readCards } from '../catalog/index.mjs';
 import { renderPreview } from '../catalog/preview.mjs';
 import {sourceAsset} from '../catalog/assets.mjs';
+import {listenForBrowser} from '../../../tools/listen-for-browser.mjs';
 
 export const SCOPES = ['DEFAULT', 'RED2'].flatMap(theme => ['light', 'dark'].flatMap(appearance => ['cozy', 'compact'].map(density => ({ theme, appearance, density }))));
 export const ACCEPTANCE_SCOPES = [SCOPES[0], SCOPES[3], SCOPES[4], SCOPES[7]];
@@ -41,7 +42,7 @@ export async function serveRoot(root, pages = new Map()) {
     if (response.contentType) res.setHeader('Content-Type', response.contentType);
     res.end(response.body);
   });
-  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  await listenForBrowser(server);
   return { server, url: `http://127.0.0.1:${server.address().port}`, responseFor };
 }
 

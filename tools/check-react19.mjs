@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
 import {chromium, expect} from '@playwright/test';
 import {checkDevelopmentButtons} from './check-react19-buttons.mjs';
+import {listenForBrowser} from './listen-for-browser.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const fixture = join(root, 'design-system/tests/consumers/react19');
@@ -100,7 +101,7 @@ const server = createServer((request, response) => {
   response.setHeader('Content-Type', name.endsWith('.js') ? 'text/javascript' : name.endsWith('.css') ? 'text/css' : name.endsWith('.woff2') ? 'font/woff2' : 'text/html');
   response.end(readFileSync(path));
 });
-await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+await listenForBrowser(server);
 let browser;
 try {
   browser = await chromium.launch();
@@ -170,7 +171,7 @@ writeFileSync(join(work, 'next-build.log'), nextLog);
 assert.match(nextLog, /[○ƒ]\s+\//);
 assert.match(readFileSync(join(work, '.next/server/app/index.html'), 'utf8'), /Consumer|Open dialog/);
 const portServer = createServer();
-await new Promise(resolve => portServer.listen(0, '127.0.0.1', resolve));
+await listenForBrowser(portServer);
 const port = portServer.address().port;
 await new Promise(resolve => portServer.close(resolve));
 const next = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '--hostname', '127.0.0.1', '--port', String(port)],

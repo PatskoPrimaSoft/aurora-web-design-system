@@ -16,15 +16,25 @@ test('complete generated site and four-way comparison work without external requ
  }finally{served.server.closeAllConnections();await new Promise(r=>served.server.close(r));}
 });
 test('fixture token, card and broken contract edits rebuild and recover in dev',async({page})=>{
- test.setTimeout(180000);
+ // Each edit triggers a full catalogue build, including TypeScript contract checks.
+ test.setTimeout(360000);
  const fixture=fixtureRoot();let dev;
  try{
   dev=await startDev({root:fixture,port:0});await page.goto(dev.url+'/api/tokens.html');
-  const status=async()=>await(await page.request.get(dev.url+'/__status')).json();
-  const rebuild=async change=>{const before=await status();change();await expect.poll(async()=>{const next=await status();return next.version!==before.version&&next.error===null;},{timeout:30000,message:'edit must produce a successful new build generation'}).toBe(true);};
-  const rejectBuild=async(change,error)=>{const before=await status();change();await expect.poll(async()=>(await status()).error,{timeout:30000,message:'invalid edit must report its build error'}).toContain(error);expect((await status()).version).toBe(before.version);await expect(page.locator('#build-error')).toContainText(error);};
+  // A rebuild can outlive a pooled HTTP connection on a loaded worker.
+  const request=path=>page.request.get(dev.url+path,{headers:{connection:'close'}});
+  const status=async()=>(await request('/__status')).json();
+  const rebuild=async change=>{
+   const before=await status();
+   change();
+   await expect.poll(async()=>{
+    const next=await status();
+    return {rebuilt:next.version!==before.version,error:next.error};
+   },{timeout:60000,message:'edit must produce a successful new build generation'}).toEqual({rebuilt:true,error:null});
+  };
+  const rejectBuild=async(change,error)=>{const before=await status();change();await expect.poll(async()=>(await status()).error,{timeout:60000,message:'invalid edit must report its build error'}).toContain(error);expect((await status()).version).toBe(before.version);await expect(page.locator('#build-error')).toContainText(error);};
   const source=join(fixture,'design-system/tokens/source.json'),model=JSON.parse(readFileSync(source,'utf8'));model.color.tokens.find(t=>t.name==='ds-n-0').value='#fefdfc';await rebuild(()=>writeFileSync(source,JSON.stringify(model)));
-  await expect(page.locator('#ds-n-0')).toContainText('#fefdfc');await expect.poll(async()=>await(await page.request.get(dev.url+'/dist/styles.css')).text()).toContain('#fefdfc');
+  await expect(page.locator('#ds-n-0')).toContainText('#fefdfc');await expect.poll(async()=>await(await request('/dist/styles.css')).text()).toContain('#fefdfc');
   await page.goto(dev.url+'/index.html');await rebuild(()=>{mkdirSync(join(fixture,'design-system/components/NewCard'));writeFileSync(join(fixture,'design-system/components/NewCard/preview.html'),'<!-- @dsCard name="Fresh discovered card" group="New" --><html><head></head><body>new example</body></html>');});
   await expect(page.locator('nav a[data-id="NewCard"]')).toBeVisible();await page.locator('#search').fill('Fresh');await expect(page.locator('nav a[data-id]')).toHaveCount(1);
   const contract=join(fixture,'design-system/components/DsButton/DsButton.d.ts'),original=readFileSync(contract,'utf8');

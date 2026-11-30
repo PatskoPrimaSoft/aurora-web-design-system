@@ -4,6 +4,28 @@ import {matchExactRaster,serveRoot} from '../tools/baseline/render.mjs';
 import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {createServer} from 'node:http';
+import {listenForBrowser} from '../../tools/listen-for-browser.mjs';
+
+test('parallel browser fixtures retry occupied ports in the dynamic range', async t => {
+ const busy = createServer(), fixture = createServer();
+ await listenForBrowser(busy);
+ try {
+  const listen = fixture.listen;
+  const attempts = [];
+  t.mock.method(fixture, 'listen', function(port, host) {
+   attempts.push(port);
+   return listen.call(this, attempts.length === 1 ? busy.address().port : port, host);
+  });
+  await listenForBrowser(fixture);
+  assert.ok(attempts.length >= 2);
+  assert.ok(attempts.every(port => port >= 49152 && port <= 65535));
+  assert.notEqual(fixture.address().port, busy.address().port);
+ } finally {
+  if (fixture.listening) await new Promise(resolve => fixture.close(resolve));
+  await new Promise(resolve => busy.close(resolve));
+ }
+});
 
 test('in-memory raster responses preserve HTTP bodies, MIME types and containment',async()=>{
  const root=mkdtempSync(join(tmpdir(),'aurora-raster-http-'));
