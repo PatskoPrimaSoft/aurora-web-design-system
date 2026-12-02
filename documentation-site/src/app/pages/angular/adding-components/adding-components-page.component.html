@@ -128,6 +128,13 @@
         применимые правила дизайн-системы.
       </p>
       <p>
+        Добавьте ссылку на README компонента в
+        <code>ng-ui-kit/README.md</code>, а путь к файлу — в список
+        <code>files</code>
+        корневого
+        <code>package.json</code>. Проверьте ссылку из распакованного tarball.
+      </p>
+      <p>
         Добавьте пример в независимые потребители Angular 19 и 20:
         <code>ng-ui-kit/tests/consumers/angular-19/</code>
         и
@@ -173,12 +180,9 @@
         <code>check:angular</code>
         устанавливает tarball без сети в независимые приложения и запускает production AOT и
         браузерные проверки. До первого запуска подготовьте кеши по
-        <code>ng-ui-kit/README.md#команды</code>. Для локального tarball используйте
-        <code>npm run pack</code>; не копируйте в приложение
-        <code>src/</code>
-        или
-        <code>.tmp/package/</code>
-        вручную.
+        <code>ng-ui-kit/README.md#команды</code>. Чтобы получить локальный tarball после сборки, выполните
+        <code>mise exec -- npm pack ./.tmp/package --ignore-scripts</code>
+        из корня репозитория.
       </p>
       <p>
         Проверьте четыре режима: DEFAULT/light/cozy, DEFAULT/dark/compact, RED2/light/cozy и

@@ -1,0 +1,16 @@
+:host {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 16px));
+  border: 0;
+  padding: var(--ds-pad-tight) var(--ds-pad-sm);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface-inverse);
+  color: var(--ds-fg-on-inverse);
+  font: var(--ds-type-caption);
+  overflow-wrap: anywhere;
+  box-shadow: var(--ds-shadow-sm);
+}

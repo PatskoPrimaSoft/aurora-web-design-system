@@ -67,6 +67,7 @@ mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-legacy
 - [Кнопка DsButtonComponent](src/components/button/README.md)
 - [Иконка DsIconComponent](src/components/icon/README.md)
 - [FAB DsFabComponent](src/components/fab/README.md)
+- [Tooltip DsTooltipDirective](src/components/tooltip/README.md)
 - [Checkbox DsCheckboxComponent](src/components/checkbox/README.md)
 - [Radio group DsRadioGroupComponent](src/components/radio-group/README.md)
 - [Select DsSelectComponent](src/components/select/README.md)

@@ -4,7 +4,12 @@ import { checkArticles } from './articles.mjs';
 import { checkTokens } from './tokens.mjs';
 import { checkShell } from './shell.mjs';
 import { checkDocuments, checkGuides } from './guides.mjs';
-import { checkComponents, checkCheckboxPage, checkSpinnerPage } from './components.mjs';
+import {
+  checkComponents,
+  checkCheckboxPage,
+  checkSpinnerPage,
+  checkTooltipPage,
+} from './components.mjs';
 
 const checks = {
   articles: checkArticles,
@@ -15,6 +20,7 @@ const checks = {
   components: checkComponents,
   checkbox: checkCheckboxPage,
   spinner: checkSpinnerPage,
+  tooltip: checkTooltipPage,
 };
 const args = process.argv.slice(2);
 const pageFlag = args.find((arg) => arg.startsWith('--pages='));

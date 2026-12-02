@@ -2,6 +2,45 @@ import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
 import { pageViolations } from './accessibility.mjs';
 
+export async function checkTooltipPage({ page, url, modes }) {
+  for (const width of [390, 1472]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const [theme, appearance, density] of modes) {
+      await page.goto(
+        url + `components/tooltip?theme=${theme}&appearance=${appearance}&density=${density}`,
+      );
+      const demo = page.locator('#tooltip-button-demo');
+      const button = demo.getByRole('button', { name: 'Запомнить вид' });
+      await button.focus();
+      const tip = page.getByRole('tooltip');
+      await expect(tip).toBeVisible();
+      await expect(button).toHaveAccessibleDescription(
+        'Сохранить набор столбцов для следующих сеансов',
+      );
+      await button.press('Escape');
+      await expect(tip).toBeHidden();
+      await button.press('Enter');
+      await expect(demo.getByRole('status')).toHaveText('Вид сохранён');
+
+      const zoom = page.getByRole('button', { name: 'Увеличить масштаб' });
+      await zoom.hover();
+      await tip.hover();
+      await expect(tip).toHaveText('Увеличить на 25 процентных пунктов');
+      await zoom.click();
+      await expect(page.locator('#tooltip-icon-demo [role="status"]')).toHaveText('Масштаб: 125%');
+
+      const link = page.locator('#tooltip-placement-demo a');
+      await link.scrollIntoViewIfNeeded();
+      await link.focus();
+      const bounds = await tip.boundingBox();
+      assert.ok(bounds && bounds.x >= 0 && bounds.x + bounds.width <= width);
+      if (width === 390) assert.ok(bounds.x < (await link.boundingBox()).x);
+      if (theme === 'DEFAULT' && appearance === 'light')
+        assert.deepEqual(await pageViolations(page), []);
+    }
+  }
+}
+
 /** Public component pages: behaviour and documentation, independent of shell smoke checks. */
 export async function checkComponents({ page, url, modes }) {
   for (const width of [1472, 390]) {
@@ -346,16 +385,18 @@ async function checkFabPage({ page, url, modes }) {
       }
       const round = page.locator('#fab-basic-demo button').first();
       await round.focus();
-      await expect(round.locator('[role="tooltip"]')).toBeVisible();
+      await expect(page.getByRole('tooltip')).toHaveText('Добавить объект');
       await page.keyboard.press('Escape');
-      await expect(round.locator('[role="tooltip"]')).toBeHidden();
+      await expect(page.getByRole('tooltip')).toBeHidden();
       await page.keyboard.press('Enter');
       await expect(page.locator('#fab-basic-demo [role="status"]')).toHaveText(
         'Добавлено объектов: 1',
       );
       const long = page.locator('#fab-tooltip-demo button');
       await long.focus();
-      await expect(long.locator('[role="tooltip"]')).toBeVisible();
+      await expect(page.getByRole('tooltip')).toHaveText(
+        'Добавить новый объект в выбранную группу',
+      );
       await expect(long).toHaveAccessibleName('Добавить новый объект в выбранную группу');
       assert.equal(
         await long.locator('[data-ds-fab-label]').evaluate((el) => el.scrollWidth > el.clientWidth),

@@ -285,6 +285,7 @@ node documentation-site/tests/smoke.mjs
 node documentation-site/tests/smoke.mjs shell tokens
 node documentation-site/tests/smoke.mjs components
 node documentation-site/tests/smoke.mjs spinner
+node documentation-site/tests/smoke.mjs tooltip
 node documentation-site/tests/smoke.mjs checkbox
 node documentation-site/tests/smoke.mjs articles --pages=colors,shape,iconography,status,charts,themes
 ```

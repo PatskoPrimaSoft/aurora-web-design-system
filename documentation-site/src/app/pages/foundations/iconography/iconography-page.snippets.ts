@@ -4,11 +4,11 @@ export const iconographySnippets = {
   accessible: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsButtonComponent, DsIconComponent } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, DsIconComponent, DsTooltipDirective } from '@primasoftllc/design-system/angular';
 
 @Component({
   selector: 'app-iconography-example',
-  imports: [DsButtonComponent, DsIconComponent],
+  imports: [DsButtonComponent, DsIconComponent, DsTooltipDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: \`
     <div class="row">
@@ -20,6 +20,7 @@ import { DsButtonComponent, DsIconComponent } from '@primasoftllc/design-system/
         [tone]="settingsOpen() ? 'subtle' : 'ghost'"
         icon="settings"
         aria-label="Показать пояснение настроек"
+        dsTooltip="Показать пояснение настроек"
         [attr.aria-expanded]="settingsOpen()"
         aria-controls="icon-settings-explanation"
         (click)="settingsOpen.set(!settingsOpen())"></button>

@@ -100,6 +100,9 @@ export * from './components/example/example.component';
 типичный шаблон, inputs, события, значения по умолчанию и ограничения.
 Свяжите Angular-документацию с карточкой дизайн-системы.
 
+Добавьте ссылку на README компонента в `ng-ui-kit/README.md`, а путь к файлу —
+в список `files` корневого `package.json`. Проверьте ссылку из распакованного tarball.
+
 Добавьте пример в независимые потребители Angular 19 и 20:
 `ng-ui-kit/tests/consumers/angular-19/` и `angular-base/`.
 Он должен импортировать компонент из установленного пакета, а не из репозитория.
@@ -135,8 +138,8 @@ mise exec -- npm run check:angular
 `build` готовит библиотеку и пакет в `.tmp/package/`. `check:angular` устанавливает
 tarball без сети в независимые приложения и запускает production AOT и браузерные
 проверки. До первого запуска подготовьте кеши по
-[инструкции UI kit](../README.md#команды). Для локального tarball используйте
-`npm run pack`; не копируйте в приложение `src/` или `.tmp/package/` вручную.
+[инструкции UI kit](../README.md#команды). Чтобы получить локальный tarball после
+сборки, выполните `mise exec -- npm pack ./.tmp/package --ignore-scripts` из корня репозитория.
 
 Проверьте четыре режима: DEFAULT/light/cozy, DEFAULT/dark/compact,
 RED2/light/cozy и RED2/dark/compact. Для каждого важного сценария нужны

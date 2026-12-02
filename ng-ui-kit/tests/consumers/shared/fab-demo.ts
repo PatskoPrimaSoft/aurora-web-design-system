@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
   DsFabComponent,
+  DsTooltipDirective,
   type DsFabSize,
   type DsFabTone,
 } from '@primasoftllc/design-system/angular';
@@ -8,7 +9,7 @@ import {
 /** Installed-package harness, deliberately independent of the documentation application. */
 @Component({
   selector: 'fab-demo',
-  imports: [DsFabComponent],
+  imports: [DsFabComponent, DsTooltipDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <button
@@ -24,7 +25,8 @@ import {
       (click)="count.set(count() + 1)"></button>
     <p id="fab-description">Описание действия</p>
     <output id="fab-count">{{ count() }}</output>
-    <button id="fab-size" (click)="size.set(size() === 'sm' ? 'lg' : 'sm')">Размер</button>
+    <button id="fab-size" dsTooltip="Изменить размер кнопки" dsTooltipPlacement="right"
+      (click)="size.set(size() === 'sm' ? 'lg' : 'sm')">Размер</button>
     <button id="fab-tone" (click)="tone.set('surface')">Тон</button>
     <button id="fab-extended" (click)="extended.set(!extended())">Подпись</button>
     <button id="fab-loading" (click)="loading.set(!loading())">Загрузка</button>

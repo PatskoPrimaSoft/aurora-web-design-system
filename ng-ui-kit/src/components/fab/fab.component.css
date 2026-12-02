@@ -109,18 +109,3 @@ ds-icon {
   display: grid;
   place-items: center;
 }
-[popover] {
-  position: fixed;
-  inset: auto;
-  margin: 0;
-  border: 0;
-  max-width: min(320px, calc(100vw - 8px));
-  box-sizing: border-box;
-  padding: var(--ds-pad-tight) var(--ds-pad-sm);
-  border-radius: var(--ds-radius-sm);
-  background: var(--ds-surface-inverse);
-  color: var(--ds-fg-on-inverse);
-  font: var(--ds-type-caption);
-  overflow-wrap: anywhere;
-  box-shadow: var(--ds-shadow-sm);
-}

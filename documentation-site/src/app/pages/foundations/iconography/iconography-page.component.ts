@@ -8,6 +8,7 @@ import {
   DsFormFieldComponent,
   DsInputDirective,
   DsPrefixDirective,
+  DsTooltipDirective,
   AuroraScopeDirective,
 } from '@primasoftllc/design-system/angular';
 import { iconDictionary, iconSizes } from '../../../data/iconography';
@@ -22,6 +23,7 @@ import { SiteSettingsService } from '../../../site-settings.service';
     DsFormFieldComponent,
     DsInputDirective,
     DsPrefixDirective,
+    DsTooltipDirective,
     AuroraScopeDirective,
     RouterLink,
     ArticleLayoutComponent,

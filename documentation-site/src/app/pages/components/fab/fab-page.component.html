@@ -113,7 +113,8 @@
         <h3 id="tooltip" tabindex="-1">Длинная подпись и подсказка</h3>
         <p>
           Наведение или фокус показывают подсказку у круглой кнопки и у обрезанной подписи. Escape
-          закрывает её. Полное имя остаётся доступным.
+          закрывает её. Полное имя остаётся доступным. Текст и сторону можно задать через
+          <a routerLink="/components/tooltip" [queryParams]="settings.queryParams()">Tooltip</a>.
         </p>
         <aurora-example-block class="demo"
           id="fab-tooltip-demo"

@@ -414,8 +414,22 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
           exact: true,
         });
         const explanation = page.locator('#icon-settings-explanation');
+        const tooltip = page.locator('#accessible-example').getByRole('tooltip');
         await expect(explanation).toBeHidden();
+        await action.hover();
+        await expect(tooltip).toHaveText('Показать пояснение настроек');
+        await action.click();
+        await expect(tooltip).toBeHidden();
+        await expect(explanation).toBeVisible();
+        await action.click();
+        await expect(explanation).toBeHidden();
+        await action.press('Shift+Tab');
         await action.focus();
+        await expect(tooltip).toBeVisible();
+        await action.press('Escape');
+        await expect(tooltip).toBeHidden();
+        await expect(action).toBeFocused();
+        await expect(action).toHaveAttribute('aria-expanded', 'false');
         await page.keyboard.press('Enter');
         await expect(action).toHaveAttribute('aria-expanded', 'true');
         await expect(explanation).toBeVisible();

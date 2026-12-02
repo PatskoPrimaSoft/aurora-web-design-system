@@ -6,6 +6,7 @@ export * from './components/badge/badge.component';
 export * from './components/chip-list/chip-list.component';
 export * from './components/icon/icon.component';
 export * from './components/fab/fab.component';
+export * from './components/tooltip/tooltip.directive';
 export * from './components/checkbox/checkbox.component';
 export * from './components/radio-group/radio-group.component';
 export * from './components/panel/panel.component';

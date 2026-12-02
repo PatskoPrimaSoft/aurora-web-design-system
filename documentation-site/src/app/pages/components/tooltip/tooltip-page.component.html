@@ -1,0 +1,160 @@
+<aurora-article-layout title="Tooltip"
+  subtitle="Короткое пояснение к элементу при наведении или фокусе с клавиатуры.">
+  <div class="guide-content">
+    <section aria-labelledby="examples">
+      <h2 id="examples" tabindex="-1">Живые примеры</h2>
+      <section class="example" aria-labelledby="button">
+        <h3 id="button" tabindex="-1">Пояснение к действию</h3>
+        <p>
+          Наведите указатель или перейдите к кнопке клавишей Tab. Escape скроет пояснение, а Enter
+          выполнит действие.
+        </p>
+        <aurora-example-block class="demo"
+          id="tooltip-button-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <button dsButton
+            tone="secondary"
+            dsTooltip="Сохранить набор столбцов для следующих сеансов"
+            (click)="saved.set(true)">
+            Запомнить вид
+          </button>
+          <p role="status">{{ saved() ? 'Вид сохранён' : 'Текущий вид ещё не сохранён' }}</p>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.button" collapsible></aurora-code-block>
+      </section>
+      <section class="example" aria-labelledby="icon">
+        <h3 id="icon" tabindex="-1">Кнопка с иконкой</h3>
+        <p>Доступное имя называет действие, а подсказка уточняет шаг увеличения.</p>
+        <aurora-example-block class="demo"
+          id="tooltip-icon-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <button dsButton
+            icon="zoom_in"
+            aria-label="Увеличить масштаб"
+            dsTooltip="Увеличить на 25 процентных пунктов"
+            (click)="zoom.set(zoom() + 25)"></button>
+          <p role="status">Масштаб: {{ zoom() }}%</p>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.icon" collapsible></aurora-code-block>
+      </section>
+      <section class="example" aria-labelledby="placement">
+        <h3 id="placement" tabindex="-1">Сторона показа и края окна</h3>
+        <p>
+          Выберите сторону и наведите указатель на ссылку. На узком экране подсказка справа от
+          ссылки переместится туда, где поместится её текст.
+        </p>
+        <aurora-example-block class="demo"
+          id="tooltip-placement-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="placement">
+            <ds-form-field label="Сторона показа" collapseEmptyMessage>
+              <ds-select [options]="sides" [value]="side()" (valueChange)="side.set($event)" />
+            </ds-form-field>
+            <a routerLink="/foundations/focus"
+              [queryParams]="settings.queryParams()"
+              dsTooltip="Как проверить порядок перехода клавишей Tab"
+              [dsTooltipPlacement]="side()">
+              Правила фокуса
+            </a>
+          </div>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.placement" collapsible></aurora-code-block>
+      </section>
+    </section>
+    <section aria-labelledby="rules">
+      <h2 id="rules" tabindex="-1">Правила применения</h2>
+      <p>
+        Привязывайте пояснение к элементу, на который можно перейти клавишей Tab. Ошибки,
+        обязательные условия и причины недоступности показывайте рядом с контролом, в том числе для
+        пользователей сенсорных экранов.
+      </p>
+      <p>
+        На текст открытой подсказки можно навести указатель. Фокус остаётся на исходном элементе.
+        Для содержимого с кнопками или ссылками используйте Panel.
+      </p>
+    </section>
+    <section aria-labelledby="usage">
+      <h2 id="usage" tabindex="-1">Пример подключения</h2>
+      <aurora-code-block [snippet]="snippets.usage"></aurora-code-block>
+    </section>
+    <section aria-labelledby="parameters">
+      <h2 id="parameters" tabindex="-1">Параметры</h2>
+      <div class="table-scroll" role="region" aria-label="Параметры Tooltip" tabindex="0">
+        <table class="parameters-table">
+          <colgroup>
+            <col class="parameter-column" />
+            <col class="type-column" />
+            <col class="default-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Тип</th>
+              <th scope="col">По умолчанию</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>dsTooltip</code></th>
+              <td>string | null | undefined</td>
+              <td>—</td>
+              <td>Текст пояснения. Пустое значение отключает показ.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>dsTooltipPlacement</code></th>
+              <td>DsTooltipPlacement</td>
+              <td>bottom</td>
+              <td>Предпочтительная сторона: top, bottom, left или right.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="tokens">
+      <h2 id="tokens" tabindex="-1">Токены</h2>
+      <div class="table-scroll" role="region" aria-label="Токены Tooltip" tabindex="0">
+        <table class="tokens-table">
+          <colgroup>
+            <col class="token-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Токен</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>--ds-surface-inverse / --ds-fg-on-inverse</code></th>
+              <td>Фон и текст.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-type-caption</code></th>
+              <td>Компактный шрифт.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-pad-tight / --ds-pad-sm</code></th>
+              <td>Вертикальные и горизонтальные отступы.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-radius-sm / --ds-shadow-sm</code></th>
+              <td>Скругление и тень.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</aurora-article-layout>

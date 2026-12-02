@@ -1,0 +1,19 @@
+@use '../../../../styles/article';
+
+@include article.document;
+@include article.example-layout;
+@include article.component-tables;
+
+.placement {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--ds-gap-lg);
+}
+.placement ds-form-field {
+  width: min(100%, 208px);
+}
+.placement a {
+  margin-inline-start: auto;
+}

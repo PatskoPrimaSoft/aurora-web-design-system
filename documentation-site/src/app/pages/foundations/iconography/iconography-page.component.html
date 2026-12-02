@@ -187,6 +187,7 @@
             [tone]="settingsOpen() ? 'subtle' : 'ghost'"
             icon="settings"
             aria-label="Показать пояснение настроек"
+            dsTooltip="Показать пояснение настроек"
             [attr.aria-expanded]="settingsOpen()"
             aria-controls="icon-settings-explanation"
             (click)="settingsOpen.set(!settingsOpen())"></button>

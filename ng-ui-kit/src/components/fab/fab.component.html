@@ -13,11 +13,3 @@
       [style.color]="'inherit'"></ds-spinner>
   </span>
 }
-<span #tip
-  popover="manual"
-  role="tooltip"
-  [id]="tooltipId"
-  (pointerenter)="keepTip()"
-  (pointerleave)="leaveTip($event)"
-  >{{ label() }}</span
->
