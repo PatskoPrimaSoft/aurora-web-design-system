@@ -32,7 +32,14 @@ test('fixture token, card and broken contract edits rebuild and recover in dev',
     return {rebuilt:next.version!==before.version,error:next.error};
    },{timeout:60000,message:'edit must produce a successful new build generation'}).toEqual({rebuilt:true,error:null});
   };
-  const rejectBuild=async(change,error)=>{const before=await status();change();await expect.poll(async()=>(await status()).error,{timeout:60000,message:'invalid edit must report its build error'}).toContain(error);expect((await status()).version).toBe(before.version);await expect(page.locator('#build-error')).toContainText(error);};
+  const rejectBuild=async(change,error)=>{
+   const before=await status();
+   change();
+   await expect.poll(async()=>(await status()).error,{timeout:60000,message:'invalid edit must report its build error'}).toContain(error);
+   expect((await status()).version).toBe(before.version);
+   // The open page polls independently and retries requests interrupted by a rebuild.
+   await expect(page.getByRole('alert').filter({hasText:error})).toBeVisible({timeout:15000});
+  };
   const source=join(fixture,'design-system/tokens/source.json'),model=JSON.parse(readFileSync(source,'utf8'));model.color.tokens.find(t=>t.name==='ds-n-0').value='#fefdfc';await rebuild(()=>writeFileSync(source,JSON.stringify(model)));
   await expect(page.locator('#ds-n-0')).toContainText('#fefdfc');await expect.poll(async()=>await(await request('/dist/styles.css')).text()).toContain('#fefdfc');
   await page.goto(dev.url+'/index.html');await rebuild(()=>{mkdirSync(join(fixture,'design-system/components/NewCard'));writeFileSync(join(fixture,'design-system/components/NewCard/preview.html'),'<!-- @dsCard name="Fresh discovered card" group="New" --><html><head></head><body>new example</body></html>');});

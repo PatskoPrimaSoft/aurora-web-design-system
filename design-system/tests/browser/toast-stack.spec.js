@@ -43,14 +43,19 @@ test('stack queues without mounting pending toasts and manages keyboard focus th
 });
 test('pending toast timer starts on admission and background removals never steal focus',async({page},testInfo)=>{
  const served=await serveRoot(root);try{
- await page.clock.install();const f=await mount(page,served.url,false);const stack=f.getByRole('region',{name:'Exports'});
+ await page.clock.install({time:new Date('2026-01-01T00:00:00Z')});
+ await page.clock.pauseAt(new Date('2026-01-01T01:00:00Z'));
+ const f=await mount(page,served.url,false);const stack=f.getByRole('region',{name:'Exports'});
  await expect(stack.locator('[data-ds-toast]')).toHaveCount(3);
  await f.getByRole('button',{name:'Order',exact:true}).focus();await page.clock.fastForward(10000);
  expect(await f.locator('body').evaluate(()=>dismissedIds)).toEqual([]);
- await f.locator('body').evaluate(()=>removeToast(1));await page.clock.fastForward(250);
+ await f.locator('body').evaluate(()=>ReactDOM.flushSync(()=>removeToast(1)));
+ await page.clock.fastForward(200);
  await expect(stack.getByRole('button',{name:'Close 4',exact:true})).toBeVisible();
- await page.clock.fastForward(7900);expect(await f.locator('body').evaluate(()=>dismissedIds)).toEqual([]);
- await page.clock.fastForward(400);expect(await f.locator('body').evaluate(()=>dismissedIds)).toEqual([4]);
+ await page.clock.fastForward(7999);expect(await f.locator('body').evaluate(()=>dismissedIds)).toEqual([]);
+ await page.clock.fastForward(1);expect(await f.locator('body').evaluate(()=>dismissedIds)).toEqual([4]);
+ await expect(stack.locator('[data-ds-toast-item][data-exiting="true"]')).toHaveCount(1);
+ await page.clock.fastForward(200);
  await expect(f.getByRole('button',{name:'Order',exact:true})).toBeFocused();
  await expect(stack.locator('[data-ds-toast-body]')).toHaveText(['Message 2','Message 3','Message 5']);
  await f.locator('body').evaluate(()=>ReactDOM.flushSync(()=>[2,3,5].forEach(removeToast)));
