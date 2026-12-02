@@ -24,6 +24,16 @@
   display: grid;
   gap: 16px;
 }
+.route-card {
+  padding: var(--ds-pad-md);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+.route-card h3 {
+  margin: 0;
+  font: var(--ds-type-section);
+}
 @include article.caption;
 .mode {
   font: var(--ds-type-body-strong);
@@ -65,7 +75,6 @@ details > div {
   }
 }
 
-@include article.migration-note;
-.pending-code {
+aurora-code-block {
   margin: 20px 0;
 }

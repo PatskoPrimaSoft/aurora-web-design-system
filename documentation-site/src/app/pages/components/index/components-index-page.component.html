@@ -2,6 +2,14 @@
   <p>Angular UI-kit Aurora. Выберите компонент в меню слева.</p>
   <ul>
     <li>
+      <a routerLink="/components/badge" [queryParams]="settings.queryParams()">Badge</a>
+      — информационная метка или счётчик.
+    </li>
+    <li>
+      <a routerLink="/components/chip-list" [queryParams]="settings.queryParams()">Chip list</a>
+      — список значений с возможностью удаления.
+    </li>
+    <li>
       <a routerLink="/components/form-field" [queryParams]="settings.queryParams()">Form field</a>
       — оболочка поля и директива нативного ввода.
     </li>

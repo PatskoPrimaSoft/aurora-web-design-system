@@ -13,9 +13,12 @@
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
-        <p class="migration-placeholder" role="note" data-migration-placeholder>
-          Пример настройки объекта появится при наполнении Angular-примеров.
-        </p>
+        <aurora-object-settings-example>
+          <p class="new-events">
+            <span class="counter">3</span>
+            новых события
+          </p>
+        </aurora-object-settings-example>
       </aurora-example-block>
       <p class="caption" style="margin-top: 16px">
         Измените бренд и оформление в шапке каталога: действие и счётчик меняют цвет, статус
@@ -53,34 +56,30 @@
         Бренд меняет цвет кнопки и счётчика. Статус «На связи» сохраняет свою роль в обеих темах.
       </p>
       <div id="brand-comparison" class="pair">
-        <aurora-example-block class="scene"
-          background="subtle"
-          data-ds-theme="DEFAULT"
-          [attr.data-ds-appearance]="settings.appearance()"
-          [attr.data-ds-density]="settings.density()">
-          <p class="mode">DEFAULT</p>
-          <p class="new-events">
-            <span class="counter">3</span>
-            новых события
-          </p>
-          <p class="migration-placeholder" role="note" data-migration-placeholder>
-            Кнопка и статус появятся при наполнении Angular-примеров.
-          </p>
-        </aurora-example-block>
-        <aurora-example-block class="scene"
-          background="subtle"
-          data-ds-theme="RED2"
-          [attr.data-ds-appearance]="settings.appearance()"
-          [attr.data-ds-density]="settings.density()">
-          <p class="mode">RED2</p>
-          <p class="new-events">
-            <span class="counter">3</span>
-            новых события
-          </p>
-          <p class="migration-placeholder" role="note" data-migration-placeholder>
-            Кнопка и статус появятся при наполнении Angular-примеров.
-          </p>
-        </aurora-example-block>
+        @for (brand of brands; track brand) {
+          <aurora-example-block class="scene"
+            background="subtle"
+            [attr.data-ds-theme]="brand"
+            [attr.data-ds-appearance]="settings.appearance()"
+            [attr.data-ds-density]="settings.density()">
+            <p class="mode">{{ brand }}</p>
+            <div class="content">
+              <div class="row">
+                <span class="new-events">
+                  <span class="counter">3</span>
+                  новых события
+                </span>
+                <ds-badge tone="success">На связи</ds-badge>
+              </div>
+              <div>
+                <button dsButton (click)="saved[brand].set(true)">Сохранить изменения</button>
+              </div>
+              <p role="status" class="caption">
+                {{ saved[brand]() ? 'Изменения сохранены.' : 'Главное действие, акцент и статус' }}
+              </p>
+            </div>
+          </aurora-example-block>
+        }
       </div>
     </section>
     <section aria-labelledby="rules">
@@ -219,21 +218,13 @@
         Минимальное подключение темы к готовому компоненту. Атрибуты контейнера задают бренд и
         оформление для всех компонентов внутри.
       </p>
-      <aurora-example-block class="pending-code">
-        <p class="migration-placeholder" role="note" data-migration-placeholder>
-          Код будет добавлен вместе с работающим Angular-примером.
-        </p>
-      </aurora-example-block>
+      <aurora-code-block [snippet]="snippets.scope" />
       <details>
         <summary>Полный код примера с настройками объекта</summary>
         <p>
           Код воспроизводит вводную демонстрацию: изменение настройки и подтверждение сохранения.
         </p>
-        <aurora-example-block class="pending-code">
-          <p class="migration-placeholder" role="note" data-migration-placeholder>
-            Код будет добавлен вместе с работающим Angular-примером.
-          </p>
-        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.settings" />
         <p>
           Кнопка подтверждает действие внутри демонстрации. В приложении обновляйте сообщение после
           успешного ответа на запрос сохранения. Счётчик — собственная разметка: заливка и текст

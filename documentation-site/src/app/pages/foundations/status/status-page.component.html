@@ -167,19 +167,23 @@
           [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
-          <p class="migration-placeholder" role="note" data-migration-placeholder>
-            Мягкие и насыщенные плашки появятся при наполнении Angular-примеров. Пока показаны цвета
-            маркеров.
+          <p>
+            Слева — Badge с семантическим тоном. Рядом — образцы насыщенной заливки с текстом и
+            отдельного маркера на токенах той же группы.
           </p>
           <div class="palette">
-            @for (tone of tones; track tone) {
-              <div class="palette-row" [attr.data-status-tone]="tone">
-                <code>{{ tone }}</code>
+            @for (status of statuses; track status.tone) {
+              <div class="palette-row" [attr.data-status-tone]="status.tone">
+                <code>{{ status.tone }}</code>
                 <div class="palette-samples">
+                  <ds-badge [tone]="status.tone">{{ status.label }}</ds-badge>
+                  <span class="solid-sample"
+                    [style.background-color]="'var(--ds-' + status.tone + '-solid)'">
+                    {{ status.label }}
+                  </span>
                   <span class="swatch"
                     aria-hidden="true"
-                    [style.background]="'var(--ds-' + tone + '-solid)'"></span>
-                  <span class="caption">Цвет маркера</span>
+                    [style.background]="'var(--ds-' + status.tone + '-solid)'"></span>
                 </div>
               </div>
             }

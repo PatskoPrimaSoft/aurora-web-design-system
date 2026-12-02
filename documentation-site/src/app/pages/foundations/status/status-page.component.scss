@@ -138,8 +138,15 @@ details + details {
   flex-wrap: wrap;
   gap: 8px;
 }
-.palette-row p {
-  margin-top: 8px;
+.solid-sample {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding-inline: 10px;
+  border-radius: var(--ds-radius-pill);
+  color: var(--ds-on-solid);
+  font: var(--ds-type-caption);
+  font-weight: var(--ds-weight-medium);
 }
 .swatch {
   display: inline-block;

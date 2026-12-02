@@ -1,6 +1,36 @@
 import type { CodeSnippet } from '../../../shared/code-block/code-snippet';
 
 export const colorsSnippets = {
+  vehicle: {
+    language: 'typescript',
+    code: `import { Component } from '@angular/core';
+import { DsFormFieldComponent, DsHintDirective, DsInputDirective } from '@primasoftllc/design-system/angular';
+
+@Component({
+  selector: 'app-vehicle-card',
+  imports: [DsFormFieldComponent, DsHintDirective, DsInputDirective],
+  template: \`
+    <section>
+      <p class="eyebrow">Объект</p>
+      <h3>МАЗ 5440</h3>
+      <p>Маршрут Минск — Брест</p>
+      <ds-form-field label="Водитель">
+        <input dsInput value="Андрей Иванов" readonly />
+        <p dsHint>Последнее сообщение — 14:32</p>
+      </ds-form-field>
+    </section>
+  \`,
+  styles: \`
+    section { display: grid; gap: var(--ds-gap-md); padding: var(--ds-pad-md);
+      border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg);
+      background: var(--ds-surface); color: var(--ds-fg); }
+    p, h3 { margin: 0; }
+    h3 { font: var(--ds-type-title); color: var(--ds-fg-strong); }
+    .eyebrow { font: var(--ds-type-eyebrow); color: var(--ds-fg-muted); }
+  \`,
+})
+export class VehicleCardComponent {}`,
+  },
   interaction: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';

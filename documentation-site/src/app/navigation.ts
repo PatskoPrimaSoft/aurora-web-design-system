@@ -149,6 +149,16 @@ export const componentNavigation: NavigationGroup[] = [
     items: [{ title: 'Tabs', path: '/components/tabs' }],
   },
   {
+    id: 'component-labels',
+    section: 'components',
+    level: 2,
+    title: 'Метки и значения',
+    items: [
+      { title: 'Badge', path: '/components/badge' },
+      { title: 'Chip list', path: '/components/chip-list' },
+    ],
+  },
+  {
     id: 'buttons-icons',
     section: 'components',
     level: 2,

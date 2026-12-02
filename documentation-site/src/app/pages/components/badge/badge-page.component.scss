@@ -1,0 +1,26 @@
+@use '../../../../styles/article';
+
+@include article.document;
+@include article.example-layout;
+@include article.component-tables;
+
+.counters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-gap-lg);
+}
+.notification {
+  position: relative;
+  display: inline-flex;
+}
+.notification ds-badge {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  transform: translate(35%, -35%);
+  pointer-events: none;
+}
+.notification:dir(rtl) ds-badge {
+  transform: translate(-35%, -35%);
+}

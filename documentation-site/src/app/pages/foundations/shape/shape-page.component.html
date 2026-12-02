@@ -68,8 +68,8 @@
         </div>
       </aurora-example-block>
       <p style="margin-bottom: 24px">
-        Чекбокс использует xs · 4 px, кнопка и поле — md · 8 px. Панель и диалог показаны выше: lg ·
-        12 px и xl · 16 px.
+        Чекбокс использует xs · 4 px, кнопка и поле — md · 8 px. Для панели предусмотрено скругление
+        lg · 12 px, для диалога — xl · 16 px.
       </p>
       <div class="pair">
         <aurora-example-block class="sample"
@@ -331,16 +331,10 @@
     <section aria-labelledby="пример-кода">
       <h2 id="пример-кода" tabindex="-1">Пример кода</h2>
       <p>
-        Панель объединяет связанные данные на поверхности с границей и скруглением. При создании
-        собственного контейнера используйте семантические токены; состав библиотечных компонентов
-        согласуется отдельно.
+        Поле с именем водителя помещено в обычную секцию. Класс region задаёт её поверхность,
+        границу и скругление. Добавьте DsFormFieldComponent и DsInputDirective в imports страницы.
       </p>
-      <aurora-example-block class="pending-code migration-placeholder"
-        role="note"
-        data-migration-placeholder>
-        Angular-пример кода будет добавлен при наполнении Angular-примеров. Состав компонентов для
-        демонстрации будет определён отдельно.
-      </aurora-example-block>
+      <aurora-code-block [snippet]="snippets.vehicle" />
       <p>Если создаёте собственный контейнер, используйте токены в его стилях:</p>
       <aurora-code-block [snippet]="snippets.panel"></aurora-code-block>
     </section>

@@ -146,6 +146,9 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
           'spacing',
           'sorting',
           'density',
+          'colors',
+          'appearance',
+          'themes',
         ].includes(slug)
       ) {
         await expect(page.locator('[data-migration-placeholder]')).toHaveCount(0);
@@ -196,9 +199,9 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         assert.equal(circle.height, 64, 'Circle radius sample must have equal sides');
         await page.locator('#shadow-reference summary').click();
         await expect(page.locator('#shadow-values li')).toHaveCount(5);
-        await expect(page.locator('aurora-code-block code')).toContainText(
-          'border-radius: var(--ds-radius-lg)',
-        );
+        const code = codeSection.locator('aurora-code-block code');
+        await expect(code.nth(0)).toContainText('ds-form-field');
+        await expect(code.nth(1)).toContainText('border-radius: var(--ds-radius-lg)');
       }
       if (slug === 'spacing' || slug === 'breakpoints') {
         if (slug === 'breakpoints') {
@@ -309,6 +312,10 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
             ]);
           }
         } else {
+          await samples.first().getByRole('textbox', { name: 'Маршрут' }).fill('Минск — Витебск');
+          await expect(samples.last().getByRole('textbox', { name: 'Маршрут' })).toHaveValue(
+            'Минск — Витебск',
+          );
           assert.notEqual(
             await samples.nth(0).evaluate((el) => getComputedStyle(el).backgroundColor),
             await samples.nth(1).evaluate((el) => getComputedStyle(el).backgroundColor),
@@ -455,6 +462,13 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
           await expect(page.locator('#' + id)).toHaveAttribute('open');
         }
         await expect(page.locator('.palette-row')).toHaveCount(5);
+        await expect(page.locator('.palette-row ds-badge')).toHaveText([
+          'В очереди',
+          'Маршрут обновлён',
+          'Отчёт готов',
+          'Топливо заканчивается',
+          'Не удалось сохранить',
+        ]);
         await expect(page.locator('.status-dot')).toHaveCount(2);
         await expect(page.locator('aurora-code-block code')).toContainText(
           'color: var(--ds-success-fg)',
@@ -561,6 +575,25 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
           await expect(details).toHaveAttribute('open');
         }
         if (slug === 'layout') {
+          const workspace = page.locator('#map-example');
+          await workspace.getByRole('button', { name: 'Выбрать Volvo FH16 на карте' }).click();
+          await expect(
+            workspace.getByRole('button', { name: 'Volvo FH16', exact: true }),
+          ).toHaveAttribute('aria-pressed', 'true');
+          await expect(workspace.getByRole('status')).toContainText('Мария Петрова');
+          await workspace.getByRole('button', { name: 'Scania R450', exact: true }).press('Enter');
+          await expect(
+            workspace.getByRole('button', { name: 'Выбрать Scania R450 на карте' }),
+          ).toHaveAttribute('aria-pressed', 'true');
+          const width = page.locator('#width-example');
+          await width.getByRole('textbox').fill('Новый парк');
+          await width.getByRole('tab', { name: 'Карта' }).click();
+          await width.getByRole('button', { name: 'На всю ширину' }).click();
+          await expect(width.getByRole('tabpanel').getByRole('status')).toHaveText(
+            'Карта использует всё доступное место.',
+          );
+          await width.getByRole('tab', { name: 'Форма' }).click();
+          await expect(width.getByRole('textbox')).toHaveValue('Новый парк');
           await expect(page.locator('aurora-code-block .language')).toHaveText([
             'workspace.css',
             'product-grid.css',
@@ -652,6 +685,12 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
           await expect(details).toHaveAttribute('open');
         }
         if (slug === 'themes') {
+          const brands = page.locator('#brand-comparison > *');
+          await brands.first().getByRole('button', { name: 'Сохранить изменения' }).click();
+          await expect(brands.first().getByRole('status')).toHaveText('Изменения сохранены.');
+          await expect(brands.last().getByRole('status')).toHaveText(
+            'Главное действие, акцент и статус',
+          );
           await expect(page.locator('.token-row')).toHaveCount(10);
           for (const value of await page.locator('.token-row .value').all()) {
             await expect(value).not.toBeEmpty();
@@ -770,6 +809,14 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
             '34px',
           );
         }
+      }
+      if (slug === 'themes' || slug === 'appearance') {
+        const settings = page.locator('#ready-interface');
+        await expect(settings.locator('ds-badge')).toHaveText('На связи');
+        await settings.getByRole('button', { name: 'Сохранить изменения' }).click();
+        await expect(settings.getByRole('status')).toHaveText('Изменения сохранены.');
+        await settings.getByRole('checkbox', { name: 'Показывать трек' }).uncheck();
+        await expect(settings.getByRole('status')).toHaveText('Измените настройку и сохраните.');
       }
       assert.deepEqual(
         await pageViolations(page),

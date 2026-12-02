@@ -4,6 +4,8 @@ import {
   DsFormFieldComponent,
   DsInputDirective,
   DsSwitchComponent,
+  DsTabsComponent,
+  DsTabPanelComponent,
 } from '@primasoftllc/design-system/angular';
 import { RouterLink } from '@angular/router';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
@@ -23,15 +25,29 @@ import { layoutSnippets } from './layout-page.snippets';
     DsFormFieldComponent,
     DsInputDirective,
     DsSwitchComponent,
+    DsTabsComponent,
+    DsTabPanelComponent,
   ],
   templateUrl: './layout-page.component.html',
   styleUrl: './layout-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LayoutPageComponent {
+  protected readonly vehicles = [
+    { name: 'МАЗ 5440', driver: 'Андрей Иванов', x: 35, y: 40 },
+    { name: 'Volvo FH16', driver: 'Мария Петрова', x: 70, y: 65 },
+    { name: 'Scania R450', driver: 'Иван Сидоров', x: 60, y: 30 },
+  ];
+  protected readonly selectedVehicle = signal(this.vehicles[0]);
+  protected readonly widthViews = [
+    { id: 'form', label: 'Форма' },
+    { id: 'map', label: 'Карта' },
+  ];
+  protected readonly limited = signal(true);
+  protected readonly widthGuides = signal(true);
   protected readonly showGuides = signal(false);
   protected readonly showFormGuides = signal(true);
-  protected readonly formGridColumns = Array.from({ length: 12 }, (_, index) => index);
+  protected readonly gridColumns = Array.from({ length: 12 }, (_, index) => index);
   protected readonly formSaved = signal(false);
   protected readonly snippets = layoutSnippets;
   protected readonly settings = inject(SiteSettingsService);

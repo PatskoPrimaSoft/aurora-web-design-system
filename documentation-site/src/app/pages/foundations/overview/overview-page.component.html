@@ -8,13 +8,37 @@
         согласованные шрифты, цвета и состояния. Вы выбираете подходящий компонент и задаёте данные
         и действия.
       </p>
-      <div data-migration-placeholder
-        class="sample placeholder migration-placeholder"
-        role="note"
+      <div class="sample"
+        id="object-search"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
-        Пример поиска будет перенесён при наполнении Angular-примеров.
+        <ds-form-field label="Поиск объекта" collapseEmptyMessages>
+          <input dsInput
+            #search
+            type="search"
+            placeholder="Например, Volvo"
+            [value]="query()"
+            (input)="query.set(search.value)" />
+        </ds-form-field>
+        <p class="search-count" role="status">
+          Найдено: {{ matches().length }} из {{ vehicles.length }}
+        </p>
+        @if (matches().length) {
+          <ul aria-label="Объекты">
+            @for (vehicle of matches(); track vehicle.name) {
+              <li>
+                <span>{{ vehicle.name }}</span>
+                <ds-badge [tone]="vehicle.tone">
+                  <span class="state-dot" aria-hidden="true"></span>
+                  {{ vehicle.state }}
+                </ds-badge>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p>Объекты не найдены. Измените запрос.</p>
+        }
       </div>
     </section>
     <section aria-labelledby="start">

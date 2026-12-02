@@ -1,0 +1,180 @@
+<aurora-article-layout title="Badge" subtitle="Короткая метка со статусом, категорией или числом.">
+  <div class="guide-content">
+    <section aria-labelledby="examples">
+      <h2 id="examples" tabindex="-1">Живые примеры</h2>
+      <section class="example" aria-labelledby="tones">
+        <h3 id="tones" tabindex="-1">Состояния и категории</h3>
+        <p>Текст передаёт смысл статуса. Внутрь метки можно добавить декоративную иконку.</p>
+        <aurora-example-block class="demo"
+          id="badge-tones-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="row">
+            <ds-badge>Черновик</ds-badge>
+            <ds-badge tone="info">В работе</ds-badge>
+            <ds-badge tone="success">
+              <ds-icon name="check" size="xs" />
+              Готово
+            </ds-badge>
+            <ds-badge tone="warning">На проверке</ds-badge>
+            <ds-badge tone="danger">Отклонено</ds-badge>
+          </div>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.tones" collapsible></aurora-code-block>
+      </section>
+      <section class="example" aria-labelledby="color">
+        <h3 id="color" tabindex="-1">Свой цвет фона</h3>
+        <p>
+          Две команды используют цвета из своего справочника. Метка подбирает цвет текста по яркости
+          фона.
+        </p>
+        <aurora-example-block class="demo"
+          id="badge-color-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="row">
+            <ds-badge backgroundColor="#394985">Северная команда</ds-badge>
+            <ds-badge backgroundColor="#FAD987">Южная команда</ds-badge>
+          </div>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.color" collapsible></aurora-code-block>
+      </section>
+      <section class="example" aria-labelledby="counters">
+        <h3 id="counters" tabindex="-1">Счётчик после текста и поверх кнопки</h3>
+        <p>
+          После текста метка занимает место в строке. На колокольчике она привязана к углу кнопки.
+          Нажмите колокольчик, чтобы отметить уведомления прочитанными.
+        </p>
+        <aurora-example-block class="demo"
+          id="badge-counters-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="counters">
+            <span>
+              Входящие
+              <sup>
+                <ds-badge size="sm">{{ unread() }}</ds-badge>
+              </sup>
+            </span>
+            <span class="notification">
+              <button dsButton
+                type="button"
+                tone="secondary"
+                icon="notifications"
+                [attr.aria-label]="'Прочитать уведомления. Непрочитанных: ' + unread()"
+                (click)="unread.set(0)"></button>
+              @if (unread()) {
+                <ds-badge size="sm" tone="info" aria-hidden="true">{{ unread() }}</ds-badge>
+              }
+            </span>
+            <button dsButton type="button" tone="ghost" (click)="unread.set(unread() + 1)">
+              Добавить уведомление
+            </button>
+          </div>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.counters" collapsible></aurora-code-block>
+      </section>
+    </section>
+    <section aria-labelledby="rules">
+      <h2 id="rules" tabindex="-1">Правила применения</h2>
+      <p>
+        Подписывайте статус словами. Число рядом с иконкой включайте в доступное имя кнопки. Для
+        надстрочного счётчика используйте
+        <code>&lt;sup&gt;</code>. Для наложения на угол разместите метку в контейнере с относительным позиционированием.
+      </p>
+    </section>
+    <section aria-labelledby="usage">
+      <h2 id="usage" tabindex="-1">Пример подключения</h2>
+      <aurora-code-block [snippet]="snippets.usage"></aurora-code-block>
+    </section>
+    <section aria-labelledby="parameters">
+      <h2 id="parameters" tabindex="-1">Параметры</h2>
+      <div class="table-scroll" role="region" aria-label="Параметры Badge" tabindex="0">
+        <table class="parameters-table">
+          <colgroup>
+            <col class="parameter-column" />
+            <col class="type-column" />
+            <col class="default-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Тип</th>
+              <th scope="col">По умолчанию</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>tone</code></th>
+              <td>DsBadgeTone</td>
+              <td>neutral</td>
+              <td>neutral, info, success, warning или danger.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>size</code></th>
+              <td>DsBadgeSize</td>
+              <td>md</td>
+              <td>sm для компактного счётчика, md для обычной метки.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>backgroundColor</code></th>
+              <td>string | null</td>
+              <td>—</td>
+              <td>
+                Непрозрачный HEX (#RGB или #RRGGBB) заменяет фон, текст и рамку тона. При пустом или
+                неверном значении применяется tone.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>ng-content</code></th>
+              <td>Проекция</td>
+              <td>—</td>
+              <td>Подпись, число или иконка с текстом.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="tokens">
+      <h2 id="tokens" tabindex="-1">Токены</h2>
+      <div class="table-scroll" role="region" aria-label="Токены Badge" tabindex="0">
+        <table class="tokens-table">
+          <colgroup>
+            <col class="token-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Токен</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">
+                <code>--ds-success-bg / --ds-success-fg / --ds-success-line</code>
+              </th>
+              <td>Фон, текст и рамка выбранного тона.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-type-caption / --ds-weight-medium</code></th>
+              <td>Шрифт и насыщенность подписи.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-radius-pill</code></th>
+              <td>Скругление метки.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</aurora-article-layout>

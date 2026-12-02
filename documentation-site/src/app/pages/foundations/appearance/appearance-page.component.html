@@ -7,15 +7,13 @@
         Выберите светлое или тёмное оформление. Готовые компоненты автоматически меняют цвета
         текста, поверхностей и состояний; данные и поведение остаются прежними.
       </p>
-      <aurora-example-block class="scene migration-placeholder"
+      <aurora-example-block class="scene"
         id="ready-interface"
         background="subtle"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
-        [attr.data-ds-density]="settings.density()"
-        role="note"
-        data-migration-placeholder>
-        Пример появится при наполнении Angular-примеров.
+        [attr.data-ds-density]="settings.density()">
+        <aurora-object-settings-example />
       </aurora-example-block>
       <p class="caption" style="margin-top: 16px">
         Измените оформление в шапке каталога. Попробуйте снять флажок и сохранить настройку.
@@ -54,29 +52,28 @@
         Сравните фон страницы, поверхность панели, текст и границу поля. Статус «На связи» сохраняет
         смысл в обоих режимах.
       </p>
-      <div class="pair" id="mode-comparison">
-        <aurora-example-block class="scene"
-          id="mode-light"
-          background="subtle"
-          [attr.data-ds-theme]="settings.theme()"
-          data-ds-appearance="light"
-          [attr.data-ds-density]="settings.density()">
-          <p class="mode">Светлый</p>
-          <p class="migration-placeholder" role="note" data-migration-placeholder>
-            Пример панели с маршрутом появится при наполнении Angular-примеров.
-          </p>
-        </aurora-example-block>
-        <aurora-example-block class="scene"
-          id="mode-dark"
-          background="subtle"
-          [attr.data-ds-theme]="settings.theme()"
-          data-ds-appearance="dark"
-          [attr.data-ds-density]="settings.density()">
-          <p class="mode">Тёмный</p>
-          <p class="migration-placeholder" role="note" data-migration-placeholder>
-            Пример панели с маршрутом появится при наполнении Angular-примеров.
-          </p>
-        </aurora-example-block>
+      <div id="mode-comparison" class="pair">
+        @for (mode of modes; track mode) {
+          <aurora-example-block class="scene"
+            [id]="'mode-' + mode"
+            background="subtle"
+            [attr.data-ds-theme]="settings.theme()"
+            [attr.data-ds-appearance]="mode"
+            [attr.data-ds-density]="settings.density()">
+            <p class="mode">{{ mode === 'light' ? 'Светлый' : 'Тёмный' }}</p>
+            <div class="content route-card">
+              <h3>МАЗ 5440</h3>
+              <div><ds-badge tone="success">На связи</ds-badge></div>
+              <p class="caption">Последнее сообщение — 14:32</p>
+              <ds-form-field label="Маршрут" collapseEmptyMessages>
+                <input dsInput
+                  #routeInput
+                  [value]="route()"
+                  (input)="route.set(routeInput.value)" />
+              </ds-form-field>
+            </div>
+          </aurora-example-block>
+        }
       </div>
       <p class="caption" style="margin-top: 16px">
         Измените название маршрута — оно обновится в обеих панелях. Бренд и плотность берутся из
@@ -152,25 +149,11 @@
     <section aria-labelledby="пример-кода">
       <h2 id="пример-кода" tabindex="-1">Пример кода</h2>
       <p>Минимальное подключение тёмного режима к готовому компоненту.</p>
-      <aurora-example-block class="pending-code migration-placeholder"
-        role="note"
-        data-migration-placeholder>
-        <p>
-          Код будет добавлен вместе с Angular-демонстрацией после подготовки необходимых
-          компонентов.
-        </p>
-      </aurora-example-block>
+      <aurora-code-block [snippet]="snippets.scope" />
       <details>
         <summary>Полный код настройки объекта</summary>
         <p>Код воспроизводит первый пример: изменение флажка и подтверждение сохранения.</p>
-        <aurora-example-block class="pending-code migration-placeholder"
-          role="note"
-          data-migration-placeholder>
-          <p>
-            Код будет добавлен вместе с Angular-демонстрацией после подготовки необходимых
-            компонентов.
-          </p>
-        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.settings" />
         <p>
           Пример подтверждает сохранение локально. В приложении показывайте успех после успешного
           ответа сервера.

@@ -1,0 +1,29 @@
+:host {
+  display: grid;
+  justify-items: start;
+  gap: var(--ds-gap-md);
+  padding: var(--ds-pad-md);
+  background: var(--ds-surface);
+  color: var(--ds-fg);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+}
+h3,
+p {
+  margin: 0;
+}
+h3 {
+  font: var(--ds-type-section);
+}
+p {
+  font: var(--ds-type-caption);
+  color: var(--ds-fg-muted);
+}
+.vehicle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--ds-gap-sm);
+}

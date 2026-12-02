@@ -13,9 +13,37 @@
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
-        <p class="migration-placeholder" role="note" data-migration-placeholder>
-          Пример выбора объекта в списке и на карте появится при наполнении Angular-примеров.
-        </p>
+        <div class="stack">
+          <div class="object-workspace">
+            <div class="object-list">
+              <h3>Объекты</h3>
+              @for (vehicle of vehicles; track vehicle.name) {
+                <button dsButton
+                  fullWidth
+                  [tone]="vehicle === selectedVehicle() ? 'subtle' : 'secondary'"
+                  [attr.aria-pressed]="vehicle === selectedVehicle()"
+                  (click)="selectedVehicle.set(vehicle)">
+                  {{ vehicle.name }}
+                </button>
+              }
+            </div>
+            <div class="map" role="group" aria-label="Схема карты с объектами">
+              @for (vehicle of vehicles; track vehicle.name) {
+                <button dsButton
+                  class="point"
+                  icon="local_shipping"
+                  [tone]="vehicle === selectedVehicle() ? 'primary' : 'secondary'"
+                  [style.left.%]="vehicle.x"
+                  [style.top.%]="vehicle.y"
+                  [attr.aria-label]="'Выбрать ' + vehicle.name + ' на карте'"
+                  [attr.aria-pressed]="vehicle === selectedVehicle()"
+                  (click)="selectedVehicle.set(vehicle)"></button>
+              }
+              <span class="map-caption">Схема расположения объектов</span>
+            </div>
+          </div>
+          <p role="status">Выбран {{ selectedVehicle().name }} · {{ selectedVehicle().driver }}</p>
+        </div>
       </aurora-example-block>
       <p>
         Ширина панели определяется её задачей, а не долей экрана. Основной регион может
@@ -128,18 +156,9 @@
             role="img"
             aria-label="12 залитых колонок, промежутки между ними и поля по краям">
             <div class="column-sheet" aria-hidden="true">
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
+              @for (column of gridColumns; track column) {
+                <span></span>
+              }
             </div>
           </div>
           <figcaption>
@@ -272,18 +291,9 @@
         <figure class="grid-figure">
           <div class="grid-canvas">
             <div class="column-sheet" aria-hidden="true">
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
+              @for (column of gridColumns; track column) {
+                <span></span>
+              }
             </div>
             <div class="span-stack">
               <div class="span-row" data-span-row="12">
@@ -357,18 +367,9 @@
         <figure class="grid-figure">
           <div class="grid-canvas">
             <div class="column-sheet" aria-hidden="true">
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
+              @for (column of gridColumns; track column) {
+                <span></span>
+              }
             </div>
             <div class="span-stack">
               <div class="span-row">
@@ -436,9 +437,65 @@
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
-        <p class="migration-placeholder" role="note" data-migration-placeholder>
-          Интерактивное сравнение ширины формы и карты появится при наполнении Angular-примеров.
-        </p>
+        <div class="stack">
+          <div class="row" role="group" aria-label="Ширина содержимого">
+            <button dsButton
+              [tone]="limited() ? 'subtle' : 'secondary'"
+              [attr.aria-pressed]="limited()"
+              (click)="limited.set(true)">
+              Ограниченная
+            </button>
+            <button dsButton
+              [tone]="limited() ? 'secondary' : 'subtle'"
+              [attr.aria-pressed]="!limited()"
+              (click)="limited.set(false)">
+              На всю ширину
+            </button>
+          </div>
+          <ds-tabs [items]="widthViews" aria-label="Содержимое сравнения" variant="segmented">
+            <ds-tab-panel value="form">
+              <div class="stack width-surface" [class.limited]="limited()">
+                <ds-switch label="Сетка сравнения ширины" [(checked)]="widthGuides" />
+                <div class="grid-canvas">
+                  @if (widthGuides()) {
+                    <div class="column-sheet" aria-hidden="true">
+                      @for (column of gridColumns; track column) {
+                        <span></span>
+                      }
+                    </div>
+                  }
+                  <ds-form-field class="width-field"
+                    label="Название в сравнении ширины"
+                    collapseEmptyMessages>
+                    <input dsInput value="Основной автопарк" />
+                  </ds-form-field>
+                </div>
+              </div>
+              <p role="status">
+                {{
+                  limited()
+                    ? 'Форма ограничена по ширине.'
+                    : 'Форма растянута: на широком экране поле становится длиннее необходимого.'
+                }}
+              </p>
+            </ds-tab-panel>
+            <ds-tab-panel value="map">
+              <div class="width-surface map"
+                [class.limited]="limited()"
+                role="img"
+                aria-label="Схема карты для сравнения ширины">
+                <span class="map-caption">Область обзора карты</span>
+              </div>
+              <p role="status">
+                {{
+                  limited()
+                    ? 'Карта ограничена: часть доступного места остаётся свободной.'
+                    : 'Карта использует всё доступное место.'
+                }}
+              </p>
+            </ds-tab-panel>
+          </ds-tabs>
+        </div>
       </aurora-example-block>
       <p>
         Для формы ограничение помогает сохранить связь подписи, поля и действия. Карте полезно
@@ -491,7 +548,7 @@
           <div class="grid-canvas form-grid-canvas">
             @if (showFormGuides()) {
               <div class="column-sheet" aria-hidden="true">
-                @for (column of formGridColumns; track column) {
+                @for (column of gridColumns; track column) {
                   <span></span>
                 }
               </div>

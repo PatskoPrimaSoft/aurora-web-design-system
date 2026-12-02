@@ -1,0 +1,136 @@
+<aurora-article-layout title="Chip list"
+  subtitle="Список коротких значений с переносом на новую строку и необязательным удалением.">
+  <div class="guide-content">
+    <section aria-labelledby="examples">
+      <h2 id="examples" tabindex="-1">Живые примеры</h2>
+      <section class="example" aria-labelledby="basic">
+        <h3 id="basic" tabindex="-1">Список значений</h3>
+        <p>Пункты назначения занимают столько строк, сколько нужно при доступной ширине.</p>
+        <aurora-example-block class="demo"
+          id="chip-list-basic-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-chip-list [items]="cities" />
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.basic" collapsible></aurora-code-block>
+      </section>
+      <section class="example" aria-labelledby="removal">
+        <h3 id="removal" tabindex="-1">Удаление из списка</h3>
+        <p>
+          Крестик удаляет одно значение. Счётчик рядом читает обновлённый массив родителя. Кнопка
+          позволяет вернуть исходный список.
+        </p>
+        <aurora-example-block class="demo"
+          id="chip-list-removal-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-chip-list [(items)]="recipients" removable />
+          <p role="status">Получателей: {{ recipients().length }}</p>
+          <button dsButton
+            type="button"
+            size="sm"
+            tone="secondary"
+            (click)="recipients.set(initial)">
+            Вернуть получателей
+          </button>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.removal" collapsible></aurora-code-block>
+      </section>
+    </section>
+    <section aria-labelledby="rules">
+      <h2 id="rules" tabindex="-1">Правила применения</h2>
+      <p>
+        Используйте стабильный уникальный
+        <code>id</code>
+        для каждого значения. Крестик удаляет только свой пункт. Подключайте
+        <code>[(items)]</code>, когда родителю нужен обновлённый список.
+      </p>
+    </section>
+    <section aria-labelledby="usage">
+      <h2 id="usage" tabindex="-1">Пример подключения</h2>
+      <aurora-code-block [snippet]="snippets.usage"></aurora-code-block>
+    </section>
+    <section aria-labelledby="parameters">
+      <h2 id="parameters" tabindex="-1">Параметры</h2>
+      <div class="table-scroll" role="region" aria-label="Параметры Chip list" tabindex="0">
+        <table class="parameters-table">
+          <colgroup>
+            <col class="parameter-column" />
+            <col class="type-column" />
+            <col class="default-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Тип</th>
+              <th scope="col">По умолчанию</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>items</code></th>
+              <td>readonly DsChipListItem[]</td>
+              <td>[]</td>
+              <td>
+                У каждого пункта уникальный id (string или number) и текст label. Необязательный
+                removeLabel задаёт доступное имя кнопки удаления.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>removable</code></th>
+              <td>boolean</td>
+              <td>false</td>
+              <td>Показывает кнопку удаления у каждого значения.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>itemsChange</code></th>
+              <td>Событие</td>
+              <td>—</td>
+              <td>
+                Возвращает новый массив после удаления. Поддерживает двустороннюю привязку
+                [(items)].
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="tokens">
+      <h2 id="tokens" tabindex="-1">Токены</h2>
+      <div class="table-scroll" role="region" aria-label="Токены Chip list" tabindex="0">
+        <table class="tokens-table">
+          <colgroup>
+            <col class="token-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Токен</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>--ds-control-h-sm / --ds-gap-sm</code></th>
+              <td>Высота элемента и интервал между значениями с учётом плотности.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-surface / --ds-fg / --ds-border</code></th>
+              <td>Фон, подпись и граница элемента.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-focus-color / --ds-focus-width</code></th>
+              <td>Кольцо фокуса кнопки удаления.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</aurora-article-layout>

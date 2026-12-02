@@ -1,0 +1,9 @@
+<h3>Настройки объекта</h3>
+<div class="vehicle">
+  <span>МАЗ 5440 · Минск — Брест</span>
+  <ds-badge tone="success">На связи</ds-badge>
+</div>
+<ng-content></ng-content>
+<ds-checkbox label="Показывать трек" [checked]="tracks()" (checkedChange)="changeTracks($event)" />
+<button dsButton type="button" (click)="saved.set(true)">Сохранить изменения</button>
+<p role="status">{{ saved() ? 'Изменения сохранены.' : 'Измените настройку и сохраните.' }}</p>

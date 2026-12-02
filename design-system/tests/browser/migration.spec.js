@@ -4,8 +4,10 @@ import {readFileSync, writeFileSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {siteRoot, catalogueCards, preparedBaseline, copyTree} from '../helpers/browser-snapshot.mjs';
 
+// Even the negative comparison exercises every repeated capture before rejecting a mismatch.
+test.describe.configure({timeout: 10 * 60_000});
+
 test('baseline is pinned and repeated pixels match original renders offline', async ({browser}, testInfo) => {
-  test.setTimeout(600000);
   const baseline = preparedBaseline();
   expect(baseline.cards).toHaveLength(69);
   const reference = testInfo.outputPath('capture-a');
@@ -13,7 +15,6 @@ test('baseline is pinned and repeated pixels match original renders offline', as
   await captureCards({browser, ...baseline, outDir: testInfo.outputPath('capture-b'), compareDir: reference});
 });
 test('current catalogue renders all discovered pages in four scopes after approved component changes', async ({browser}, testInfo) => {
-  test.setTimeout(600000);
   const cards = catalogueCards();
   expect(cards.some(card => card.id === 'DsCheckbox')).toBe(true);
   expect(cards.some(card => ['DsBadge', 'DsFilterBar', 'DsObjectRow', 'DsSelectionBar'].includes(card.id))).toBe(false);

@@ -1,0 +1,66 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-gap-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: min(100%, 240px);
+  min-height: var(--ds-control-h-sm);
+  padding: 1px 10px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-surface);
+  color: var(--ds-fg);
+  font: var(--ds-type-ui);
+}
+
+li:has(button) {
+  padding-inline-end: 4px;
+}
+
+li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+button {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-pill);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--ds-surface-hover);
+}
+
+button:active {
+  background: var(--ds-surface-active);
+}
+
+button:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-focus-color);
+  outline-offset: -2px;
+}

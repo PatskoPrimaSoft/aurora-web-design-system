@@ -1,0 +1,16 @@
+@if (items().length) {
+  <ul role="list">
+    @for (item of items(); track item.id; let i = $index) {
+      <li>
+        <span>{{ item.label }}</span>
+        @if (removable()) {
+          <button #removeButton type="button"
+            [attr.aria-label]="item.removeLabel?.trim() || 'Удалить ' + item.label"
+            (click)="remove(item, i)">
+            <ds-icon name="close" size="xs" />
+          </button>
+        }
+      </li>
+    }
+  </ul>
+}

@@ -53,8 +53,6 @@ export const shadowSamples = [
   },
 ] as const;
 
-export const statusTones = ['neutral', 'info', 'success', 'warning', 'danger'] as const;
-
 export const chartSeries = [
   {
     label: 'series-1',

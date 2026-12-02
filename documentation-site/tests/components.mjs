@@ -90,6 +90,50 @@ export async function checkComponents({ page, url, modes }) {
   await checkSpinnerPage({ page, url, modes });
   await checkFormFieldPage({ page, url, modes });
   await checkTabsPage({ page, url, modes });
+  await checkLabelPages({ page, url, modes });
+}
+
+export async function checkLabelPages({ page, url, modes }) {
+  for (const width of [390, 1472]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const [theme, appearance, density] of modes) {
+      const settings = `?theme=${theme}&appearance=${appearance}&density=${density}`;
+      await page.goto(url + 'components/badge' + settings);
+      const demo = page.locator('#badge-counters-demo');
+      const inbox = demo.locator('sup ds-badge');
+      const bell = demo.getByRole('button', { name: /Прочитать уведомления/ });
+      await expect(inbox).toHaveText('3');
+      const overlay = demo.locator('.notification ds-badge');
+      await expect(overlay).toBeVisible();
+      const [buttonBox, badgeBox] = await Promise.all([bell.boundingBox(), overlay.boundingBox()]);
+      const corner = buttonBox.x + buttonBox.width;
+      assert.ok(badgeBox.x < corner && corner < badgeBox.x + badgeBox.width);
+      assert.ok(badgeBox.y < buttonBox.y && buttonBox.y < badgeBox.y + badgeBox.height);
+      await bell.press('Enter');
+      await expect(inbox).toHaveText('0');
+      await expect(demo.locator('.notification ds-badge')).toHaveCount(0);
+      await demo.getByRole('button', { name: 'Добавить уведомление' }).click();
+      await expect(bell).toHaveAccessibleName(/Непрочитанных: 1$/);
+      assert.deepEqual(await pageViolations(page), [], 'Badge page accessibility');
+
+      await page.goto(url + 'components/chip-list' + settings);
+      const recipients = page.locator('#chip-list-removal-demo');
+      if (width === 390) {
+        const tops = await recipients
+          .getByRole('listitem')
+          .evaluateAll((items) => items.map((item) => item.offsetTop));
+        assert.ok(new Set(tops).size > 1, 'Recipients should wrap across rows on mobile');
+      }
+      await recipients.getByRole('button', { name: 'Удалить Диспетчеры' }).press('Space');
+      await expect(recipients.getByRole('status')).toHaveText('Получателей: 2');
+      await expect(
+        recipients.getByRole('button', { name: 'Удалить Служба эксплуатации' }),
+      ).toBeFocused();
+      await recipients.getByRole('button', { name: 'Вернуть получателей' }).click();
+      await expect(recipients.getByRole('listitem')).toHaveCount(3);
+      assert.deepEqual(await pageViolations(page), [], 'Chip list page accessibility');
+    }
+  }
 }
 
 export async function checkTabsPage({ page, url, modes }) {

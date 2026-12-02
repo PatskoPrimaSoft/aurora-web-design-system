@@ -1,5 +1,7 @@
 import { FormFieldPageComponent } from './pages/components/form-field/form-field-page.component';
 import { SpinnerPageComponent } from './pages/components/spinner/spinner-page.component';
+import { BadgePageComponent } from './pages/components/badge/badge-page.component';
+import { ChipListPageComponent } from './pages/components/chip-list/chip-list-page.component';
 import { SwitchPageComponent } from './pages/components/switch/switch-page.component';
 import { CheckboxPageComponent } from './pages/components/checkbox/checkbox-page.component';
 import { RadioGroupPageComponent } from './pages/components/radio-group/radio-group-page.component';
@@ -52,6 +54,8 @@ export const routes: Routes = [
     title: 'Form field — Aurora',
   },
   { path: 'components/spinner', component: SpinnerPageComponent, title: 'Spinner — Aurora' },
+  { path: 'components/badge', component: BadgePageComponent, title: 'Badge — Aurora' },
+  { path: 'components/chip-list', component: ChipListPageComponent, title: 'Chip list — Aurora' },
   { path: 'components/switch', component: SwitchPageComponent, title: 'Switch — Aurora' },
   { path: 'components/checkbox', component: CheckboxPageComponent, title: 'Checkbox — Aurora' },
   {

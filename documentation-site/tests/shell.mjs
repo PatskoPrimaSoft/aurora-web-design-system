@@ -203,10 +203,20 @@ export async function checkShell({ page, url, modes, browser }) {
     'Миграция',
   ]);
   await expect(page.locator('.page-contents a')).toHaveCount(4);
-  await page.getByRole('searchbox').fill('Типографика');
+  const search = page.locator('#object-search');
+  const objectName = search.getByRole('searchbox', { name: 'Поиск объекта' });
+  await objectName.fill(' volVO ');
+  await expect(search.getByRole('listitem')).toHaveCount(1);
+  await expect(search.locator('ds-badge')).toHaveText('Стоянка');
+  await objectName.fill('12345');
+  await expect(search).toContainText('Объекты не найдены');
+  await objectName.fill('');
+  await expect(search.getByRole('status')).toHaveText('Найдено: 3 из 3');
+  const navigationSearch = page.locator('#catalog-navigation').getByRole('searchbox');
+  await navigationSearch.fill('Типографика');
   await expect(page.locator('#catalog-navigation nav a')).toHaveCount(1);
   await expect(page.locator('#catalog-navigation h2')).toHaveText(['Основы']);
-  await page.getByRole('searchbox').fill('');
+  await navigationSearch.fill('');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: 'Меню', exact: true }).click();
   await page
