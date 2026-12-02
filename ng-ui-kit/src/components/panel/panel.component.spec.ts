@@ -238,4 +238,20 @@ describe("DsPanelComponent", () => {
     expect(component.open()).toBe(true);
     expect(visibility()).toBe("visible");
   });
+
+  it("сообщает о нативном закрытии перед немедленным повторным открытием", async () => {
+    bootHost();
+    const component = fixture.debugElement.query(
+      (node) => node.name === "ds-panel",
+    )!.componentInstance as DsPanelComponent;
+    const events: string[] = [];
+    component.opened.subscribe(() => events.push("opened"));
+    component.closed.subscribe(() => events.push("closed"));
+    component.openAt(trigger());
+    panel().hidePopover();
+    component.openAt(trigger());
+    await settle();
+    expect(events).toEqual(["opened", "closed", "opened"]);
+    expect(component.isOpen()).toBe(true);
+  });
 });

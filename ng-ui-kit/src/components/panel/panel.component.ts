@@ -98,6 +98,8 @@ export class DsPanelComponent {
       this.reposition();
       return;
     }
+    // Нативный клик мимо мог скрыть панель до доставки toggle.
+    if (this.open()) this.markClosed();
     this.host.nativeElement.showPopover();
     this.markOpened();
   }

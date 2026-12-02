@@ -126,6 +126,20 @@ describe("DsMenuComponent", () => {
     expect(activeElement()).toBe(items()[0]);
   });
 
+  it("ArrowDown снова открывает меню до доставки toggle после нативного закрытия", async () => {
+    bootHost();
+    key(trigger(), "ArrowDown");
+    panel().hidePopover();
+    trigger().focus();
+    key(trigger(), "ArrowDown");
+    expect(isOpen()).toBe(true);
+    expect(activeElement()).toBe(items()[0]);
+    await settle();
+    fixture.detectChanges();
+    expect(isOpen()).toBe(true);
+    expect(trigger().getAttribute("aria-expanded")).toBe("true");
+  });
+
   it("стрелки перемещают фокус по кругу, пропуская недоступный пункт", () => {
     bootHost();
     key(trigger(), "ArrowDown");

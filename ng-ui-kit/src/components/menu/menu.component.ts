@@ -132,10 +132,6 @@ export class DsMenuComponent {
   /** Открыть меню и поместить фокус на первый или последний доступный пункт. */
   openAt(position: "first" | "last"): void {
     if (!this.triggerElement) return;
-    if (this.open()) {
-      this.focusAt(position);
-      return;
-    }
     this.panel().openAt(this.triggerElement);
     this.open.set(true);
     this.focusAt(position);

@@ -5,6 +5,9 @@ Policy: [Versions and publishing](docs/release.md#versioning).
 
 ## [Unreleased]
 
+- Angular: меню снова открывается стрелкой сразу после клика вне панели и ставит
+  фокус на первый доступный пункт.
+
 - Angular: добавлены Badge для информационных меток и Chip list для списков значений
   с необязательным удалением. Примеры доступны на `/components/badge` и `/components/chip-list`.
 - Angular-сайт: восстановлены поиск со статусами на главной, сравнение брендов и режимов
