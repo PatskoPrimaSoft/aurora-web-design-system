@@ -117,8 +117,9 @@ td {
 .dictionary {
   grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
 }
-@include article.migration-note;
-.pending-code,
+.scene.row + p {
+  margin-top: var(--ds-gap-md);
+}
 aurora-code-block {
   margin: 20px 0;
 }

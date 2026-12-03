@@ -5,6 +5,9 @@ import {
   AuroraScopeDirective,
   DsFormFieldComponent,
   DsInputDirective,
+  DsMenuComponent,
+  DsMenuItemDirective,
+  DsMenuTriggerDirective,
 } from '@primasoftllc/design-system/angular';
 import { RouterLink } from '@angular/router';
 import { radiusSamples, shadowSamples } from '../../../data/reference-samples';
@@ -22,6 +25,9 @@ import { shapeSnippets } from './shape-page.snippets';
     DsInputDirective,
     DsButtonComponent,
     DsCheckboxComponent,
+    DsMenuComponent,
+    DsMenuItemDirective,
+    DsMenuTriggerDirective,
     RouterLink,
     ArticleLayoutComponent,
     ExampleBlockComponent,
@@ -32,6 +38,7 @@ import { shapeSnippets } from './shape-page.snippets';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ShapePageComponent {
+  protected readonly vehicleDetail = signal('Водитель: Андрей Иванов');
   protected readonly showTracks = signal(false);
   protected readonly snippets = shapeSnippets;
   protected readonly radiusSamples = radiusSamples;

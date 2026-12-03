@@ -5,39 +5,33 @@
       <h2 id="in-interface" tabindex="-1">Логотип в шапке</h2>
       <p class="lead">
         В шапке используйте знак и название продукта. Плашка, размеры и отступы задаются по правилам
-        этой страницы; отдельный библиотечный компонент шапки не предполагается.
+        этой страницы.
       </p>
       <div class="pair">
-        <div>
-          <h3>Обычная шапка</h3>
-          <aurora-example-block class="scene header-demo"
-            id="ready-interface"
-            background="subtle"
-            [attr.data-ds-theme]="settings.theme()"
-            [attr.data-ds-appearance]="settings.appearance()"
-            [attr.data-ds-density]="settings.density()">
-            <p class="migration-placeholder" role="note" data-migration-placeholder>
-              Пример обычной шапки будет собран при наполнении Angular-примеров.
-            </p>
-          </aurora-example-block>
-        </div>
-        <div>
-          <h3>Мало места</h3>
-          <aurora-example-block class="scene header-demo"
-            id="compact-interface"
-            background="subtle"
-            [attr.data-ds-theme]="settings.theme()"
-            [attr.data-ds-appearance]="settings.appearance()"
-            [attr.data-ds-density]="settings.density()">
-            <p class="migration-placeholder" role="note" data-migration-placeholder>
-              Пример компактной шапки будет собран при наполнении Angular-примеров.
-            </p>
-          </aurora-example-block>
-        </div>
+        @for (compact of [false, true]; track compact) {
+          <div>
+            <h3>{{ compact ? 'Мало места' : 'Обычная шапка' }}</h3>
+            <aurora-example-block class="scene header-demo"
+              [id]="compact ? 'compact-interface' : 'ready-interface'"
+              [attr.data-ds-theme]="settings.theme()"
+              [attr.data-ds-appearance]="settings.appearance()"
+              [attr.data-ds-density]="settings.density()">
+              <header class="brand-header">
+                <span class="plate">
+                  <img src="assets/AuroraWhite.png" [alt]="compact ? 'Aurora' : ''" />
+                </span>
+                @if (!compact) {
+                  <strong>Aurora</strong>
+                  <ds-badge size="sm">DEV</ds-badge>
+                }
+              </header>
+            </aurora-example-block>
+          </div>
+        }
       </div>
       <p class="caption" style="margin-top: 12px">
-        Скрывать название и метку DEV решает приложение. Если название скрыто визуально, сохраните
-        доступное имя для пользователей экранных дикторов.
+        В компактной шапке продукт узнают по знаку. Его доступное имя — «Aurora». В обычной шапке
+        это имя уже есть в тексте рядом с изображением.
       </p>
       <p style="margin-top: 16px">
         Проверьте знак в обоих оформлениях переключателем вверху страницы: брендовая плашка может
@@ -185,26 +179,22 @@
     <section aria-labelledby="пример-кода">
       <h2 id="пример-кода" tabindex="-1">Пример кода</h2>
       <p>
-        Размеры и оформление композиции задаются по правилам этой страницы. Путь к PNG замените
-        путём к ресурсу вашего приложения; файл должен быть доступен в его сборке.
+        Добавьте
+        <code>DsBadgeComponent</code>
+        из
+        <code>&#64;primasoftllc/design-system/angular</code>
+        в
+        <code>imports</code>
+        компонента приложения. Булево значение
+        <code>compact</code>
+        переключает два варианта шапки. Путь к PNG указывает на ресурс приложения.
       </p>
-      <aurora-example-block class="pending-code">
-        <p class="migration-placeholder" role="note" data-migration-placeholder>
-          Пример кода будет добавлен вместе с согласованной Angular-реализацией шапки.
-        </p>
-      </aurora-example-block>
+      <aurora-code-block [snippet]="snippets.header"></aurora-code-block>
+      <aurora-code-block [snippet]="snippets.styles"></aurora-code-block>
     </section>
     <section aria-labelledby="дальше">
       <h2 id="дальше" tabindex="-1">Дальше</h2>
       <ul>
-        <li>
-          <span data-migration-placeholder
-            class="migration-placeholder"
-            title="Страница ещё не перенесена">
-            Шапка приложения
-          </span>
-          — навигация и действия рядом с логотипом.
-        </li>
         <li>
           <a routerLink="/foundations/themes" [queryParams]="settings.queryParams()">
             Цветовые темы

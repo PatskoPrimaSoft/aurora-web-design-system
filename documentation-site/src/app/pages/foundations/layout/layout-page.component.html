@@ -516,13 +516,46 @@
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
-        <p class="migration-placeholder" role="note" data-migration-placeholder>
-          Пример фильтров и таблицы появится при наполнении Angular-примеров.
-        </p>
+        <div class="stack">
+          <div class="row table-filters">
+            <ds-form-field label="Название объекта" collapseEmptyMessages>
+              <ds-icon dsPrefix name="search"></ds-icon>
+              <input dsInput
+                #search
+                type="search"
+                [value]="tableQuery()"
+                (input)="tableQuery.set(search.value)" />
+            </ds-form-field>
+            <ds-switch label="Только на связи" [(checked)]="onlineOnly"></ds-switch>
+          </div>
+          <p class="table-count" role="status">Найдено объектов: {{ filteredVehicles().length }}</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Результаты фильтрации">
+            <table class="vehicle-table" aria-label="Объекты и водители">
+              <thead>
+                <tr>
+                  <th scope="col">Объект</th>
+                  <th scope="col">Водитель</th>
+                  <th scope="col">Связь</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (vehicle of filteredVehicles(); track vehicle.name) {
+                  <tr>
+                    <th scope="row">{{ vehicle.name }}</th>
+                    <td>{{ vehicle.driver }}</td>
+                    <td>{{ vehicle.online ? 'На связи' : 'Нет связи' }}</td>
+                  </tr>
+                } @empty {
+                  <tr><td colspan="3">Объекты не найдены. Измените фильтры.</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
       </aurora-example-block>
       <p>
-        Не сжимайте столбцы до нечитаемого текста ради размещения всех данных. Состав колонок
-        выбирает приложение. Порядок строк описан отдельно в
+        В примере обычная HTML-таблица оформлена токенами дизайн-системы. Состав колонок выбирает
+        приложение. Порядок строк описан отдельно в
         <a routerLink="/foundations/sorting" [queryParams]="settings.queryParams()">
           правилах сортировки
         </a>.

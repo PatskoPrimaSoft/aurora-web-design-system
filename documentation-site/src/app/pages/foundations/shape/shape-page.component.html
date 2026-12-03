@@ -8,19 +8,36 @@
         содержимого. В готовых компонентах они уже настроены. Для собственной разметки используйте
         токены системы.
       </p>
-      <aurora-example-block class="stage migration-placeholder"
-        id="ready-interface"
-        role="note"
-        data-migration-placeholder=""
+      <aurora-example-block id="ready-interface"
         background="subtle"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
-        Демонстрация панели, меню и диалога ожидает подготовки Angular-примера.
+        <div class="ready-content">
+          <div class="vehicle-heading">
+            <h3>МАЗ 5440</h3>
+            <button type="button"
+              dsButton
+              tone="secondary"
+              iconRight="expand_more"
+              [dsMenuTrigger]="actions">
+              Действия
+            </button>
+          </div>
+          <p role="status">{{ vehicleDetail() }}</p>
+        </div>
+        <ds-menu #actions>
+          <button type="button" ds-menu-item (click)="vehicleDetail.set('Маршрут: Минск — Брест')">
+            Показать маршрут
+          </button>
+          <button type="button" ds-menu-item (click)="vehicleDetail.set('Водитель: Андрей Иванов')">
+            Показать водителя
+          </button>
+        </ds-menu>
       </aurora-example-block>
       <p style="margin-top: 16px">
-        Пример покажет, как меню и диалог перекрывают содержимое. Диалог будет ограничен областью
-        демонстрации.
+        Откройте «Действия» и выберите, какие сведения показать. Граница отделяет карточку от фона,
+        а тень меню показывает, что оно раскрыто поверх карточки.
       </p>
     </section>
     <section aria-labelledby="choosing">
@@ -195,11 +212,9 @@
       <details>
         <summary>Почему одного z-index недостаточно</summary>
         <p>
-          В текущей реализации Dialog использует z-index 50, ToastStack — 60. Menu при поддержке
-          Popover API попадает в верхний слой браузера; его порядок нельзя описать одной шкалой
-          z-index. Контексты наложения родителей также влияют на результат. Проверяйте компоненты
-          вместе в приложении, не повышайте числа наугад и не используйте тень для управления
-          порядком.
+          Значение z-index действует в контексте наложения родителя. Открытое через Popover API меню
+          попадает в верхний слой браузера. Проверяйте порядок слоёв и доступность фокуса вместе с
+          диалогом в приложении.
         </p>
       </details>
       <h3 style="margin-top: 24px">Не создавайте лишние слои</h3>
@@ -331,8 +346,11 @@
     <section aria-labelledby="пример-кода">
       <h2 id="пример-кода" tabindex="-1">Пример кода</h2>
       <p>
-        Поле с именем водителя помещено в обычную секцию. Класс region задаёт её поверхность,
-        границу и скругление. Добавьте DsFormFieldComponent и DsInputDirective в imports страницы.
+        Карточка объекта получает поверхность, границу и скругление из токенов. Положение и тень
+        раскрытого меню задаёт Menu. Для примера добавьте в imports страницы DsButtonComponent,
+        DsMenuComponent, DsMenuTriggerDirective и DsMenuItemDirective. Текст под кнопкой хранится в
+        сигнале
+        <code>vehicleDetail = signal('Водитель: Андрей Иванов')</code>.
       </p>
       <aurora-code-block [snippet]="snippets.vehicle" />
       <p>Если создаёте собственный контейнер, используйте токены в его стилях:</p>

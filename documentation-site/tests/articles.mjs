@@ -149,6 +149,9 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
           'colors',
           'appearance',
           'themes',
+          'layout',
+          'logo',
+          'iconography',
         ].includes(slug)
       ) {
         await expect(page.locator('[data-migration-placeholder]')).toHaveCount(0);
@@ -175,6 +178,12 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         await page.locator('.reference-details').nth(1).locator('summary').click();
         await expect(page.locator('#alpha-values .alpha-row')).toHaveCount(7);
       } else if (slug === 'shape') {
+        const card = page.locator('#ready-interface');
+        const actions = card.getByRole('button', { name: 'Действия', exact: true });
+        await actions.press('Enter');
+        await card.getByRole('menuitem', { name: 'Показать маршрут' }).press('Enter');
+        await expect(card.getByRole('status')).toHaveText('Маршрут: Минск — Брест');
+        await expect(actions).toBeFocused();
         const checkbox = page
           .locator('#component-shapes')
           .getByRole('checkbox', { name: 'Показывать треки', exact: true });
@@ -200,7 +209,7 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         await page.locator('#shadow-reference summary').click();
         await expect(page.locator('#shadow-values li')).toHaveCount(5);
         const code = codeSection.locator('aurora-code-block code');
-        await expect(code.nth(0)).toContainText('ds-form-field');
+        await expect(code.nth(0)).toContainText('[dsMenuTrigger]="actions"');
         await expect(code.nth(1)).toContainText('border-radius: var(--ds-radius-lg)');
       }
       if (slug === 'spacing' || slug === 'breakpoints') {
@@ -402,6 +411,15 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         await expect(focusButton).toBeFocused();
       }
       if (slug === 'iconography') {
+        const directions = page.locator('section[aria-labelledby="map"]');
+        await expect(directions.getByText('Север · 0°')).toBeVisible();
+        await expect(directions.getByText('Восток · 90°')).toBeVisible();
+        assert.deepEqual(
+          await directions
+            .locator('ds-icon[name="navigation"]')
+            .evaluateAll((icons) => icons.map((icon) => icon.style.transform)),
+          ['rotate(0deg)', 'rotate(90deg)'],
+        );
         for (const id of ['correct-example', 'incorrect-example']) {
           const example = page.locator('#' + id);
           await example.getByRole('button', { name: 'Удалить объект', exact: true }).click();
@@ -589,6 +607,18 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
           await expect(details).toHaveAttribute('open');
         }
         if (slug === 'layout') {
+          const filters = page.locator('#table-example');
+          const search = filters.getByRole('searchbox', { name: 'Название объекта' });
+          const online = filters.getByRole('switch', { name: 'Только на связи' });
+          const table = filters.getByRole('table', { name: 'Объекты и водители' });
+          await expect(table.getByRole('rowheader')).toHaveCount(3);
+          await search.fill(' vOlVo ');
+          await expect(table.getByRole('rowheader')).toHaveText(['Volvo FH16']);
+          await online.press('Space');
+          await expect(filters.getByRole('status')).toHaveText('Найдено объектов: 0');
+          await expect(table.getByText('Объекты не найдены. Измените фильтры.')).toBeVisible();
+          await search.fill('');
+          await expect(table.getByRole('rowheader')).toHaveText(['МАЗ 5440', 'Scania R450']);
           const workspace = page.locator('#map-example');
           await workspace.getByRole('button', { name: 'Выбрать Volvo FH16 на карте' }).click();
           await expect(
@@ -800,9 +830,18 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
           assert.equal(new Set(swatches).size, 8);
           assert.ok(swatches.every((color) => color !== 'rgba(0, 0, 0, 0)'));
         } else {
-          await expect(page.locator('article img')).toHaveCount(5);
+          const full = page.locator('#ready-interface');
+          const compact = page.locator('#compact-interface');
+          await expect(full.getByText('Aurora', { exact: true })).toBeVisible();
+          await expect(full.locator('ds-badge')).toHaveText('DEV');
+          await expect(full.locator('img')).toHaveAttribute('alt', '');
+          await expect(compact.getByRole('img', { name: 'Aurora' })).toBeVisible();
+          await expect(compact.locator('ds-badge')).toHaveCount(0);
+          await expect(page.locator('article img')).toHaveCount(7);
           for (const image of await page.locator('article img').all()) {
             assert.ok(await image.evaluate((el) => el.complete && el.naturalWidth > 0));
+          }
+          for (const image of await page.locator('article img:not(#ready-interface img)').all()) {
             await expect(image).toHaveAttribute('alt', /.+/);
           }
           await expect(page.locator('.sample')).toHaveCount(2);
@@ -814,14 +853,10 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
             'data-ds-appearance',
             appearance,
           );
-          assert.equal(
-            await page.locator('.plate img').evaluate((el) => getComputedStyle(el).width),
-            '26px',
-          );
-          assert.equal(
-            await page.locator('.plate').evaluate((el) => getComputedStyle(el).width),
-            '34px',
-          );
+          for (const plate of await page.locator('.plate').all()) {
+            await expect(plate).toHaveCSS('width', '34px');
+            await expect(plate.locator('img')).toHaveCSS('width', '26px');
+          }
         }
       }
       if (slug === 'themes' || slug === 'appearance') {
@@ -860,6 +895,18 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(url + `foundations/${slug}?theme=RED2&appearance=dark&density=compact`);
     await expect(page.locator('h1')).toHaveText(title);
+    if (slug === 'layout') {
+      const filters = page.locator('#table-example');
+      const scroller = filters.getByRole('region', { name: 'Результаты фильтрации' });
+      assert.ok(await scroller.evaluate((el) => el.scrollWidth > el.clientWidth));
+      const search = filters.getByRole('searchbox');
+      const before = await search.boundingBox();
+      await scroller.evaluate((el) => {
+        el.scrollLeft = el.scrollWidth;
+      });
+      assert.ok(await scroller.evaluate((el) => el.scrollLeft > 0));
+      assert.equal((await search.boundingBox()).x, before.x);
+    }
     for (const summary of await page.locator('article summary').all()) await summary.click();
     assert.deepEqual(await pageViolations(page), [], `${slug}: mobile accessibility`);
     assert.equal(

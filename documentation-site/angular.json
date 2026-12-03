@@ -31,7 +31,7 @@
             "assets": [
               {
                 "glob": "AuroraWhite.png",
-                "input": "../design-system/components/assets/logo",
+                "input": "src/assets",
                 "output": "assets"
               }
             ]

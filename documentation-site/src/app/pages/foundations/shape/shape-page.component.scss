@@ -47,7 +47,23 @@ summary:focus-visible {
 }
 .ready-content {
   display: grid;
-  gap: 16px;
+  gap: var(--ds-gap-md);
+  max-width: 440px;
+  padding: var(--ds-pad-md);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+}
+.vehicle-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--ds-gap-sm);
+}
+.vehicle-heading h3 {
+  margin: 0;
+  font: var(--ds-type-section);
 }
 .ready-content p {
   margin: 0;
@@ -150,37 +166,6 @@ summary:focus-visible {
   color: var(--ds-fg-muted);
   margin-top: 8px;
 }
-#ready-interface {
-  position: relative;
-}
-.dialog-demo {
-  position: absolute;
-  inset: 0;
-}
-.dialog-demo > div {
-  position: absolute !important;
-  border-radius: var(--ds-radius-lg);
-}
-.scroll-demo {
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
-  padding: 8px;
-  margin-top: 16px;
-}
-.scroll-heading {
-  position: relative;
-  z-index: 1;
-}
-.scroll-content {
-  height: 160px;
-  overflow: auto;
-  padding: 16px;
-  outline-offset: 2px;
-}
-.scroll-content p {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--ds-divider);
-}
 .reference {
   border-top: 1px solid var(--ds-divider);
   padding: 16px 0;
@@ -227,8 +212,7 @@ summary {
   .pair {
     grid-template-columns: minmax(0, 1fr);
   }
-  .sample,
-  .stage {
+  .sample {
     padding: 16px;
   }
   .choices {
@@ -246,10 +230,7 @@ summary {
   }
 }
 
-.sample,
-.surface-sample,
-.scene,
-.stage {
+.sample {
   color: var(--ds-fg);
 }
 @include article.migration-note;

@@ -8,6 +8,10 @@ export async function checkShell({ page, url, modes, browser }) {
     const query = `?theme=${theme}&appearance=${appearance}&density=${density}`;
     await page.goto(url + 'foundations/typography' + query);
     await expect(page.locator('h1')).toHaveText('Типографика');
+    await expect(page.getByRole('link', { name: 'Посмотреть пример компоновки' })).toHaveAttribute(
+      'href',
+      new URL(url).pathname + 'foundations/layout' + query + '#table',
+    );
     const disclosure = page.locator('#full-name details');
     await expect(disclosure).not.toHaveAttribute('open');
     await disclosure.locator('summary').focus();
@@ -196,6 +200,9 @@ export async function checkShell({ page, url, modes, browser }) {
   await expect(page.locator('h1')).toHaveText('Страница не найдена');
   await page.getByRole('link', { name: 'Aurora Design — главная' }).click();
   await expect(page.locator('h1')).toHaveText('Прочитать первым');
+  await expect(
+    page.locator('section[aria-labelledby="start"] dd').first().getByRole('link'),
+  ).toHaveText(['Button', 'Form field']);
   await expect(page.locator('#catalog-navigation h2')).toHaveText([
     'Начало',
     'Основы',

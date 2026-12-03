@@ -278,33 +278,28 @@
     <section aria-labelledby="map">
       <h2 id="map" tabindex="-1">Направление и карта</h2>
       <p>
-        Поворот несёт смысл:
+        Поворот
         <code>navigation</code>
-        показывает курс объекта, а не универсальную команду перехода;
-        <code>straighten</code>
-        повёрнут на −45° для измерения,
-        <code>priority_high</code>
-        — на 180°. Примеры —
-        <span data-migration-placeholder
-          class="migration-placeholder"
-          title="Страница ещё не перенесена">
-          стрелки и направления
-        </span>.
+        передаёт курс объекта. Отсчёт начинается с севера и идёт по часовой стрелке. Подпись рядом
+        со стрелкой уточняет направление.
       </p>
-      <p>
-        Маркеры карты используют отдельные SVG-ресурсы и растры: это исключение из шрифтовой
-        иконографики интерфейса. Их оформление учитывает фон карты. См.
-        <span data-migration-placeholder
-          class="migration-placeholder"
-          title="Страница ещё не перенесена">
-          маркеры и значки карты
+      <aurora-example-block class="scene row"
+        auroraScope
+        [theme]="settings.theme()"
+        [appearance]="settings.appearance()"
+        [density]="settings.density()">
+        <span class="glyph">
+          <ds-icon name="navigation"></ds-icon>
+          Север · 0°
         </span>
-        и
-        <span data-migration-placeholder
-          class="migration-placeholder"
-          title="Страница ещё не перенесена">
-          трек на карте
-        </span>.
+        <span class="glyph">
+          <ds-icon name="navigation" [rotate]="90"></ds-icon>
+          Восток · 90°
+        </span>
+      </aurora-example-block>
+      <p>
+        Маркеры и треки на карте в проектах отображает
+        <code>aur-openlayers</code>. Для маркеров используются отдельные SVG-ресурсы и растры с учётом фона карты.
       </p>
     </section>
     <section aria-labelledby="пример-кода">
