@@ -12,8 +12,31 @@
   border-radius: var(--ds-radius-lg);
   min-width: 0;
 }
-.speed-chart path[stroke='var(--ds-series-2)'] {
-  stroke-dasharray: 6 4;
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-gap-sm);
+}
+.chart-legend [aria-pressed='false'] {
+  color: var(--ds-fg-muted);
+  text-decoration: line-through;
+}
+.legend-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-gap-xs);
+}
+.line-key {
+  width: 18px;
+  border-top: var(--ds-chart-line-w) solid var(--ds-series-1);
+}
+.line-key.dashed {
+  border-top-style: dashed;
+  border-top-color: var(--ds-series-2);
+}
+.speed-plot {
+  width: 100%;
+  height: 236px;
 }
 @include article.caption;
 @include article.choices;

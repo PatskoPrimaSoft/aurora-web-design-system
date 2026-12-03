@@ -54,7 +54,10 @@
             "host": "127.0.0.1",
             "port": 4200,
             "prebundle": {
-              "exclude": ["@primasoftllc/design-system/angular"]
+              "exclude": [
+                "@primasoftllc/design-system/angular",
+                "@primasoftllc/design-system/angular/echarts"
+              ]
             }
           },
           "configurations": {

@@ -25,7 +25,6 @@ import { ComponentsIndexPageComponent } from './pages/components/index/component
 import { AccessibilityPageComponent } from './pages/foundations/accessibility/accessibility-page.component';
 import { AppearancePageComponent } from './pages/foundations/appearance/appearance-page.component';
 import { BreakpointsPageComponent } from './pages/foundations/breakpoints/breakpoints-page.component';
-import { ChartsPageComponent } from './pages/foundations/charts/charts-page.component';
 import { NeutralColorsPageComponent } from './pages/foundations/colors/colors-page.component';
 import { ContentPageComponent } from './pages/foundations/content/content-page.component';
 import { DensityPageComponent } from './pages/foundations/density/density-page.component';
@@ -153,7 +152,10 @@ export const routes: Routes = [
   },
   {
     path: 'foundations/charts',
-    component: ChartsPageComponent,
+    loadComponent: () =>
+      import('./pages/foundations/charts/charts-page.component').then(
+        (page) => page.ChartsPageComponent,
+      ),
     title: 'Цвета и оформление графиков — Aurora',
   },
   { path: 'foundations/logo', component: LogoPageComponent, title: 'Логотип бренда — Aurora' },

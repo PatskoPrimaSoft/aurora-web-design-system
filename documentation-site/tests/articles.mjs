@@ -156,6 +156,8 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         ].includes(slug)
       ) {
         await expect(page.locator('[data-migration-placeholder]')).toHaveCount(0);
+      } else if (slug === 'charts') {
+        await expect(page.locator('[data-migration-placeholder]')).toHaveText(['Спарклайн']);
       } else {
         await expect(page.locator('[data-migration-placeholder]').first()).toBeVisible();
       }
@@ -822,6 +824,47 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         );
         await expect(page.locator('#ready-interface')).toHaveAttribute('data-ds-density', density);
         if (slug === 'charts') {
+          const plot = page.locator('.speed-plot');
+          const maz = page.getByRole('button', { name: 'МАЗ 5440', exact: true });
+          const volvo = page.getByRole('button', { name: 'Volvo FH16', exact: true });
+          const colors = await plot.evaluate((el) =>
+            [1, 2].map((n) =>
+              getComputedStyle(el)
+                .getPropertyValue('--ds-series-' + n)
+                .trim(),
+            ),
+          );
+          const line = (color) => plot.locator('path[stroke="' + color + '"]');
+          // SVG starts a new subpath after the gap at 11:00.
+          await expect(line(colors[0])).toHaveAttribute('d', /^M[^M]+M[^M]+$/);
+          await expect(line(colors[1])).toHaveAttribute('stroke-dasharray', /\d/);
+          await maz.press('Space');
+          await expect(maz).toHaveAttribute('aria-pressed', 'false');
+          await expect(line(colors[0])).toHaveCount(0);
+          await volvo.click();
+          await expect(line(colors[1])).toHaveCount(0);
+          await volvo.click();
+          if (appearance === 'light' && theme === 'DEFAULT') {
+            const setting = page.getByRole('combobox', { name: 'Оформление демонстраций' });
+            await setting.selectOption('dark');
+            await expect(page.locator('#ready-interface')).toHaveAttribute(
+              'data-ds-appearance',
+              'dark',
+            );
+            await expect(maz).toHaveAttribute('aria-pressed', 'false');
+            const darkColors = await plot.evaluate((el) =>
+              [1, 2].map((n) =>
+                getComputedStyle(el)
+                  .getPropertyValue('--ds-series-' + n)
+                  .trim(),
+              ),
+            );
+            await expect(line(darkColors[1])).toBeAttached();
+            await expect(line(darkColors[0])).toHaveCount(0);
+            await setting.selectOption(appearance);
+          }
+          await maz.press('Enter');
+          await expect(line(colors[0])).toBeAttached();
           await expect(page.locator('#data-rows tr')).toHaveCount(7);
           await expect(page.locator('#data-rows tr').nth(3).locator('th,td')).toHaveText([
             '11:00',

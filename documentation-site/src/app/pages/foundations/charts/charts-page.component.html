@@ -17,10 +17,27 @@
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
-        <p class="migration-placeholder" role="note" data-migration-placeholder>
-          График с интерактивной легендой появится после подготовки Angular-примера интеграции
-          ECharts. Исходные данные доступны в таблице ниже.
-        </p>
+        <div class="chart-legend" role="group" aria-label="Серии графика">
+          @for (vehicle of vehicles; track vehicle.key) {
+            <button type="button"
+              dsButton
+              size="sm"
+              tone="ghost"
+              [attr.aria-pressed]="visible()[vehicle.key]"
+              (click)="toggle(vehicle.key)">
+              <span class="legend-entry">
+                <span class="line-key"
+                  [class.dashed]="vehicle.stroke === 'dashed'"
+                  aria-hidden="true"></span>
+                {{ vehicle.name }}
+              </span>
+            </button>
+          }
+        </div>
+        <div #plot
+          class="speed-plot"
+          role="img"
+          aria-label="Скорость объектов с 08:00 до 14:00, км/ч"></div>
       </aurora-example-block>
       <p class="caption" style="margin-top: 12px">В 11:00 нет данных МАЗ — линия прерывается.</p>
       <details id="chart-data">
