@@ -269,16 +269,21 @@
             Прокрутите список вниз и вернитесь к началу. Шапка получает тень, пока часть содержимого
             скрыта над списком.
           </p>
-          <aurora-example-block class="migration-placeholder"
-            id="scroll-demo"
-            role="note"
-            data-migration-placeholder=""
-            [attr.data-ds-theme]="settings.theme()"
-            [attr.data-ds-appearance]="settings.appearance()"
-            [attr.data-ds-density]="settings.density()">
-            Демонстрация шапки при прокрутке пока не перенесена: её композиция и поведение будут
-            согласованы отдельно.
-          </aurora-example-block>
+          <div class="scroll-demo" id="scroll-demo">
+            <h4 id="scroll-objects" [class.scrolled]="listScrolled()">Объекты</h4>
+            <div #viewport
+              class="vehicle-list"
+              role="region"
+              aria-labelledby="scroll-objects"
+              tabindex="0"
+              (scroll)="listScrolled.set(viewport.scrollTop > 0)">
+              <ul>
+                @for (vehicle of vehicles; track vehicle) {
+                  <li>{{ vehicle }}</li>
+                }
+              </ul>
+            </div>
+          </div>
         </aurora-example-block>
       </div>
       <ul class="rules">

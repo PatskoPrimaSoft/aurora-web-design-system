@@ -38,6 +38,15 @@ import { shapeSnippets } from './shape-page.snippets';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ShapePageComponent {
+  protected readonly vehicles = [
+    'МАЗ 5440',
+    'Volvo FH16',
+    'Scania R450',
+    'MAN TGX',
+    'DAF XF',
+    'Mercedes Actros',
+  ];
+  protected readonly listScrolled = signal(false);
   protected readonly vehicleDetail = signal('Водитель: Андрей Иванов');
   protected readonly showTracks = signal(false);
   protected readonly snippets = shapeSnippets;

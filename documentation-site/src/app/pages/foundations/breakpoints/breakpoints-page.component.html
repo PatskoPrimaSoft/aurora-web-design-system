@@ -371,11 +371,9 @@
         </li>
         <li>Каркас страницы — готовая компоновка с боковыми регионами.</li>
         <li>
-          <span data-migration-placeholder
-            class="migration-placeholder"
-            title="Страница ещё не перенесена">
+          <a routerLink="/migration/breakpoints" [queryParams]="settings.queryParams()">
             Решения по миграции
-          </span>
+          </a>
           — состояние переноса приложения на общие диапазоны.
         </li>
       </ul>

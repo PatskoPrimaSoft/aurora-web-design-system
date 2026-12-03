@@ -63,10 +63,7 @@ details > div {
   }
 }
 
-@include article.migration-note;
-
-aurora-code-block,
-.pending-code {
+aurora-code-block {
   margin: 20px 0;
 }
 

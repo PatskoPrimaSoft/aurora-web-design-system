@@ -144,6 +144,7 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
           'theme-colors',
           'accessibility',
           'spacing',
+          'breakpoints',
           'sorting',
           'density',
           'colors',
@@ -178,6 +179,13 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         await page.locator('.reference-details').nth(1).locator('summary').click();
         await expect(page.locator('#alpha-values .alpha-row')).toHaveCount(7);
       } else if (slug === 'shape') {
+        const viewport = page.getByRole('region', { name: 'Объекты', exact: true });
+        const header = page.locator('#scroll-objects');
+        await expect(header).toHaveCSS('box-shadow', 'none');
+        await viewport.press('End');
+        await expect(header).not.toHaveCSS('box-shadow', 'none');
+        await viewport.press('Home');
+        await expect(header).toHaveCSS('box-shadow', 'none');
         const card = page.locator('#ready-interface');
         const actions = card.getByRole('button', { name: 'Действия', exact: true });
         await actions.press('Enter');
@@ -214,6 +222,9 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
       }
       if (slug === 'spacing' || slug === 'breakpoints') {
         if (slug === 'breakpoints') {
+          const migration = page.getByRole('link', { name: 'Решения по миграции', exact: true });
+          const target = new URL('migration/breakpoints' + new URL(page.url()).search, url);
+          await expect(migration).toHaveAttribute('href', target.pathname + target.search);
           const example = page.locator('#layout-example');
           await example.getByRole('button', { name: 'Две колонки', exact: true }).click();
           await expect(example.locator('.workspace')).toHaveAttribute('data-layout', 'wide');
