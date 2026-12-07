@@ -6,13 +6,12 @@ import {chooseCatalogueScope} from './helpers/catalogue-scope.js';
 
 const scopes = [['DEFAULT', 'light', 'cozy'], ['DEFAULT', 'dark', 'compact'], ['RED2', 'light', 'cozy'], ['RED2', 'dark', 'compact']];
 
-test('neutrals guide adapts its samples and keeps section navigation usable in every scope', async ({page}, testInfo) => {
-
-  const served = await serveRoot(siteRoot());
-  const errors = [];
-  page.on('pageerror', error => errors.push(error.message));
-  try {
-    for (const [theme, appearance, density] of scopes) {
+for (const [theme, appearance, density] of scopes) {
+  test(`neutrals guide adapts its samples and section navigation: ${theme}/${appearance}/${density}`, async ({page}, testInfo) => {
+    const served = await serveRoot(siteRoot());
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    try {
       for (const width of [1440, 390]) {
         await page.setViewportSize({width, height: 900});
         await page.goto(`${served.url}/index.html?card=DsNeutrals&theme=${theme}&appearance=${appearance}&density=${density}`);
@@ -94,7 +93,21 @@ test('neutrals guide adapts its samples and keeps section navigation usable in e
           }
         }
       }
+      expect(errors).toEqual([]);
+    } finally {
+      served.server.closeAllConnections();
+      await new Promise(resolve => served.server.close(resolve));
     }
+  });
+}
+
+test('neutrals guide updates the contrast calculation and supports mobile navigation', async ({page}) => {
+  const served = await serveRoot(siteRoot());
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  try {
+    await page.setViewportSize({width: 390, height: 900});
+    await page.goto(`${served.url}/index.html?card=DsNeutrals&theme=RED2&appearance=dark&density=compact`);
     await chooseCatalogueScope(page, 'appearance', 'light');
     const contrast = page.frameLocator('#preview').locator('[data-contrast="fg/surface"]');
     await expect(contrast).toContainText('15,94');

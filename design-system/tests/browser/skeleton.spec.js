@@ -1,5 +1,5 @@
 import {siteRoot} from '../helpers/browser-snapshot.mjs';
-import {exampleDemo} from './helpers/live-example.js';
+import {exampleDemo, pauseExampleClock} from './helpers/live-example.js';
 import {test,expect} from '@playwright/test';
 import {serveRoot} from '../../tools/baseline/render.mjs';
 const modes=[['DEFAULT','light','cozy'],['DEFAULT','dark','compact'],['RED2','light','cozy'],['RED2','dark','compact']];
@@ -46,21 +46,32 @@ test('loading resolves automatically without moving rows or keyboard focus',asyn
    await expect(page.locator('main h2')).toHaveText(['Живые примеры','Правила применения','Пример кода','Параметры','Токены']);
    const button=live.getByRole('button',{name:'Повторить загрузку'});
    await expect(button).toBeVisible();
-   await page.clock.fastForward(1200);
+   // Finish the initial request, then advance the retry timer only when the test asks.
+   await pauseExampleClock(page);
    await expect(live.getByRole('status')).toHaveText('Загружено 3 пользователя.');
-   await button.focus();await page.keyboard.press('Enter');
    const area=live.getByRole('region',{name:'Пользователи'});
+   const rows = area.locator('.row');
+   const measureRows = () => rows.evaluateAll(elements => elements.map(element => {
+     const {top, height} = element.getBoundingClientRect();
+     return {top, height};
+   }));
+   await button.focus();
+   await expect(rows).toHaveCount(3);
+   for (const row of await rows.all()) await expect(row).toBeVisible();
+   const ready = await measureRows();
+   expect(ready.every(row => row.height > 0)).toBe(true);
+   await page.keyboard.press('Enter');
    await expect(area).toHaveAttribute('aria-busy','true');
    await expect(live.getByRole('status')).toContainText('Загрузка');
-   const before=await area.locator('.row').evaluateAll(els=>els.map(el=>({top:el.getBoundingClientRect().top,height:el.getBoundingClientRect().height})));
+   await expect.poll(measureRows).toEqual(ready);
    await page.clock.fastForward(600);
    await page.keyboard.press('Enter'); // Repeat activation must not restart the pending request.
    await page.clock.fastForward(600);
    await expect(area).toHaveAttribute('aria-busy','false');
    await expect(area.getByText('Анна Смирнова',{exact:true})).toBeVisible();
    await expect(button).toBeFocused();
-   const after=await area.locator('.row').evaluateAll(els=>els.map(el=>({top:el.getBoundingClientRect().top,height:el.getBoundingClientRect().height})));
-   expect(after).toEqual(before);
+   await expect.poll(measureRows).toEqual(ready);
+   await page.clock.resume();
    await expect(live.getByRole('status')).toHaveText('Загружено 3 пользователя.');
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
    expect(await page.locator('#preview').evaluate(el=>el.contentDocument.documentElement.scrollWidth<=el.clientWidth)).toBe(true);

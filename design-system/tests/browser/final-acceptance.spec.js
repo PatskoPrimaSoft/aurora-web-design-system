@@ -3,7 +3,10 @@ import {test,expect} from '@playwright/test';import {fileURLToPath} from 'node:u
 import {serveRoot} from '../../tools/baseline/render.mjs';import {fixtureRoot} from '../helpers/build-root.js';import {startDev} from '../../tools/dev.mjs';
 const root=fileURLToPath(new URL('../../../',import.meta.url));
 test('complete generated site and four-way comparison work without external requests',async({page})=>{
- test.setTimeout(120000);const cards=catalogueCards(),served=await serveRoot(siteRoot()),errors=[],external=[];
+ // This acceptance test navigates every generated HTML file, including all documentation and previews.
+ test.slow();
+ page.setDefaultNavigationTimeout(30000);
+ const cards=catalogueCards(),served=await serveRoot(siteRoot()),errors=[],external=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
  await page.route('**/*',route=>{const url=route.request().url();if(url.startsWith(served.url+'/')||/^(?:data:|blob:)/.test(url))return route.continue();external.push(url);return route.abort();});
  const paths=[];const walk=(folder,prefix='')=>{for(const entry of readdirSync(folder,{withFileTypes:true})){const path=prefix+entry.name;if(entry.isDirectory())walk(join(folder,entry.name),path+'/');else if(path.endsWith('.html'))paths.push(path);}};walk(siteRoot());
@@ -50,5 +53,16 @@ test('fixture token, card and broken contract edits rebuild and recover in dev',
   await rejectBuild(()=>writeFileSync(contract,original+'\nexport declare const invalidContract: MissingContractType;'),'MissingContractType');await rebuild(()=>writeFileSync(contract,original));await expect(page.locator('#build-error')).toBeHidden();
   const readme=join(fixture,'design-system/components/Example/README.md');await rejectBuild(()=>writeFileSync(readme,'# Example\n\n[Broken](#does-not-exist)'),'missing-anchor');await expect(page.locator('#build-error')).toContainText('#does-not-exist');await expect(page.locator('nav a[data-id="NewCard"]')).toBeVisible();
   await rebuild(()=>writeFileSync(readme,'# Example\n\n[Valid](#example)'));await expect(page.locator('#build-error')).toBeHidden();await expect(page.locator('nav a[data-id="NewCard"]')).toBeVisible();
- }finally{await page.goto('about:blank');if(dev)await dev.close();rmSync(fixture,{recursive:true,force:true});}
+ } finally {
+  // Closing the tab disconnects live reload even if a rebuild is already navigating it.
+  try {
+   await page.close();
+  } finally {
+   try {
+    if (dev) await dev.close();
+   } finally {
+    rmSync(fixture, {recursive:true, force:true});
+   }
+  }
+ }
 });

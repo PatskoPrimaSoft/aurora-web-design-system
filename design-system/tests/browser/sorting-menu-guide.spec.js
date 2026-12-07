@@ -2,10 +2,11 @@ import {siteRoot} from '../helpers/browser-snapshot.mjs';
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {serveRoot} from '../../tools/baseline/render.mjs';
-test('sorting guide applies real ordering and keeps documentation neutral',async({page},testInfo)=>{
-  const served=await serveRoot(siteRoot());
-  try{
-    for(const [theme,appearance,density] of [['DEFAULT','light','cozy'],['DEFAULT','dark','compact'],['RED2','light','cozy'],['RED2','dark','compact']]){
+const scopes = [['DEFAULT','light','cozy'],['DEFAULT','dark','compact'],['RED2','light','cozy'],['RED2','dark','compact']];
+for (const [theme, appearance, density] of scopes) {
+  test(`sorting guide applies real ordering and keeps documentation neutral: ${theme}/${appearance}/${density}`, async ({page}, testInfo) => {
+    const served = await serveRoot(siteRoot());
+    try {
       for(const width of [1440,390]){
         await page.setViewportSize({width,height:1000});
         await page.goto(`${served.url}/index.html?card=DsSortingMenu&theme=${theme}&appearance=${appearance}&density=${density}`);
@@ -73,7 +74,16 @@ test('sorting guide applies real ordering and keeps documentation neutral',async
         await page.reload();
         await expect(frame.locator('#choosing')).toBeInViewport();
       }
+    } finally {
+      served.server.closeAllConnections();
+      await new Promise(resolve => served.server.close(resolve));
     }
+  });
+}
+
+test('sorting guide shows one working list when opened with compare=1', async ({page}) => {
+  const served = await serveRoot(siteRoot());
+  try {
     await page.goto(`${served.url}/index.html?card=DsSortingMenu&compare=1`);
     await expect(page.locator('#viewports iframe')).toHaveCount(1);
     await expect(page.locator('.page-contents')).toHaveCount(1);

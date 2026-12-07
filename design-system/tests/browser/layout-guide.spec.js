@@ -6,12 +6,13 @@ import {expectPreviewFits} from './helpers/preview-layout.js';
 
 test.use({actionTimeout:10000});
 
-test('layout examples preserve selection, filtering, forms and navigation in four scopes',async ({page})=>{
-  const served=await serveRoot(siteRoot());
-  const errors=[];
-  page.on('pageerror',error=>errors.push(error.message));
-  try{
-    for(const [theme,appearance,density] of [['DEFAULT','light','cozy'],['DEFAULT','dark','compact'],['RED2','light','cozy'],['RED2','dark','compact']]){
+const scopes = [['DEFAULT','light','cozy'],['DEFAULT','dark','compact'],['RED2','light','cozy'],['RED2','dark','compact']];
+for (const [theme, appearance, density] of scopes) {
+  test(`layout examples preserve selection, filtering, forms and navigation: ${theme}/${appearance}/${density}`, async ({page}) => {
+    const served = await serveRoot(siteRoot());
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    try {
       for(const width of [1440,390]){
         await page.setViewportSize({width,height:900});
         await page.goto(`${served.url}/index.html?card=DsLayout&theme=${theme}&appearance=${appearance}&density=${density}`);
@@ -110,7 +111,10 @@ test('layout examples preserve selection, filtering, forms and navigation in fou
         await expectPreviewFits(page);
         expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze()).violations).toEqual([]);
       }
+      expect(errors).toEqual([]);
+    } finally {
+      served.server.closeAllConnections();
+      await new Promise(resolve => served.server.close(resolve));
     }
-    expect(errors).toEqual([]);
-  }finally{served.server.closeAllConnections();await new Promise(resolve=>served.server.close(resolve));}
-});
+  });
+}

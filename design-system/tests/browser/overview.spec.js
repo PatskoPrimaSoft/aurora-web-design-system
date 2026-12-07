@@ -28,7 +28,10 @@ test('read first provides a short guide and working search in four scopes and on
   const frame=page.frameLocator('#preview');
   await expectPreviewFits(page);
   await frame.getByRole('link',{name:'Типографика',exact:true}).focus();
-  await page.keyboard.press('Enter');
+  await Promise.all([
+   page.waitForURL(url => url.searchParams.get('card') === 'DsType', {timeout: 30000}),
+   page.keyboard.press('Enter'),
+  ]);
   await expect(page.locator('#title')).toHaveText('Типографика');
   await expect(page.locator('#theme')).toContainText('RED2');
   expect(errors).toEqual([]);

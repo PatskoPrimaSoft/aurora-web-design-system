@@ -1,5 +1,5 @@
 import {siteRoot} from '../helpers/browser-snapshot.mjs';
-import {exampleDemo} from './helpers/live-example.js';
+import {exampleDemo, pauseExampleClock} from './helpers/live-example.js';
 import {test,expect} from '@playwright/test';
 import {serveRoot} from '../../tools/baseline/render.mjs';
 
@@ -53,14 +53,20 @@ test('DsBanner keeps explicit announcements, standard dismissal and narrow layou
 test('DsBanner examples retry with loading, keep navigation as a link and omit optional titles',async({page},testInfo)=>{
  const served=await serveRoot(siteRoot());
  try{
+  await page.clock.install();
   for(const [theme,appearance,density] of [['DEFAULT','light','cozy'],['DEFAULT','dark','compact'],['RED2','light','cozy'],['RED2','dark','compact']])for(const width of [390,1280]){
   await page.setViewportSize({width,height:900});await page.goto(served.url+`/index.html?card=DsBanner&theme=${theme}&appearance=${appearance}&density=${density}`);
   const f=page.frameLocator('#preview'),retry=exampleDemo(f,'Повторный запрос');
   await expect(retry).toBeVisible();
   const button=retry.getByRole('button',{name:'Повторить запрос',exact:true});
-  await button.focus();await page.keyboard.press('Enter');await expect(button).toHaveAttribute('aria-busy','true');
+  await button.focus();
+  await pauseExampleClock(page);
+  await page.keyboard.press('Enter');await expect(button).toHaveAttribute('aria-busy','true');
   await expect(button).toBeFocused();await page.keyboard.press('Enter');
-  await expect(retry).toContainText('Попыток: 1');await expect(retry.getByRole('status')).toContainText('Соединение восстановлено');
+  await expect(retry).toContainText('Попыток: 1');
+  await page.clock.fastForward(1200);
+  await expect(retry.getByRole('status')).toContainText('Соединение восстановлено');
+  await page.clock.resume();
   await expect(retry.getByRole('button',{name:'Снова показать ошибку',exact:true})).toBeFocused();
   await retry.getByRole('button',{name:'Снова показать ошибку',exact:true}).click();
   await expect(retry.getByRole('status')).toContainText('Не удалось загрузить отчёт');

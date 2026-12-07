@@ -6,10 +6,11 @@ import {buildCatalogue} from '../../tools/catalog/build.mjs';
 import {serveRoot} from '../../tools/baseline/render.mjs';
 import {chooseCatalogueScope} from './helpers/catalogue-scope.js';
 
-test('shared examples render on another card with optional description and code, independent scope and working links',async({page,context})=>{
- const root=fixtureRoot();let served;
- const source="import { DsCheckbox } from '@primasoftllc/design-system';\n\nexport function Example() {\n  return <DsCheckbox label=\"Объект\" />;\n}\n";
- try{
+const source="import { DsCheckbox } from '@primasoftllc/design-system';\n\nexport function Example() {\n  return <DsCheckbox label=\"Объект\" />;\n}\n";
+let root, served;
+
+test.beforeAll(async () => {
+  root = fixtureRoot();
   writeFileSync(join(root,'design-system/components/Example/examples.json'),JSON.stringify({'choose-object':source}));
   writeFileSync(join(root,'design-system/components/Example/preview.html'),`<!-- @dsCard layout="component" scopeMode="inherit" group="Examples" height=300 subtitle="Общий шаблон" -->
    <html><head></head><body data-ds-examples><div id="root"></div>
@@ -23,7 +24,22 @@ test('shared examples render on another card with optional description and code,
    </LiveExamples>;}
    ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
    </script></body></html>`);
-  await buildCatalogue({root,outDir:join(root,'site')});served=await serveRoot(join(root,'site'));
+  await buildCatalogue({root, outDir: join(root, 'site')});
+  served = await serveRoot(join(root, 'site'));
+});
+
+test.afterAll(async () => {
+  try {
+    if (served) {
+      served.server.closeAllConnections();
+      await new Promise(resolve => served.server.close(resolve));
+    }
+  } finally {
+    if (root) rmSync(root, {recursive: true, force: true});
+  }
+});
+
+test('shared examples render on another card with optional description and code, independent scope and working links',async({page,context})=>{
   await context.grantPermissions(['clipboard-read','clipboard-write'],{origin:served.url});
   await page.setViewportSize({width:1500,height:500});
   await page.goto(served.url+'/index.html?card=Example');
@@ -53,5 +69,4 @@ test('shared examples render on another card with optional description and code,
   await expect(page.getByRole('navigation',{name:'На этой странице'}).getByRole('link',{name:'Выбор объекта',exact:true})).toHaveAttribute('aria-current','location');
   await page.goto(served.url+'/design-system/components/Example/preview.html');
   await expect(page.getByRole('region',{name:'Без кода',exact:true})).toBeVisible();
- }finally{await page.close();if(served){served.server.closeAllConnections();await new Promise(resolve=>served.server.close(resolve));}rmSync(root,{recursive:true,force:true});}
 });
