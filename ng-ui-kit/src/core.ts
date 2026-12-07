@@ -3,6 +3,7 @@ export * from './aurora-theme.service';
 export * from './aurora-scope.directive';
 export * from './components/button/button.component';
 export * from './components/badge/badge.component';
+export * from './components/banner/banner.component';
 export * from './components/chip-list/chip-list.component';
 export * from './components/icon/icon.component';
 export * from './components/fab/fab.component';

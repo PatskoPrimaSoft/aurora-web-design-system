@@ -2,6 +2,62 @@ import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
 import { pageViolations } from './accessibility.mjs';
 
+export async function checkBannerPage({ page, url, modes }) {
+  for (const width of [390, 1472]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const [theme, appearance, density] of modes) {
+      await page.goto(
+        url + `components/banner?theme=${theme}&appearance=${appearance}&density=${density}`,
+      );
+      const tones = page.locator('#banner-tones-demo ds-banner');
+      await expect(tones).toHaveCount(4);
+      for (const [index, tone] of ['info', 'success', 'warning', 'danger'].entries()) {
+        const colors = await tones.nth(index).evaluate((banner, tone) => {
+          const sample = document.createElement('span');
+          banner.append(sample);
+          sample.style.color = 'var(--ds-' + tone + '-bg)';
+          const expected = getComputedStyle(sample).color;
+          sample.remove();
+          return [getComputedStyle(banner).backgroundColor, expected];
+        }, tone);
+        assert.equal(colors[0], colors[1]);
+      }
+      await expect(page.locator('#banner-custom-demo ds-banner > ds-icon')).toHaveCount(0);
+      await expect(page.locator('#banner-custom-demo').getByRole('listitem')).toHaveCount(2);
+      const actions = page.locator('#banner-actions-demo');
+      await actions.getByRole('button', { name: 'Выбрать 90 дней' }).press('Enter');
+      await expect(actions.locator('ds-banner')).toHaveCount(0);
+      await expect(actions.getByRole('button', { name: 'Выбрать год' })).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(actions.locator('ds-banner')).toBeVisible();
+      const dismiss = page.locator('#banner-dismiss-demo');
+      const close = dismiss.getByRole('button', { name: 'Скрыть сообщение о слоях' });
+      const heading = await dismiss.getByText('Обновление карты', { exact: true }).boundingBox();
+      const button = await close.boundingBox();
+      assert.ok(
+        heading &&
+          button &&
+          heading.y < button.y + button.height &&
+          button.y < heading.y + heading.height,
+      );
+      await close.press('Enter');
+      await expect(dismiss.locator('ds-banner')).toHaveCount(0);
+      await expect(dismiss.getByRole('button', { name: 'Показать сообщение' })).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(dismiss.locator('ds-banner')).toBeVisible();
+      const announce = page.locator('#banner-announce-demo');
+      await expect(announce.getByRole('status')).toContainText('Соединение установлено');
+      await announce.getByRole('radio', { name: 'Срочное' }).check();
+      await announce.getByRole('button', { name: 'Прервать соединение' }).press('Enter');
+      await expect(announce.getByRole('alert')).toContainText('Соединение потеряно');
+      assert.ok(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      );
+      assert.deepEqual(await pageViolations(page), []);
+    }
+  }
+}
+
 export async function checkTooltipPage({ page, url, modes }) {
   for (const width of [390, 1472]) {
     await page.setViewportSize({ width, height: 900 });

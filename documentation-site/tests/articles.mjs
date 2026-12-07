@@ -501,6 +501,12 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         );
       }
       if (slug === 'status') {
+        const report = page.locator('#ready-interface');
+        await expect(report.locator('ds-badge')).toHaveText('Готов');
+        await expect(report.locator('ds-banner')).toContainText('Отчёт сформирован');
+        await expect(
+          page.locator('section[aria-labelledby="пример-кода"] code').last(),
+        ).toContainText('<ds-banner tone="success"');
         for (const id of ['status-roles', 'status-palette', 'status-custom']) {
           await page.locator('#' + id + ' summary').focus();
           await page.keyboard.press('Enter');
@@ -515,7 +521,7 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
           'Не удалось сохранить',
         ]);
         await expect(page.locator('.status-dot')).toHaveCount(2);
-        await expect(page.locator('aurora-code-block code')).toContainText(
+        await expect(page.locator('#status-custom aurora-code-block code')).toContainText(
           'color: var(--ds-success-fg)',
         );
         for (const sample of await page.locator('aurora-example-block[data-ds-theme]').all()) {
@@ -554,6 +560,14 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
             .evaluate((el) => getComputedStyle(el).getPropertyValue('--ds-dur-fast').trim()),
           '0ms',
         );
+      }
+      if (slug === 'content') {
+        const bannerUrl = new URL(
+          await page.getByRole('link', { name: 'Banner', exact: true }).getAttribute('href'),
+          page.url(),
+        );
+        assert.ok(bannerUrl.pathname.endsWith('/components/banner'));
+        assert.equal(bannerUrl.searchParams.get('theme'), theme);
       }
       if (slug === 'accessibility' || slug === 'content') {
         await expect(page.locator('#demo')).toHaveAttribute('data-ds-theme', theme);

@@ -6,6 +6,7 @@ import { checkShell } from './shell.mjs';
 import { checkDocuments, checkGuides } from './guides.mjs';
 import {
   checkComponents,
+  checkBannerPage,
   checkCheckboxPage,
   checkSpinnerPage,
   checkTooltipPage,
@@ -18,6 +19,7 @@ const checks = {
   guides: checkGuides,
   documents: checkDocuments,
   components: checkComponents,
+  banner: checkBannerPage,
   checkbox: checkCheckboxPage,
   spinner: checkSpinnerPage,
   tooltip: checkTooltipPage,

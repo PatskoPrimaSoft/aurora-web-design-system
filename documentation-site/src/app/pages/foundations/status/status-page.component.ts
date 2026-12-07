@@ -1,6 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { DsBadgeComponent, type DsBadgeTone } from '@primasoftllc/design-system/angular';
+import {
+  DsBadgeComponent,
+  DsBannerComponent,
+  type DsBadgeTone,
+} from '@primasoftllc/design-system/angular';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
@@ -15,6 +19,7 @@ import { statusSnippets } from './status-page.snippets';
     ExampleBlockComponent,
     CodeBlockComponent,
     DsBadgeComponent,
+    DsBannerComponent,
   ],
   templateUrl: './status-page.component.html',
   styleUrl: './status-page.component.scss',

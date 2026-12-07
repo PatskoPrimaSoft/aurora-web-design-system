@@ -9,14 +9,20 @@
         и пишете понятную подпись; готовые компоненты сами подбирают фон, текст и иконку. Цвета
         адаптируются к светлому и тёмному оформлению, сохраняя смысл при смене бренда.
       </p>
-      <aurora-example-block class="stage migration-placeholder"
+      <aurora-example-block class="stage"
         id="ready-interface"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
-        [attr.data-ds-density]="settings.density()"
-        role="note"
-        data-migration-placeholder>
-        Пример отчёта появится при наполнении Angular-примеров.
+        [attr.data-ds-density]="settings.density()">
+        <div class="ready-content">
+          <div class="ready-row">
+            <strong>Отчёт по маршруту Минск — Брест</strong>
+            <ds-badge tone="success">Готов</ds-badge>
+          </div>
+          <ds-banner tone="success"
+            title="Отчёт сформирован"
+            message="Данные за 12 октября доступны в разделе отчётов." />
+        </div>
       </aurora-example-block>
       <p style="margin-top: 16px">
         Плашка показывает состояние отчёта, сообщение объясняет результат. Вручную назначать им
@@ -49,7 +55,7 @@
       <h2 id="surfaces" tabindex="-1">Статус в разных компонентах</h2>
       <p class="lead">
         Плашка обозначает состояние, сообщение поясняет его внутри страницы, тост сообщает о
-        результате действия. Переключите статус, чтобы сравнить его оформление.
+        результате действия.
       </p>
       <aurora-example-block class="stage migration-placeholder"
         id="surface-demo"
@@ -58,7 +64,7 @@
         [attr.data-ds-density]="settings.density()"
         role="note"
         data-migration-placeholder>
-        Сравнение статусов появится при наполнении Angular-примеров.
+        Сравнение появится, когда будет готов компонент временного уведомления Toast.
       </aurora-example-block>
     </section>
     <section aria-labelledby="guidelines">
@@ -206,15 +212,11 @@
     <section aria-labelledby="пример-кода">
       <h2 id="пример-кода" tabindex="-1">Пример кода</h2>
       <p>
-        При реализации сообщения выбирайте статус по смыслу и добавляйте понятный текст. Цвета
-        подложки, текста и иконки задавайте семантическими токенами; имена параметров будущего
-        компонента определяются отдельно.
+        В примере отчёта Badge обозначает состояние, а Banner поясняет, где найти результат. Оба
+        компонента используют тон
+        <code>success</code>.
       </p>
-      <aurora-example-block class="pending-code migration-placeholder"
-        role="note"
-        data-migration-placeholder>
-        <p>Код будет добавлен вместе с работающим Angular-примером.</p>
-      </aurora-example-block>
+      <aurora-code-block [snippet]="snippets.report" />
     </section>
     <section aria-labelledby="дальше">
       <h2 id="дальше" tabindex="-1">Дальше</h2>

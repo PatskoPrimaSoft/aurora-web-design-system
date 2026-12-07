@@ -1,0 +1,17 @@
+@use '../../../../styles/article';
+
+@include article.document;
+@include article.example-layout;
+@include article.component-tables;
+
+.demo-stack {
+  display: grid;
+  gap: var(--ds-gap-md);
+}
+.demo-stack > button {
+  justify-self: start;
+}
+.demo-stack ul {
+  margin: 0;
+  padding-inline-start: var(--ds-pad-lg);
+}

@@ -1,0 +1,37 @@
+:host {
+  display: flex;
+  box-sizing: border-box;
+  align-items: flex-start;
+  gap: var(--ds-gap-sm-plus);
+  min-width: 0;
+  padding: var(--ds-pad-sm) var(--ds-pad-md);
+  border-radius: var(--ds-radius-lg);
+  color: var(--ds-fg);
+  font: var(--ds-type-body);
+  overflow-wrap: anywhere;
+}
+
+:host > ds-icon {
+  height: calc(var(--ds-text-14) * var(--ds-lh-normal));
+  color: var(--_ds-banner-icon);
+}
+
+.content {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: var(--ds-gap-xs);
+}
+
+.heading {
+  color: var(--_ds-banner-heading);
+  font: var(--ds-type-body-strong);
+}
+
+.projected:empty {
+  display: none;
+}
+
+:host > button {
+  flex: none;
+}

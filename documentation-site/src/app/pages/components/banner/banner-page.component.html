@@ -1,0 +1,276 @@
+<aurora-article-layout title="Banner"
+  subtitle="Сообщение внутри страницы, которое остаётся рядом со связанным содержимым.">
+  <div class="guide-content">
+    <section aria-labelledby="examples">
+      <h2 id="examples" tabindex="-1">Живые примеры</h2>
+      <section class="example" aria-labelledby="tones">
+        <h3 id="tones" tabindex="-1">Тоны сообщения</h3>
+        <p>Текст и иконка передают смысл в каждом из четырёх вариантов.</p>
+        <aurora-example-block class="demo"
+          id="banner-tones-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="demo-stack">
+            <ds-banner message="Изменения вступят в силу со следующего рейса." />
+            <ds-banner tone="success"
+              title="Отчёт готов"
+              message="Данные за выбранный период доступны для скачивания." />
+            <ds-banner tone="warning" message="До окончания смены осталось 15 минут." />
+            <ds-banner tone="danger" message="Не удалось загрузить список объектов." />
+          </div>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.tones" collapsible />
+      </section>
+      <section class="example" aria-labelledby="actions">
+        <h3 id="actions" tabindex="-1">Действие под сообщением</h3>
+        <p>Выбор короткого периода снимает предупреждение. Увеличьте период, чтобы вернуть его.</p>
+        <aurora-example-block class="demo"
+          id="banner-actions-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="demo-stack">
+            <button #period dsButton type="button" tone="secondary" (click)="days.set(365)">
+              Выбрать год
+            </button>
+            <p>Период отчёта: {{ days() }} дней</p>
+            @if (days() > 90) {
+              <ds-banner tone="warning"
+                title="Период длиннее срока хранения"
+                message="Доступны данные за последние 90 дней.">
+                <button dsButton
+                  type="button"
+                  tone="secondary"
+                  size="sm"
+                  (click)="days.set(90); periodButton().nativeElement.focus()">
+                  Выбрать 90 дней
+                </button>
+              </ds-banner>
+            }
+          </div>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.actions" collapsible />
+      </section>
+      <section class="example" aria-labelledby="custom">
+        <h3 id="custom" tabindex="-1">Собственное содержимое</h3>
+        <p>
+          Основную область можно целиком заполнить своей разметкой. Здесь заголовок баннера
+          объединяет две строки расписания.
+        </p>
+        <aurora-example-block class="demo"
+          id="banner-custom-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="demo-stack">
+            <ds-banner title="Расписание обработки">
+              <ul>
+                <li>В будни — с 09:00 до 18:00.</li>
+                <li>В выходные — по дежурному графику.</li>
+              </ul>
+            </ds-banner>
+          </div>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.custom" collapsible />
+      </section>
+      <section class="example" aria-labelledby="dismiss">
+        <h3 id="dismiss" tabindex="-1">Закрытие по запросу</h3>
+        <p>
+          Крестик запрашивает закрытие. Пример скрывает сообщение и возвращает фокус на кнопку
+          показа.
+        </p>
+        <aurora-example-block class="demo"
+          id="banner-dismiss-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="demo-stack">
+            <button #show dsButton type="button" tone="secondary" (click)="shown.set(true)">
+              Показать сообщение
+            </button>
+            @if (shown()) {
+              <ds-banner title="Обновление карты"
+                message="Для карты доступны новые слои."
+                closable
+                closeLabel="Скрыть сообщение о слоях"
+                (closeRequested)="shown.set(false); showButton().nativeElement.focus()" />
+            }
+          </div>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.dismiss" collapsible />
+      </section>
+      <section class="example" aria-labelledby="announce">
+        <h3 id="announce" tabindex="-1">Объявление изменений</h3>
+        <p>
+          Выберите способ озвучивания, затем измените сообщение. Фокус останется на кнопке. Срочное
+          объявление используйте, когда требуется немедленное внимание.
+        </p>
+        <aurora-example-block class="demo"
+          id="banner-announce-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="demo-stack">
+            <ds-radio-group label="Озвучивание"
+              [options]="modes"
+              orientation="horizontal"
+              [value]="mode()"
+              (valueChange)="setMode($event)" />
+            <button dsButton type="button" tone="secondary" (click)="offline.set(!offline())">
+              {{ offline() ? 'Восстановить соединение' : 'Прервать соединение' }}
+            </button>
+            <ds-banner [announcement]="mode()"
+              [tone]="offline() ? 'danger' : 'success'"
+              [message]="
+                offline()
+                  ? 'Соединение потеряно. Данные не обновляются.'
+                  : 'Соединение установлено. Данные обновляются.'
+              " />
+          </div>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.announce" collapsible />
+      </section>
+    </section>
+    <section aria-labelledby="rules">
+      <h2 id="rules" tabindex="-1">Правила применения</h2>
+      <p>
+        Размещайте баннер рядом с областью, для которой действует сообщение. Короткого пояснения
+        достаточно для простого случая. Если пользователь может исправить ситуацию, добавьте ссылку
+        или кнопку под текстом.
+      </p>
+      <p>
+        Разрешайте закрытие, когда дальнейшая работа понятна и без пояснения. При удалении баннера с
+        фокусом внутри верните фокус на логичный элемент страницы.
+      </p>
+    </section>
+    <section aria-labelledby="usage">
+      <h2 id="usage" tabindex="-1">Пример подключения</h2>
+      <aurora-code-block [snippet]="snippets.usage" />
+    </section>
+    <section aria-labelledby="parameters">
+      <h2 id="parameters" tabindex="-1">Параметры</h2>
+      <div class="table-scroll" role="region" aria-label="Параметры Banner" tabindex="0">
+        <table class="parameters-table">
+          <colgroup>
+            <col class="parameter-column" />
+            <col class="type-column" />
+            <col class="default-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Тип</th>
+              <th scope="col">По умолчанию</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>tone</code></th>
+              <td>DsBannerTone</td>
+              <td>info</td>
+              <td>info, success, warning или danger.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>title</code></th>
+              <td>string | null</td>
+              <td>—</td>
+              <td>Заголовок над текстом или собственной разметкой.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>message</code></th>
+              <td>string | null</td>
+              <td>—</td>
+              <td>Основной текст. Непустая строка включает статусную иконку.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>closable</code></th>
+              <td>boolean</td>
+              <td>false</td>
+              <td>Показывает крестик в правом верхнем углу.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>closeLabel</code></th>
+              <td>string</td>
+              <td>Закрыть сообщение</td>
+              <td>Доступное имя и подсказка кнопки закрытия.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>closeRequested</code></th>
+              <td>событие</td>
+              <td>—</td>
+              <td>Родитель решает, скрывать ли баннер.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>announcement</code></th>
+              <td>DsBannerAnnouncement</td>
+              <td>off</td>
+              <td>off, polite или assertive. Управляет объявлением изменений.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>ng-content</code></th>
+              <td>проекция</td>
+              <td>—</td>
+              <td>
+                Произвольное содержимое под текстом. При пустом message занимает основную область.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="tokens">
+      <h2 id="tokens" tabindex="-1">Токены</h2>
+      <div class="table-scroll" role="region" aria-label="Токены Banner" tabindex="0">
+        <table class="tokens-table">
+          <colgroup>
+            <col class="token-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Токен</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>--ds-info-bg, --ds-info-fg</code></th>
+              <td>
+                Подложка и цвет заголовка для info. Для остальных тонов используются соответствующие
+                пары success, warning и danger.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-info-solid, --ds-icon</code></th>
+              <td>
+                Цвет и размер статусной иконки. Каждый тон использует свою насыщенную заливку.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-fg, --ds-type-body, --ds-type-body-strong</code></th>
+              <td>Основной текст и начертание заголовка.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-radius-lg, --ds-pad-sm, --ds-pad-md</code></th>
+              <td>Скругление и внутренние отступы.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-gap-sm-plus, --ds-gap-xs</code></th>
+              <td>
+                Расстояние между иконкой, текстом и кнопкой, интервал между строками содержимого.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</aurora-article-layout>

@@ -114,11 +114,7 @@
           — пустые состояния.
         </li>
         <li>
-          <span data-migration-placeholder
-            class="migration-placeholder"
-            title="Страница компонента ещё не перенесена">
-            Banner
-          </span>
+          <a routerLink="/components/banner" [queryParams]="settings.queryParams()">Banner</a>
           — сообщения в контексте страницы.
         </li>
       </ul>
