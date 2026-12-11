@@ -120,7 +120,15 @@ td:first-child {
   }
 }
 
-@include article.migration-note;
-.pending-code {
-  margin: 20px 0;
+.fuel-row {
+  max-width: 380px;
+}
+.fuel-reading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-gap-sm);
+}
+.fuel-plot {
+  width: 96px;
+  height: 28px;
 }

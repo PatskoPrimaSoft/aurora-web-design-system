@@ -162,6 +162,16 @@ li + li {
   margin: 0;
   font: var(--ds-type-caption);
 }
+.empty-results {
+  display: grid;
+  justify-items: start;
+  gap: var(--ds-gap-sm);
+  padding: var(--ds-pad-md);
+  background: var(--ds-surface);
+}
+.empty-results p {
+  margin: 0;
+}
 .vehicle-table {
   width: 100%;
   min-width: 480px;

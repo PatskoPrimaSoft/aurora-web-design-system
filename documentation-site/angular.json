@@ -44,6 +44,9 @@
               "optimization": false,
               "sourceMap": true,
               "extractLicenses": false
+            },
+            "live-ui-kit": {
+              "tsConfig": "tsconfig.dev.json"
             }
           },
           "defaultConfiguration": "production"
@@ -62,7 +65,7 @@
           },
           "configurations": {
             "development": {
-              "buildTarget": "documentation-site:build:development"
+              "buildTarget": "documentation-site:build:development,live-ui-kit"
             }
           },
           "defaultConfiguration": "development"

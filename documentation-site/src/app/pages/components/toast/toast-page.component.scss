@@ -1,0 +1,41 @@
+@use '../../../../styles/article';
+
+@include article.document;
+@include article.example-layout;
+@include article.component-tables;
+
+.parameters-table {
+  .parameter-column {
+    width: 176px;
+  }
+  .type-column {
+    width: 144px;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-gap-sm);
+}
+
+.editor {
+  display: grid;
+  gap: var(--ds-gap-sm);
+  max-width: 420px;
+
+  button {
+    justify-self: start;
+  }
+}
+
+dialog {
+  width: min(440px, calc(100% - 32px));
+  padding: var(--ds-pad-lg);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-xl);
+  color: var(--ds-fg);
+  background: var(--ds-surface);
+  font: var(--ds-type-body);
+  box-shadow: var(--ds-shadow-lg);
+}

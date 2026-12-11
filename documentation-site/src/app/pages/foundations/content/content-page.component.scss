@@ -57,7 +57,6 @@ details p {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-@include article.migration-note;
 .pending-code {
   margin: 20px 0;
 }

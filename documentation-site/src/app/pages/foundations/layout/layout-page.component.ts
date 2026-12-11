@@ -45,6 +45,12 @@ export class LayoutPageComponent {
   protected readonly selectedVehicle = signal(this.vehicles[0]);
   protected readonly tableQuery = signal('');
   protected readonly onlineOnly = signal(false);
+
+  protected resetTableFilters(): void {
+    this.tableQuery.set('');
+    this.onlineOnly.set(false);
+  }
+
   protected readonly filteredVehicles = computed(() => {
     const query = this.tableQuery().trim().toLocaleLowerCase('ru');
     return this.vehicles.filter(

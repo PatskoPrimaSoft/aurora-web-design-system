@@ -137,30 +137,10 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         /React|DsAppHeader|DsUserMenu|DsPageLayout|DsFilterMenu|DsIconButton|onApply|onClear/,
         `${slug}: do not expose legacy API or promise unapproved components`,
       );
-      if (
-        [
-          'hover',
-          'focus',
-          'theme-colors',
-          'accessibility',
-          'spacing',
-          'breakpoints',
-          'sorting',
-          'density',
-          'colors',
-          'appearance',
-          'themes',
-          'layout',
-          'logo',
-          'iconography',
-        ].includes(slug)
-      ) {
-        await expect(page.locator('[data-migration-placeholder]')).toHaveCount(0);
-      } else if (slug === 'charts') {
-        await expect(page.locator('[data-migration-placeholder]')).toHaveText(['Спарклайн']);
-      } else {
-        await expect(page.locator('[data-migration-placeholder]').first()).toBeVisible();
-      }
+      const missingLinks = { motion: ['Skeleton'] };
+      await expect(page.locator('[data-migration-placeholder]')).toHaveText(
+        missingLinks[slug] ?? [],
+      );
       assert.equal(await page.locator('iframe').count(), 0);
       await page.evaluate(() => document.fonts.ready);
       if (slug === 'colors') {
@@ -181,6 +161,20 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         await page.locator('.reference-details').nth(1).locator('summary').click();
         await expect(page.locator('#alpha-values .alpha-row')).toHaveCount(7);
       } else if (slug === 'shape') {
+        const layers = page.locator('section[aria-labelledby="depth"]');
+        for (const [label, fragment] of [
+          ['Очередь уведомлений', 'queue'],
+          ['поверх диалога', 'dialog-example'],
+        ]) {
+          const target = new URL(
+            'components/toast' + new URL(page.url()).search + '#' + fragment,
+            url,
+          );
+          await expect(layers.getByRole('link', { name: label, exact: true })).toHaveAttribute(
+            'href',
+            target.pathname + target.search + target.hash,
+          );
+        }
         const viewport = page.getByRole('region', { name: 'Объекты', exact: true });
         const header = page.locator('#scroll-objects');
         await expect(header).toHaveCSS('box-shadow', 'none');
@@ -501,6 +495,26 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         );
       }
       if (slug === 'status') {
+        const surfaces = page.locator('#surface-demo');
+        const choose = surfaces.getByRole('combobox', { name: 'Пример статуса' });
+        const show = surfaces.getByRole('button', { name: 'Показать уведомление' });
+        await expect(surfaces.locator('ds-badge')).toHaveText('Отчёт готов');
+        await choose.click();
+        await page.getByRole('option', { name: /Топливо заканчивается/ }).click();
+        await expect(surfaces.locator('ds-badge')).toHaveText('Топливо заканчивается');
+        await expect(surfaces.locator('ds-banner')).toContainText('Запланируйте заправку.');
+        await show.press('Enter');
+        const toast = page.locator('#site-toasts [data-ds-toast]');
+        await expect(toast.locator('[data-ds-toast-body]')).toHaveText('Топливо заканчивается');
+        await expect(toast.locator('[data-ds-toast-icon]')).toHaveText('warning');
+        await expect(show).toBeFocused();
+        await toast.getByRole('button', { name: 'Закрыть уведомление' }).press('Enter');
+        await expect(show).toBeFocused();
+        await choose.click();
+        await page.getByRole('option', { name: /В очереди/ }).click();
+        await expect(surfaces.locator('ds-badge')).toHaveText('В очереди');
+        await expect(surfaces.locator('ds-banner')).toHaveCount(0);
+        await expect(show).toHaveCount(0);
         const report = page.locator('#ready-interface');
         await expect(report.locator('ds-badge')).toHaveText('Готов');
         await expect(report.locator('ds-banner')).toContainText('Отчёт сформирован');
@@ -562,6 +576,12 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         );
       }
       if (slug === 'content') {
+        const example = page.getByRole('link', { name: 'Пустой результат поиска', exact: true });
+        const target = new URL('foundations/layout' + new URL(page.url()).search + '#table', url);
+        await expect(example).toHaveAttribute(
+          'href',
+          target.pathname + target.search + target.hash,
+        );
         const bannerUrl = new URL(
           await page.getByRole('link', { name: 'Banner', exact: true }).getAttribute('href'),
           page.url(),
@@ -643,8 +663,15 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
           await expect(table.getByRole('rowheader')).toHaveText(['Volvo FH16']);
           await online.press('Space');
           await expect(filters.getByRole('status')).toHaveText('Найдено объектов: 0');
-          await expect(table.getByText('Объекты не найдены. Измените фильтры.')).toBeVisible();
-          await search.fill('');
+          await expect(filters.getByText('Объекты не найдены', { exact: true })).toBeVisible();
+          await filters.getByRole('button', { name: 'Сбросить фильтры' }).press('Enter');
+          await expect(
+            filters.getByRole('region', { name: 'Результаты фильтрации' }),
+          ).toBeFocused();
+          await expect(search).toHaveValue('');
+          await expect(online).not.toBeChecked();
+          await expect(table.getByRole('rowheader')).toHaveCount(3);
+          await online.press('Space');
           await expect(table.getByRole('rowheader')).toHaveText(['МАЗ 5440', 'Scania R450']);
           const workspace = page.locator('#map-example');
           await workspace.getByRole('button', { name: 'Выбрать Volvo FH16 на карте' }).click();
@@ -849,6 +876,13 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
             ),
           );
           const line = (color) => plot.locator('path[stroke="' + color + '"]');
+          const fuel = page.getByRole('table', { name: 'Уровень топлива' });
+          await expect(fuel.getByRole('rowheader')).toHaveText('МАЗ 5440');
+          await expect(fuel.getByRole('cell')).toHaveText('24 %');
+          const sparkline = fuel.getByRole('img', { name: /с 40 до 24 %/ });
+          const fuelLine = (color) => sparkline.locator('path[stroke="' + color + '"]');
+          await expect(fuelLine(colors[0])).toHaveAttribute('d', /^M[^M]+M[^M]+$/);
+          await expect(sparkline.locator('svg text')).toHaveCount(0);
           // SVG starts a new subpath after the gap at 11:00.
           await expect(line(colors[0])).toHaveAttribute('d', /^M[^M]+M[^M]+$/);
           await expect(line(colors[1])).toHaveAttribute('stroke-dasharray', /\d/);
@@ -874,6 +908,7 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
               ),
             );
             await expect(line(darkColors[1])).toBeAttached();
+            await expect(fuelLine(darkColors[0])).toBeAttached();
             await expect(line(darkColors[0])).toHaveCount(0);
             await setting.selectOption(appearance);
           }

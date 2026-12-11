@@ -1,6 +1,7 @@
 import { FormFieldPageComponent } from './pages/components/form-field/form-field-page.component';
 import { SpinnerPageComponent } from './pages/components/spinner/spinner-page.component';
 import { BannerPageComponent } from './pages/components/banner/banner-page.component';
+import { ToastPageComponent } from './pages/components/toast/toast-page.component';
 import { BadgePageComponent } from './pages/components/badge/badge-page.component';
 import { TooltipPageComponent } from './pages/components/tooltip/tooltip-page.component';
 import { ChipListPageComponent } from './pages/components/chip-list/chip-list-page.component';
@@ -56,6 +57,7 @@ export const routes: Routes = [
   },
   { path: 'components/spinner', component: SpinnerPageComponent, title: 'Spinner — Aurora' },
   { path: 'components/banner', component: BannerPageComponent, title: 'Banner — Aurora' },
+  { path: 'components/toast', component: ToastPageComponent, title: 'Toast — Aurora' },
   { path: 'components/badge', component: BadgePageComponent, title: 'Badge — Aurora' },
   { path: 'components/tooltip', component: TooltipPageComponent, title: 'Tooltip — Aurora' },
   { path: 'components/chip-list', component: ChipListPageComponent, title: 'Chip list — Aurora' },

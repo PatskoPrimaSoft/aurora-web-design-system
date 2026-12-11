@@ -96,15 +96,52 @@
             <dd>Величина с осмысленным нулём, например запас топлива.</dd>
           </dl>
           <p style="margin-top: 16px">
-            <span data-migration-placeholder
-              class="migration-placeholder"
-              title="Страница ещё не перенесена">
+            <a routerLink="/foundations/charts"
+              fragment="sparkline"
+              [queryParams]="settings.queryParams()">
               Спарклайн
-            </span>
+            </a>
             — тенденция в строке; шкала оценки — значение на именованных зонах.
           </p>
         </div>
       </details>
+      <h3 id="sparkline" tabindex="-1">Спарклайн рядом с показателем</h3>
+      <p>
+        Число показывает последний замер топлива, линия рядом — изменение за час. Там, где датчик
+        пропустил замер, линия прерывается.
+      </p>
+      <aurora-example-block [attr.data-ds-theme]="settings.theme()"
+        [attr.data-ds-appearance]="settings.appearance()"
+        [attr.data-ds-density]="settings.density()">
+        <table class="fuel-row" aria-label="Уровень топлива">
+          <thead>
+            <tr>
+              <th scope="col">Объект</th>
+              <th scope="col">Топливо</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">МАЗ 5440</th>
+              <td>
+                <span class="fuel-reading">
+                  {{ currentFuelLevel }}&nbsp;%
+                  <span #fuelPlot
+                    class="fuel-plot"
+                    role="img"
+                    [attr.aria-label]="
+                      'За час уровень снизился с ' +
+                      firstFuelLevel +
+                      ' до ' +
+                      currentFuelLevel +
+                      ' %. Один замер пропущен.'
+                    "></span>
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </aurora-example-block>
     </section>
     <section aria-labelledby="rules">
       <h2 id="rules" tabindex="-1">Правила применения</h2>

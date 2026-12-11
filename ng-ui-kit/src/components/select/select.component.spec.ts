@@ -76,6 +76,23 @@ class ProjectionHost {
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [DsFormFieldComponent, DsSelectComponent, DsSelectItemDirective],
+  template: `
+    <ds-form-field label="Объект">
+      <ds-select data-testid="select" value="b">
+        @for (option of options(); track option.id) {
+          <div dsSelectItem [value]="option.id" [label]="option.label">{{ option.label }}</div>
+        }
+      </ds-select>
+    </ds-form-field>
+  `,
+})
+class DynamicProjectionHost {
+  readonly options = signal([{ id: "b", label: "Второй" }]);
+}
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [DsSelectComponent, DsSelectItemDirective],
   template: `
     <ds-select [options]="[{ id: 'x', label: 'X' }]">
@@ -106,6 +123,24 @@ function value(fixture: ComponentFixture<unknown>): string {
 }
 
 describe("DsSelectComponent", () => {
+  it("показывает начальное значение из @for и обновляет список без клика", async () => {
+    const fixture = TestBed.createComponent(DynamicProjectionHost);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(field(fixture).textContent).toContain("Второй");
+    const selected = () => fixture.nativeElement.querySelector('[role="option"][aria-selected="true"]');
+    expect(selected()?.textContent).toContain("Второй");
+
+    fixture.componentInstance.options.set([
+      { id: "a", label: "Первый" },
+      { id: "b", label: "Новое название" },
+    ]);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(field(fixture).textContent).toContain("Новое название");
+    expect(selected()?.textContent).toContain("Новое название");
+  });
+
   it("закрытый селект показывает подпись выбранного варианта", () => {
     const fixture = TestBed.createComponent(SelectHost);
     fixture.detectChanges();

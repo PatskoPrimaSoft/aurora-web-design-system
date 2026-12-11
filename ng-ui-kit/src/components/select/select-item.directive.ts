@@ -1,4 +1,4 @@
-import { booleanAttribute, computed, Directive, ElementRef, inject, input, signal } from '@angular/core';
+import { booleanAttribute, computed, Directive, ElementRef, inject, input, OnInit, signal } from '@angular/core';
 
 let nextSelectItemId = 0;
 
@@ -21,7 +21,7 @@ let nextSelectItemId = 0;
     '[attr.data-ds-select-disabled]': `disabled() ? '' : null`,
   },
 })
-export class DsSelectItemDirective<T = unknown> {
+export class DsSelectItemDirective<T = unknown> implements OnInit {
   /** Уникальный идентификатор варианта; становится значением селекта. */
   readonly value = input.required<T>();
   /** Короткая подпись: показывается в закрытом поле селекта. */
@@ -31,6 +31,13 @@ export class DsSelectItemDirective<T = unknown> {
   readonly nativeElement: HTMLElement = inject(ElementRef).nativeElement;
   private readonly generatedId = `ds-select-item-${nextSelectItemId++}`;
   readonly elementId = computed(() => this.generatedId);
+
+  /** @internal В @for запрос контента может увидеть директиву до привязки value и label. */
+  readonly initialized = signal(false);
+
+  ngOnInit(): void {
+    this.initialized.set(true);
+  }
 
   /** @internal Управляется списком селекта. */
   readonly highlighted = signal(false);

@@ -86,3 +86,7 @@
   }
   <main id="catalog-main" tabindex="-1" auroraHeadingAnchors><router-outlet></router-outlet></main>
 </div>
+<div id="site-toasts"
+  [attr.data-ds-theme]="settings.theme()"
+  [attr.data-ds-appearance]="settings.appearance()"
+  [attr.data-ds-density]="settings.density()"></div>

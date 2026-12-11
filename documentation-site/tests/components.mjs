@@ -2,6 +2,234 @@ import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
 import { pageViolations } from './accessibility.mjs';
 
+async function checkToastModalMotion(page) {
+  const starts = await page.evaluate(async () => {
+    const stack = document.querySelector('ds-toast-stack');
+    const dialog = document.querySelector('#toast-dialog-demo dialog');
+    const starts = [];
+    const record = (event) => {
+      const expandsSlot =
+        event.propertyName === 'grid-template-rows' &&
+        event.target.matches('[data-ds-toast-item]:not([data-exiting])');
+      if (event.animationName === 'ds-toast-enter' || expandsSlot) {
+        starts.push([
+          event.type,
+          event.target.querySelector('[data-ds-toast-body]').textContent.trim(),
+        ]);
+      }
+    };
+    const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+    const settle = async () => {
+      await frame();
+      await Promise.allSettled(
+        stack.getAnimations({ subtree: true }).map((animation) => animation.finished),
+      );
+      await frame();
+    };
+    stack.addEventListener('animationstart', record);
+    stack.addEventListener('transitionrun', record);
+    try {
+      document.querySelector('#toast-duration-demo button[type=submit]').click();
+      await settle();
+      dialog.showModal();
+      await settle();
+      dialog.querySelector('button').click();
+      stack.querySelector('button').click();
+      await settle();
+      await settle(); // The report starts its entrance after the previous card finishes its exit.
+      dialog.close();
+      await settle();
+      return starts;
+    } finally {
+      stack.removeEventListener('animationstart', record);
+      stack.removeEventListener('transitionrun', record);
+    }
+  });
+  assert.deepEqual(
+    starts.filter(([type]) => type === 'animationstart').map(([, text]) => text),
+    ['Проверка очереди', 'Отчёт отправлен.'],
+    'Each toast should enter once, including across modal changes',
+  );
+  assert.deepEqual(
+    starts.filter(([type]) => type === 'transitionrun').map(([, text]) => text),
+    ['Отчёт отправлен.'],
+    'Only a newly promoted toast should expand its slot',
+  );
+  await expect(page.locator('[data-ds-toast-body]')).toHaveText('Отчёт отправлен.');
+  await page.getByRole('button', { name: 'Закрыть уведомление' }).press('Enter');
+  await expect(page.locator('[data-ds-toast]')).toHaveCount(0);
+}
+
+export async function checkToastPage({ page, url, modes }) {
+  for (const [width, reducedMotion] of [
+    [390, 'reduce'],
+    [1472, 'no-preference'],
+  ]) {
+    await page.emulateMedia({ reducedMotion });
+    await page.setViewportSize({ width, height: 900 });
+    for (const [theme, appearance, density] of modes) {
+      await page.goto(
+        url + `components/toast?theme=${theme}&appearance=${appearance}&density=${density}`,
+      );
+      const parameterTable = page
+        .getByRole('region', { name: 'Параметры Toast' })
+        .getByRole('table');
+      await expect(parameterTable).toBeVisible();
+      await expect(
+        parameterTable
+          .getByRole('row', { name: /durationMs/ })
+          .locator('td')
+          .nth(1),
+      ).toHaveText('3000');
+      const overflowingCells = await parameterTable
+        .locator('th, td')
+        .evaluateAll((cells) =>
+          cells
+            .filter((cell) => cell.scrollWidth > cell.clientWidth + 1)
+            .map((cell) => cell.textContent.trim()),
+        );
+      assert.deepEqual(overflowingCells, [], 'Текст параметров Toast должен помещаться в ячейках');
+      const basic = page.locator('#toast-tones-demo');
+      const trigger = basic.getByRole('button', { name: 'Подтвердить сохранение' });
+      await trigger.press('Enter');
+      const stack = page.locator('ds-toast-stack');
+      await expect(stack).toHaveCount(1);
+      const card = stack.locator('[data-ds-toast]');
+      await expect(card.locator('[data-ds-toast-body]')).toHaveText('Настройки сохранены.');
+      await expect(card.locator('[data-ds-toast-icon]')).toHaveText('check_circle');
+      await expect(trigger).toBeFocused();
+      const box = await card.boundingBox();
+      assert.ok(box && box.width <= 520 && Math.abs(box.x + box.width / 2 - width / 2) <= 10);
+      assert.ok(box.y + box.height <= 900 && box.y + box.height >= 860);
+      const colors = await card.evaluate((el) => {
+        const probe = document.createElement('span');
+        document.querySelector('#toast-tones-demo').append(probe);
+        probe.style.color = 'var(--ds-surface-inverse)';
+        const expected = getComputedStyle(probe).color;
+        probe.remove();
+        return [getComputedStyle(el).backgroundColor, expected];
+      });
+      assert.equal(colors[0], colors[1]);
+      await basic.getByRole('button', { name: 'Сообщить об обновлении' }).press('Enter');
+      await trigger.press('Enter');
+      await expect(card).toHaveCount(1);
+      await card.getByRole('button').press('Enter');
+      await expect(card.locator('[data-ds-toast-body]')).toHaveText(
+        'Доступна новая версия отчёта.',
+      );
+      await card.getByRole('button').press('Enter');
+      await expect(card.locator('[data-ds-toast-body]')).toHaveText('Настройки сохранены.');
+      await card.getByRole('button').press('Enter');
+      await expect(trigger).toBeFocused();
+      const queue = page.locator('#toast-queue-demo');
+      const addBatch = queue.getByRole('button', { name: 'Добавить три уведомления в очередь' });
+      const editor = page.locator('#toast-duration-demo');
+      await editor.getByRole('textbox', { name: 'Текст сообщения' }).fill('Проверка очереди');
+      await editor.getByRole('spinbutton', { name: 'Время показа, мс' }).fill('0');
+      await editor.getByRole('combobox').click();
+      await page.getByRole('option', { name: 'danger' }).click();
+      // Hover pauses a toast. Park the pointer outside the stack for the timed scenarios.
+      await page.mouse.move(1, 1);
+      await addBatch.press('Enter');
+      const visible = stack.locator('[data-ds-toast-body]');
+      const batch = [
+        'Маршрут сохранён.',
+        'В отчёте есть пропуски.',
+        'Не удалось обновить расписание.',
+      ];
+      await expect(visible).toHaveText(batch);
+      await expect(stack).toHaveAttribute('data-position', 'top-right');
+      await expect(async () => {
+        const bounds = await card.first().boundingBox();
+        assert.ok(
+          bounds &&
+            bounds.y >= 16 &&
+            bounds.y < 60 &&
+            Math.abs(width - bounds.x - bounds.width - 16) <= 2,
+        );
+      }).toPass({ timeout: 2000 });
+      const icons = stack.locator('[data-ds-toast-icon]');
+      await expect(icons).toHaveText(['check_circle', 'warning', 'error']);
+      await editor.getByRole('button', { name: 'Показать уведомление' }).press('Enter');
+      await expect(visible).toHaveText(batch);
+      // Capture the same click frame, before a short transition could finish on a busy runner.
+      const firstItem = stack.locator('[data-ds-toast-item]').first();
+      const retainedDuringExit = await firstItem.evaluate((item) => {
+        item.getBoundingClientRect();
+        item.querySelector('button').click();
+        return item.isConnected && item.dataset.exiting === 'true';
+      });
+      assert.equal(retainedDuringExit, reducedMotion === 'no-preference');
+      await expect(visible).toHaveText([batch[1], batch[2]]);
+      await expect(stack).toHaveAttribute('data-position', 'top-right');
+      await expect(visible).toHaveText(['Проверка очереди']);
+      await expect(stack).toHaveAttribute('data-position', 'bottom-center');
+      await expect(icons).toHaveText(['error']);
+      await card.getByRole('button').press('Enter');
+      await expect(card).toHaveCount(0);
+      const open = page.getByRole('button', { name: 'Открыть диалог' });
+      await open.press('Enter');
+      const dialog = page.getByRole('dialog');
+      const send = dialog.getByRole('button', { name: 'Отправить отчёт' });
+      await send.press('Enter');
+      const local = dialog.locator('[data-ds-toast]');
+      await expect(local.locator('[data-ds-toast-body]')).toHaveText('Отчёт отправлен.');
+      await expect(dialog.locator('ds-toast-stack:popover-open')).toBeVisible();
+      await expect(async () => {
+        const bounds = await dialog.boundingBox();
+        const toast = await local.boundingBox();
+        assert.ok(bounds && toast && toast.y > bounds.y + bounds.height);
+        assert.ok(Math.abs(toast.x + toast.width / 2 - width / 2) <= 2);
+        assert.ok(Math.abs(toast.y + toast.height - (900 - 24)) <= 2);
+      }).toPass({ timeout: 2000 });
+      const dismiss = local.getByRole('button', { name: 'Закрыть уведомление' });
+      await expect(send).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(dialog.getByRole('button', { name: 'Закрыть диалог' })).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(dismiss).toBeFocused();
+      await dismiss.press('Enter');
+      await expect(local).toHaveCount(0);
+      await expect(send).toBeFocused();
+      await send.press('Enter');
+      await dismiss.click(); // Hit-testing must reach the toast above the modal backdrop.
+      await expect(local).toHaveCount(0);
+      await page.mouse.move(1, 1);
+      await send.press('Enter');
+      await dialog.getByRole('button', { name: 'Закрыть диалог' }).press('Enter');
+      await expect(open).toBeFocused();
+      await expect(page.locator('#site-toasts [data-ds-toast-body]')).toHaveText(
+        'Отчёт отправлен.',
+      );
+      await open.press('Enter');
+      await expect(local).toBeVisible();
+      if (theme === 'DEFAULT' && appearance === 'light')
+        assert.deepEqual(await pageViolations(page), []);
+      await page.keyboard.press('Escape');
+      await expect(dialog).toHaveCount(0);
+      await expect(visible).toHaveCount(0);
+      if (theme === 'DEFAULT' && appearance === 'light')
+        assert.deepEqual(await pageViolations(page), []);
+    }
+  }
+  const editor = page.locator('#toast-duration-demo');
+  const duration = editor.getByRole('spinbutton', { name: 'Время показа, мс' });
+  const show = editor.getByRole('button', { name: 'Показать уведомление' });
+  const message = page.locator('#site-toasts [data-ds-toast-body]');
+  await checkToastModalMotion(page);
+  await duration.fill('800');
+  await show.press('Enter');
+  await expect(message).toHaveText('Проверка очереди');
+  await expect(message).toHaveCount(0, { timeout: 2500 });
+  await duration.fill('0');
+  await show.press('Enter');
+  await page.getByRole('link', { name: 'Компоненты', exact: true }).first().click();
+  await expect(editor).toHaveCount(0);
+  await expect(message).toHaveText('Проверка очереди');
+  await page.getByRole('button', { name: 'Закрыть уведомление' }).press('Enter');
+  await page.emulateMedia({ reducedMotion: null });
+}
+
 export async function checkBannerPage({ page, url, modes }) {
   for (const width of [390, 1472]) {
     await page.setViewportSize({ width, height: 900 });

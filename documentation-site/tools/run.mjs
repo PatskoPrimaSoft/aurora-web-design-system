@@ -24,8 +24,17 @@ function run(script, args = [], cwd = root) {
   });
 }
 
-const buildAngular = (clean = true) =>
-  run(join(root, 'ng-ui-kit/tools/build-angular.mjs'), clean ? [] : ['--no-clean']);
+// A clean package build replaces dist/angular. Keep the dev server's watched files
+// in their own directory for the lifetime of the server.
+const buildAngular = () =>
+  mode === 'dev'
+    ? run(join(root, 'node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js'), [
+        '-p',
+        join(root, 'ng-ui-kit/tsconfig.lib.json'),
+        '--outDir',
+        join(root, '.tmp/documentation-site-resources/angular'),
+      ])
+    : run(join(root, 'ng-ui-kit/tools/build-angular.mjs'));
 buildDesignSystem();
 buildTokenPage();
 await buildAngular();
@@ -46,7 +55,7 @@ async function rebuild() {
           buildDesignSystem();
           buildTokenPage();
         }
-        if (changes.has('angular')) await buildAngular(false);
+        if (changes.has('angular')) await buildAngular();
         console.log('Site dependencies rebuilt');
       } catch (error) {
         console.error(error);

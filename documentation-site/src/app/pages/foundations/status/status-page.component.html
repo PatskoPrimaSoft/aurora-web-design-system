@@ -57,14 +57,42 @@
         Плашка обозначает состояние, сообщение поясняет его внутри страницы, тост сообщает о
         результате действия.
       </p>
-      <aurora-example-block class="stage migration-placeholder"
+      <aurora-example-block class="stage"
         id="surface-demo"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
-        [attr.data-ds-density]="settings.density()"
-        role="note"
-        data-migration-placeholder>
-        Сравнение появится, когда будет готов компонент временного уведомления Toast.
+        [attr.data-ds-density]="settings.density()">
+        @let status = selected();
+        <div class="surface-examples">
+          <ds-form-field label="Пример статуса" collapseEmptyMessages>
+            <ds-select [options]="options" [(value)]="selected" />
+          </ds-form-field>
+          <div>
+            <h3>Плашка состояния</h3>
+            <ds-badge [tone]="status.tone">{{ status.label }}</ds-badge>
+          </div>
+          @if (status.tone === 'neutral') {
+            <p>
+              {{ status.description }} Нейтральная плашка подходит для такого состояния. Для
+              сравнения с Banner и Toast выберите другой тон.
+            </p>
+          } @else {
+            <div>
+              <h3>Сообщение на странице</h3>
+              <ds-banner [tone]="status.tone"
+                [title]="status.label"
+                [message]="status.description" />
+            </div>
+            <div>
+              <h3>Временное уведомление</h3>
+              <button dsButton
+                tone="secondary"
+                (click)="toast.show(status.label, { tone: status.tone })">
+                Показать уведомление
+              </button>
+            </div>
+          }
+        </div>
       </aurora-example-block>
     </section>
     <section aria-labelledby="guidelines">

@@ -80,6 +80,7 @@ mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-legacy
 - [Form field и dsInput](src/components/form-field/README.md)
 - [Spinner DsSpinnerComponent](src/components/spinner/README.md)
 - [Banner DsBannerComponent](src/components/banner/README.md)
+- [Toast DsToastService](src/components/toast/README.md)
 - [Подключение к приложению](../design-system/docs/usage.md)
 - [Разработка дизайн-системы](../CONTRIBUTING.md)
 

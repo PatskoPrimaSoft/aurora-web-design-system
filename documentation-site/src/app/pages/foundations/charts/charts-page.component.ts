@@ -27,6 +27,8 @@ const vehicles = [
   { key: 'volvo', name: 'Volvo FH16', stroke: 'dashed' },
 ] as const;
 type VehicleKey = (typeof vehicles)[number]['key'];
+// Замеры уровня топлива через десять минут. В середине часа датчик пропустил передачу.
+const fuelLevels = [40, 38, 35, null, 30, 26, 24] as const;
 
 @Component({
   selector: 'aurora-charts-page',
@@ -37,8 +39,11 @@ type VehicleKey = (typeof vehicles)[number]['key'];
 })
 export class ChartsPageComponent implements AfterViewInit {
   private readonly plot = viewChild.required<ElementRef<HTMLDivElement>>('plot');
+  private readonly fuelPlot = viewChild.required<ElementRef<HTMLElement>>('fuelPlot');
   private readonly destroyRef = inject(DestroyRef);
-  private chart?: EChartsType;
+  private speedChart?: EChartsType;
+  protected readonly firstFuelLevel = fuelLevels[0];
+  protected readonly currentFuelLevel = fuelLevels[fuelLevels.length - 1];
   protected readonly vehicles = vehicles;
   protected readonly visible = signal({ maz: true, volvo: true });
   protected readonly seriesSamples = chartSeries;
@@ -46,11 +51,14 @@ export class ChartsPageComponent implements AfterViewInit {
   protected readonly settings = inject(SiteSettingsService);
 
   ngAfterViewInit(): void {
-    const host = this.plot().nativeElement;
+    this.speedChart = this.mountChart(this.plot().nativeElement, (chart) => this.drawSpeed(chart));
+    this.mountChart(this.fuelPlot().nativeElement, (chart) => this.drawFuel(chart));
+  }
+
+  private mountChart(host: HTMLElement, draw: (chart: EChartsType) => void): EChartsType {
     const chart = init(host, undefined, { renderer: 'svg' });
-    this.chart = chart;
-    this.draw();
-    const stopWatching = auroraWatchScopes(host, () => this.draw());
+    draw(chart);
+    const stopWatching = auroraWatchScopes(host, () => draw(chart));
     const observer = new ResizeObserver(() => chart.resize());
     observer.observe(host);
     this.destroyRef.onDestroy(() => {
@@ -58,17 +66,18 @@ export class ChartsPageComponent implements AfterViewInit {
       observer.disconnect();
       chart.dispose();
     });
+    return chart;
   }
 
   protected toggle(key: VehicleKey): void {
     this.visible.update((current) => ({ ...current, [key]: !current[key] }));
-    this.draw();
+    if (this.speedChart) this.drawSpeed(this.speedChart);
   }
 
-  private draw(): void {
-    const chrome = auroraChartChrome(this.plot().nativeElement);
+  private drawSpeed(chart: EChartsType): void {
+    const chrome = auroraChartChrome(chart.getDom());
     const defaults = chrome.lineDefaults as LineSeriesOption;
-    this.chart?.setOption({
+    chart.setOption({
       animation: chrome.animation,
       color: chrome.color,
       textStyle: chrome.textStyle,
@@ -93,6 +102,37 @@ export class ChartsPageComponent implements AfterViewInit {
         lineStyle: { ...defaults.lineStyle, type: stroke },
         data: speedRows.map((row) => row[key] ?? '-'),
       })),
+    });
+  }
+
+  private drawFuel(chart: EChartsType): void {
+    const chrome = auroraChartChrome(chart.getDom());
+    const defaults = chrome.lineDefaults as LineSeriesOption;
+    chart.setOption({
+      animation: false,
+      color: chrome.color,
+      grid: { left: 5, right: 5, top: 5, bottom: 5 },
+      xAxis: {
+        type: 'category',
+        show: false,
+        boundaryGap: false,
+        data: fuelLevels.map((_, i) => i * 10),
+      },
+      yAxis: { type: 'value', show: false, scale: true },
+      series: [
+        {
+          type: 'line',
+          silent: true,
+          connectNulls: false,
+          lineStyle: defaults.lineStyle,
+          symbol: 'none',
+          symbolSize: defaults.symbolSize,
+          showAllSymbol: true,
+          data: fuelLevels.map((value, i) =>
+            i === fuelLevels.length - 1 ? { value, symbol: 'circle' } : (value ?? '-'),
+          ),
+        },
+      ],
     });
   }
 }

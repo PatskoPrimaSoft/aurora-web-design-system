@@ -28,8 +28,9 @@ npm run test:site-angular -- --code-coverage
 и браузер; он не реализует собственный тестовый раннер или компиляцию.
 Учитывается CHROME_BIN, установленный Chrome и существующий Playwright Chromium в CI.
 
-Только тестовый tsconfig.spec.json сайта сопоставляет публичный Angular-импорт
-исходному core.ts библиотеки; dev/production-импорты не менялись. Unit-spec исключены
+Unit-тесты сайта импортируют исходный `core.ts` через `tsconfig.spec.json`.
+Dev-сервер читает отдельную сборку UI-kit в `.tmp/documentation-site-resources/angular/`,
+а production-сайт использует публичные экспорты из `dist/angular/`. Unit-spec исключены
 из сборки библиотеки. Прежние JS-unit-тесты и ручное jsdom-окружение удалены.
 Зависимость jsdom оставлена для прежних проверок репозитория.
 

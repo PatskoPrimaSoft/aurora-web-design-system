@@ -9,6 +9,7 @@ import {
   checkBannerPage,
   checkCheckboxPage,
   checkSpinnerPage,
+  checkToastPage,
   checkTooltipPage,
 } from './components.mjs';
 
@@ -22,6 +23,7 @@ const checks = {
   banner: checkBannerPage,
   checkbox: checkCheckboxPage,
   spinner: checkSpinnerPage,
+  toast: checkToastPage,
   tooltip: checkTooltipPage,
 };
 const args = process.argv.slice(2);

@@ -179,6 +179,7 @@ export const componentNavigation: NavigationGroup[] = [
     title: 'Обратная связь',
     items: [
       { title: 'Banner', path: '/components/banner' },
+      { title: 'Toast', path: '/components/toast' },
       { title: 'Spinner', path: '/components/spinner' },
     ],
   },

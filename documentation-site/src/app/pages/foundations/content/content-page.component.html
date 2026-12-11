@@ -106,12 +106,12 @@
           — внешний вид текста.
         </li>
         <li>
-          <span data-migration-placeholder
-            class="migration-placeholder"
-            title="Страница компонента ещё не перенесена">
-            EmptyState
-          </span>
-          — пустые состояния.
+          <a routerLink="/foundations/layout"
+            fragment="table"
+            [queryParams]="settings.queryParams()">
+            Пустой результат поиска
+          </a>
+          — в примере таблицы введите «КамАЗ», затем сбросьте фильтры, чтобы вернуть объекты.
         </li>
         <li>
           <a routerLink="/components/banner" [queryParams]="settings.queryParams()">Banner</a>

@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@primasoftllc/design-system/angular": ["../.tmp/documentation-site-resources/angular/core"],
+      "@primasoftllc/design-system/angular/echarts": [
+        "../.tmp/documentation-site-resources/angular/echarts"
+      ],
+      "@primasoftllc/design-system/echarts-theme": [
+        "../design-system/components/src/components/charts/echartsTheme.mjs"
+      ]
+    }
+  }
+}

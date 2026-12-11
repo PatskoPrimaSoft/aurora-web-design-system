@@ -1,0 +1,267 @@
+<aurora-article-layout title="Toast"
+  subtitle="Краткое уведомление о результате действия поверх содержимого страницы.">
+  <div class="guide-content">
+    <section aria-labelledby="examples">
+      <h2 id="examples" tabindex="-1">Живые примеры</h2>
+      <section class="example" aria-labelledby="tones">
+        <h3 id="tones" tabindex="-1">Результат действия</h3>
+        <p>
+          Выберите событие. Уведомление появится внизу по центру на три секунды. Наведите указатель
+          или перейдите клавишей Tab на крестик, чтобы задержать сообщение.
+        </p>
+        <aurora-example-block class="demo"
+          id="toast-tones-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="actions">
+            <button dsButton
+              tone="secondary"
+              (click)="toast.show('Доступна новая версия отчёта.', { tone: 'info' })">
+              Сообщить об обновлении
+            </button>
+            <button dsButton
+              tone="secondary"
+              (click)="toast.show('Настройки сохранены.', { tone: 'success' })">
+              Подтвердить сохранение
+            </button>
+            <button dsButton
+              tone="secondary"
+              (click)="toast.show('До окончания смены осталось 15 минут.', { tone: 'warning' })">
+              Предупредить о сроке
+            </button>
+            <button dsButton
+              tone="secondary"
+              (click)="
+                toast.show('Не удалось отправить отчёт. Повторите отправку.', {
+                  tone: 'danger',
+                })
+              ">
+              Показать ошибку
+            </button>
+          </div>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.tones" collapsible />
+      </section>
+
+      <section class="example" aria-labelledby="queue">
+        <h3 id="queue" tabindex="-1">До трёх уведомлений одновременно</h3>
+        <p>
+          Эта кнопка показывает три результата справа вверху. Обычные уведомления из других примеров
+          появляются по одному внизу по центру. Очередь общая: если обычное сообщение уже видно,
+          тройка появится после него.
+        </p>
+        <aurora-example-block class="demo"
+          id="toast-queue-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <button dsButton (click)="sendBatch()">Добавить три уведомления в очередь</button>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.queue" collapsible />
+      </section>
+
+      <section class="example" aria-labelledby="duration">
+        <h3 id="duration" tabindex="-1">Текст, тон и время показа</h3>
+        <p>
+          Оставьте время пустым для показа на 3 секунды. Введите 0 для закрытия только по крестику.
+          Для своего интервала укажите миллисекунды, например 1500 для полутора секунд. Отсчёт
+          начинается, когда карточка появляется на экране.
+        </p>
+        <aurora-example-block class="demo"
+          id="toast-duration-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <form class="editor"
+            (submit)="
+              $event.preventDefault();
+              toast.show(message.value, {
+                tone: tone(),
+                durationMs: duration.value === '' ? undefined : duration.valueAsNumber,
+              })
+            ">
+            <ds-form-field label="Текст сообщения" collapseEmptyMessages>
+              <input dsInput #message required pattern=".*\S.*" value="Отчёт готов." />
+            </ds-form-field>
+            <ds-form-field label="Тон" collapseEmptyMessages>
+              <ds-select [options]="tones" [(value)]="tone" />
+            </ds-form-field>
+            <ds-form-field label="Время показа, мс" collapseEmptyMessages>
+              <input dsInput #duration type="number" min="0" step="1" placeholder="3000" />
+            </ds-form-field>
+            <button dsButton type="submit">Показать уведомление</button>
+          </form>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.duration" collapsible />
+      </section>
+
+      <section class="example" aria-labelledby="dialog-example">
+        <h3 id="dialog-example" tabindex="-1">Уведомление поверх диалога</h3>
+        <p>
+          Откройте диалог и отправьте отчёт. Подтверждение появится внизу экрана поверх подложки.
+          Закройте диалог сразу после отправки. Карточка останется на странице до конца своих трёх
+          секунд.
+        </p>
+        <aurora-example-block class="demo"
+          id="toast-dialog-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <button dsButton tone="secondary" (click)="dialog.showModal()">Открыть диалог</button>
+          <dialog #dialog aria-labelledby="report-title">
+            <h4 id="report-title">Рассылка отчёта</h4>
+            <div class="actions">
+              <button dsButton (click)="toast.show('Отчёт отправлен.', { tone: 'success' })">
+                Отправить отчёт
+              </button>
+              <button dsButton tone="secondary" (click)="dialog.close()">Закрыть диалог</button>
+            </div>
+          </dialog>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.dialog" collapsible />
+      </section>
+    </section>
+    <section aria-labelledby="rules">
+      <h2 id="rules" tabindex="-1">Правила применения</h2>
+      <p>
+        Показывайте Toast после действия, когда достаточно короткого подтверждения. Подробные
+        инструкции и важные сведения, к которым нужно вернуться, размещайте на странице, например в
+        Banner.
+      </p>
+      <p>
+        Зарегистрируйте сервис один раз для приложения. Страницы и диалоги смогут добавлять
+        уведомления в одну очередь. Пока открыт модальный диалог, карточки доступны поверх него у
+        выбранного края экрана. Закрытие диалога сохраняет очередь и оставшееся время показа.
+      </p>
+      <p>
+        Экранный диктор получает сообщение при его появлении. Фокус остаётся на текущем элементе.
+        Когда пользователь закрывает уведомление с клавиатуры, фокус переходит на соседнее
+        уведомление или возвращается к исходному элементу.
+      </p>
+    </section>
+    <section aria-labelledby="usage">
+      <h2 id="usage" tabindex="-1">Пример подключения</h2>
+      <aurora-code-block [snippet]="snippets.usage" />
+    </section>
+    <section aria-labelledby="parameters">
+      <h2 id="parameters" tabindex="-1">Параметры</h2>
+      <div class="table-scroll" role="region" aria-label="Параметры Toast" tabindex="0">
+        <table class="parameters-table">
+          <colgroup>
+            <col class="parameter-column" />
+            <col class="type-column" />
+            <col class="default-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Тип</th>
+              <th scope="col">По умолчанию</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>message</code></th>
+              <td>string</td>
+              <td>Обязателен</td>
+              <td>Первый аргумент show(). Текст уведомления.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>tone</code></th>
+              <td>DsToastTone</td>
+              <td>info</td>
+              <td>В show() выбирает иконку и цвет. Доступны info, success, warning и danger.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>durationMs</code></th>
+              <td>number</td>
+              <td>3000</td>
+              <td>
+                В конфигурации или в show(). Время видимости в мс. Значение 0 оставляет сообщение до
+                ручного закрытия.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>maxVisible</code></th>
+              <td>number</td>
+              <td>1</td>
+              <td>
+                Лимит одновременно видимых карточек. В show() можно задать свой лимит. Вместе
+                показываются соседние сообщения с одинаковыми лимитом и положением.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>position.vertical</code></th>
+              <td>'top' | 'bottom'</td>
+              <td>bottom</td>
+              <td>Верхний или нижний край. Задаётся в конфигурации или для отдельного show().</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>position.horizontal</code></th>
+              <td>'left' | 'center' | 'right'</td>
+              <td>center</td>
+              <td>Горизонтальное положение. Задаётся в конфигурации или для отдельного show().</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>container</code></th>
+              <td>() =&gt; HTMLElement</td>
+              <td>document.body</td>
+              <td>Функция возвращает элемент, в который сервис поместит стек.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>closeLabel</code></th>
+              <td>string</td>
+              <td>Закрыть уведомление</td>
+              <td>Доступное имя кнопки закрытия.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="tokens">
+      <h2 id="tokens" tabindex="-1">Токены</h2>
+      <div class="table-scroll" role="region" aria-label="Токены Toast" tabindex="0">
+        <table class="tokens-table">
+          <colgroup>
+            <col class="token-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Токен</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>--ds-surface-inverse, --ds-fg-on-inverse</code></th>
+              <td>Контрастная поверхность и текст уведомления.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-info-fg-on-inverse</code></th>
+              <td>
+                Иконка на инверсной поверхности. У остальных тонов используются соответствующие
+                токены success, warning и danger.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-radius-md, --ds-shadow-lg</code></th>
+              <td>Скругление и тень над содержимым страницы.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-pad-tight, --ds-pad-sm, --ds-pad-md</code></th>
+              <td>Отступы вокруг иконки, текста и крестика.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</aurora-article-layout>

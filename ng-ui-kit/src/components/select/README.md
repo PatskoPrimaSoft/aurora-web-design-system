@@ -15,6 +15,7 @@
 ```
 
 ```ts
+readonly group = signal<string | null>('trucks');
 readonly groups: DsSelectOption<string>[] = [
   { id: 'trucks', label: 'Грузовики' },
   { id: 'cars', label: 'Легковые' },
@@ -22,10 +23,9 @@ readonly groups: DsSelectOption<string>[] = [
 ];
 ```
 
-Импортируйте DsSelectComponent в imports компонента; для форм добавьте
-ReactiveFormsModule или используйте ngModel. Вкладывается в ds-form-field:
-подпись, подсказка и ошибка — через оболочку, момент показа ошибки задаёт
-приложение.
+Для примера выше добавьте `DsSelectComponent` и `DsFormFieldComponent` в `imports`.
+Для `[formControl]` нужен `ReactiveFormsModule`, для `[(ngModel)]` — `FormsModule`.
+Подпись, подсказку и ошибку выводит `ds-form-field`. Момент показа ошибки задаёт приложение.
 
 ## API
 
@@ -48,19 +48,22 @@ ReactiveFormsModule или используйте ngModel. Вкладывает�
 
 Для своей разметки пункта импортируйте `DsSelectItemDirective` и добавьте
 атрибут `dsSelectItem`. Select управляет навигацией, выбором и отметкой.
-Обязательный `label` задаёт короткую подпись в закрытом поле. В открытом списке
-можно показать иконку и дополнительные сведения, как в `/components/select#custom-rows`.
+Для списка из массива используйте `@for` со стабильным идентификатором в `track`.
+Закрытое поле показывает `label` выбранной строки при первом отображении и обновляется
+при изменении подписи. В открытой строке можно показать иконку и дополнительные сведения.
 
 ```html
 <ds-select [(value)]="sensor">
-  <div dsSelectItem [value]="'temp-1'" label="Датчик температуры">
-    <ds-icon name="device_thermostat" /> Датчик температуры
-  </div>
+  @for (item of sensors; track item.id) {
+    <div dsSelectItem [value]="item.id" [label]="item.label">
+      <ds-icon [name]="item.icon" /> {{ item.label }}
+    </div>
+  }
 </ds-select>
 ```
 
-На экземпляр приходится один способ наполнения, массив `options` или проекция
-вариантов с `dsSelectItem`.
+Для каждого Select выберите один способ наполнения — массив `options` или проекцию
+вариантов с `dsSelectItem`. [Пример с датчиками](http://127.0.0.1:4200/components/select#custom-rows)
 
 ## Клавиатура
 

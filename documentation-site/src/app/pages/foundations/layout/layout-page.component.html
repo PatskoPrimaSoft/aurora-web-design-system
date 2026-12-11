@@ -529,27 +529,40 @@
             <ds-switch label="Только на связи" [(checked)]="onlineOnly"></ds-switch>
           </div>
           <p class="table-count" role="status">Найдено объектов: {{ filteredVehicles().length }}</p>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="Результаты фильтрации">
-            <table class="vehicle-table" aria-label="Объекты и водители">
-              <thead>
-                <tr>
-                  <th scope="col">Объект</th>
-                  <th scope="col">Водитель</th>
-                  <th scope="col">Связь</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (vehicle of filteredVehicles(); track vehicle.name) {
+          <div #results
+            class="table-scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Результаты фильтрации">
+            @if (filteredVehicles().length) {
+              <table class="vehicle-table" aria-label="Объекты и водители">
+                <thead>
                   <tr>
-                    <th scope="row">{{ vehicle.name }}</th>
-                    <td>{{ vehicle.driver }}</td>
-                    <td>{{ vehicle.online ? 'На связи' : 'Нет связи' }}</td>
+                    <th scope="col">Объект</th>
+                    <th scope="col">Водитель</th>
+                    <th scope="col">Связь</th>
                   </tr>
-                } @empty {
-                  <tr><td colspan="3">Объекты не найдены. Измените фильтры.</td></tr>
-                }
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  @for (vehicle of filteredVehicles(); track vehicle.name) {
+                    <tr>
+                      <th scope="row">{{ vehicle.name }}</th>
+                      <td>{{ vehicle.driver }}</td>
+                      <td>{{ vehicle.online ? 'На связи' : 'Нет связи' }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            } @else {
+              <div class="empty-results">
+                <ds-icon name="search_off" />
+                <strong>Объекты не найдены</strong>
+                <p>Проверьте название объекта или сбросьте фильтры, чтобы увидеть весь список.</p>
+                <button dsButton tone="secondary" (click)="resetTableFilters(); results.focus()">
+                  Сбросить фильтры
+                </button>
+              </div>
+            }
           </div>
         </div>
       </aurora-example-block>

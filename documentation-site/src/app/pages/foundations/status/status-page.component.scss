@@ -3,8 +3,7 @@
 @include article.base;
 @include article.links;
 a:focus-visible,
-summary:focus-visible,
-select:focus-visible {
+summary:focus-visible {
   outline: var(--ds-focus-width) solid var(--ds-focus-color);
   outline-offset: var(--ds-focus-offset);
   border-radius: var(--ds-radius-xs);
@@ -47,35 +46,15 @@ select:focus-visible {
 .choices dd {
   margin: 0;
 }
-.controls {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-.controls label {
-  font: var(--ds-type-ui);
-}
-select {
-  font: var(--ds-type-ui);
-  background: var(--ds-surface);
-  color: var(--ds-fg);
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-md);
-  padding: 8px 12px;
-  max-width: 100%;
-  min-height: var(--ds-control-h);
-}
 .surface-examples {
   display: grid;
-  gap: 24px;
+  gap: var(--ds-gap-lg);
 }
-.surface-examples > div {
-  min-width: 0;
+.surface-examples ds-form-field {
+  width: min(100%, 360px);
 }
-.surface-examples p {
-  margin-top: 8px;
+.surface-examples h3 {
+  margin: 0 0 var(--ds-gap-sm);
 }
 .pair {
   display: grid;
@@ -185,7 +164,6 @@ details + details {
   }
 }
 
-@include article.migration-note;
 aurora-code-block {
   margin: 20px 0;
 }

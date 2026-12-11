@@ -42,7 +42,7 @@ interface SelectRow<T> {
 /**
  * Выпадающий выбор значения: закрытое поле показывает подпись выбранного
  * варианта или плейсхолдер, клик раскрывает панель со списком вариантов.
- * Варианты задаются массивом options либо проекцией ds-select-item —
+ * Варианты задаются массивом options либо проекцией элементов с dsSelectItem —
  * один способ наполнения на экземпляр. Значение селекта — id варианта;
  * поддерживаются формы и событие valueChange.
  */
@@ -129,13 +129,15 @@ export class DsSelectComponent<T>
   protected readonly rows = computed<SelectRow<T>[]>(() => {
     const projected = this.items();
     if (projected.length > 0) {
-      return projected.map((item) => ({
-        value: item.value() as T,
-        label: item.label(),
-        disabled: item.disabled(),
-        elementId: item.elementId(),
-        item,
-      }));
+      return projected
+        .filter((item) => item.initialized())
+        .map((item) => ({
+          value: item.value() as T,
+          label: item.label(),
+          disabled: item.disabled(),
+          elementId: item.elementId(),
+          item,
+        }));
     }
     return this.options().map((option, index) => ({
       value: option.id,

@@ -199,14 +199,15 @@
           оставляйте поверх него меню фоновой страницы.
         </li>
         <li>
-          <span data-migration-placeholder
-            class="migration-placeholder"
-            title="Страница компонента ещё не перенесена">
-            ToastStack
-          </span>
-          показывает уведомления отдельным слоем. Пока открыт диалог, важный результат и действия
-          показывайте внутри него: визуально заметное уведомление снаружи не становится частью его
-          клавиатурного сценария.
+          <a routerLink="/components/toast" fragment="queue" [queryParams]="settings.queryParams()">
+            Очередь уведомлений
+          </a>
+          выводится отдельным слоем. Для действия в открытом диалоге покажите уведомление
+          <a routerLink="/components/toast"
+            fragment="dialog-example"
+            [queryParams]="settings.queryParams()">
+            поверх диалога
+          </a>. Карточка располагается у края экрана, её можно закрыть с клавиатуры.
         </li>
       </ul>
       <details>

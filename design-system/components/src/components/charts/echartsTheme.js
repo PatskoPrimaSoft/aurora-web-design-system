@@ -96,5 +96,4 @@
   }
   dsEChartsTheme.read=readVars;
   g.dsEChartsTheme=dsEChartsTheme;
-  if(typeof module!=='undefined'&&module.exports)module.exports={dsEChartsTheme:dsEChartsTheme};
 })(typeof window!=='undefined'?window:globalThis);
