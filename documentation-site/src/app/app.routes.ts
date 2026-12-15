@@ -11,6 +11,7 @@ import { CheckboxPageComponent } from './pages/components/checkbox/checkbox-page
 import { RadioGroupPageComponent } from './pages/components/radio-group/radio-group-page.component';
 import { MenuPageComponent } from './pages/components/menu/menu-page.component';
 import { PanelPageComponent } from './pages/components/panel/panel-page.component';
+import { StepperPageComponent } from './pages/components/stepper/stepper-page.component';
 import { TabsPageComponent } from './pages/components/tabs/tabs-page.component';
 import { SelectPageComponent } from './pages/components/select/select-page.component';
 import { FabPageComponent } from './pages/components/fab/fab-page.component';
@@ -72,6 +73,7 @@ export const routes: Routes = [
   },
   { path: 'components/menu', component: MenuPageComponent, title: 'Menu — Aurora' },
   { path: 'components/panel', component: PanelPageComponent, title: 'Panel — Aurora' },
+  { path: 'components/stepper', component: StepperPageComponent, title: 'Stepper — Aurora' },
   { path: 'components/tabs', component: TabsPageComponent, title: 'Tabs — Aurora' },
   { path: 'components/select', component: SelectPageComponent, title: 'Select — Aurora' },
   { path: 'components/fab', component: FabPageComponent, title: 'FAB — Aurora' },

@@ -1,0 +1,26 @@
+@use '../../../../styles/article';
+
+@include article.document;
+@include article.example-layout;
+@include article.component-tables;
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-gap-sm);
+  margin-top: var(--ds-gap-md);
+}
+
+.parameters-table .parameter-column {
+  width: 25%;
+}
+
+.parameters-table .type-column {
+  width: 20%;
+}
+
+.parameters-table code,
+.tokens-table code {
+  overflow-wrap: anywhere;
+}

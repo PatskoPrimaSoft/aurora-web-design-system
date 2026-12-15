@@ -1,0 +1,175 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+ol {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-gap-sm);
+  margin: 0;
+  padding: calc(var(--ds-focus-width) + var(--ds-focus-offset));
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ds-border-strong) var(--ds-surface);
+}
+
+ol:empty {
+  display: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  flex: none;
+  max-width: 100%;
+  gap: var(--ds-gap-sm);
+}
+
+li:not(:last-child)::after {
+  content: '';
+  flex: none;
+  width: var(--ds-gap-xl);
+  height: var(--ds-border-width);
+  background: var(--ds-border);
+}
+
+li.completed::after {
+  background: var(--ds-success-line);
+}
+
+button {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--ds-gap-sm);
+  padding: var(--ds-gap-xs);
+  border: 0;
+  border-radius: var(--ds-radius-md);
+  background: transparent;
+  color: var(--ds-fg-muted);
+  font: var(--ds-type-ui);
+  text-align: start;
+  cursor: pointer;
+  transition: var(--ds-transition-control);
+}
+
+.completed button {
+  color: var(--ds-fg);
+}
+
+button[aria-current] {
+  color: var(--ds-brand-text);
+}
+
+button:disabled {
+  color: var(--ds-fg-muted);
+  cursor: not-allowed;
+}
+
+button:enabled:hover,
+button:focus-visible {
+  background: var(--ds-surface-hover);
+}
+
+ol:focus-visible,
+button:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-focus-color);
+  outline-offset: var(--ds-focus-offset);
+}
+
+button:enabled:active {
+  background: var(--ds-surface-active);
+}
+
+.marker {
+  box-sizing: border-box;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--ds-icon-lg);
+  height: var(--ds-icon-lg);
+  border: var(--ds-border-width-strong) solid var(--ds-border-strong);
+  border-radius: var(--ds-radius-pill);
+  color: var(--ds-fg-subtle);
+  font: var(--ds-type-eyebrow);
+}
+
+[aria-current] .marker {
+  background: var(--ds-brand);
+  border-color: var(--ds-brand);
+  color: var(--ds-on-brand);
+}
+
+.completed .marker {
+  background: var(--ds-success-solid);
+  border-color: var(--ds-success-solid);
+  color: var(--ds-on-solid);
+}
+
+.caption {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  display: block;
+  font: var(--ds-type-caption);
+  color: var(--ds-fg-subtle);
+}
+
+.content {
+  min-width: 0;
+  padding-top: var(--ds-gap-sm);
+}
+
+.vertical {
+  display: block;
+  overflow: visible;
+}
+
+.vertical li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.vertical button {
+  justify-self: start;
+  max-width: 100%;
+}
+
+/* Линия и содержимое занимают одну строку сетки между соседними заголовками. */
+.vertical li:not(:last-child)::after {
+  grid-area: 2 / 1;
+  align-self: stretch;
+  width: var(--ds-border-width);
+  height: auto;
+  min-height: var(--ds-gap-md);
+  margin-inline-start: calc(var(--ds-gap-xs) + (var(--ds-icon-lg) - var(--ds-border-width)) / 2);
+}
+
+.vertical .content {
+  grid-area: 2 / 1;
+  padding-inline-start: calc(var(--ds-gap-xs) + var(--ds-icon-lg) + var(--ds-gap-sm));
+  padding-bottom: var(--ds-gap-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  [aria-current] .marker {
+    border-color: Highlight;
+  }
+
+  ol:focus-visible,
+  button:focus-visible {
+    outline-color: Highlight;
+  }
+}

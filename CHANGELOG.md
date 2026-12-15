@@ -5,6 +5,10 @@ Policy: [Versions and publishing](docs/release.md#versioning).
 
 ## [Unreleased]
 
+- В Angular UI kit добавлен `DsStepperComponent` с горизонтальным и вертикальным
+  расположением шагов. Приложение управляет переходами и может передать
+  шаблон текущего шага через `dsStepContent`.
+
 - В Angular UI kit добавлены самостоятельная раскрывающаяся панель `DsExpansionPanelComponent`
   и группа `DsAccordionComponent`. Поддерживаются свои заголовки, раскрытие нескольких
   секций и создание содержимого при первом открытии через `dsExpansionContent`.

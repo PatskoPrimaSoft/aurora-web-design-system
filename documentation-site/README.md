@@ -7,6 +7,9 @@
 «Подключение Angular», «Добавление компонентов», «Брейкпоинты: решения по миграции». В статье об анимации остаётся подпись для будущей ссылки на Skeleton.
 На главной странице есть поиск объектов по имени. Поле собрано из Form field и dsInput,
 статус каждого найденного объекта показан с помощью Badge.
+На странице [Stepper](http://127.0.0.1:4200/components/stepper) показаны шапка без
+содержимого, шаблон текущего шага, вертикальная форма, ограничения переходов
+и длинная последовательность только для чтения.
 На странице [Accordion](http://127.0.0.1:4200/components/accordion) показаны отдельная
 панель, группа с одиночным и множественным раскрытием, недоступные состояния, свой
 заголовок, сохранение формы и создание содержимого при первом открытии.
@@ -303,6 +306,7 @@ node documentation-site/tests/smoke.mjs components
 node documentation-site/tests/smoke.mjs spinner
 node documentation-site/tests/smoke.mjs tooltip
 node documentation-site/tests/smoke.mjs accordion
+node documentation-site/tests/smoke.mjs stepper
 node documentation-site/tests/smoke.mjs toast
 node documentation-site/tests/smoke.mjs checkbox
 node documentation-site/tests/smoke.mjs articles --pages=colors,shape,iconography,status,charts,themes

@@ -150,7 +150,10 @@ export const componentNavigation: NavigationGroup[] = [
     section: 'components',
     level: 2,
     title: 'Навигация',
-    items: [{ title: 'Tabs', path: '/components/tabs' }],
+    items: [
+      { title: 'Tabs', path: '/components/tabs' },
+      { title: 'Stepper', path: '/components/stepper' },
+    ],
   },
   {
     id: 'component-labels',

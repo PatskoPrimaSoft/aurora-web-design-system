@@ -1,0 +1,45 @@
+<ol #list
+  [class.vertical]="vertical()"
+  [attr.aria-label]="ariaLabel()"
+  [attr.tabindex]="!vertical() && overflowing() ? 0 : null">
+  @for (item of items(); track item.step.id; let i = $index) {
+    <li [class.completed]="item.completed">
+      <button #header
+        type="button"
+        [disabled]="!item.selectable"
+        [attr.aria-current]="item.current ? 'step' : null"
+        [attr.aria-description]="item.completed ? completedLabel() : null"
+        (focus)="reveal(list, header)"
+        (click)="item.selectable && stepSelected.emit(item.step.id)">
+        <span class="marker" aria-hidden="true">
+          @if (item.completed) {
+            <ds-icon name="check" size="xs" />
+          } @else {
+            {{ i + 1 }}
+          }
+        </span>
+        <span class="caption">
+          {{ item.step.label }}
+          @if (item.step.subtitle) {
+            <span class="subtitle">{{ item.step.subtitle }}</span>
+          }
+        </span>
+      </button>
+      @if (vertical() && item.current && content(); as body) {
+        <div class="content">
+          <ng-container [ngTemplateOutlet]="body.template" [ngTemplateOutletContext]="{ $implicit: item.step }" />
+        </div>
+      }
+    </li>
+  }
+</ol>
+@if (!vertical() && content(); as body) {
+  @if (steps()[currentIndex()]; as active) {
+    <!-- Ключ сбрасывает локальное состояние шаблона только при смене шага. -->
+    @for (step of [active]; track step.id) {
+      <div class="content">
+        <ng-container [ngTemplateOutlet]="body.template" [ngTemplateOutletContext]="{ $implicit: step }" />
+      </div>
+    }
+  }
+}

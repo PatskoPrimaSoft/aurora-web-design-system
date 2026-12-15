@@ -10,6 +10,7 @@ import {
   checkBannerPage,
   checkCheckboxPage,
   checkSpinnerPage,
+  checkStepperPage,
   checkToastPage,
   checkTooltipPage,
 } from './components.mjs';
@@ -25,6 +26,7 @@ const checks = {
   banner: checkBannerPage,
   checkbox: checkCheckboxPage,
   spinner: checkSpinnerPage,
+  stepper: checkStepperPage,
   toast: checkToastPage,
   tooltip: checkTooltipPage,
 };

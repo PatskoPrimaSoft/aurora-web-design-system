@@ -1,0 +1,390 @@
+<aurora-article-layout title="Stepper"
+  subtitle="Показывает этапы одной задачи и позволяет переходить между доступными шагами.">
+  <div class="guide-content">
+    <section aria-labelledby="examples">
+      <h2 id="examples" tabindex="-1">Живые примеры</h2>
+      <section class="example" aria-labelledby="basic">
+        <h3 id="basic" tabindex="-1">Шапка без содержимого</h3>
+        <p>
+          Вернитесь к маршруту по заголовку или пройдите дальше кнопкой. Текущий шаг и кнопки под
+          шапкой контролирует приложение.
+        </p>
+        <aurora-example-block class="demo"
+          id="stepper-basic-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-stepper aria-label="Создание рейса"
+            [steps]="routeSteps"
+            [currentStepId]="routeStep()"
+            (stepSelected)="routeStep.set($event)" />
+          <div class="actions">
+            <button dsButton
+              tone="secondary"
+              [disabled]="routeStep() === 1"
+              (click)="routeStep.set(routeStep() - 1)">
+              Назад
+            </button>
+            <button dsButton
+              [disabled]="routeStep() === routeSteps.length"
+              (click)="routeStep.set(routeStep() + 1)">
+              Далее
+            </button>
+          </div>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.basic" collapsible />
+      </section>
+      <section class="example" aria-labelledby="content">
+        <h3 id="content" tabindex="-1">Содержимое под шапкой</h3>
+        <p>
+          Измените состав отчёта и перейдите к проверке. Один шаблон получает текущий шаг через
+          <code>let-step</code>.
+        </p>
+        <aurora-example-block class="demo"
+          id="stepper-content-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-stepper aria-label="Состав отчёта"
+            [steps]="reportSteps"
+            [currentStepId]="reportStep()"
+            (stepSelected)="reportStep.set($event)">
+            <ng-template dsStepContent let-step>
+              @if (step.id === 'settings') {
+                <ds-checkbox label="Включить остановки"
+                  [checked]="includeStops()"
+                  (checkedChange)="includeStops.set($event)" />
+              } @else {
+                <p role="status">
+                  В отчёте будут {{ includeStops() ? 'поездки и остановки' : 'только поездки' }}.
+                </p>
+              }
+            </ng-template>
+          </ds-stepper>
+          <div class="actions">
+            <button dsButton
+              (click)="reportStep.set(reportStep() === 'settings' ? 'review' : 'settings')">
+              {{ reportStep() === 'settings' ? 'Проверить' : 'Изменить' }}
+            </button>
+          </div>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.content" collapsible />
+      </section>
+      <section class="example" aria-labelledby="vertical">
+        <h3 id="vertical" tabindex="-1">Вертикальная форма</h3>
+        <p>
+          Укажите операцию и площадь, затем вернитесь к первому шагу. Поля создаются заново, а
+          значения сохраняются в контролах родителя.
+        </p>
+        <aurora-example-block class="demo"
+          id="stepper-vertical-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-stepper aria-label="Полевые работы"
+            orientation="vertical"
+            [steps]="workSteps"
+            [currentStepId]="workStep()"
+            (stepSelected)="workStep.set($event)">
+            <ng-template dsStepContent let-step>
+              @switch (step.id) {
+                @case ('operation') {
+                  <ds-form-field label="Название операции" collapseEmptyMessages>
+                    <input #workTarget dsInput [formControl]="operation" />
+                    @if (operation.touched && operation.invalid) {
+                      <span dsError>Обязательное поле.</span>
+                    }
+                  </ds-form-field>
+                  <div class="actions">
+                    <button dsButton [disabled]="operation.invalid" (click)="goToWorkStep('area')">
+                      Далее
+                    </button>
+                  </div>
+                }
+                @case ('area') {
+                  <ds-form-field label="Площадь, га" collapseEmptyMessages>
+                    <input #workTarget dsInput type="number" [formControl]="area" />
+                    @if (area.touched && area.invalid) {
+                      <span dsError>Укажите площадь от 1 га.</span>
+                    }
+                  </ds-form-field>
+                  <div class="actions">
+                    <button dsButton tone="secondary" (click)="goToWorkStep('operation')">
+                      Назад
+                    </button>
+                    <button dsButton [disabled]="area.invalid" (click)="goToWorkStep('result')">
+                      Далее
+                    </button>
+                  </div>
+                }
+                @case ('result') {
+                  <p #workTarget tabindex="-1" role="status">
+                    {{ operation.value }} · {{ area.value }} га
+                  </p>
+                  <div class="actions">
+                    <button dsButton tone="secondary" (click)="goToWorkStep('area')">Назад</button>
+                  </div>
+                }
+              }
+            </ng-template>
+          </ds-stepper>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.vertical" collapsible />
+      </section>
+      <section class="example" aria-labelledby="access">
+        <h3 id="access" tabindex="-1">Завершённость и доступность</h3>
+        <p>
+          Файл уже загружен, заменить его нельзя. Результат проверки сохранён. Разрешите переход к
+          проверке, откройте её и вернитесь к настройке полей.
+        </p>
+        <aurora-example-block class="demo"
+          id="stepper-access-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-stepper aria-label="Импорт объектов"
+            [steps]="importSteps()"
+            [currentStepId]="importStep()"
+            (stepSelected)="importStep.set($event)" />
+          <div class="actions">
+            <ds-checkbox label="Разрешить переход к проверке"
+              [disabled]="importStep() === 'check'"
+              [checked]="allowReview()"
+              (checkedChange)="allowReview.set($event)" />
+          </div>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.access" collapsible />
+      </section>
+      <section class="example" aria-labelledby="progress">
+        <h3 id="progress" tabindex="-1">Длинная последовательность только для чтения</h3>
+        <p>
+          Все заголовки недоступны для перехода. Переключите этап обработки внешней кнопкой. На
+          узком экране шапка прокрутится до текущего шага.
+        </p>
+        <aurora-example-block class="demo"
+          id="stepper-progress-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-stepper aria-label="Обработка треков"
+            [steps]="progressSteps"
+            [currentStepId]="progress()" />
+          <div class="actions">
+            <button dsButton
+              tone="secondary"
+              (click)="progress.set((progress() + 1) % progressSteps.length)">
+              {{ progress() === progressSteps.length - 1 ? 'Начать сначала' : 'Следующий этап' }}
+            </button>
+            <span role="status">{{ progressSteps[progress()].label }}</span>
+          </div>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.progress" collapsible />
+      </section>
+    </section>
+    <section aria-labelledby="rules">
+      <h2 id="rules" tabindex="-1">Правила применения</h2>
+      <p>
+        Используйте Stepper для последовательных задач. Для независимых разделов подойдут вкладки. В
+        диалоге ограничьтесь двумя или тремя шагами.
+      </p>
+      <p>
+        Задайте понятное имя задачи через
+        <code>aria-label</code>. Клавиша Tab переводит фокус между доступными шагами. Enter и Пробел запрашивают переход.
+      </p>
+      <p>
+        Приложение проверяет данные и меняет
+        <code>currentStepId</code>. Чтобы отклонить переход, оставьте значение прежним. Кнопки «Далее» и «Назад» добавляйте в
+        приложении.
+      </p>
+      <p>
+        Шаблон
+        <code>dsStepContent</code>
+        появляется под горизонтальной шапкой или сразу под активным шагом в вертикальном списке. При
+        смене шага или ориентации содержимое создаётся заново. Храните данные формы в родителе.
+      </p>
+    </section>
+    <section aria-labelledby="usage">
+      <h2 id="usage" tabindex="-1">Пример подключения</h2>
+      <aurora-code-block [snippet]="snippets.usage" />
+    </section>
+    <section aria-labelledby="parameters">
+      <h2 id="parameters" tabindex="-1">Параметры</h2>
+      <p>
+        Первые семь строк описывают
+        <code>ds-stepper</code>
+        и его шаблон. Остальные относятся к каждому элементу
+        <code>DsStep</code>.
+      </p>
+      <div class="table-scroll" role="region" aria-label="Параметры Stepper" tabindex="0">
+        <table class="parameters-table">
+          <colgroup>
+            <col class="parameter-column" />
+            <col class="type-column" />
+            <col class="default-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Тип</th>
+              <th scope="col">По умолчанию</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>steps</code></th>
+              <td>readonly DsStep[]</td>
+              <td>Обязателен</td>
+              <td>Шаги в порядке прохождения. Количество задаёт приложение.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>currentStepId</code></th>
+              <td>string | number</td>
+              <td>Обязателен</td>
+              <td>
+                Id текущего шага. Если такого id нет, ни один шаг не выделен и шаблон не выводится.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>orientation</code></th>
+              <td>'horizontal' | 'vertical'</td>
+              <td>horizontal</td>
+              <td>Располагает шаги в строку или в столбец.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>aria-label</code></th>
+              <td>string</td>
+              <td>Нет</td>
+              <td>Доступное имя списка, например «Создание рейса».</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>completedLabel</code></th>
+              <td>string</td>
+              <td>Шаг завершён</td>
+              <td>Описание завершённого шага для экранного диктора.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>stepSelected</code></th>
+              <td>Событие</td>
+              <td>—</td>
+              <td>Передаёт id при нажатии на доступный шаг, включая текущий.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>dsStepContent</code></th>
+              <td>ng-template</td>
+              <td>Нет</td>
+              <td>Шаблон получает текущий шаг через let-step.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>id</code></th>
+              <td>string | number</td>
+              <td>Обязателен</td>
+              <td>Уникальный идентификатор шага. Номер на экране зависит от позиции в массиве.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>label</code></th>
+              <td>string</td>
+              <td>Обязателен</td>
+              <td>Короткое название шага.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>subtitle</code></th>
+              <td>string</td>
+              <td>Нет</td>
+              <td>Пояснение под названием.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>completed</code></th>
+              <td>boolean</td>
+              <td>По порядку</td>
+              <td>
+                По умолчанию галочка есть у предыдущих шагов. Текущий шаг всегда показывает номер.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>selectable</code></th>
+              <td>boolean</td>
+              <td>По порядку</td>
+              <td>
+                По умолчанию можно выбрать текущий шаг и любой предыдущий. Не зависит от completed.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="tokens">
+      <h2 id="tokens" tabindex="-1">Токены</h2>
+      <div class="table-scroll" role="region" aria-label="Токены Stepper" tabindex="0">
+        <table class="tokens-table">
+          <colgroup>
+            <col class="token-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Токен</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>--ds-brand, --ds-on-brand, --ds-brand-text</code></th>
+              <td>Маркер, номер и подпись текущего шага.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-success-solid, --ds-on-solid, --ds-success-line</code></th>
+              <td>Галочка завершённого шага, её фон и соединительная линия.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-border-strong, --ds-border, --ds-surface</code></th>
+              <td>Контур будущего шага, соединители и полоса прокрутки.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-fg, --ds-fg-muted, --ds-fg-subtle</code></th>
+              <td>Текст завершённых, будущих и недоступных шагов, пояснения.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-type-eyebrow, --ds-type-ui, --ds-type-caption</code></th>
+              <td>Номер, название и подзаголовок.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-icon-lg, --ds-icon-xs</code></th>
+              <td>Размер маркера и галочки.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-gap-xs, --ds-gap-sm, --ds-gap-md, --ds-gap-xl</code></th>
+              <td>Отступы и длина соединителей.</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>
+                  --ds-border-width, --ds-border-width-strong, --ds-radius-pill, --ds-radius-md
+                </code>
+              </th>
+              <td>Толщина линий, обводка и скругления.</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>--ds-surface-hover, --ds-surface-active, --ds-transition-control</code>
+              </th>
+              <td>Фон при наведении и нажатии, плавность перехода.</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>--ds-focus-width, --ds-focus-offset, --ds-focus-color</code>
+              </th>
+              <td>Контур клавиатурного фокуса.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</aurora-article-layout>

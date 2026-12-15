@@ -2,6 +2,85 @@ import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
 import { pageViolations } from './accessibility.mjs';
 
+export async function checkStepperPage({ page, url, modes }) {
+  const demo = (id) => page.locator('#stepper-' + id + '-demo');
+  for (const [theme, appearance, density] of modes) {
+    for (const width of [1472, 390]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto(
+        url + `components/stepper?theme=${theme}&appearance=${appearance}&density=${density}`,
+      );
+      await expect(page.locator('.example')).toHaveCount(5);
+      const basic = demo('basic');
+      const route = basic.getByRole('button', { name: 'Маршрут' });
+      await expect(basic.getByRole('button', { name: 'Водитель' })).toBeDisabled();
+      await route.press('Enter');
+      await expect(route).toBeFocused();
+      await expect(route).toHaveAttribute('aria-current', 'step');
+      await basic.getByRole('button', { name: 'Далее' }).press('Space');
+      await expect(basic.locator('[aria-current=step]')).toContainText('Транспорт');
+
+      const report = demo('content');
+      await report.getByRole('checkbox').press('Space');
+      await report.getByRole('button', { name: 'Проверить' }).click();
+      await expect(report.getByRole('status')).toContainText('только поездки');
+      await report.getByRole('button', { name: 'Изменить' }).click();
+      await expect(report.getByRole('checkbox')).not.toBeChecked();
+
+      const work = demo('vertical');
+      const next = work.getByRole('button', { name: 'Далее' });
+      await work.getByRole('textbox').fill('Посев ржи');
+      await next.press('Enter');
+      const area = work.getByRole('spinbutton');
+      await expect(area).toBeFocused();
+      await area.fill('0');
+      await area.press('Tab');
+      await expect(next).toBeDisabled();
+      await expect(work.getByText('Укажите площадь от 1 га.')).toBeVisible();
+      await area.fill('85');
+      await next.click();
+      await expect(work.getByRole('status')).toHaveText('Посев ржи · 85 га');
+      await work.getByRole('button', { name: 'Операция' }).click();
+      await expect(work.getByRole('textbox')).toHaveValue('Посев ржи');
+
+      const access = demo('access');
+      const check = access.getByRole('button', { name: 'Проверка' });
+      await expect(access.getByRole('button', { name: /Файл/ })).toBeDisabled();
+      await expect(check).toBeDisabled();
+      await access.getByRole('checkbox').press('Space');
+      await check.press('Enter');
+      await expect(check).toHaveAttribute('aria-current', 'step');
+
+      const progress = demo('progress');
+      await expect(progress.locator('ol button:enabled')).toHaveCount(0);
+      const list = progress.getByRole('list');
+      await expect(list).toHaveAttribute('tabindex', '0');
+      await list.press('ArrowRight');
+      await expect.poll(() => list.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+      await expect(list).toBeFocused();
+      const advance = progress.getByRole('button', { name: 'Следующий этап' });
+      await advance.focus();
+      for (let i = 0; i < 6; i++) await advance.press('Enter');
+      await expect(progress.getByRole('status')).toHaveText('Сохранение');
+      await expect(progress.getByRole('button', { name: 'Начать сначала' })).toBeFocused();
+      await expect
+        .poll(() =>
+          progress.locator('ol').evaluate((list) => {
+            const step = list.querySelector('[aria-current=step]').getBoundingClientRect();
+            const box = list.getBoundingClientRect();
+            return step.left >= box.left && step.right <= box.right;
+          }),
+        )
+        .toBe(true);
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+        false,
+      );
+      assert.deepEqual(await pageViolations(page), [], 'Stepper page accessibility');
+    }
+  }
+}
+
 export async function checkAccordionPage({ page, url, modes }) {
   for (const [theme, appearance, density] of modes) {
     for (const width of [1472, 390]) {
