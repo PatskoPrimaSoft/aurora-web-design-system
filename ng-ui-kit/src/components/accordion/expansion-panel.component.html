@@ -1,0 +1,21 @@
+<div role="heading" aria-level="2">
+  <button #trigger
+    type="button"
+    [disabled]="disabled()"
+    [attr.aria-expanded]="expanded()"
+    [attr.aria-controls]="contentId"
+    (click)="setExpanded(!expanded())">
+    <span class="label"><ng-content select="[dsExpansionHeader]">{{ label() }}</ng-content></span>
+    <ds-icon name="expand_more" [rotate]="expanded() ? 180 : 0" />
+  </button>
+</div>
+<div #body class="body" [id]="contentId" [attr.inert]="expanded() ? null : ''">
+  <div class="clip">
+    <div class="content">
+      <ng-content />
+      @if (initialized() && deferred(); as content) {
+        <ng-container [ngTemplateOutlet]="content.template" />
+      }
+    </div>
+  </div>
+</div>

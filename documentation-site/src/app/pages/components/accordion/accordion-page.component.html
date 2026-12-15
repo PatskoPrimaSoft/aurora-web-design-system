@@ -1,0 +1,372 @@
+<aurora-article-layout title="Accordion"
+  subtitle="Раскрывающиеся секции для подробностей, настроек и форм. Панель работает самостоятельно или в группе.">
+  <div class="guide-content">
+    <section aria-labelledby="examples">
+      <h2 id="examples" tabindex="-1">Живые примеры</h2>
+      <section class="example" aria-labelledby="single">
+        <h3 id="single" tabindex="-1">Отдельная панель</h3>
+        <p>Раскройте условия доставки. Одиночная панель работает без обёртки.</p>
+        <aurora-example-block class="demo subtle"
+          id="accordion-single-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-expansion-panel label="Условия доставки">
+            Курьер позвонит за полчаса до приезда. При получении назовите код из сообщения.
+          </ds-expansion-panel>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.single" collapsible />
+      </section>
+      <section class="example" aria-labelledby="group">
+        <h3 id="group" tabindex="-1">По одной секции</h3>
+        <p>
+          Откройте другой этап маршрута. Предыдущий свернётся. Повторное нажатие закроет последнюю
+          открытую секцию.
+        </p>
+        <aurora-example-block class="demo subtle"
+          id="accordion-group-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-accordion>
+            <ds-expansion-panel label="1. Погрузка" expanded>
+              Минск, склад № 3. Забрать 12 палет к 08:30.
+            </ds-expansion-panel>
+            <ds-expansion-panel label="2. Остановка в пути">
+              Барановичи. Перерыв с 10:30 до 11:00.
+            </ds-expansion-panel>
+            <ds-expansion-panel label="3. Разгрузка">
+              Брест, терминал № 2. Передать груз до 14:00.
+            </ds-expansion-panel>
+          </ds-accordion>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.group" collapsible />
+      </section>
+      <section class="example" aria-labelledby="multiple">
+        <h3 id="multiple" tabindex="-1">Несколько открытых секций</h3>
+        <p>
+          В режиме multiple можно сравнить данные двух рейсов или раскрыть сразу все. Кнопки
+          вызывают методы группы.
+        </p>
+        <aurora-example-block class="demo subtle"
+          id="accordion-multiple-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="stack">
+            <div class="actions">
+              <button type="button" dsButton tone="secondary" (click)="trips.openAll()">
+                Развернуть всё
+              </button>
+              <button type="button" dsButton tone="secondary" (click)="trips.closeAll()">
+                Свернуть всё
+              </button>
+            </div>
+            <ds-accordion #trips multiple>
+              <ds-expansion-panel label="Минск — Гродно" expanded>
+                278 км · 3 ч 40 мин
+              </ds-expansion-panel>
+              <ds-expansion-panel label="Минск — Витебск" expanded>
+                295 км · 4 ч 10 мин
+              </ds-expansion-panel>
+              <ds-expansion-panel label="Минск — Могилёв">201 км · 2 ч 50 мин</ds-expansion-panel>
+            </ds-accordion>
+          </div>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.multiple" collapsible />
+      </section>
+      <section class="example" aria-labelledby="disabled">
+        <h3 id="disabled" tabindex="-1">Недоступное переключение</h3>
+        <p>
+          У первой секции закрыт доступ к настройкам. Вторая остаётся открытой. Атрибут disabled
+          блокирует только заголовок.
+        </p>
+        <aurora-example-block class="demo subtle"
+          id="accordion-disabled-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-accordion multiple>
+            <ds-expansion-panel label="Настройки администратора" disabled>
+              Управление доступом
+            </ds-expansion-panel>
+            <ds-expansion-panel label="Правила хранения данных" expanded disabled>
+              Сведения о рейсах хранятся 90 дней.
+            </ds-expansion-panel>
+          </ds-accordion>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.disabled" collapsible />
+      </section>
+      <section class="example" aria-labelledby="header">
+        <h3 id="header" tabindex="-1">Свой заголовок с иконкой и счётчиком</h3>
+        <p>
+          Откройте панель и отметьте сообщения прочитанными. Счётчик в заголовке обновится, а панель
+          останется открытой.
+        </p>
+        <aurora-example-block class="demo subtle"
+          id="accordion-header-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-expansion-panel>
+            <span dsExpansionHeader class="inbox">
+              <ds-icon name="mail" />
+              Входящие
+              <ds-badge [tone]="unread() ? 'info' : 'neutral'">{{ unread() }}</ds-badge>
+            </span>
+            <div class="stack">
+              <span role="status">
+                {{ unread() ? 'Новые сообщения от диспетчера' : 'Все сообщения прочитаны' }}
+              </span>
+              <button type="button"
+                dsButton
+                tone="secondary"
+                size="sm"
+                (click)="unread.set(unread() ? 0 : 3)">
+                {{ unread() ? 'Прочитать все' : 'Вернуть непрочитанные' }}
+              </button>
+            </div>
+          </ds-expansion-panel>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.header" collapsible />
+      </section>
+      <section class="example" aria-labelledby="form">
+        <h3 id="form" tabindex="-1">Сохранение полей при сворачивании</h3>
+        <p>
+          Измените адрес или флажок и закройте секцию. Откройте её снова кнопкой над формой.
+          Значения сохранятся.
+        </p>
+        <aurora-example-block class="demo subtle"
+          id="accordion-form-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="stack">
+            <button type="button" dsButton tone="secondary" (click)="editing.set(!editing())">
+              {{ editing() ? 'Свернуть форму' : 'Открыть форму' }}
+            </button>
+            <ds-expansion-panel label="Уведомления о рейсе" [(expanded)]="editing">
+              <form class="stack" (submit)="$event.preventDefault()">
+                <ds-form-field label="Электронная почта" collapseEmptyMessages>
+                  <input dsInput type="email" name="email" value="mail@example.com" />
+                </ds-form-field>
+                <ds-checkbox name="delays" label="Сообщать о задержках" checked />
+              </form>
+            </ds-expansion-panel>
+          </div>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.form" collapsible />
+      </section>
+      <section class="example" aria-labelledby="lazy">
+        <h3 id="lazy" tabindex="-1">Создание при первом раскрытии</h3>
+        <p>
+          До первого открытия поля в DOM нет. Введите заметку и сверните секцию. Поле останется на
+          странице скрытым и сохранит текст.
+        </p>
+        <aurora-example-block class="demo subtle"
+          id="accordion-lazy-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-expansion-panel label="Заметка к рейсу">
+            <ng-template dsExpansionContent>
+              <ds-form-field label="Комментарий для диспетчера" collapseEmptyMessages>
+                <textarea #draft
+                  dsInput
+                  rows="3"
+                  placeholder="Например, уточнить время погрузки"></textarea>
+              </ds-form-field>
+            </ng-template>
+          </ds-expansion-panel>
+          <p role="status">{{ draft() ? 'Поле уже создано' : 'Поле ещё не создано' }}</p>
+        </aurora-example-block>
+        <aurora-code-block [snippet]="snippets.lazy" collapsible />
+      </section>
+    </section>
+    <section aria-labelledby="rules">
+      <h2 id="rules" tabindex="-1">Правила применения</h2>
+      <p>
+        Оставляйте важные данные и ошибки на виду. Внутрь панели помещайте подробности, которые
+        можно прочитать позже. Для сравнения разделов включите
+        <code>multiple</code>.
+      </p>
+      <p>
+        Заголовок работает как кнопка. Используйте в нём текст, иконки и метки. Поля, ссылки и
+        другие кнопки помещайте в содержимое панели. По заголовкам можно перемещаться клавишей Tab,
+        открывать и закрывать их клавишами Enter и Пробел.
+      </p>
+      <p>
+        Для тяжёлых блоков используйте
+        <code>ng-template dsExpansionContent</code>. Сворачивание сохраняет созданные компоненты и их подписки. Если блок нужно уничтожать,
+        управляйте им через
+        <code>&#64;if</code>
+        в своём шаблоне.
+      </p>
+    </section>
+    <section aria-labelledby="usage">
+      <h2 id="usage" tabindex="-1">Пример подключения</h2>
+      <aurora-code-block [snippet]="snippets.usage" />
+    </section>
+    <section aria-labelledby="parameters">
+      <h2 id="parameters" tabindex="-1">Параметры</h2>
+      <p>
+        Первые три строки относятся к
+        <code>ds-accordion</code>, остальные — к
+        <code>ds-expansion-panel</code>.
+      </p>
+      <div class="table-scroll" role="region" aria-label="Параметры Accordion" tabindex="0">
+        <table class="parameters-table">
+          <colgroup>
+            <col class="parameter-column" />
+            <col class="type-column" />
+            <col class="default-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Тип</th>
+              <th scope="col">По умолчанию</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>multiple</code></th>
+              <td>boolean</td>
+              <td>false</td>
+              <td>У группы могут быть открыты несколько панелей.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>openAll()</code></th>
+              <td>метод</td>
+              <td>—</td>
+              <td>В режиме multiple раскрывает все доступные панели группы.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>closeAll()</code></th>
+              <td>метод</td>
+              <td>—</td>
+              <td>Сворачивает все доступные панели группы в обоих режимах.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>label</code></th>
+              <td>string</td>
+              <td>Пустая строка</td>
+              <td>Заголовок панели, если не передан dsExpansionHeader.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>expanded</code></th>
+              <td>boolean</td>
+              <td>false</td>
+              <td>Задаёт раскрытие панели. Поддерживает двустороннюю привязку.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>expandedChange</code></th>
+              <td>событие boolean</td>
+              <td>—</td>
+              <td>
+                Сообщает о переключении из заголовка или группы, включая закрытие соседней панели.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>disabled</code></th>
+              <td>boolean</td>
+              <td>false</td>
+              <td>Отключает кнопку заголовка. Приложение может менять expanded.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>dsExpansionHeader</code></th>
+              <td>проекция</td>
+              <td>—</td>
+              <td>Своя подпись вместо label. Оставьте в ней видимый текст.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>ng-content</code></th>
+              <td>проекция</td>
+              <td>—</td>
+              <td>Обычное содержимое создаётся вместе с панелью.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>dsExpansionContent</code></th>
+              <td>ng-template</td>
+              <td>—</td>
+              <td>Отложенное содержимое создаётся один раз при первом раскрытии.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="tokens">
+      <h2 id="tokens" tabindex="-1">Токены</h2>
+
+      <div class="table-scroll" role="region" aria-label="Токены Accordion" tabindex="0">
+        <table class="tokens-table">
+          <colgroup>
+            <col class="token-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Токен</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>--ds-surface, --ds-fg</code></th>
+              <td>Фон панели и основной текст.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-border, --ds-border-width, --ds-radius-lg</code></th>
+              <td>Граница, разделитель и скругление.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-toolbar-h, --ds-pad-sm, --ds-pad-md</code></th>
+              <td>Минимальная высота заголовка и внутренние отступы.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-gap-sm</code></th>
+              <td>Расстояние между панелями и зазор перед стрелкой.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-type-section, --ds-weight-regular</code></th>
+              <td>Размер и межстрочный интервал заголовка с обычным начертанием.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-fg-strong, --ds-fg-muted</code></th>
+              <td>Цвет заголовка и стрелки.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-surface-hover, --ds-surface-active</code></th>
+              <td>Фон заголовка при наведении и нажатии.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-surface-disabled, --ds-fg-disabled</code></th>
+              <td>Фон и текст недоступного заголовка.</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>--ds-focus-width, --ds-focus-offset, --ds-focus-color</code>
+              </th>
+              <td>Видимый контур клавиатурного фокуса.</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>--ds-transition-control, --ds-dur, --ds-dur-fast, --ds-ease</code>
+              </th>
+              <td>Смена фона, раскрытие и поворот стрелки.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</aurora-article-layout>

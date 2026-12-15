@@ -1,0 +1,41 @@
+@use '../../../../styles/article';
+
+@include article.document;
+@include article.example-layout;
+@include article.component-tables;
+
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-gap-md);
+}
+
+.stack > button {
+  justify-self: start;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-gap-sm);
+}
+
+.inbox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-gap-sm);
+}
+
+.parameters-table .parameter-column {
+  width: 28%;
+}
+
+.parameters-table .type-column {
+  width: 19%;
+}
+
+.parameters-table code,
+.tokens-table code {
+  overflow-wrap: anywhere;
+}

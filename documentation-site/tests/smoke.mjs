@@ -5,6 +5,7 @@ import { checkTokens } from './tokens.mjs';
 import { checkShell } from './shell.mjs';
 import { checkDocuments, checkGuides } from './guides.mjs';
 import {
+  checkAccordionPage,
   checkComponents,
   checkBannerPage,
   checkCheckboxPage,
@@ -19,6 +20,7 @@ const checks = {
   shell: checkShell,
   guides: checkGuides,
   documents: checkDocuments,
+  accordion: checkAccordionPage,
   components: checkComponents,
   banner: checkBannerPage,
   checkbox: checkCheckboxPage,

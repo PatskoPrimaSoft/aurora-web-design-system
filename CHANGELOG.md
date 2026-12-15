@@ -5,6 +5,10 @@ Policy: [Versions and publishing](docs/release.md#versioning).
 
 ## [Unreleased]
 
+- В Angular UI kit добавлены самостоятельная раскрывающаяся панель `DsExpansionPanelComponent`
+  и группа `DsAccordionComponent`. Поддерживаются свои заголовки, раскрытие нескольких
+  секций и создание содержимого при первом открытии через `dsExpansionContent`.
+
 - Angular Select сразу отображает выбранное значение при создании строк `dsSelectItem` через `@for`.
 
 - Устранено предупреждение esbuild о `module.exports` при импорте темы ECharts из `@primasoftllc/design-system/echarts-theme`.

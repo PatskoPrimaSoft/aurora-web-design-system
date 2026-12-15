@@ -7,6 +7,9 @@
 «Подключение Angular», «Добавление компонентов», «Брейкпоинты: решения по миграции». В статье об анимации остаётся подпись для будущей ссылки на Skeleton.
 На главной странице есть поиск объектов по имени. Поле собрано из Form field и dsInput,
 статус каждого найденного объекта показан с помощью Badge.
+На странице [Accordion](http://127.0.0.1:4200/components/accordion) показаны отдельная
+панель, группа с одиночным и множественным раскрытием, недоступные состояния, свой
+заголовок, сохранение формы и создание содержимого при первом открытии.
 На странице [Banner](http://127.0.0.1:4200/components/banner) показаны четыре тона, действия,
 проекция, закрытие и озвучивание. В статье «Цвета статусов» Banner используется в карточке отчёта.
 Все примеры сайта используют одну очередь Toast. Обычно сообщения появляются по одному внизу по центру. Отдельная кнопка показывает [три результата справа вверху](http://127.0.0.1:4200/components/toast#queue). На той же странице можно задать [текст, тон и время показа](http://127.0.0.1:4200/components/toast#duration) и [закрыть диалог, пока подтверждение ещё видно](http://127.0.0.1:4200/components/toast#dialog-example).
@@ -299,6 +302,7 @@ node documentation-site/tests/smoke.mjs shell tokens
 node documentation-site/tests/smoke.mjs components
 node documentation-site/tests/smoke.mjs spinner
 node documentation-site/tests/smoke.mjs tooltip
+node documentation-site/tests/smoke.mjs accordion
 node documentation-site/tests/smoke.mjs toast
 node documentation-site/tests/smoke.mjs checkbox
 node documentation-site/tests/smoke.mjs articles --pages=colors,shape,iconography,status,charts,themes

@@ -2,6 +2,58 @@ import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
 import { pageViolations } from './accessibility.mjs';
 
+export async function checkAccordionPage({ page, url, modes }) {
+  for (const [theme, appearance, density] of modes) {
+    for (const width of [1472, 390]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto(
+        url + `components/accordion?theme=${theme}&appearance=${appearance}&density=${density}`,
+      );
+      await expect(page.locator('.example')).toHaveCount(7);
+      const demo = (id) => page.locator('#accordion-' + id + '-demo');
+      const trigger = demo('single').getByRole('button');
+      await trigger.press('Enter');
+      await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+      await trigger.press('Space');
+      await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+      await expect(trigger).toBeFocused();
+      const stops = demo('group').getByRole('button');
+      await stops.nth(1).click();
+      await expect(stops.first()).toHaveAttribute('aria-expanded', 'false');
+      await expect(stops.nth(1)).toHaveAttribute('aria-expanded', 'true');
+      const group = demo('multiple');
+      const opened = group.locator('[aria-expanded=true]');
+      await group.getByRole('button', { name: 'Развернуть всё' }).click();
+      await expect(opened).toHaveCount(3);
+      await group.getByRole('button', { name: 'Свернуть всё' }).click();
+      await expect(opened).toHaveCount(0);
+      await expect(demo('disabled').locator('button:disabled')).toHaveCount(2);
+      const inbox = demo('header');
+      await inbox.getByRole('button', { name: /Входящие/ }).click();
+      await inbox.getByRole('button', { name: 'Прочитать все' }).click();
+      await expect(inbox.locator('ds-badge')).toHaveText('0');
+      const form = demo('form');
+      await form.getByRole('textbox').fill('driver@example.com');
+      await form.getByRole('button', { name: 'Уведомления о рейсе' }).click();
+      await form.getByRole('button', { name: 'Открыть форму' }).click();
+      await expect(form.getByRole('textbox')).toHaveValue('driver@example.com');
+      const lazy = demo('lazy');
+      await expect(lazy.locator('textarea')).toHaveCount(0);
+      await lazy.getByRole('button').click();
+      await lazy.getByRole('textbox').fill('Черновик');
+      await lazy.getByRole('button').click();
+      await expect(lazy.getByRole('status')).toHaveText('Поле уже создано');
+      await expect(lazy.locator('textarea')).toHaveValue('Черновик');
+      await expect(lazy.locator('textarea')).toBeHidden();
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+        false,
+      );
+      assert.deepEqual(await pageViolations(page), [], 'Accordion page accessibility');
+    }
+  }
+}
+
 async function checkToastModalMotion(page) {
   const starts = await page.evaluate(async () => {
     const stack = document.querySelector('ds-toast-stack');
