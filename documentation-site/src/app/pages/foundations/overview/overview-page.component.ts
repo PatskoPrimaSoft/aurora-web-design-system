@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import {
   DsBadgeComponent,
+  DsCardComponent,
   DsFormFieldComponent,
   DsInputDirective,
 } from '@primasoftllc/design-system/angular';
@@ -14,6 +15,7 @@ import { SiteSettingsService } from '../../../site-settings.service';
     RouterLink,
     ArticleLayoutComponent,
     DsBadgeComponent,
+    DsCardComponent,
     DsFormFieldComponent,
     DsInputDirective,
   ],

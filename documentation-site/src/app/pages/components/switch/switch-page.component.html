@@ -1,63 +1,72 @@
 <aurora-article-layout title="Switch"
   subtitle="Переключатель настройки, которая применяется сразу.">
   <div class="guide-content">
-    <h2 id="examples" tabindex="-1">Живые примеры</h2>
-    <section class="example" aria-labelledby="basic">
-      <h3 id="basic" tabindex="-1">Подпись справа и слева</h3>
-      <aurora-example-block auroraScope
-        [theme]="settings.theme()"
-        [appearance]="settings.appearance()"
-        [density]="settings.density()">
-        <div class="stack">
-          <ds-switch label="Показывать треки" [(checked)]="showTracks"></ds-switch>
-          <ds-switch label="Автообновление"
-            description="Обновлять список каждую минуту"
-            labelPosition="left"
-            [(checked)]="autoRefresh"></ds-switch>
-        </div>
-      </aurora-example-block>
-      <aurora-code-block [snippet]="snippets.basic" collapsible></aurora-code-block>
+    <section aria-labelledby="examples">
+      <h2 id="examples" tabindex="-1">Живые примеры</h2>
+      <section class="example" aria-labelledby="basic">
+        <h3 id="basic" tabindex="-1">Подпись справа и слева</h3>
+        <ds-card class="demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="stack">
+            <ds-switch label="Показывать треки" [(checked)]="showTracks"></ds-switch>
+            <ds-switch label="Автообновление"
+              description="Обновлять список каждую минуту"
+              labelPosition="left"
+              [(checked)]="autoRefresh"></ds-switch>
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.basic" collapsible></aurora-code-block>
+      </section>
+      <section class="example" aria-labelledby="forms">
+        <h3 id="forms" tabindex="-1">Angular Forms</h3>
+        <ds-card class="demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="stack">
+            <ds-switch label="Уведомления" [formControl]="notifications"></ds-switch>
+            <button dsButton (click)="reset()">Сбросить</button>
+            <button dsButton (click)="toggleDisabled()">
+              {{ notifications.disabled ? 'Разрешить' : 'Запретить' }}
+            </button>
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.forms" collapsible></aurora-code-block>
+      </section>
+      <section class="example" aria-labelledby="states">
+        <h3 id="states" tabindex="-1">Недоступные состояния</h3>
+        <ds-card class="demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="stack">
+            <ds-switch label="Включено" checked disabled></ds-switch>
+            <ds-switch label="Выключено" disabled></ds-switch>
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.states" collapsible></aurora-code-block>
+      </section>
     </section>
-    <section class="example" aria-labelledby="forms">
-      <h3 id="forms" tabindex="-1">Angular Forms</h3>
-      <aurora-example-block auroraScope
-        [theme]="settings.theme()"
-        [appearance]="settings.appearance()"
-        [density]="settings.density()">
-        <div class="stack">
-          <ds-switch label="Уведомления" [formControl]="notifications"></ds-switch>
-          <button dsButton (click)="reset()">Сбросить</button>
-          <button dsButton (click)="toggleDisabled()">
-            {{ notifications.disabled ? 'Разрешить' : 'Запретить' }}
-          </button>
-        </div>
-      </aurora-example-block>
-      <aurora-code-block [snippet]="snippets.forms" collapsible></aurora-code-block>
+    <section aria-labelledby="usage">
+      <h2 id="usage" tabindex="-1">Правила применения</h2>
+      <p>
+        Для настройки, которая применяется сразу, используйте Switch. Для выбора с общим
+        подтверждением используйте Checkbox.
+      </p>
+      <p>
+        Клик по дорожке или тексту и клавиша Space меняют значение. Подпись называет настройку в
+        обоих положениях.
+      </p>
     </section>
-    <section class="example" aria-labelledby="states">
-      <h3 id="states" tabindex="-1">Недоступные состояния</h3>
-      <aurora-example-block auroraScope
-        [theme]="settings.theme()"
-        [appearance]="settings.appearance()"
-        [density]="settings.density()">
-        <div class="stack">
-          <ds-switch label="Включено" checked disabled></ds-switch>
-          <ds-switch label="Выключено" disabled></ds-switch>
-        </div>
-      </aurora-example-block>
-      <aurora-code-block [snippet]="snippets.states" collapsible></aurora-code-block>
+    <section aria-labelledby="code">
+      <h2 id="code" tabindex="-1">Пример подключения</h2>
+      <aurora-code-block [snippet]="snippets.basic"></aurora-code-block>
     </section>
-    <h2 id="usage" tabindex="-1">Правила применения</h2>
-    <p>
-      Для настройки, которая применяется сразу, используйте Switch. Для выбора с общим
-      подтверждением используйте Checkbox.
-    </p>
-    <p>
-      Клик по дорожке или тексту и клавиша Space меняют значение. Подпись называет настройку в обоих
-      положениях.
-    </p>
-    <h2 id="code" tabindex="-1">Пример кода</h2>
-    <aurora-code-block [snippet]="snippets.basic"></aurora-code-block>
     <section aria-labelledby="parameters">
       <h2 id="parameters" tabindex="-1">Параметры</h2>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Параметры Switch">

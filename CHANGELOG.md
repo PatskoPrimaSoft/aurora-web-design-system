@@ -5,6 +5,9 @@ Policy: [Versions and publishing](docs/release.md#versioning).
 
 ## [Unreleased]
 
+- В Angular UI kit добавлен `DsCardComponent`. Карточка наследует оформление
+  и плотность, а атрибут `tightPadding` уменьшает внутренние отступы.
+
 - В Angular UI kit добавлен `DsStepperComponent` с горизонтальным и вертикальным
   расположением шагов. Приложение управляет переходами и может передать
   шаблон текущего шага через `dsStepContent`.

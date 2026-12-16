@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import {
   AuroraScopeDirective,
   DsButtonComponent,
+  DsCardComponent,
   DsIconComponent,
   DsMenuComponent,
   DsMenuItem,
@@ -10,7 +11,6 @@ import {
 } from '@primasoftllc/design-system/angular';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 import { menuSnippets } from './menu-page.snippets';
 
@@ -24,9 +24,9 @@ interface PeriodOption {
   imports: [
     ArticleLayoutComponent,
     CodeBlockComponent,
-    ExampleBlockComponent,
     AuroraScopeDirective,
     DsButtonComponent,
+    DsCardComponent,
     DsIconComponent,
     DsMenuComponent,
     DsMenuItemDirective,

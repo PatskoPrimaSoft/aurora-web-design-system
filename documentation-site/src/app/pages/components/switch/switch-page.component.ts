@@ -3,11 +3,11 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import {
   AuroraScopeDirective,
   DsButtonComponent,
+  DsCardComponent,
   DsSwitchComponent,
 } from '@primasoftllc/design-system/angular';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 import { switchSnippets } from './switch-page.snippets';
 
@@ -17,9 +17,9 @@ import { switchSnippets } from './switch-page.snippets';
   imports: [
     ArticleLayoutComponent,
     CodeBlockComponent,
-    ExampleBlockComponent,
     AuroraScopeDirective,
     DsButtonComponent,
+    DsCardComponent,
     DsSwitchComponent,
     ReactiveFormsModule,
   ],

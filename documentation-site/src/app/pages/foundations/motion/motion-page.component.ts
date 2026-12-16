@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import {
   DsButtonComponent,
+  DsCardComponent,
   DsSpinnerComponent,
   DsSwitchComponent,
 } from '@primasoftllc/design-system/angular';
 import { RouterLink } from '@angular/router';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 import { motionSnippets } from './motion-page.snippets';
 
@@ -16,9 +16,9 @@ import { motionSnippets } from './motion-page.snippets';
   imports: [
     RouterLink,
     ArticleLayoutComponent,
-    ExampleBlockComponent,
     CodeBlockComponent,
     DsButtonComponent,
+    DsCardComponent,
     DsSpinnerComponent,
     DsSwitchComponent,
   ],

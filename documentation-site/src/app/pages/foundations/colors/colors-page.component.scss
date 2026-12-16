@@ -158,12 +158,6 @@ a:focus-visible {
 .rules li + li {
   margin-top: 12px;
 }
-.layer-panel {
-  background: var(--ds-surface);
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-md);
-  padding: 24px;
-}
 .layer-header {
   display: flex;
   align-items: center;
@@ -333,9 +327,6 @@ a:focus-visible {
   font: var(--ds-type-body-strong);
   margin-bottom: 12px;
 }
-.boundary-demo {
-  min-width: 0;
-}
 .boundary-demo > p {
   font: var(--ds-type-body-strong);
   margin-bottom: 8px;
@@ -346,10 +337,6 @@ a:focus-visible {
   }
   .pair {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .sample,
-  .scene {
-    padding: 16px;
   }
   .role-row {
     grid-template-columns: minmax(0, 1fr);
@@ -367,14 +354,8 @@ a:focus-visible {
   }
 }
 
-.sample,
-.surface-sample,
-.scene,
-.stage {
+.surface-sample {
   color: var(--ds-fg);
-}
-aurora-code-block {
-  margin: 20px 0;
 }
 
 .text-role-demo {

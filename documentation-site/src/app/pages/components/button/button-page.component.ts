@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import {
   AuroraScopeDirective,
   DsButtonComponent,
+  DsCardComponent,
   DsFormFieldComponent,
   DsInputDirective,
   DsErrorDirective,
@@ -10,19 +11,18 @@ import {
 import type { DsButtonSize, DsButtonTone } from '@primasoftllc/design-system/angular';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 import { buttonSnippets } from './button-page.snippets';
 
 @Component({
   selector: 'aurora-button-page',
   imports: [
+    DsCardComponent,
     DsErrorDirective,
     DsFormFieldComponent,
     DsInputDirective,
     ArticleLayoutComponent,
     CodeBlockComponent,
-    ExampleBlockComponent,
     DsButtonComponent,
     AuroraScopeDirective,
     RouterLink,

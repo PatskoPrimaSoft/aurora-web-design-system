@@ -4,11 +4,11 @@ export const breakpointsSnippets = {
   interactive: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsButtonComponent } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, DsCardComponent } from '@primasoftllc/design-system/angular';
 
 @Component({
   selector: 'app-breakpoints-example',
-  imports: [DsButtonComponent],
+  imports: [DsButtonComponent, DsCardComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: \`
     <div class="layout-options" role="group" aria-label="Компоновка примера">
@@ -29,7 +29,7 @@ import { DsButtonComponent } from '@primasoftllc/design-system/angular';
     </div>
     <div class="scene" id="responsive-example" [attr.data-layout]="layout()">
       <div class="workspace" [attr.data-layout]="layout()">
-        <div class="object-list">
+        <ds-card class="object-list">
           <h3>Объекты</h3>
           <div role="group" aria-label="Выбор объекта">
             @for (name of objects; track name) {
@@ -43,8 +43,8 @@ import { DsButtonComponent } from '@primasoftllc/design-system/angular';
               </button>
             }
           </div>
-        </div>
-        <div class="object-details">
+        </ds-card>
+        <ds-card class="object-details">
           <h3>{{ selected() }}</h3>
           <p>
             {{ selected() === 'МАЗ 5440' ? 'Маршрут Минск — Брест.' : 'Маршрут Минск — Гродно.' }}
@@ -58,7 +58,7 @@ import { DsButtonComponent } from '@primasoftllc/design-system/angular';
             </button>
           </div>
           <p role="status" class="caption">{{ message() || 'Последнее сообщение — 14:32' }}</p>
-        </div>
+        </ds-card>
       </div>
     </div>
   \`,
@@ -112,15 +112,9 @@ export class ResponsiveLayoutComponent {
 }
 .scene {
   container-type: inline-size;
-  padding: 24px;
-  background: var(--ds-bg);
-  color: var(--ds-fg);
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
 }
 .scene[data-layout='narrow'] {
   max-width: 390px;
-  box-sizing: border-box;
 }
 .workspace {
   display: grid;
@@ -137,13 +131,7 @@ export class ResponsiveLayoutComponent {
 }
 .object-list,
 .object-details {
-  box-sizing: border-box;
-  min-width: 0;
   overflow-wrap: anywhere;
-  padding: var(--ds-pad-md);
-  background: var(--ds-surface);
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-md);
 }
 .object-list > div {
   display: grid;
@@ -170,11 +158,6 @@ export class ResponsiveLayoutComponent {
 .object-details .caption {
   font: var(--ds-type-caption);
   color: var(--ds-fg-muted);
-}
-@media (max-width: 640px) {
-  .scene {
-    padding: 16px;
-  }
 }
 `,
   },

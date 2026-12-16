@@ -2,6 +2,7 @@ import { CodeBlockComponent } from '../../../shared/code-block/code-block.compon
 import { densitySnippets } from './density-page.snippets';
 import {
   AuroraScopeDirective,
+  DsCardComponent,
   DsFormFieldComponent,
   DsInputDirective,
   DsButtonComponent,
@@ -11,7 +12,6 @@ import {
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 
 type SortColumn = 'name' | 'speed';
@@ -28,6 +28,7 @@ const objects = [
   imports: [
     CodeBlockComponent,
     AuroraScopeDirective,
+    DsCardComponent,
     DsFormFieldComponent,
     DsInputDirective,
     DsButtonComponent,
@@ -35,7 +36,6 @@ const objects = [
     DsPrefixDirective,
     RouterLink,
     ArticleLayoutComponent,
-    ExampleBlockComponent,
   ],
   templateUrl: './density-page.component.html',
   styleUrl: './density-page.component.scss',

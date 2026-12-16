@@ -9,7 +9,7 @@
           Spinner показывает неизвестный прогресс. Приложение сохраняет прежние данные, блокирует
           повторный запуск и сообщает результат.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="spinner-basic-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -29,7 +29,7 @@
             </div>
           </div>
           <p [attr.role]="refreshing() ? null : 'status'">{{ refreshMessage() }}</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.basic" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="sizes">
@@ -38,7 +38,7 @@
           Диаметр не зависит от плотности: 16–20 px для строки, 32 px для области, 48 px для
           страницы. Толщина кольца рассчитывается автоматически.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="spinner-sizes-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -54,7 +54,7 @@
               </span>
             }
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.sizes" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="tones">
@@ -63,7 +63,7 @@
           Brand использует цвет бренда, muted — приглушённый цвет текста. Inverse наследует
           currentColor от родителя; контрастный цвет задаёт контейнер.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="spinner-tones-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -92,7 +92,7 @@
               <code>inverse</code>
             </span>
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.tones" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="delay">
@@ -101,7 +101,7 @@
           Задержка 500 ms помогает избежать мелькания при короткой фоновой операции. Место
           зарезервировано сразу; до появления кольца Spinner не объявляет загрузку.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="spinner-delay-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -129,7 +129,7 @@
             </span>
             <p [attr.role]="delayed() ? null : 'status'">{{ delayMessage() }}</p>
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.delay" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="retry">
@@ -138,7 +138,7 @@
           Spinner не обрабатывает ошибки. Пример имитирует неудачу первой попытки и успешный повтор;
           фокус остаётся на той же кнопке.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="spinner-retry-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -167,7 +167,7 @@
             </div>
           </div>
           <p [attr.role]="retryState() === 'loading' ? null : 'status'">{{ retryMessage() }}</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.retry" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="accessibility">
@@ -176,7 +176,7 @@
           Самостоятельный Spinner объявляет label через role=status. Если видимый текст уже
           находится в role=status, скрывайте от скринридера только декоративный Spinner.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="spinner-accessibility-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -192,7 +192,7 @@
               <span>Загружаем события…</span>
             </div>
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.accessibility" collapsible></aurora-code-block>
       </section>
     </section>

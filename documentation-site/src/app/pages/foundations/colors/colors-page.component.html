@@ -8,13 +8,12 @@
         При смене оформления компоненты получают значения через токены. Сравните заголовок карточки,
         значение поля и подсказку.
       </p>
-      <aurora-example-block class="scene"
+      <ds-card class="demo-subtle"
         id="ready-interface"
-        background="subtle"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
-        <div class="layer-panel">
+        <ds-card>
           <p class="sample-label">Объект</p>
           <h3 class="object-title">МАЗ 5440</h3>
           <div class="ready-panel-content">
@@ -32,9 +31,9 @@
               </p>
             </details>
           </div>
-        </div>
-      </aurora-example-block>
-      <p style="margin-top: 16px">
+        </ds-card>
+      </ds-card>
+      <p>
         В собственной карточке заголовку можно задать роль основного акцента
         <code>--ds-fg-strong</code>. Form field оформляет подпись и подсказку, а текст маршрута наследует основной цвет.
       </p>
@@ -92,14 +91,13 @@
         Выстраивайте глубину от фона страницы к панели и всплывающему слою. В светлом режиме панель
         и поднятая поверхность совпадают по цвету; в тёмном поднятый слой становится светлее.
       </p>
-      <aurora-example-block class="scene"
+      <ds-card class="demo-subtle"
         id="surface-demo"
-        background="subtle"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
         <p class="sample-label">Фон страницы · --ds-bg</p>
-        <div class="layer-panel">
+        <ds-card>
           <div class="layer-header">
             <div>
               <p class="object-title">МАЗ 5440</p>
@@ -121,9 +119,9 @@
             <p class="layer-caption">Углублённая область · --ds-bg-sunken</p>
             <p role="status">{{ surfaceDetail() }}</p>
           </div>
-        </div>
-      </aurora-example-block>
-      <p style="margin-top: 16px">
+        </ds-card>
+      </ds-card>
+      <p>
         Откройте меню «Действия объекта»: оно появляется над панелью на
         <code>--ds-surface-raised</code>
         с тенью
@@ -305,35 +303,33 @@
         распознать его — для неё предусмотрена отдельная роль.
       </p>
       <div class="role-row">
-        <aurora-example-block class="sample"
-          [attr.data-ds-theme]="settings.theme()"
+        <ds-card [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
           <p class="object-title">Объекты</p>
           <p>148 объектов в парке</p>
-        </aurora-example-block>
+        </ds-card>
         <div>
           <code class="role-token">--ds-border</code>
           <p>Ненавязчивая граница карточки или панели.</p>
         </div>
       </div>
       <div class="role-row">
-        <aurora-example-block class="sample"
-          style="border-color: var(--ds-border-strong); background: var(--ds-surface-raised)"
+        <ds-card style="border-color: var(--ds-border-strong); background: var(--ds-surface-raised)"
           [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
           <p style="font: var(--ds-type-body-strong)">Выбрано 3 объекта</p>
           <p>Панель массовых действий</p>
-        </aurora-example-block>
+        </ds-card>
         <div>
           <code class="role-token">--ds-border-strong</code>
           <p>Край поднятого слоя или ось графика.</p>
         </div>
       </div>
       <div class="role-row">
-        <aurora-example-block id="field-demo"
-          class="boundary-demo"
+        <ds-card class="boundary-demo"
+          id="field-demo"
           auroraScope
           [theme]="settings.theme()"
           [appearance]="settings.appearance()"
@@ -341,22 +337,22 @@
           <ds-form-field label="Название объекта" collapseEmptyMessages>
             <input dsInput value="МАЗ 5440" />
           </ds-form-field>
-        </aurora-example-block>
+        </ds-card>
         <div>
           <code class="role-token">--ds-border-field</code>
           <p>Граница поля или вторичной кнопки, у которых есть другие признаки.</p>
         </div>
       </div>
       <div class="role-row">
-        <aurora-example-block id="checkbox-demo"
-          class="boundary-demo"
+        <ds-card class="boundary-demo"
+          id="checkbox-demo"
           [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
           <ds-checkbox label="Показывать треки"
             [checked]="showTracks()"
             (checkedChange)="showTracks.set($event)"></ds-checkbox>
-        </aurora-example-block>
+        </ds-card>
         <div>
           <code class="role-token">--ds-border-control</code>
           <p>Чекбокс, радио и выключенный переключатель. Не заменяйте границей панели.</p>
@@ -396,45 +392,40 @@
         Цвет помогает различать наведение, нажатие, выбор и недоступное действие. Готовые компоненты
         уже оформляют эти состояния.
       </p>
-      <aurora-example-block class="sample"
-        [attr.data-ds-theme]="settings.theme()"
-        [attr.data-ds-appearance]="settings.appearance()"
-        [attr.data-ds-density]="settings.density()">
+      <ds-card id="interaction-demo"
+        auroraScope
+        [theme]="settings.theme()"
+        [appearance]="settings.appearance()"
+        [density]="settings.density()">
         <h3>Выбор и фокус</h3>
         <p>
           Наведите курсор, удерживайте кнопку мыши или пробел. Нажмите, чтобы выбрать объект;
           нажмите ещё раз, чтобы снять выбор. Tab показывает фокус отдельно от выбора.
         </p>
-        <aurora-example-block id="interaction-demo"
-          auroraScope
-          [theme]="settings.theme()"
-          [appearance]="settings.appearance()"
-          [density]="settings.density()">
-          <div class="interaction-buttons">
-            <button dsButton
-              [tone]="selected() ? 'subtle' : 'secondary'"
-              [attr.aria-pressed]="selected()"
-              [icon]="selected() ? 'check' : undefined"
-              [style.background-color]="selected() ? 'var(--ds-surface-selected)' : null"
-              (click)="selected.set(!selected())"
-              (focus)="focused.set(true)"
-              (blur)="blur()"
-              (pointerenter)="enter($event)"
-              (pointerleave)="leave()"
-              (pointerdown)="phase.set('Нажатие')"
-              (pointerup)="release($event)"
-              (pointercancel)="leave()"
-              (keydown)="keyDown($event)"
-              (keyup)="keyUp($event)">
-              МАЗ 5440
-            </button>
-            <button dsButton disabled>Недоступный объект</button>
-          </div>
-          <p class="interaction-status" id="interaction-status" role="status">
-            {{ selected() ? 'Выбран' : 'Не выбран' }} · {{ phase()
-            }}{{ focused() ? ' · Фокус с клавиатуры или указателя' : '' }}
-          </p>
-        </aurora-example-block>
+        <div class="interaction-buttons">
+          <button dsButton
+            [tone]="selected() ? 'subtle' : 'secondary'"
+            [attr.aria-pressed]="selected()"
+            [icon]="selected() ? 'check' : undefined"
+            [style.background-color]="selected() ? 'var(--ds-surface-selected)' : null"
+            (click)="selected.set(!selected())"
+            (focus)="focused.set(true)"
+            (blur)="blur()"
+            (pointerenter)="enter($event)"
+            (pointerleave)="leave()"
+            (pointerdown)="phase.set('Нажатие')"
+            (pointerup)="release($event)"
+            (pointercancel)="leave()"
+            (keydown)="keyDown($event)"
+            (keyup)="keyUp($event)">
+            МАЗ 5440
+          </button>
+          <button dsButton disabled>Недоступный объект</button>
+        </div>
+        <p class="interaction-status" id="interaction-status" role="status">
+          {{ selected() ? 'Выбран' : 'Не выбран' }} · {{ phase()
+          }}{{ focused() ? ' · Фокус с клавиатуры или указателя' : '' }}
+        </p>
         <aurora-code-block [snippet]="snippets.interaction" collapsible></aurora-code-block>
         <p>
           Обычная поверхность, hover и нажатие используют
@@ -449,7 +440,7 @@
           Отключённый элемент показывает недоступное действие. Цвет текста —
           <code>--ds-fg-disabled</code>; для обычной подписи используйте muted или subtle.
         </p>
-      </aurora-example-block>
+      </ds-card>
       <ul class="rules">
         <li>
           Не уменьшайте прозрачность всего блока ради второстепенного текста: она ослабит и границы,

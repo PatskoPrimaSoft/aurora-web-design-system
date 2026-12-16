@@ -5,7 +5,7 @@
       <section class="example" aria-labelledby="tones">
         <h3 id="tones" tabindex="-1">Состояния и категории</h3>
         <p>Текст передаёт смысл статуса. Внутрь метки можно добавить декоративную иконку.</p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="badge-tones-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -21,7 +21,7 @@
             <ds-badge tone="warning">На проверке</ds-badge>
             <ds-badge tone="danger">Отклонено</ds-badge>
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.tones" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="color">
@@ -30,7 +30,7 @@
           Две команды используют цвета из своего справочника. Метка подбирает цвет текста по яркости
           фона.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="badge-color-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -40,7 +40,7 @@
             <ds-badge backgroundColor="#394985">Северная команда</ds-badge>
             <ds-badge backgroundColor="#FAD987">Южная команда</ds-badge>
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.color" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="counters">
@@ -49,7 +49,7 @@
           После текста метка занимает место в строке. На колокольчике она привязана к углу кнопки.
           Нажмите колокольчик, чтобы отметить уведомления прочитанными.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="badge-counters-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -77,7 +77,7 @@
               Добавить уведомление
             </button>
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.counters" collapsible></aurora-code-block>
       </section>
     </section>

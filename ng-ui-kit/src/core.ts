@@ -5,6 +5,7 @@ export * from './components/accordion/accordion.component';
 export * from './components/accordion/expansion-panel.component';
 export * from './components/accordion/expansion-content.directive';
 export * from './components/button/button.component';
+export * from './components/card/card.component';
 export * from './components/badge/badge.component';
 export * from './components/banner/banner.component';
 export * from './components/toast/toast.service';

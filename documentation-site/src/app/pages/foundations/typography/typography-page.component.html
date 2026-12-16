@@ -8,8 +8,7 @@
         собственной разметки выбирайте роль по назначению текста: она объединяет шрифт, размер, вес
         и межстрочный интервал. Ниже показано, как роли работают вместе.
       </p>
-      <div class="sample"
-        aria-label="Роли в карточке объекта"
+      <ds-card aria-label="Роли в карточке объекта"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
@@ -42,7 +41,7 @@
           </a>
           <span class="role-name">ui</span>
         </div>
-      </div>
+      </ds-card>
     </section>
 
     <section aria-labelledby="choosing">
@@ -95,8 +94,7 @@
         экран и увеличение страницы.
       </p>
       <div class="pair">
-        <div class="sample"
-          [attr.data-ds-theme]="settings.theme()"
+        <ds-card [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
           <p class="recommendation">Рекомендуется</p>
@@ -106,9 +104,8 @@
           <p class="sample-caption">
             Заголовки различаются по роли; пояснение остаётся обычным текстом.
           </p>
-        </div>
-        <div class="sample"
-          [attr.data-ds-theme]="settings.theme()"
+        </ds-card>
+        <ds-card [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
           <p class="recommendation">Избегайте</p>
@@ -116,7 +113,7 @@
           <p>Назначение водителя</p>
           <p>Выберите водителя для объекта.</p>
           <p class="sample-caption">Одинаковое оформление скрывает структуру.</p>
-        </div>
+        </ds-card>
       </div>
       <ul class="rules">
         <li>
@@ -146,8 +143,7 @@
           экране.
         </li>
       </ul>
-      <div class="sample"
-        style="margin-top: 24px"
+      <ds-card style="margin-top: 24px"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
@@ -157,7 +153,7 @@
           <span slot="title">Показать полное название</span>
           <p>МАЗ 5440 · полуприцеп-рефрижератор · AB 1234-7</p>
         </aurora-disclosure>
-      </div>
+      </ds-card>
     </section>
 
     <section aria-labelledby="numbers">
@@ -167,8 +163,7 @@
         дополнительно нужны одинаковая точность и выравнивание по правому краю.
       </p>
       <div class="pair">
-        <div class="sample"
-          [attr.data-ds-theme]="settings.theme()"
+        <ds-card [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
           <p class="recommendation">Рекомендуется</p>
@@ -195,9 +190,8 @@
               </tr>
             </tbody>
           </table>
-        </div>
-        <div class="sample"
-          [attr.data-ds-theme]="settings.theme()"
+        </ds-card>
+        <ds-card [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
           <p class="recommendation">Избегайте</p>
@@ -224,7 +218,7 @@
               </tr>
             </tbody>
           </table>
-        </div>
+        </ds-card>
       </div>
       <p style="margin-top: 24px">
         Точность выбирайте по смыслу данных. Если значения имеют разную точность, выравнивайте целую
@@ -379,8 +373,7 @@
         Tight, сравниваемые числовые данные и идентификаторы — JetBrains Mono.
       </p>
       <div class="pair">
-        <div class="sample"
-          [attr.data-ds-theme]="settings.theme()"
+        <ds-card [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
           <h3>Inter Tight</h3>
@@ -392,9 +385,8 @@
             0123456789 · 0/O · 1/I/l
           </p>
           <p class="sample-caption">Роли используют веса 400, 500 и 600.</p>
-        </div>
-        <div class="sample"
-          [attr.data-ds-theme]="settings.theme()"
+        </ds-card>
+        <ds-card [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
           <h3>JetBrains Mono</h3>
@@ -406,7 +398,7 @@
             0123456789 · 0/O · 1/I/l
           </p>
           <p class="sample-caption">Роль mono использует вес 400.</p>
-        </div>
+        </ds-card>
       </div>
     </section>
 
@@ -421,20 +413,18 @@
         согласованы.
       </p>
       <div class="pair">
-        <div class="sample"
-          [attr.data-ds-theme]="settings.theme()"
+        <ds-card [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
           <p class="sample-label">Обычный межбуквенный интервал</p>
           <p class="tracking-sample">Обзор парка</p>
-        </div>
-        <div class="sample"
-          [attr.data-ds-theme]="settings.theme()"
+        </ds-card>
+        <ds-card [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
           <p class="sample-label">С уменьшенным интервалом</p>
           <p class="tracking-sample tight">Обзор парка</p>
-        </div>
+        </ds-card>
       </div>
       <h3 style="margin-top: 32px">Плотность сохраняет размер текста</h3>
       <p class="lead">
@@ -444,8 +434,7 @@
         </a>.
       </p>
       <div class="pair">
-        <div class="sample"
-          data-ds-density="cozy"
+        <ds-card data-ds-density="cozy"
           [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()">
           <p class="sample-label">Cozy · строка 44px</p>
@@ -467,9 +456,8 @@
               </tr>
             </tbody>
           </table>
-        </div>
-        <div class="sample"
-          data-ds-density="compact"
+        </ds-card>
+        <ds-card data-ds-density="compact"
           [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()">
           <p class="sample-label">Compact · строка 34px</p>
@@ -491,7 +479,7 @@
               </tr>
             </tbody>
           </table>
-        </div>
+        </ds-card>
       </div>
     </section>
     <section aria-labelledby="пример-кода">

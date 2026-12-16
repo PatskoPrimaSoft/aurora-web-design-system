@@ -9,7 +9,7 @@
           Выберите событие. Уведомление появится внизу по центру на три секунды. Наведите указатель
           или перейдите клавишей Tab на крестик, чтобы задержать сообщение.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="toast-tones-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -41,7 +41,7 @@
               Показать ошибку
             </button>
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.tones" collapsible />
       </section>
 
@@ -52,14 +52,14 @@
           появляются по одному внизу по центру. Очередь общая: если обычное сообщение уже видно,
           тройка появится после него.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="toast-queue-demo"
           auroraScope
           [theme]="settings.theme()"
           [appearance]="settings.appearance()"
           [density]="settings.density()">
           <button dsButton (click)="sendBatch()">Добавить три уведомления в очередь</button>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.queue" collapsible />
       </section>
 
@@ -70,7 +70,7 @@
           Для своего интервала укажите миллисекунды, например 1500 для полутора секунд. Отсчёт
           начинается, когда карточка появляется на экране.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="toast-duration-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -95,7 +95,7 @@
             </ds-form-field>
             <button dsButton type="submit">Показать уведомление</button>
           </form>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.duration" collapsible />
       </section>
 
@@ -106,7 +106,7 @@
           Закройте диалог сразу после отправки. Карточка останется на странице до конца своих трёх
           секунд.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="toast-dialog-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -122,7 +122,7 @@
               <button dsButton tone="secondary" (click)="dialog.close()">Закрыть диалог</button>
             </div>
           </dialog>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.dialog" collapsible />
       </section>
     </section>

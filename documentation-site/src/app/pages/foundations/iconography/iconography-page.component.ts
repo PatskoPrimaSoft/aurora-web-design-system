@@ -3,6 +3,7 @@ import { iconographySnippets } from './iconography-page.snippets';
 import { ChangeDetectionStrategy, Component, inject, signal, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
+  DsCardComponent,
   DsIconComponent,
   DsButtonComponent,
   DsFormFieldComponent,
@@ -13,13 +14,13 @@ import {
 } from '@primasoftllc/design-system/angular';
 import { iconDictionary, iconSizes } from '../../../data/iconography';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 
 @Component({
   selector: 'aurora-iconography-page',
   imports: [
     CodeBlockComponent,
+    DsCardComponent,
     DsFormFieldComponent,
     DsInputDirective,
     DsPrefixDirective,
@@ -27,7 +28,6 @@ import { SiteSettingsService } from '../../../site-settings.service';
     AuroraScopeDirective,
     RouterLink,
     ArticleLayoutComponent,
-    ExampleBlockComponent,
     DsIconComponent,
     DsButtonComponent,
   ],

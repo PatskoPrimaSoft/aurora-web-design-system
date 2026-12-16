@@ -6,8 +6,7 @@
         Используйте знакомый символ рядом с названием действия. В панели ниже лупа помогает найти
         объект, а плюс — добавить его. Подписи сохраняют смысл без знания символов.
       </p>
-      <aurora-example-block class="scene"
-        id="ready-example"
+      <ds-card id="ready-example"
         auroraScope
         [theme]="settings.theme()"
         [appearance]="settings.appearance()"
@@ -29,7 +28,7 @@
             </span>
           </div>
         </div>
-      </aurora-example-block>
+      </ds-card>
       <p>
         Готовые компоненты сами задают размер, цвет и положение иконки. Вам нужно выбрать её смысл и
         понятную подпись. Для собственной разметки используйте
@@ -62,8 +61,7 @@
         назначению или имени глифа. При добавлении символа сначала проверьте, нет ли подходящего в
         словаре; не подключайте второй набор иконочных шрифтов.
       </p>
-      <aurora-example-block class="scene"
-        id="icon-dictionary"
+      <ds-card id="icon-dictionary"
         auroraScope
         [theme]="settings.theme()"
         [appearance]="settings.appearance()"
@@ -91,7 +89,7 @@
         @if (!icons().length) {
           <p>Совпадений нет. Попробуйте другое имя или назначение.</p>
         }
-      </aurora-example-block>
+      </ds-card>
     </section>
     <section aria-labelledby="sizes">
       <h2 id="sizes" tabindex="-1">Размер и плотность</h2>
@@ -101,8 +99,7 @@
         в DsIcon связаны с токенами и автоматически учитывают плотность. Отступы и область нажатия
         задаёт родитель.
       </p>
-      <aurora-example-block class="scene"
-        id="size-example"
+      <ds-card id="size-example"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
@@ -114,7 +111,7 @@
             </span>
           }
         </div>
-      </aurora-example-block>
+      </ds-card>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Размеры иконок">
         <table>
           <thead>
@@ -173,8 +170,7 @@
         используйте семантические роли цвета с учётом поверхности. Состояние передавайте символом и
         текстом, а не только цветом.
       </p>
-      <aurora-example-block class="scene"
-        id="accessible-example"
+      <ds-card id="accessible-example"
         auroraScope
         [theme]="settings.theme()"
         [appearance]="settings.appearance()"
@@ -195,7 +191,7 @@
         <p id="icon-settings-explanation" class="caption" role="status" [hidden]="!settingsOpen()">
           Кнопка настроек имеет собственное доступное имя; глиф внутри неё декоративный.
         </p>
-      </aurora-example-block>
+      </ds-card>
       <aurora-code-block [snippet]="snippets.accessible" collapsible></aurora-code-block>
       <ul>
         <li>
@@ -229,8 +225,7 @@
       <div class="pair">
         <div>
           <h3>Рекомендуется</h3>
-          <aurora-example-block class="scene"
-            id="correct-example"
+          <ds-card id="correct-example"
             [attr.data-ds-theme]="settings.theme()"
             [attr.data-ds-appearance]="settings.appearance()"
             [attr.data-ds-density]="settings.density()">
@@ -245,13 +240,12 @@
                 Пример: выбранное действие — удаление объекта.
               </p>
             }
-          </aurora-example-block>
+          </ds-card>
           <p>Корзина и подпись однозначно обозначают удаление.</p>
         </div>
         <div>
           <h3>Избегайте</h3>
-          <aurora-example-block class="scene"
-            id="incorrect-example"
+          <ds-card id="incorrect-example"
             [attr.data-ds-theme]="settings.theme()"
             [attr.data-ds-appearance]="settings.appearance()"
             [attr.data-ds-density]="settings.density()">
@@ -266,7 +260,7 @@
                 Пример: выбранное действие — удаление объекта.
               </p>
             }
-          </aurora-example-block>
+          </ds-card>
           <p>Крестик с той же подписью смешивает удаление и закрытие.</p>
         </div>
       </div>
@@ -283,7 +277,7 @@
         передаёт курс объекта. Отсчёт начинается с севера и идёт по часовой стрелке. Подпись рядом
         со стрелкой уточняет направление.
       </p>
-      <aurora-example-block class="scene row"
+      <ds-card class="row"
         auroraScope
         [theme]="settings.theme()"
         [appearance]="settings.appearance()"
@@ -296,7 +290,7 @@
           <ds-icon name="navigation" [rotate]="90"></ds-icon>
           Восток · 90°
         </span>
-      </aurora-example-block>
+      </ds-card>
       <p>
         Маркеры и треки на карте в проектах отображает
         <code>aur-openlayers</code>. Для маркеров используются отдельные SVG-ресурсы и растры с учётом фона карты.

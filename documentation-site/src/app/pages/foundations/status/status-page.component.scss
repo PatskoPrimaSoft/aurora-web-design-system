@@ -10,17 +10,9 @@ summary:focus-visible {
 }
 @include article.inline-code;
 @include article.lead;
-.stage,
-.sample {
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
-  padding: 24px;
-  min-width: 0;
-  background: var(--ds-surface);
-}
 .ready-content {
   display: grid;
-  gap: 16px;
+  gap: var(--ds-gap-md);
 }
 .ready-row {
   display: flex;
@@ -138,10 +130,6 @@ details + details {
   .guide-content {
     padding: 20px 0;
   }
-  .stage,
-  .sample {
-    padding: 16px;
-  }
   .pair {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -162,8 +150,4 @@ details + details {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }
-}
-
-aurora-code-block {
-  margin: 20px 0;
 }

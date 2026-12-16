@@ -210,7 +210,7 @@ export async function checkShell({ page, url, modes, browser }) {
     'Миграция',
   ]);
   await expect(page.locator('.page-contents a')).toHaveCount(4);
-  const search = page.locator('#object-search');
+  const search = page.locator('ds-card#object-search');
   const objectName = search.getByRole('searchbox', { name: 'Поиск объекта' });
   await objectName.fill(' volVO ');
   await expect(search.getByRole('listitem')).toHaveCount(1);

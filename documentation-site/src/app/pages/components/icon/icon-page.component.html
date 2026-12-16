@@ -9,7 +9,7 @@
           Текст сообщает смысл, поэтому иконка декоративная и не повторяет подпись для экранного
           диктора.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="basic-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -19,7 +19,7 @@
             <ds-icon name="search"></ds-icon>
             Поиск объекта
           </span>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.component" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="sizes">
@@ -28,7 +28,7 @@
           Меняйте плотность в шапке сайта: размер глифа и его квадратной области меняется через
           токены.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="sizes-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -42,13 +42,13 @@
               </span>
             }
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.sizes" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="color">
         <h3 id="color" tabindex="-1">Цвет от родителя</h3>
         <p>Компонент наследует цвет. Родитель выбирает семантический токен с учётом поверхности.</p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="color-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -68,7 +68,7 @@
               Сохранено
             </span>
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.color" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="accessibility">
@@ -77,7 +77,7 @@
           Если символ сам передаёт информацию, задайте label. Это доступное имя, а не видимая
           подсказка.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="accessibility-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -90,7 +90,7 @@
             </span>
             <ds-icon name="lock" label="Доступ ограничен"></ds-icon>
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.accessibility" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="rotation">
@@ -99,7 +99,7 @@
           Угол задаётся в градусах по часовой стрелке. Приложение обновляет доступное описание
           вместе с направлением.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="rotation-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -115,7 +115,7 @@
               Повернуть на 45°
             </button>
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.rotation" collapsible></aurora-code-block>
       </section>
     </section>

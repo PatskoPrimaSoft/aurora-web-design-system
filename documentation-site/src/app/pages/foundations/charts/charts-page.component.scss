@@ -4,14 +4,6 @@
 @include article.inline-code;
 @include article.links;
 @include article.lead;
-.scene {
-  padding: 24px;
-  background: var(--ds-bg);
-  color: var(--ds-fg);
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
-  min-width: 0;
-}
 .chart-legend {
   display: flex;
   flex-wrap: wrap;
@@ -49,11 +41,10 @@
   margin-top: 12px;
 }
 @include article.boxed-disclosure;
-details {
-  margin-top: 24px;
-}
-details > div {
-  margin-top: 24px;
+details,
+details > div,
+details + h3 {
+  margin-top: var(--ds-gap-lg);
 }
 .reference-content {
   display: grid;
@@ -65,9 +56,6 @@ details > div {
   }
   .choices {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .scene {
-    padding: 16px;
   }
   .choices dt {
     border: 0;

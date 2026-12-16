@@ -4,13 +4,18 @@ export const colorsSnippets = {
   vehicle: {
     language: 'typescript',
     code: `import { Component } from '@angular/core';
-import { DsFormFieldComponent, DsHintDirective, DsInputDirective } from '@primasoftllc/design-system/angular';
+import {
+  DsCardComponent,
+  DsFormFieldComponent,
+  DsHintDirective,
+  DsInputDirective,
+} from '@primasoftllc/design-system/angular';
 
 @Component({
   selector: 'app-vehicle-card',
-  imports: [DsFormFieldComponent, DsHintDirective, DsInputDirective],
+  imports: [DsCardComponent, DsFormFieldComponent, DsHintDirective, DsInputDirective],
   template: \`
-    <section>
+    <ds-card>
       <p class="eyebrow">Объект</p>
       <h3>МАЗ 5440</h3>
       <p>Маршрут Минск — Брест</p>
@@ -18,12 +23,14 @@ import { DsFormFieldComponent, DsHintDirective, DsInputDirective } from '@primas
         <input dsInput value="Андрей Иванов" readonly />
         <p dsHint>Последнее сообщение — 14:32</p>
       </ds-form-field>
-    </section>
+      <details>
+        <summary>Показать сведения об объекте</summary>
+        <p>Госномер: AB 1234-7<br />Группа: Междугородние перевозки</p>
+      </details>
+    </ds-card>
   \`,
   styles: \`
-    section { display: grid; gap: var(--ds-gap-md); padding: var(--ds-pad-md);
-      border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg);
-      background: var(--ds-surface); color: var(--ds-fg); }
+    ds-card { display: grid; gap: var(--ds-gap-md); }
     p, h3 { margin: 0; }
     h3 { font: var(--ds-type-title); color: var(--ds-fg-strong); }
     .eyebrow { font: var(--ds-type-eyebrow); color: var(--ds-fg-muted); }

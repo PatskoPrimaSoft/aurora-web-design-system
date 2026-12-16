@@ -6,7 +6,7 @@
       <section class="example" aria-labelledby="tones">
         <h3 id="tones" tabindex="-1">Тоны сообщения</h3>
         <p>Текст и иконка передают смысл в каждом из четырёх вариантов.</p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="banner-tones-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -20,13 +20,13 @@
             <ds-banner tone="warning" message="До окончания смены осталось 15 минут." />
             <ds-banner tone="danger" message="Не удалось загрузить список объектов." />
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.tones" collapsible />
       </section>
       <section class="example" aria-labelledby="actions">
         <h3 id="actions" tabindex="-1">Действие под сообщением</h3>
         <p>Выбор короткого периода снимает предупреждение. Увеличьте период, чтобы вернуть его.</p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="banner-actions-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -51,7 +51,7 @@
               </ds-banner>
             }
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.actions" collapsible />
       </section>
       <section class="example" aria-labelledby="custom">
@@ -60,7 +60,7 @@
           Основную область можно целиком заполнить своей разметкой. Здесь заголовок баннера
           объединяет две строки расписания.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="banner-custom-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -74,7 +74,7 @@
               </ul>
             </ds-banner>
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.custom" collapsible />
       </section>
       <section class="example" aria-labelledby="dismiss">
@@ -83,7 +83,7 @@
           Крестик запрашивает закрытие. Пример скрывает сообщение и возвращает фокус на кнопку
           показа.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="banner-dismiss-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -101,7 +101,7 @@
                 (closeRequested)="shown.set(false); showButton().nativeElement.focus()" />
             }
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.dismiss" collapsible />
       </section>
       <section class="example" aria-labelledby="announce">
@@ -110,7 +110,7 @@
           Выберите способ озвучивания, затем измените сообщение. Фокус останется на кнопке. Срочное
           объявление используйте, когда требуется немедленное внимание.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="banner-announce-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -133,7 +133,7 @@
                   : 'Соединение установлено. Данные обновляются.'
               " />
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.announce" collapsible />
       </section>
     </section>

@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { RouterLink } from '@angular/router';
 import {
   DsBadgeComponent,
+  DsCardComponent,
   DsFormFieldComponent,
   DsInputDirective,
 } from '@primasoftllc/design-system/angular';
@@ -9,7 +10,6 @@ import { CodeBlockComponent } from '../../../shared/code-block/code-block.compon
 import { ObjectSettingsExampleComponent } from '../../../shared/object-settings-example/object-settings-example.component';
 import { objectSettingsSnippets } from '../../../shared/object-settings-example/object-settings.snippets';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 
 @Component({
@@ -17,10 +17,10 @@ import { SiteSettingsService } from '../../../site-settings.service';
   imports: [
     RouterLink,
     ArticleLayoutComponent,
-    ExampleBlockComponent,
     CodeBlockComponent,
     ObjectSettingsExampleComponent,
     DsBadgeComponent,
+    DsCardComponent,
     DsFormFieldComponent,
     DsInputDirective,
   ],

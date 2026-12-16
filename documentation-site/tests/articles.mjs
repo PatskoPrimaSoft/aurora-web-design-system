@@ -66,6 +66,21 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
       );
       await expect(page.locator('h1')).toHaveText(title);
       await expect(page.locator('aurora-article-layout')).not.toHaveAttribute('title');
+      const touching = await page
+        .locator('section > p + ds-card, article ds-card + p, section > p + aurora-code-block')
+        .evaluateAll((blocks) =>
+          blocks
+            .filter((block) => {
+              const previous = block.previousElementSibling;
+              return (
+                block.offsetWidth &&
+                previous.offsetWidth &&
+                block.getBoundingClientRect().top <= previous.getBoundingClientRect().bottom
+              );
+            })
+            .map((block) => block.id || block.parentElement.getAttribute('aria-labelledby')),
+        );
+      assert.deepEqual(touching, [], `Missing space between article blocks on ${slug}`);
       const related = page.locator('section[aria-labelledby="дальше"] > ul');
       if (await related.count()) {
         assert.equal(await related.evaluate((el) => getComputedStyle(el).paddingLeft), '40px');
@@ -182,10 +197,11 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         await expect(header).not.toHaveCSS('box-shadow', 'none');
         await viewport.press('Home');
         await expect(header).toHaveCSS('box-shadow', 'none');
-        const card = page.locator('#ready-interface');
+        const example = page.locator('#ready-interface');
+        const card = example.locator('ds-card');
         const actions = card.getByRole('button', { name: 'Действия', exact: true });
         await actions.press('Enter');
-        await card.getByRole('menuitem', { name: 'Показать маршрут' }).press('Enter');
+        await example.getByRole('menuitem', { name: 'Показать маршрут' }).press('Enter');
         await expect(card.getByRole('status')).toHaveText('Маршрут: Минск — Брест');
         await expect(actions).toBeFocused();
         const checkbox = page
@@ -213,8 +229,22 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         await page.locator('#shadow-reference summary').click();
         await expect(page.locator('#shadow-values li')).toHaveCount(5);
         const code = codeSection.locator('aurora-code-block code');
+        await expect(code.nth(0)).toContainText('<ds-card>');
         await expect(code.nth(0)).toContainText('[dsMenuTrigger]="actions"');
         await expect(code.nth(1)).toContainText('border-radius: var(--ds-radius-lg)');
+      }
+      if (
+        ['spacing', 'breakpoints', 'hover', 'focus', 'status', 'layout', 'sorting'].includes(slug)
+      ) {
+        // These examples inherit the page settings. Comparisons with fixed modes are checked separately.
+        const cards = page.locator('article ds-card[data-ds-theme]');
+        await expect(cards.first()).toBeVisible();
+        await expect(cards.first()).toHaveCSS('padding', density === 'compact' ? '12px' : '16px');
+        for (const scene of await cards.or(page.locator('#state-comparison')).all()) {
+          await expect(scene).toHaveAttribute('data-ds-theme', theme);
+          await expect(scene).toHaveAttribute('data-ds-appearance', appearance);
+          await expect(scene).toHaveAttribute('data-ds-density', density);
+        }
       }
       if (slug === 'spacing' || slug === 'breakpoints') {
         if (slug === 'breakpoints') {
@@ -266,18 +296,6 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
             '@media (min-width: 960px)',
           );
         }
-        await expect(page.locator('aurora-example-block').first()).toHaveAttribute(
-          'data-ds-theme',
-          theme,
-        );
-        await expect(page.locator('aurora-example-block').first()).toHaveAttribute(
-          'data-ds-appearance',
-          appearance,
-        );
-        await expect(page.locator('aurora-example-block').first()).toHaveAttribute(
-          'data-ds-density',
-          density,
-        );
       }
       if (slug === 'appearance' || slug === 'density') {
         const reference = page.locator('#' + slug + '-reference');
@@ -328,8 +346,10 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
             ]);
           }
         } else {
-          await samples.first().getByRole('textbox', { name: 'Маршрут' }).fill('Минск — Витебск');
-          await expect(samples.last().getByRole('textbox', { name: 'Маршрут' })).toHaveValue(
+          const cards = samples.locator('ds-card');
+          await expect(cards).toHaveCount(2);
+          await cards.first().getByRole('textbox', { name: 'Маршрут' }).fill('Минск — Витебск');
+          await expect(cards.last().getByRole('textbox', { name: 'Маршрут' })).toHaveValue(
             'Минск — Витебск',
           );
           assert.notEqual(
@@ -346,11 +366,6 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         await page.keyboard.press('Enter');
         await expect(reference).toHaveAttribute('open');
         await expect(reference.locator('tbody tr')).toHaveCount(slug === 'hover' ? 2 : 3);
-        for (const scene of await page.locator('.scene').all()) {
-          await expect(scene).toHaveAttribute('data-ds-theme', theme);
-          await expect(scene).toHaveAttribute('data-ds-appearance', appearance);
-          await expect(scene).toHaveAttribute('data-ds-density', density);
-        }
         if (slug === 'hover') {
           const action = page.locator('#ready-interface');
           await action.getByRole('button', { name: 'Сохранить', exact: true }).click();
@@ -538,11 +553,6 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         await expect(page.locator('#status-custom aurora-code-block code')).toContainText(
           'color: var(--ds-success-fg)',
         );
-        for (const sample of await page.locator('aurora-example-block[data-ds-theme]').all()) {
-          await expect(sample).toHaveAttribute('data-ds-theme', theme);
-          await expect(sample).toHaveAttribute('data-ds-appearance', appearance);
-          await expect(sample).toHaveAttribute('data-ds-density', density);
-        }
       }
       if (slug === 'motion') {
         await page.locator('section[aria-labelledby="reduced"] summary').focus();
@@ -642,11 +652,6 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         }
       }
       if (slug === 'layout' || slug === 'sorting') {
-        for (const scene of await page.locator('aurora-example-block.scene').all()) {
-          await expect(scene).toHaveAttribute('data-ds-theme', theme);
-          await expect(scene).toHaveAttribute('data-ds-appearance', appearance);
-          await expect(scene).toHaveAttribute('data-ds-density', density);
-        }
         for (const details of await page.locator('article details').all()) {
           await expect(details).not.toHaveAttribute('open');
           await details.locator('summary').focus();
@@ -674,12 +679,13 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
           await online.press('Space');
           await expect(table.getByRole('rowheader')).toHaveText(['МАЗ 5440', 'Scania R450']);
           const workspace = page.locator('#map-example');
+          const objects = workspace.locator('ds-card');
           await workspace.getByRole('button', { name: 'Выбрать Volvo FH16 на карте' }).click();
           await expect(
-            workspace.getByRole('button', { name: 'Volvo FH16', exact: true }),
+            objects.getByRole('button', { name: 'Volvo FH16', exact: true }),
           ).toHaveAttribute('aria-pressed', 'true');
           await expect(workspace.getByRole('status')).toContainText('Мария Петрова');
-          await workspace.getByRole('button', { name: 'Scania R450', exact: true }).press('Enter');
+          await objects.getByRole('button', { name: 'Scania R450', exact: true }).press('Enter');
           await expect(
             workspace.getByRole('button', { name: 'Выбрать Scania R450 на карте' }),
           ).toHaveAttribute('aria-pressed', 'true');
@@ -821,9 +827,12 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
           await expect(page.locator('.contrast-pair')).toHaveCount(6);
           await expect(page.locator('#out .language')).toHaveText('CSS');
           await expect(page.locator('#palette-reference .tok')).toHaveCount(15);
-          await expect(page.locator('#pl')).toHaveAttribute('data-ds-appearance', 'light');
-          await expect(page.locator('#pd')).toHaveAttribute('data-ds-appearance', 'dark');
-          await expect(page.locator('#pl')).toHaveAttribute('data-ds-density', density);
+          await expect(page.locator('ds-card#pl')).toHaveAttribute('data-ds-appearance', 'light');
+          await expect(page.locator('ds-card#pd')).toHaveAttribute('data-ds-appearance', 'dark');
+          for (const preview of await page.locator('.proof > ds-card').all()) {
+            await expect(preview).toHaveAttribute('data-ds-density', density);
+            await expect(preview).toHaveCSS('padding', density === 'compact' ? '12px' : '16px');
+          }
           await expect(page.locator('#r-brand .hex')).toHaveText('#2b5f9e');
           await page.locator('#bt').focus();
           await expect(page.locator('#bt')).toHaveCSS('outline-style', 'none');
@@ -935,6 +944,8 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         } else {
           const full = page.locator('#ready-interface');
           const compact = page.locator('#compact-interface');
+          await expect(full).toHaveCSS('padding', '0px');
+          await expect(compact).toHaveCSS('padding', '0px');
           await expect(full.getByText('Aurora', { exact: true })).toBeVisible();
           await expect(full.locator('ds-badge')).toHaveText('DEV');
           await expect(full.locator('img')).toHaveAttribute('alt', '');
@@ -963,7 +974,10 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         }
       }
       if (slug === 'themes' || slug === 'appearance') {
-        const settings = page.locator('#ready-interface');
+        const settings = page.locator('#ready-interface ds-card');
+        await expect(codeSection.locator('details aurora-code-block code')).toContainText(
+          '<ds-card',
+        );
         await expect(settings.locator('ds-badge')).toHaveText('На связи');
         await settings.getByRole('button', { name: 'Сохранить изменения' }).click();
         await expect(settings.getByRole('status')).toHaveText('Изменения сохранены.');

@@ -4,6 +4,7 @@ import {
   DsAccordionComponent,
   DsBadgeComponent,
   DsButtonComponent,
+  DsCardComponent,
   DsCheckboxComponent,
   DsExpansionContentDirective,
   DsExpansionPanelComponent,
@@ -13,7 +14,6 @@ import {
 } from '@primasoftllc/design-system/angular';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 import { accordionSnippets } from './accordion-page.snippets';
 
@@ -22,11 +22,11 @@ import { accordionSnippets } from './accordion-page.snippets';
   imports: [
     ArticleLayoutComponent,
     CodeBlockComponent,
-    ExampleBlockComponent,
     AuroraScopeDirective,
     DsAccordionComponent,
     DsBadgeComponent,
     DsButtonComponent,
+    DsCardComponent,
     DsCheckboxComponent,
     DsExpansionContentDirective,
     DsExpansionPanelComponent,

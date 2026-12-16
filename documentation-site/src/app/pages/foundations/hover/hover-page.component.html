@@ -7,9 +7,8 @@
         Готовые компоненты автоматически реагируют на наведение и нажатие. Приложение обрабатывает
         действие и сообщает результат.
       </p>
-      <aurora-example-block class="scene"
+      <ds-card class="demo-subtle"
         id="ready-interface"
-        background="subtle"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
@@ -21,12 +20,12 @@
           <button dsButton disabled>Недоступно</button>
         </div>
         <p class="action-result" role="status">{{ result() }}</p>
-      </aurora-example-block>
-      <p class="caption" style="margin-top: 16px">
+      </ds-card>
+      <p class="caption">
         Наведите указатель и удержите кнопку. С клавиатуры используйте Tab, затем Space или Enter.
         Сообщение под кнопками показывает результат; в примере он подтверждается локально.
       </p>
-      <figure class="scene state-comparison"
+      <figure class="state-comparison"
         id="state-comparison"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"

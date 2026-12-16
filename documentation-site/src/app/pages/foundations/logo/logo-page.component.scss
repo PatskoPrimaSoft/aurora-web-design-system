@@ -4,14 +4,6 @@
 @include article.inline-code;
 @include article.links;
 @include article.lead;
-.scene {
-  padding: 24px;
-  background: var(--ds-bg);
-  color: var(--ds-fg);
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
-  min-width: 0;
-}
 @include article.caption;
 @include article.choices;
 .rules {
@@ -36,9 +28,6 @@ details > div {
   .choices {
     grid-template-columns: minmax(0, 1fr);
   }
-  .scene {
-    padding: 16px;
-  }
   .choices dt {
     border: 0;
     padding-bottom: 4px;
@@ -48,9 +37,6 @@ details > div {
   }
 }
 
-.scene {
-  padding: 20px;
-}
 .header-demo {
   padding: 0;
   overflow: hidden;
@@ -73,13 +59,6 @@ details > div {
   margin-top: 20px;
 }
 .pair > * {
-  min-width: 0;
-}
-.sample {
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
-  padding: 24px;
-  background: var(--ds-surface);
   min-width: 0;
 }
 .sample h3 {
@@ -152,13 +131,6 @@ details > div {
   .pair {
     grid-template-columns: minmax(0, 1fr);
   }
-  .scene,
-  .sample {
-    padding: 16px;
-  }
-  .header-demo {
-    padding: 0;
-  }
   .backgrounds {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -172,8 +144,4 @@ details > div {
   .spec dd {
     padding-top: 0;
   }
-}
-
-aurora-code-block {
-  margin: 20px 0;
 }

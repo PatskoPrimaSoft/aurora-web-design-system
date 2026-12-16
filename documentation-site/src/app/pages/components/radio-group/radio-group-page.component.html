@@ -9,7 +9,7 @@
           Нажмите на символ, подпись или пояснение. В фокусе стрелки перемещают выбор, Space
           выбирает вариант; снять выбор нельзя.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="radio-basic-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -20,7 +20,7 @@
             [value]="notify()"
             (valueChange)="notify.set($event)"></ds-radio-group>
           <p role="status">Уведомления: {{ notifyName() }}.</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.basic" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="required">
@@ -29,7 +29,7 @@
           Момент показа ошибки задаёт приложение. Ошибка заменяет подсказку и добавляет
           aria-invalid; после выбора сообщения исчезают.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="radio-required-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -52,7 +52,7 @@
               Выберите способ и отправьте отчёт.
             }
           </p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.required" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="horizontal">
@@ -61,7 +61,7 @@
           Короткие варианты удобно размещать в строку. Длинные подписи переносятся, пояснение
           остаётся под подписью своего варианта.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="radio-horizontal-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -72,7 +72,7 @@
             [options]="areaOptions"
             [value]="area()"
             (valueChange)="area.set($event)"></ds-radio-group>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.horizontal" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="disabled">
@@ -81,7 +81,7 @@
           Disabled отдельного варианта использует нативную блокировку: вариант виден, но исключён из
           Tab и стрелок. Причина ограничения остаётся в пояснении.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="radio-disabled-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -91,7 +91,7 @@
             [options]="exportOptions"
             [value]="exportValue()"
             (valueChange)="exportValue.set($event)"></ds-radio-group>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.disabled" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="forms">
@@ -100,7 +100,7 @@
           Значение формы — строка выбранной опции или null. Формы управляют значением, touched,
           disabled и reset. Не задавайте value одновременно с formControl или formControlName.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="radio-forms-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -131,7 +131,7 @@
             <code>{{ format.touched }}</code>
           </p>
           <p role="status">{{ formMessage() }}</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.forms" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="states">
@@ -140,7 +140,7 @@
           Слева доступная группа: можно выбирать любой вариант. Справа группа заблокирована целиком;
           выбранный вариант сохраняется.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="radio-states-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -156,7 +156,7 @@
               [value]="'chosen'"
               disabled></ds-radio-group>
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.states" collapsible></aurora-code-block>
       </section>
     </section>

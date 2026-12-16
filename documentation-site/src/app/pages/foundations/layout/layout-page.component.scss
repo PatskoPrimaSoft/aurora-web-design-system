@@ -38,12 +38,6 @@ li + li {
   --layout-grid-fill: color-mix(in srgb, var(--layout-grid-pink) 16%, var(--ds-surface));
   --layout-grid-line: color-mix(in srgb, var(--layout-grid-pink) 32%, var(--ds-surface));
   container-type: inline-size;
-  padding: var(--ds-pad-xl);
-  background: var(--ds-bg);
-  color: var(--ds-fg);
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
-  min-width: 0;
 }
 .stack {
   display: grid;
@@ -70,10 +64,6 @@ li + li {
   display: grid;
   gap: var(--ds-gap-sm);
   align-content: start;
-  padding: var(--ds-pad-md);
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
-  background: var(--ds-surface);
 }
 .object-list h3 {
   margin: 0;
@@ -225,10 +215,6 @@ li + li {
 }
 .content-card {
   grid-column: span 2;
-  padding: 16px;
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-sm);
-  min-width: 0;
 }
 .structure-actions {
   grid-column: 1 / -1;
@@ -401,13 +387,4 @@ a:focus-visible,
   .content-grid {
     --structure-padding: 12px;
   }
-}
-@media (max-width: 560px) {
-  .scene {
-    padding: var(--ds-pad-md);
-  }
-}
-
-aurora-code-block {
-  margin: 20px 0;
 }

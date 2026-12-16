@@ -4,21 +4,6 @@
 @include article.inline-code;
 @include article.links;
 @include article.lead;
-.sample {
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
-  padding: 24px;
-  background: var(--ds-surface);
-  min-width: 0;
-}
-.scene {
-  padding: 24px;
-  background: var(--ds-bg);
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
-}
-.scene,
-.sample,
 .token-row {
   color: var(--ds-fg);
 }
@@ -123,10 +108,6 @@ details > div {
   .choices {
     grid-template-columns: minmax(0, 1fr);
   }
-  .sample,
-  .scene {
-    padding: 16px;
-  }
   .choices dt {
     border: 0;
     padding-bottom: 4px;
@@ -137,8 +118,4 @@ details > div {
   .token-row {
     gap: 12px;
   }
-}
-
-aurora-code-block {
-  margin: 20px 0;
 }

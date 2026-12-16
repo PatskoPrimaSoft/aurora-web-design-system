@@ -2,6 +2,7 @@ import { CodeBlockComponent } from '../../../shared/code-block/code-block.compon
 import { accessibilitySnippets } from './accessibility-page.snippets';
 import {
   AuroraScopeDirective,
+  DsCardComponent,
   DsFormFieldComponent,
   DsInputDirective,
   DsButtonComponent,
@@ -10,12 +11,12 @@ import {
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 
 @Component({
   selector: 'aurora-accessibility-page',
   imports: [
+    DsCardComponent,
     DsErrorDirective,
     CodeBlockComponent,
     AuroraScopeDirective,
@@ -24,7 +25,6 @@ import { SiteSettingsService } from '../../../site-settings.service';
     DsButtonComponent,
     RouterLink,
     ArticleLayoutComponent,
-    ExampleBlockComponent,
   ],
   templateUrl: './accessibility-page.component.html',
   styleUrl: './accessibility-page.component.scss',

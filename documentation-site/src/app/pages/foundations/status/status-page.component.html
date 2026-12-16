@@ -9,22 +9,20 @@
         и пишете понятную подпись; готовые компоненты сами подбирают фон, текст и иконку. Цвета
         адаптируются к светлому и тёмному оформлению, сохраняя смысл при смене бренда.
       </p>
-      <aurora-example-block class="stage"
+      <ds-card class="ready-content"
         id="ready-interface"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
-        <div class="ready-content">
-          <div class="ready-row">
-            <strong>Отчёт по маршруту Минск — Брест</strong>
-            <ds-badge tone="success">Готов</ds-badge>
-          </div>
-          <ds-banner tone="success"
-            title="Отчёт сформирован"
-            message="Данные за 12 октября доступны в разделе отчётов." />
+        <div class="ready-row">
+          <strong>Отчёт по маршруту Минск — Брест</strong>
+          <ds-badge tone="success">Готов</ds-badge>
         </div>
-      </aurora-example-block>
-      <p style="margin-top: 16px">
+        <ds-banner tone="success"
+          title="Отчёт сформирован"
+          message="Данные за 12 октября доступны в разделе отчётов." />
+      </ds-card>
+      <p>
         Плашка показывает состояние отчёта, сообщение объясняет результат. Вручную назначать им
         цвета не нужно. Токены ниже предназначены для собственной разметки.
       </p>
@@ -57,8 +55,7 @@
         Плашка обозначает состояние, сообщение поясняет его внутри страницы, тост сообщает о
         результате действия.
       </p>
-      <aurora-example-block class="stage"
-        id="surface-demo"
+      <ds-card id="surface-demo"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
@@ -93,13 +90,12 @@
             </div>
           }
         </div>
-      </aurora-example-block>
+      </ds-card>
     </section>
     <section aria-labelledby="guidelines">
       <h2 id="guidelines" tabindex="-1">Правила применения</h2>
       <div class="pair">
-        <aurora-example-block class="sample"
-          [attr.data-ds-theme]="settings.theme()"
+        <ds-card [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
           <h3>Рекомендуется: цвет и подпись</h3>
@@ -110,9 +106,8 @@
             Нет связи
           </p>
           <p class="caption">Состояние понятно даже без различения цветов.</p>
-        </aurora-example-block>
-        <aurora-example-block class="sample"
-          [attr.data-ds-theme]="settings.theme()"
+        </ds-card>
+        <ds-card [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
           <h3>Избегайте: только цвет</h3>
@@ -123,7 +118,7 @@
             МАЗ 5440
           </p>
           <p class="caption">По цветной точке нельзя однозначно понять, что произошло.</p>
-        </aurora-example-block>
+        </ds-card>
       </div>
       <ul class="rules">
         <li>
@@ -197,7 +192,7 @@
           <code>solid</code>
           помогает отделить статус от цветного фона или карты.
         </p>
-        <aurora-example-block class="reference-content"
+        <ds-card class="reference-content"
           [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
@@ -222,7 +217,7 @@
               </div>
             }
           </div>
-        </aurora-example-block>
+        </ds-card>
       </details>
       <details id="status-custom">
         <summary>Для собственной разметки</summary>
@@ -240,7 +235,7 @@
     <section aria-labelledby="пример-кода">
       <h2 id="пример-кода" tabindex="-1">Пример кода</h2>
       <p>
-        В примере отчёта Badge обозначает состояние, а Banner поясняет, где найти результат. Оба
+        В карточке отчёта Badge обозначает состояние, а Banner поясняет, где найти результат. Оба
         компонента используют тон
         <code>success</code>.
       </p>

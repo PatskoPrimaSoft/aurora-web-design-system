@@ -9,7 +9,7 @@
           Клик по полю раскрывает список вариантов. Стрелки двигают подсветку, Enter выбирает,
           Escape закрывает. Выбранный вариант отмечается; недоступные варианты не выбираются.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="select-basic-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -19,7 +19,7 @@
             <ds-select [options]="transportOptions" [(value)]="transport" />
           </ds-form-field>
           <p role="status">Выбрано: {{ transportName() }}.</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.basic" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="placeholder">
@@ -28,7 +28,7 @@
           Пока вариант не выбран, поле показывает плейсхолдер. Значение хранит приложение: очистка —
           это установка пустого значения в вашем состоянии.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="select-placeholder-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -39,7 +39,7 @@
               [(value)]="emptyValue"
               placeholder="Выберите вариант" />
           </ds-form-field>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.placeholder" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="forms">
@@ -48,7 +48,7 @@
           Нажмите «Сохранить» с пустым полем, чтобы увидеть ошибку обязательности. Выбор формата
           убирает ошибку, а «Сбросить» очищает поле. Момент показа ошибки задаёт приложение.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="select-forms-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -71,7 +71,7 @@
             </div>
           </form>
           <p role="status">{{ formatMessage() }}</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.forms" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="custom-rows">
@@ -83,7 +83,7 @@
           короткая подпись из обязательного параметра
           <code>label</code>.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="select-custom-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -102,7 +102,7 @@
               }
             </ds-select>
           </ds-form-field>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.customRows" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="multiple">
@@ -111,14 +111,14 @@
           Чекбокс рядом с поиском меняет все найденные варианты. Кнопка «Применить» записывает
           выбранные объекты в форму.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="select-multiple-demo"
           auroraScope
           [theme]="settings.theme()"
           [appearance]="settings.appearance()"
           [density]="settings.density()">
           <aurora-object-picker-example />
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.multiple" collapsible></aurora-code-block>
       </section>
     </section>

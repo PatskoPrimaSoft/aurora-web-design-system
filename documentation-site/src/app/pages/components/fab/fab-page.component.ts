@@ -3,12 +3,12 @@ import { RouterLink } from '@angular/router';
 import {
   AuroraScopeDirective,
   DsButtonComponent,
+  DsCardComponent,
   DsFabComponent,
   type DsFabSize,
   type DsFabTone,
 } from '@primasoftllc/design-system/angular';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 import { fabSnippets } from './fab-page.snippets';
@@ -17,9 +17,9 @@ import { fabSnippets } from './fab-page.snippets';
   selector: 'aurora-fab-page',
   imports: [
     ArticleLayoutComponent,
-    ExampleBlockComponent,
     CodeBlockComponent,
     AuroraScopeDirective,
+    DsCardComponent,
     DsFabComponent,
     DsButtonComponent,
     RouterLink,

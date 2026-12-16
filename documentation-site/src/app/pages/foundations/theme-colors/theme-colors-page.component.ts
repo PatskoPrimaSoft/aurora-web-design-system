@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal, computed } from '@angular/core';
 import {
   DsButtonComponent,
+  DsCardComponent,
   DsFormFieldComponent,
   DsInputDirective,
   DsHintDirective,
@@ -21,6 +22,7 @@ import { calculatePalette } from './palette-calculator';
     DsHintDirective,
     DsPrefixDirective,
     DsButtonComponent,
+    DsCardComponent,
     RouterLink,
     ArticleLayoutComponent,
     CodeBlockComponent,

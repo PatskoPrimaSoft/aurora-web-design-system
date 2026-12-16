@@ -3,11 +3,11 @@ import { RouterLink } from '@angular/router';
 import {
   AuroraScopeDirective,
   DsButtonComponent,
+  DsCardComponent,
   DsSpinnerComponent,
 } from '@primasoftllc/design-system/angular';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 import { spinnerSnippets } from './spinner-page.snippets';
 
@@ -16,10 +16,10 @@ import { spinnerSnippets } from './spinner-page.snippets';
   imports: [
     ArticleLayoutComponent,
     CodeBlockComponent,
-    ExampleBlockComponent,
     RouterLink,
     AuroraScopeDirective,
     DsButtonComponent,
+    DsCardComponent,
     DsSpinnerComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,

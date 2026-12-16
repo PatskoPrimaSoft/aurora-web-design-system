@@ -48,12 +48,11 @@
       </div>
       <p id="input-error" class="error" role="status">{{ error() }}</p>
       <div class="proof" aria-label="Предварительный просмотр палитры">
-        <div class="pane"
+        <ds-card class="demo-subtle"
           id="pl"
           data-ds-appearance="light"
-          [attr.data-ds-density]="settings.density()"
-          [style.background]="'var(--ds-bg)'">
-          <span class="pl">Светлое оформление</span>
+          [attr.data-ds-density]="settings.density()">
+          <span class="preview-title">Светлое оформление</span>
           <div class="row">
             <button dsButton
               id="p-btn"
@@ -90,13 +89,9 @@
                 : 'Отчёт ещё не построен.'
             }}
           </p>
-        </div>
-        <div class="pane"
-          id="pd"
-          data-ds-appearance="dark"
-          [attr.data-ds-density]="settings.density()"
-          [style.background]="'var(--ds-surface)'">
-          <span class="pl">Тёмное оформление</span>
+        </ds-card>
+        <ds-card id="pd" data-ds-appearance="dark" [attr.data-ds-density]="settings.density()">
+          <span class="preview-title">Тёмное оформление</span>
           <div class="row">
             <button dsButton
               id="d-btn"
@@ -133,7 +128,7 @@
                 : 'Отчёт ещё не построен.'
             }}
           </p>
-        </div>
+        </ds-card>
       </div>
       <p class="cap">
         Нажмите «Построить отчёт», чтобы проверить кнопку. Для существующего бренда используйте

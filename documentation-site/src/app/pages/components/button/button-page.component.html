@@ -6,7 +6,7 @@
       <section class="example" aria-labelledby="basic">
         <h3 id="basic" tabindex="-1">Обычное действие</h3>
         <p>Подпись передаётся содержимым кнопки, действие — нативным событием click.</p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="button-basic-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -14,7 +14,7 @@
           [density]="settings.density()">
           <button dsButton (click)="clicks.set(clicks() + 1)">Выполнить действие</button>
           <p role="status">Нажатий: {{ clicks() }}</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.component" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="tones">
@@ -22,7 +22,7 @@
         <p>
           Выбирайте оформление по назначению действия. Inverse показан на инверсной поверхности.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="button-tones-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -36,7 +36,7 @@
             }
           </div>
           <p role="status">Нажата кнопка: {{ selectedTone() }}</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.tones" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="sizes">
@@ -45,7 +45,7 @@
           Связанные действия используют одинаковый размер. Плотность меняет высоту и отступы через
           токены.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="button-sizes-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -59,7 +59,7 @@
             }
           </div>
           <p role="status">Нажат размер: {{ selectedSize() }}</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.sizes" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="icons">
@@ -67,7 +67,7 @@
         <p>
           Внутренние иконки декоративные. Без подписи обязательно доступное имя на самой кнопке.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="button-icons-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -100,7 +100,7 @@
             24/30/36 px в compact. Это тот же Button без отдельного IconButton и автоматической
             подсказки.
           </p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.icons" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="disabled">
@@ -109,7 +109,7 @@
           Disabled использует нативную блокировку и исключает кнопку из Tab. Причину показывайте
           рядом.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="button-disabled-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -131,7 +131,7 @@
             }}
           </p>
           <p role="status">Выполнено: {{ performed() }}</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.disabled" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="loading">
@@ -140,7 +140,7 @@
           Приложение управляет loading и сообщает результат. Кнопка сохраняет размеры, доступное имя
           и фокус.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="button-loading-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -151,7 +151,7 @@
           </button>
           <p role="status">{{ saveMessage() }}</p>
           <p>Запущено операций: {{ saves() }}</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.loading" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="layout">
@@ -160,7 +160,7 @@
           Ширину области задаёт родитель. FullWidth заполняет её, длинный текст переносится без
           обрезания.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="button-layout-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -174,7 +174,7 @@
               ОченьДлинноеНазваниеДействияБезПробеловКотороеНужноПеренестиПолностью
             </button>
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.layout" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="form">
@@ -184,7 +184,7 @@
           отправляет. Ввод оформлен через Form field. Приложение показывает ошибку после потери
           фокуса или отправки; браузерное всплывающее сообщение заменено ошибкой под полем.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="button-form-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -214,7 +214,7 @@
             </div>
           </form>
           <p role="status">{{ formMessage() }}</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.form" collapsible></aurora-code-block>
       </section>
     </section>

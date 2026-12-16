@@ -2,25 +2,25 @@ import { CodeBlockComponent } from '../../../shared/code-block/code-block.compon
 import { contentSnippets } from './content-page.snippets';
 import {
   AuroraScopeDirective,
+  DsCardComponent,
   DsTabPanelComponent,
   DsTabsComponent,
 } from '@primasoftllc/design-system/angular';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 
 @Component({
   selector: 'aurora-content-page',
   imports: [
     CodeBlockComponent,
+    DsCardComponent,
     DsTabPanelComponent,
     DsTabsComponent,
     AuroraScopeDirective,
     RouterLink,
     ArticleLayoutComponent,
-    ExampleBlockComponent,
   ],
   templateUrl: './content-page.component.html',
   styleUrl: './content-page.component.scss',

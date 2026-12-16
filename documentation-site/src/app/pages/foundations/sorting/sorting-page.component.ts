@@ -2,13 +2,13 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RouterLink } from '@angular/router';
 import {
   DsButtonComponent,
+  DsCardComponent,
   DsMenuComponent,
   DsMenuItemDirective,
   DsMenuTriggerDirective,
 } from '@primasoftllc/design-system/angular';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 import { sortingSnippets } from './sorting-page.snippets';
 
@@ -28,8 +28,8 @@ interface MonitorObject {
     RouterLink,
     ArticleLayoutComponent,
     CodeBlockComponent,
-    ExampleBlockComponent,
     DsButtonComponent,
+    DsCardComponent,
     DsMenuComponent,
     DsMenuItemDirective,
     DsMenuTriggerDirective,

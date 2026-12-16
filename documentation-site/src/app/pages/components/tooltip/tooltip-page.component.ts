@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import {
   AuroraScopeDirective,
   DsButtonComponent,
+  DsCardComponent,
   DsFormFieldComponent,
   DsSelectComponent,
   DsTooltipDirective,
@@ -11,7 +12,6 @@ import {
 } from '@primasoftllc/design-system/angular';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 import { tooltipSnippets } from './tooltip-page.snippets';
 
@@ -20,9 +20,9 @@ import { tooltipSnippets } from './tooltip-page.snippets';
   imports: [
     ArticleLayoutComponent,
     CodeBlockComponent,
-    ExampleBlockComponent,
     AuroraScopeDirective,
     DsButtonComponent,
+    DsCardComponent,
     DsFormFieldComponent,
     DsSelectComponent,
     DsTooltipDirective,

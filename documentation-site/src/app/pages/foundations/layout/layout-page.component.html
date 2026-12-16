@@ -7,15 +7,14 @@
         В рабочем экране панель помогает выбрать объект, а карта использует оставшуюся ширину.
         Выберите объект в списке или на схеме: обе области показывают один выбор.
       </p>
-      <aurora-example-block class="scene"
+      <ds-card class="scene demo-subtle"
         id="map-example"
-        background="subtle"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
         <div class="stack">
           <div class="object-workspace">
-            <div class="object-list">
+            <ds-card class="object-list">
               <h3>Объекты</h3>
               @for (vehicle of vehicles; track vehicle.name) {
                 <button dsButton
@@ -26,7 +25,7 @@
                   {{ vehicle.name }}
                 </button>
               }
-            </div>
+            </ds-card>
             <div class="map" role="group" aria-label="Схема карты с объектами">
               @for (vehicle of vehicles; track vehicle.name) {
                 <button dsButton
@@ -44,7 +43,7 @@
           </div>
           <p role="status">Выбран {{ selectedVehicle().name }} · {{ selectedVehicle().driver }}</p>
         </div>
-      </aurora-example-block>
+      </ds-card>
       <p>
         Ширина панели определяется её задачей, а не долей экрана. Основной регион может
         растягиваться. Приложение выбирает состав и наполнение регионов. В схеме выше каркас задан
@@ -87,9 +86,8 @@
         выравнивает контейнеры уже внутри основного региона. Её колонки не проходят через навигацию
         и боковую панель.
       </p>
-      <aurora-example-block class="scene"
+      <ds-card class="scene demo-subtle"
         id="structure-example"
-        background="subtle"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
@@ -101,8 +99,8 @@
             <div class="frame-main">
               <h3>Основной регион</h3>
               <div class="content-grid">
-                <div class="content-card">Карточка объектов</div>
-                <div class="content-card">Карточка уведомлений</div>
+                <ds-card class="content-card">Карточка объектов</ds-card>
+                <ds-card class="content-card">Карточка уведомлений</ds-card>
                 <div class="structure-actions">
                   <button dsButton
                     [attr.aria-pressed]="showGuides()"
@@ -130,7 +128,7 @@
             }}
           </p>
         </div>
-      </aurora-example-block>
+      </ds-card>
       <p>
         Включите направляющие: карточки занимают колонки внутренней сетки. Кнопки внутри контейнера
         располагаются по содержимому и отступам; иконки и всплывающие меню также не нужно подгонять
@@ -145,9 +143,8 @@
         место до границы контейнера. Заливка ниже — учебная направляющая, она не является фоном
         интерфейса.
       </p>
-      <aurora-example-block class="scene"
+      <ds-card class="scene demo-subtle"
         id="anatomy-example"
-        background="subtle"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
@@ -200,7 +197,7 @@
             </div>
           </figcaption>
         </figure>
-      </aurora-example-block>
+      </ds-card>
       <p>
         Здесь показаны 12 колонок: их удобно делить на половины и трети. Число колонок выбирается по
         задаче; расстояния между ними и поля следуют стандарту ниже.
@@ -282,9 +279,8 @@
         блок со сводкой в соотношении 2:1. Выровнены контейнеры, а не каждая кнопка и иконка внутри
         них.
       </p>
-      <aurora-example-block class="scene"
+      <ds-card class="scene demo-subtle"
         id="spans-example"
-        background="subtle"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
@@ -343,7 +339,7 @@
             </div>
           </figcaption>
         </figure>
-      </aurora-example-block>
+      </ds-card>
       <p>
         Числа внутри блоков обозначают занятые колонки. На узком экране схема сохраняет пропорции
         для сравнения. Реальные карточки с длинным содержимым перестраиваются по правилам
@@ -358,9 +354,8 @@
         Узкий блок может занимать центральные колонки, сохраняя одинаковое свободное место слева и
         справа. Например, блок на 8 колонок оставляет по 2 колонки с каждой стороны, на 10 — по 1.
       </p>
-      <aurora-example-block class="scene"
+      <ds-card class="scene demo-subtle"
         id="centering-example"
-        background="subtle"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
@@ -418,7 +413,7 @@
             </div>
           </figcaption>
         </figure>
-      </aurora-example-block>
+      </ds-card>
       <p>
         Центрируйте сам контейнер; текст и поля внутри могут оставаться выровненными влево.
         Положение блока и выравнивание его содержимого — разные решения.
@@ -431,9 +426,8 @@
         формой и картой, затем измените ограничение ширины. На узком экране оба варианта занимают
         доступное место.
       </p>
-      <aurora-example-block class="scene"
+      <ds-card class="scene demo-subtle"
         id="width-example"
-        background="subtle"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
@@ -496,7 +490,7 @@
             </ds-tab-panel>
           </ds-tabs>
         </div>
-      </aurora-example-block>
+      </ds-card>
       <p>
         Для формы ограничение помогает сохранить связь подписи, поля и действия. Карте полезно
         отдавать свободное место для обзора. В этом примере предел формы — 560 px: это решение
@@ -510,9 +504,8 @@
         переключатель в примере меняют строки. При нехватке ширины прокручивается только таблица:
         фильтры остаются доступны.
       </p>
-      <aurora-example-block class="scene"
+      <ds-card class="scene demo-subtle"
         id="table-example"
-        background="subtle"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
@@ -565,7 +558,7 @@
             }
           </div>
         </div>
-      </aurora-example-block>
+      </ds-card>
       <p>
         В примере обычная HTML-таблица оформлена токенами дизайн-системы. Состав колонок выбирает
         приложение. Порядок строк описан отдельно в
@@ -581,9 +574,8 @@
         значения стоят рядом. Подписи находятся над полями, а кнопки начинаются на той же левой
         границе.
       </p>
-      <aurora-example-block class="scene"
+      <ds-card class="scene demo-subtle"
         id="form-example"
-        background="subtle"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
@@ -630,7 +622,7 @@
             </form>
           </div>
         </div>
-      </aurora-example-block>
+      </ds-card>
       <p>
         Внешнюю ширину и расположение полей задаёт родитель. Готовые поля и кнопки сами оформляют
         содержимое и состояния. Проверяйте порядок Tab: он должен совпадать с порядком чтения.
@@ -700,10 +692,13 @@
       </p>
 
       <p>
-        Стили для собственной разметки: панель занимает ограниченную ширину, а основной регион —
-        остаток. В приложении поместите их в контейнер
-        <code>.workspace</code>. Интервалы берутся из существующих токенов. Порог 600 px выбран для этого примера, а не
-        является новым общим брейкпоинтом.
+        В примере с картой
+        <code>ds-card</code>
+        оформляет список объектов. Поместите карточку и карту в
+        <code>.workspace</code>
+        внутри
+        <code>.workspace-container</code>. Сетка ограничит ширину списка и отдаст карте оставшееся место. Интервалы заданы токенами.
+        Порог 600 px выбран только для этого примера.
       </p>
       <aurora-code-block [snippet]="snippets.workspace"></aurora-code-block>
       <p>

@@ -35,12 +35,6 @@ details p {
     padding-top: 0;
   }
 }
-@include article.migration-note;
-
-aurora-code-block,
-.pending-code {
-  margin: 20px 0;
-}
 
 .table-scroll {
   overflow-x: auto;

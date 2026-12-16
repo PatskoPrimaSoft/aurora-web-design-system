@@ -4,11 +4,11 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import {
   AuroraScopeDirective,
   DsButtonComponent,
+  DsCardComponent,
   DsCheckboxComponent,
 } from '@primasoftllc/design-system/angular';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 import { checkboxSnippets } from './checkbox-page.snippets';
 
@@ -17,8 +17,8 @@ import { checkboxSnippets } from './checkbox-page.snippets';
   imports: [
     ArticleLayoutComponent,
     CodeBlockComponent,
-    ExampleBlockComponent,
     AuroraScopeDirective,
+    DsCardComponent,
     DsCheckboxComponent,
     DsButtonComponent,
     ReactiveFormsModule,

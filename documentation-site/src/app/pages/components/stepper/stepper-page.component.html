@@ -9,7 +9,7 @@
           Вернитесь к маршруту по заголовку или пройдите дальше кнопкой. Текущий шаг и кнопки под
           шапкой контролирует приложение.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="stepper-basic-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -32,7 +32,7 @@
               Далее
             </button>
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.basic" collapsible />
       </section>
       <section class="example" aria-labelledby="content">
@@ -41,7 +41,7 @@
           Измените состав отчёта и перейдите к проверке. Один шаблон получает текущий шаг через
           <code>let-step</code>.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="stepper-content-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -69,7 +69,7 @@
               {{ reportStep() === 'settings' ? 'Проверить' : 'Изменить' }}
             </button>
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.content" collapsible />
       </section>
       <section class="example" aria-labelledby="vertical">
@@ -78,7 +78,7 @@
           Укажите операцию и площадь, затем вернитесь к первому шагу. Поля создаются заново, а
           значения сохраняются в контролах родителя.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="stepper-vertical-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -131,7 +131,7 @@
               }
             </ng-template>
           </ds-stepper>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.vertical" collapsible />
       </section>
       <section class="example" aria-labelledby="access">
@@ -140,7 +140,7 @@
           Файл уже загружен, заменить его нельзя. Результат проверки сохранён. Разрешите переход к
           проверке, откройте её и вернитесь к настройке полей.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="stepper-access-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -156,7 +156,7 @@
               [checked]="allowReview()"
               (checkedChange)="allowReview.set($event)" />
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.access" collapsible />
       </section>
       <section class="example" aria-labelledby="progress">
@@ -165,7 +165,7 @@
           Все заголовки недоступны для перехода. Переключите этап обработки внешней кнопкой. На
           узком экране шапка прокрутится до текущего шага.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="stepper-progress-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -182,7 +182,7 @@
             </button>
             <span role="status">{{ progressSteps[progress()].label }}</span>
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.progress" collapsible />
       </section>
     </section>

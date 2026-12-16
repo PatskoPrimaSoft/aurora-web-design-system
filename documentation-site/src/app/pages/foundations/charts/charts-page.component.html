@@ -11,9 +11,8 @@
         Нажмите название объекта в легенде, чтобы скрыть его линию. МАЗ — сплошная линия, Volvo —
         пунктир.
       </p>
-      <aurora-example-block class="scene speed-chart"
+      <ds-card class="speed-chart demo-subtle"
         id="ready-interface"
-        background="subtle"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
@@ -38,7 +37,7 @@
           class="speed-plot"
           role="img"
           aria-label="Скорость объектов с 08:00 до 14:00, км/ч"></div>
-      </aurora-example-block>
+      </ds-card>
       <p class="caption" style="margin-top: 12px">В 11:00 нет данных МАЗ — линия прерывается.</p>
       <details id="chart-data">
         <summary>Показать данные графика</summary>
@@ -110,7 +109,7 @@
         Число показывает последний замер топлива, линия рядом — изменение за час. Там, где датчик
         пропустил замер, линия прерывается.
       </p>
-      <aurora-example-block [attr.data-ds-theme]="settings.theme()"
+      <ds-card [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
         <table class="fuel-row" aria-label="Уровень топлива">
@@ -141,7 +140,7 @@
             </tr>
           </tbody>
         </table>
-      </aurora-example-block>
+      </ds-card>
     </section>
     <section aria-labelledby="rules">
       <h2 id="rules" tabindex="-1">Правила применения</h2>
@@ -191,9 +190,8 @@
               предназначены для различения серий. Это не шкала статусов и не рекомендация показывать
               восемь линий одновременно.
             </p>
-            <aurora-example-block class="scene palette"
+            <ds-card class="palette demo-subtle"
               id="series-palette"
-              background="subtle"
               [attr.data-ds-theme]="settings.theme()"
               [attr.data-ds-appearance]="settings.appearance()"
               [attr.data-ds-density]="settings.density()">
@@ -205,7 +203,7 @@
                   <code>{{ series.label }}</code>
                 </div>
               }
-            </aurora-example-block>
+            </ds-card>
           </div>
           <div>
             <h3>Оформление области построения</h3>

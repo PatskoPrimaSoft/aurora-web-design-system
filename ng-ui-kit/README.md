@@ -74,6 +74,7 @@ mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-legacy
 - [Panel DsPanelComponent и DsTriggerDirective](src/components/panel/README.md)
 - [Menu DsMenuComponent](src/components/menu/README.md)
 - [Accordion и Expansion panel, группировка и отложенное содержимое](src/components/accordion/README.md)
+- [Card DsCardComponent, обычные и уменьшенные отступы](src/components/card/README.md)
 - [Tabs DsTabsComponent, панели и шаблон подписи](src/components/tabs/README.md)
 - [Stepper DsStepperComponent, переходы и содержимое шага](src/components/stepper/README.md)
 - [Badge DsBadgeComponent](src/components/badge/README.md)

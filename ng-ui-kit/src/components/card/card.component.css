@@ -1,0 +1,14 @@
+:host {
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  background: var(--ds-surface);
+  color: var(--ds-fg);
+  border: var(--ds-border-width) solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  padding: var(--ds-pad-md);
+}
+
+:host(.ds-card-tight) {
+  padding: var(--ds-pad-tight);
+}

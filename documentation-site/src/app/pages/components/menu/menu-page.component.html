@@ -9,7 +9,7 @@
           Клик по кнопке или стрелка вниз раскрывают меню. Стрелки двигают подсветку, Enter выбирает
           вариант, Escape закрывает. Отметка выбранного варианта — часть состояния приложения.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="menu-basic-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -20,7 +20,7 @@
             [items]="periodItems()"
             (itemActivated)="period.set($event)"></ds-menu>
           <p role="status">Отчёт за период: {{ periodName() }}.</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.basic" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="actions">
@@ -32,7 +32,7 @@
           <code>danger</code>
           выделяет удаление.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="menu-actions-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -56,7 +56,7 @@
             </button>
           </ds-menu>
           <p role="status">{{ action() }}</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.actions" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="disabled">
@@ -65,7 +65,7 @@
           Недоступный пункт виден, но исключён из Tab, стрелок и ввода первых букв. Причину
           ограничения объясняет приложение рядом с меню, а не сам пункт.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="menu-disabled-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -78,7 +78,7 @@
             [items]="exportItems()"
             (itemActivated)="runExport($event)"></ds-menu>
           <p role="status">{{ exportNote() }} Отчёты XLSX и PDF недоступны для вашей роли.</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.disabled" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="overflow">
@@ -88,7 +88,7 @@
           внутри панели, страница под ней не двигается. Когда триггер у нижнего края экрана, панель
           раскрывается вверх.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="menu-overflow-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -99,7 +99,7 @@
           </button>
           <ds-menu #monthMenu [items]="monthItems()" (itemActivated)="month.set($event)"></ds-menu>
           <p role="status">Выбран месяц: {{ monthName() }}.</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.overflow" collapsible></aurora-code-block>
       </section>
     </section>

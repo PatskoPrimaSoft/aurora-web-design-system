@@ -2,14 +2,6 @@
 
 @include article.plain-base;
 @include article.lead;
-.scene {
-  background: var(--ds-surface);
-  color: var(--ds-fg);
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
-  padding: var(--ds-pad-xl);
-  min-width: 0;
-}
 .stack {
   display: grid;
   gap: var(--ds-gap-md);
@@ -21,13 +13,6 @@
   gap: var(--ds-gap-sm);
 }
 @include article.choices;
-.rules {
-  padding-left: 20px;
-  max-width: 74ch;
-}
-.rules li + li {
-  margin-top: 12px;
-}
 @include article.links($underline-offset: false, $hover: false);
 a:focus-visible,
 summary:focus-visible {
@@ -88,10 +73,6 @@ details p {
   font-weight: var(--ds-weight-semibold);
 }
 @include article.migration-note;
-.pending-code,
-aurora-code-block {
-  margin: 20px 0;
-}
 
 .row > .loading-message {
   margin: 0;

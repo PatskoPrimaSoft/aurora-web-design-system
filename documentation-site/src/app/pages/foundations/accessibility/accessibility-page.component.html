@@ -8,8 +8,7 @@
         название, перейдите Tab к кнопке и нажмите Enter. Результат появится под формой без переноса
         фокуса. Сохранение в примере локальное.
       </p>
-      <aurora-example-block class="scene"
-        id="demo"
+      <ds-card id="demo"
         auroraScope
         [theme]="settings.theme()"
         [appearance]="settings.appearance()"
@@ -28,7 +27,7 @@
           <div><button dsButton type="submit" [disabled]="!name().trim()">Сохранить</button></div>
           <p role="status">{{ message() }}</p>
         </form>
-      </aurora-example-block>
+      </ds-card>
     </section>
     <section aria-labelledby="responsibility">
       <h2 id="responsibility" tabindex="-1">Краткая памятка</h2>

@@ -9,7 +9,7 @@
           Значение и нативное событие input принадлежат приложению. Подпись связана с контролом
           автоматически.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="field-basic-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -23,7 +23,7 @@
             <span dsHint>Название в списке объектов</span>
           </ds-form-field>
           <p class="demo-status" role="status">Текущее значение: {{ plainName() }}</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.basic" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="adornments">
@@ -32,7 +32,7 @@
           Содержимое областей задаёт приложение. Число остаётся number/null в FormControl; дату
           обрабатывает браузер.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="field-adornments-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -70,7 +70,7 @@
                 (click)="passwordVisible.set(!passwordVisible())"></button>
             </ds-form-field>
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.adornments" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="validation">
@@ -79,7 +79,7 @@
           Форма определяет момент показа ошибки. Переданный dsError заменяет всю область dsHint и
           включает ошибочное оформление.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="field-validation-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -111,7 +111,7 @@
             </div>
             <p class="demo-status" role="status">{{ result() }}</p>
           </form>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.validation" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="states">
@@ -120,7 +120,7 @@
           Состояние задаётся на нативном контроле. Readonly сохраняет фокус и копирование; disabled
           исключает поле из Tab.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="field-states-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -162,7 +162,7 @@
               }}
             </span>
           </ds-form-field>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.states" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="textarea">
@@ -172,7 +172,7 @@
           сообщением. Ручное растягивание ограничено восемью строками через maxRows; более длинный
           текст прокручивается внутри поля.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="field-textarea-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -200,7 +200,7 @@
             (click)="showNotesError.set(!showNotesError())">
             {{ showNotesError() ? 'Убрать ошибку' : 'Показать ошибку' }}
           </button>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.textarea" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="spacing">
@@ -209,7 +209,7 @@
           По умолчанию одна строка резервируется над рамкой и под ней. Параметры collapseEmpty…
           схлопывают только пустые области.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="field-spacing-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -241,7 +241,7 @@
               <input dsInput aria-label="Поле без видимой подписи" placeholder="Пустые области" />
             </ds-form-field>
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.spacing" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="ng-model">
@@ -250,7 +250,7 @@
           Reactive Forms не обязательны. Required включает звёздочку и валидацию ngModel. Родитель
           показывает ошибку через dsError после потери фокуса: очистите поле и нажмите Tab.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="field-ng-model-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -268,7 +268,7 @@
             }
           </ds-form-field>
           <p class="demo-status">Текущее значение: {{ modelName }}</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.ngmodel" collapsible></aurora-code-block>
       </section>
     </section>
@@ -306,7 +306,7 @@
       </ul>
     </section>
     <section aria-labelledby="code">
-      <h2 id="code" tabindex="-1">Пример кода</h2>
+      <h2 id="code" tabindex="-1">Пример подключения</h2>
       <p>
         Минимальная композиция без Angular Forms; импортируйте используемые маркеры вместе с
         оболочкой и директивой.

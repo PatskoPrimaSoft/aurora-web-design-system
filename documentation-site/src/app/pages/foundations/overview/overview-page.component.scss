@@ -36,13 +36,6 @@ a:focus-visible {
 }
 
 @include article.lead;
-.sample {
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
-  padding: 24px;
-  background: var(--ds-surface);
-  color: var(--ds-fg);
-}
 
 .search-count {
   margin-top: 12px;
@@ -107,9 +100,6 @@ a:focus-visible {
 @media (max-width: 640px) {
   .guide-content {
     padding: 20px 0;
-  }
-  .sample {
-    padding: 16px;
   }
   .choices {
     grid-template-columns: minmax(0, 1fr);

@@ -4,12 +4,12 @@ import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
   AuroraScopeDirective,
   DsButtonComponent,
+  DsCardComponent,
   DsRadioGroupComponent,
   type DsRadioOption,
 } from '@primasoftllc/design-system/angular';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 import { radioGroupSnippets } from './radio-group-page.snippets';
 
@@ -18,8 +18,8 @@ import { radioGroupSnippets } from './radio-group-page.snippets';
   imports: [
     ArticleLayoutComponent,
     CodeBlockComponent,
-    ExampleBlockComponent,
     AuroraScopeDirective,
+    DsCardComponent,
     DsRadioGroupComponent,
     DsButtonComponent,
     ReactiveFormsModule,

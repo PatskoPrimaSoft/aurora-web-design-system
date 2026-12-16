@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import {
   AuroraScopeDirective,
   DsButtonComponent,
+  DsCardComponent,
   DsFormFieldComponent,
   DsInputDirective,
   DsSelectComponent,
@@ -10,7 +11,6 @@ import {
 } from '@primasoftllc/design-system/angular';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 import { toastSnippets } from './toast-page.snippets';
 
@@ -19,9 +19,9 @@ import { toastSnippets } from './toast-page.snippets';
   imports: [
     ArticleLayoutComponent,
     CodeBlockComponent,
-    ExampleBlockComponent,
     AuroraScopeDirective,
     DsButtonComponent,
+    DsCardComponent,
     DsFormFieldComponent,
     DsInputDirective,
     DsSelectComponent,

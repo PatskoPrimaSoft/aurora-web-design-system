@@ -10,6 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import {
+  DsCardComponent,
   DsCheckboxComponent,
   AuroraScopeDirective,
   DsFormFieldComponent,
@@ -22,7 +23,6 @@ import {
 import { RouterLink } from '@angular/router';
 import { neutralPalette } from '../../../data/reference-samples';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 
 @Component({
@@ -31,6 +31,7 @@ import { SiteSettingsService } from '../../../site-settings.service';
     CodeBlockComponent,
     DsButtonComponent,
     AuroraScopeDirective,
+    DsCardComponent,
     DsFormFieldComponent,
     DsHintDirective,
     DsInputDirective,
@@ -39,7 +40,6 @@ import { SiteSettingsService } from '../../../site-settings.service';
     DsMenuTriggerDirective,
     RouterLink,
     ArticleLayoutComponent,
-    ExampleBlockComponent,
   ],
   templateUrl: './colors-page.component.html',
   styleUrl: './colors-page.component.scss',

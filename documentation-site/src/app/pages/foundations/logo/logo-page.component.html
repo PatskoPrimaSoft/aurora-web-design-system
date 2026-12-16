@@ -11,7 +11,7 @@
         @for (compact of [false, true]; track compact) {
           <div>
             <h3>{{ compact ? 'Мало места' : 'Обычная шапка' }}</h3>
-            <aurora-example-block class="scene header-demo"
+            <ds-card class="header-demo demo-subtle"
               [id]="compact ? 'compact-interface' : 'ready-interface'"
               [attr.data-ds-theme]="settings.theme()"
               [attr.data-ds-appearance]="settings.appearance()"
@@ -25,7 +25,7 @@
                   <ds-badge size="sm">DEV</ds-badge>
                 }
               </header>
-            </aurora-example-block>
+            </ds-card>
           </div>
         }
       </div>
@@ -60,7 +60,7 @@
         фоном.
       </p>
       <div class="pair" data-ds-appearance="light">
-        <aurora-example-block class="sample light-sample"
+        <ds-card class="sample light-sample"
           [attr.data-ds-theme]="settings.theme()"
           data-ds-appearance="light"
           [attr.data-ds-density]="settings.density()">
@@ -71,8 +71,8 @@
             </span>
           </div>
           <p class="caption">Брендовая плашка отделяет белые детали от светлой поверхности.</p>
-        </aurora-example-block>
-        <aurora-example-block class="sample"
+        </ds-card>
+        <ds-card class="sample"
           [attr.data-ds-theme]="settings.theme()"
           data-ds-appearance="light"
           [attr.data-ds-density]="settings.density()">
@@ -81,7 +81,7 @@
             <img class="bare-logo" src="assets/AuroraWhite.png" alt="Знак Aurora без плашки" />
           </div>
           <p class="caption">Без подложки белая стрелка и кольцо теряются.</p>
-        </aurora-example-block>
+        </ds-card>
       </div>
     </section>
     <section aria-labelledby="rules">
@@ -147,9 +147,8 @@
       </details>
       <details id="logo-backgrounds">
         <summary>Показать знак на других фонах</summary>
-        <aurora-example-block class="scene"
+        <ds-card class="demo-subtle"
           id="background-scene"
-          background="subtle"
           [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
@@ -173,7 +172,7 @@
               <figcaption>Тёмный нейтральный фон</figcaption>
             </figure>
           </div>
-        </aurora-example-block>
+        </ds-card>
       </details>
     </section>
     <section aria-labelledby="пример-кода">

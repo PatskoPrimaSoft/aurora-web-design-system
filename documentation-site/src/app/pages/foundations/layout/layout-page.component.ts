@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import {
   DsButtonComponent,
+  DsCardComponent,
   DsFormFieldComponent,
   DsIconComponent,
   DsInputDirective,
@@ -12,7 +13,6 @@ import {
 import { RouterLink } from '@angular/router';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 import { layoutSnippets } from './layout-page.snippets';
 
@@ -21,9 +21,9 @@ import { layoutSnippets } from './layout-page.snippets';
   imports: [
     RouterLink,
     ArticleLayoutComponent,
-    ExampleBlockComponent,
     CodeBlockComponent,
     DsButtonComponent,
+    DsCardComponent,
     DsFormFieldComponent,
     DsIconComponent,
     DsInputDirective,

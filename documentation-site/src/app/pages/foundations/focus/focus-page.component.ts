@@ -2,6 +2,7 @@ import { CodeBlockComponent } from '../../../shared/code-block/code-block.compon
 import { focusSnippets } from './focus-page.snippets';
 import {
   AuroraScopeDirective,
+  DsCardComponent,
   DsFormFieldComponent,
   DsInputDirective,
   DsButtonComponent,
@@ -15,7 +16,6 @@ import {
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 
 @Component({
@@ -23,6 +23,7 @@ import { SiteSettingsService } from '../../../site-settings.service';
   imports: [
     CodeBlockComponent,
     AuroraScopeDirective,
+    DsCardComponent,
     DsFormFieldComponent,
     DsInputDirective,
     DsButtonComponent,
@@ -34,7 +35,6 @@ import { SiteSettingsService } from '../../../site-settings.service';
     DsTabsComponent,
     RouterLink,
     ArticleLayoutComponent,
-    ExampleBlockComponent,
   ],
   templateUrl: './focus-page.component.html',
   styleUrl: './focus-page.component.scss',

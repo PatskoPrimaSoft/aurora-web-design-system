@@ -10,12 +10,12 @@ import {
   AuroraScopeDirective,
   DsBannerComponent,
   DsButtonComponent,
+  DsCardComponent,
   DsRadioGroupComponent,
   type DsBannerAnnouncement,
 } from '@primasoftllc/design-system/angular';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 import { bannerSnippets } from './banner-page.snippets';
 
@@ -24,10 +24,10 @@ import { bannerSnippets } from './banner-page.snippets';
   imports: [
     ArticleLayoutComponent,
     CodeBlockComponent,
-    ExampleBlockComponent,
     AuroraScopeDirective,
     DsBannerComponent,
     DsButtonComponent,
+    DsCardComponent,
     DsRadioGroupComponent,
   ],
   templateUrl: './banner-page.component.html',

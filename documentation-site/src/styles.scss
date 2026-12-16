@@ -2,6 +2,7 @@
 @use './styles/article';
 @include code-highlighting.styles;
 @include article.related-links;
+@include article.example-spacing;
 
 * {
   box-sizing: border-box;
@@ -12,6 +13,11 @@ body {
   font: var(--ds-type-body);
   color: var(--ds-fg);
   background: var(--ds-surface);
+}
+
+// Show the page background behind examples that already contain a surface.
+ds-card.demo-subtle {
+  background: var(--ds-bg);
 }
 
 // Temporary review marker; override local demo colours without changing their spacing.

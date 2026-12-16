@@ -4,17 +4,15 @@
 @include article.inline-code;
 @include article.links;
 @include article.lead;
-.scene {
-  padding: 24px;
-  background: var(--ds-bg);
-  color: var(--ds-fg);
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
-  min-width: 0;
-}
 @include article.caption;
 .state-comparison {
   margin: 24px 0 0;
+  padding: var(--ds-pad-md);
+  background: var(--ds-bg);
+  color: var(--ds-fg);
+  border: var(--ds-border-width) solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  min-width: 0;
 }
 .state-comparison figcaption {
   font: var(--ds-type-caption);
@@ -102,9 +100,6 @@ details > div {
   .guide-content {
     padding: 20px 0;
   }
-  .scene {
-    padding: 16px;
-  }
   .choices {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -115,11 +110,6 @@ details > div {
   .choices dd {
     padding-top: 0;
   }
-}
-
-@include article.migration-note;
-.pending-code {
-  margin: 20px 0;
 }
 
 .actions {

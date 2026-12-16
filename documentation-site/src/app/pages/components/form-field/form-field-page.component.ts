@@ -16,6 +16,7 @@ import {
 import {
   AuroraScopeDirective,
   DsButtonComponent,
+  DsCardComponent,
   DsErrorDirective,
   DsFormFieldComponent,
   DsHintDirective,
@@ -25,7 +26,6 @@ import {
   DsSuffixDirective,
 } from '@primasoftllc/design-system/angular';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 import { formFieldSnippets } from './form-field-page.snippets';
@@ -37,6 +37,7 @@ import { formFieldSnippets } from './form-field-page.snippets';
     ReactiveFormsModule,
     AuroraScopeDirective,
     DsButtonComponent,
+    DsCardComponent,
     DsFormFieldComponent,
     DsInputDirective,
     DsPrefixDirective,
@@ -45,7 +46,6 @@ import { formFieldSnippets } from './form-field-page.snippets';
     DsErrorDirective,
     DsIconComponent,
     ArticleLayoutComponent,
-    ExampleBlockComponent,
     CodeBlockComponent,
   ],
   templateUrl: './form-field-page.component.html',

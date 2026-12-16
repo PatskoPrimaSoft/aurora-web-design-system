@@ -8,12 +8,12 @@
         содержимого. В готовых компонентах они уже настроены. Для собственной разметки используйте
         токены системы.
       </p>
-      <aurora-example-block id="ready-interface"
-        background="subtle"
+      <ds-card class="demo-subtle"
+        id="ready-interface"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
-        <div class="ready-content">
+        <ds-card class="ready-content">
           <div class="vehicle-heading">
             <h3>МАЗ 5440</h3>
             <button type="button"
@@ -25,7 +25,7 @@
             </button>
           </div>
           <p role="status">{{ vehicleDetail() }}</p>
-        </div>
+        </ds-card>
         <ds-menu #actions>
           <button type="button" ds-menu-item (click)="vehicleDetail.set('Маршрут: Минск — Брест')">
             Показать маршрут
@@ -34,8 +34,8 @@
             Показать водителя
           </button>
         </ds-menu>
-      </aurora-example-block>
-      <p style="margin-top: 16px">
+      </ds-card>
+      <p>
         Откройте «Действия» и выберите, какие сведения показать. Граница отделяет карточку от фона,
         а тень меню показывает, что оно раскрыто поверх карточки.
       </p>
@@ -69,7 +69,7 @@
         У вложенного элемента может быть меньшее скругление, чем у контейнера. Сохраняйте
         достаточный отступ, чтобы контуры не слипались.
       </p>
-      <aurora-example-block id="component-shapes"
+      <ds-card id="component-shapes"
         auroraScope
         [theme]="settings.theme()"
         [appearance]="settings.appearance()"
@@ -83,14 +83,13 @@
             <input dsInput value="МАЗ 5440" />
           </ds-form-field>
         </div>
-      </aurora-example-block>
+      </ds-card>
       <p style="margin-bottom: 24px">
         Чекбокс использует xs · 4 px, кнопка и поле — md · 8 px. Для панели предусмотрено скругление
         lg · 12 px, для диалога — xl · 16 px.
       </p>
       <div class="pair">
-        <aurora-example-block class="sample"
-          [attr.data-ds-theme]="settings.theme()"
+        <ds-card [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
           <h3>Рекомендуется: достаточно места</h3>
@@ -99,9 +98,8 @@
             В этом примере внешний угол — 12 px, внутренний — 8 px, отступ — 16 px. Отступ выбирайте
             по содержимому: это пример, а не обязательное значение.
           </p>
-        </aurora-example-block>
-        <aurora-example-block class="sample"
-          [attr.data-ds-theme]="settings.theme()"
+        </ds-card>
+        <ds-card [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
           <h3>Избегайте: тесные контуры</h3>
@@ -110,7 +108,7 @@
             Те же скругления, но отступ только 2 px. Контуры слипаются. Проверяйте сочетание на
             реальном содержимом.
           </p>
-        </aurora-example-block>
+        </ds-card>
       </div>
       <p style="margin-top: 16px">
         Для коротких плашек есть pill, для круга — circle при равных сторонах. Полная шкала
@@ -220,16 +218,14 @@
       </details>
       <h3 style="margin-top: 24px">Не создавайте лишние слои</h3>
       <div class="pair">
-        <aurora-example-block class="sample"
-          [attr.data-ds-theme]="settings.theme()"
+        <ds-card [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
           <h3>Рекомендуется</h3>
           <div class="nested"><div>Сведения об объекте</div></div>
           <p>Обычные вложенные области разделены фоном, границей и отступом.</p>
-        </aurora-example-block>
-        <aurora-example-block class="sample"
-          [attr.data-ds-theme]="settings.theme()"
+        </ds-card>
+        <ds-card [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
           <h3>Избегайте</h3>
@@ -238,14 +234,13 @@
             Тени у каждого контейнера создают лишние уровни. Добавляйте тень, когда она объясняет
             перекрытие содержимого.
           </p>
-        </aurora-example-block>
+        </ds-card>
       </div>
     </section>
     <section aria-labelledby="guidelines">
       <h2 id="guidelines" tabindex="-1">Правила применения</h2>
       <div class="pair" style="margin-bottom: 24px">
-        <aurora-example-block class="sample"
-          [attr.data-ds-theme]="settings.theme()"
+        <ds-card [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
           <h3>Скругление и фокус</h3>
@@ -253,16 +248,15 @@
             Перейдите к кнопке клавишей Tab: рамка следует её форме и остаётся видимой. Готовый
             компонент уже оформляет фокус.
           </p>
-          <aurora-example-block id="focus-demo"
-            class="component-row"
+          <ds-card class="component-row"
+            id="focus-demo"
             [attr.data-ds-theme]="settings.theme()"
             [attr.data-ds-appearance]="settings.appearance()"
             [attr.data-ds-density]="settings.density()">
             <button dsButton tone="secondary">Проверить фокус</button>
-          </aurora-example-block>
-        </aurora-example-block>
-        <aurora-example-block class="sample"
-          [attr.data-ds-theme]="settings.theme()"
+          </ds-card>
+        </ds-card>
+        <ds-card [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
           [attr.data-ds-density]="settings.density()">
           <h3>Тень при прокрутке</h3>
@@ -285,7 +279,7 @@
               </ul>
             </div>
           </div>
-        </aurora-example-block>
+        </ds-card>
       </div>
       <ul class="rules">
         <li>
@@ -352,14 +346,13 @@
     <section aria-labelledby="пример-кода">
       <h2 id="пример-кода" tabindex="-1">Пример кода</h2>
       <p>
-        Карточка объекта получает поверхность, границу и скругление из токенов. Положение и тень
-        раскрытого меню задаёт Menu. Для примера добавьте в imports страницы DsButtonComponent,
-        DsMenuComponent, DsMenuTriggerDirective и DsMenuItemDirective. Текст под кнопкой хранится в
-        сигнале
-        <code>vehicleDetail = signal('Водитель: Андрей Иванов')</code>.
+        В первом примере
+        <a routerLink="/components/card" [queryParams]="settings.queryParams()">Card</a>
+        задаёт фон, границу, скругление и внутренние отступы. Menu управляет положением и тенью
+        раскрытого меню. Приложение размещает элементы в карточке и обновляет сведения об объекте.
       </p>
       <aurora-code-block [snippet]="snippets.vehicle" />
-      <p>Если создаёте собственный контейнер, используйте токены в его стилях:</p>
+      <p>Для собственной панели можно задать те же свойства через токены.</p>
       <aurora-code-block [snippet]="snippets.panel"></aurora-code-block>
     </section>
     <section aria-labelledby="дальше">

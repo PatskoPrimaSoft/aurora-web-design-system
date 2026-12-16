@@ -134,6 +134,7 @@ export const componentNavigation: NavigationGroup[] = [
     title: 'Панели и попапы',
     items: [
       { title: 'Accordion', path: '/components/accordion' },
+      { title: 'Card', path: '/components/card' },
       { title: 'Panel', path: '/components/panel' },
       { title: 'Tooltip', path: '/components/tooltip' },
     ],

@@ -13,6 +13,7 @@ import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
   AuroraScopeDirective,
   DsButtonComponent,
+  DsCardComponent,
   DsCheckboxComponent,
   DsErrorDirective,
   DsFormFieldComponent,
@@ -22,7 +23,6 @@ import {
 } from '@primasoftllc/design-system/angular';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 import { stepperSnippets } from './stepper-page.snippets';
 
@@ -31,10 +31,10 @@ import { stepperSnippets } from './stepper-page.snippets';
   imports: [
     ArticleLayoutComponent,
     CodeBlockComponent,
-    ExampleBlockComponent,
     AuroraScopeDirective,
     ReactiveFormsModule,
     DsButtonComponent,
+    DsCardComponent,
     DsCheckboxComponent,
     DsErrorDirective,
     DsFormFieldComponent,

@@ -14,6 +14,25 @@
   }
 }
 
+// Keep article spacing outside the example's own density and layout.
+@mixin example-spacing {
+  aurora-article-layout .guide-content {
+    > section > p:not(.lead, .caption):has(+ ds-card) {
+      margin-bottom: var(--ds-gap-md);
+    }
+
+    > section > ds-card + p,
+    > section > ds-card + .table-scroll,
+    details > summary + ds-card {
+      margin-top: var(--ds-gap-md);
+    }
+
+    aurora-code-block {
+      margin: 20px 0;
+    }
+  }
+}
+
 @mixin title-heading($margin: 0 0 12px, $tight: true) {
   h2 {
     font: var(--ds-type-title);
@@ -259,10 +278,6 @@
 
   li > p + p {
     margin-top: 8px;
-  }
-
-  aurora-code-block {
-    margin: 20px 0;
   }
 
   @include tables;

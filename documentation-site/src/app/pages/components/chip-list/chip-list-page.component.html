@@ -6,14 +6,14 @@
       <section class="example" aria-labelledby="basic">
         <h3 id="basic" tabindex="-1">Список значений</h3>
         <p>Пункты назначения занимают столько строк, сколько нужно при доступной ширине.</p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="chip-list-basic-demo"
           auroraScope
           [theme]="settings.theme()"
           [appearance]="settings.appearance()"
           [density]="settings.density()">
           <ds-chip-list [items]="cities" />
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.basic" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="removal">
@@ -22,7 +22,7 @@
           Крестик удаляет одно значение. Счётчик рядом читает обновлённый массив родителя. Кнопка
           позволяет вернуть исходный список.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="chip-list-removal-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -37,7 +37,7 @@
             (click)="recipients.set(initial)">
             Вернуть получателей
           </button>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.removal" collapsible></aurora-code-block>
       </section>
     </section>

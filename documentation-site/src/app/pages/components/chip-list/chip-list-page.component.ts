@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import {
   AuroraScopeDirective,
+  DsCardComponent,
   DsChipListComponent,
   DsButtonComponent,
   type DsChipListItem,
 } from '@primasoftllc/design-system/angular';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 import { chipListSnippets } from './chip-list-page.snippets';
 
@@ -16,8 +16,8 @@ import { chipListSnippets } from './chip-list-page.snippets';
   imports: [
     ArticleLayoutComponent,
     CodeBlockComponent,
-    ExampleBlockComponent,
     AuroraScopeDirective,
+    DsCardComponent,
     DsChipListComponent,
     DsButtonComponent,
   ],

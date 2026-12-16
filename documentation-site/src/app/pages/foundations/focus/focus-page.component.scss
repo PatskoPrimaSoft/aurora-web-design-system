@@ -14,14 +14,6 @@ kbd {
 }
 @include article.links;
 @include article.lead;
-.scene {
-  padding: 24px;
-  background: var(--ds-bg);
-  color: var(--ds-fg);
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
-  min-width: 0;
-}
 @include article.caption;
 @include article.choices;
 .rules {
@@ -63,9 +55,6 @@ details > div {
 @media (max-width: 640px) {
   .guide-content {
     padding: 20px 0;
-  }
-  .scene {
-    padding: 16px;
   }
   .choices {
     grid-template-columns: minmax(0, 1fr);

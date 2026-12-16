@@ -54,16 +54,7 @@ summary:focus-visible {
   min-width: 0;
 }
 
-.sample {
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
-  padding: 24px;
-  min-width: 0;
-  background: var(--ds-surface);
-  color: var(--ds-fg);
-}
-
-.sample p + p {
+ds-card p + p {
   margin-top: 8px;
 }
 
@@ -267,9 +258,6 @@ summary {
   }
   .pair {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .sample {
-    padding: 16px;
   }
   .role-row {
     grid-template-columns: minmax(0, 1fr);

@@ -9,7 +9,7 @@
           Наведите указатель или перейдите к кнопке клавишей Tab. Escape скроет пояснение, а Enter
           выполнит действие.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="tooltip-button-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -22,13 +22,13 @@
             Запомнить вид
           </button>
           <p role="status">{{ saved() ? 'Вид сохранён' : 'Текущий вид ещё не сохранён' }}</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.button" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="icon">
         <h3 id="icon" tabindex="-1">Кнопка с иконкой</h3>
         <p>Доступное имя называет действие, а подсказка уточняет шаг увеличения.</p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="tooltip-icon-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -40,7 +40,7 @@
             dsTooltip="Увеличить на 25 процентных пунктов"
             (click)="zoom.set(zoom() + 25)"></button>
           <p role="status">Масштаб: {{ zoom() }}%</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.icon" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="placement">
@@ -49,7 +49,7 @@
           Выберите сторону и наведите указатель на ссылку. На узком экране подсказка справа от
           ссылки переместится туда, где поместится её текст.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="tooltip-placement-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -66,7 +66,7 @@
               Правила фокуса
             </a>
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.placement" collapsible></aurora-code-block>
       </section>
     </section>

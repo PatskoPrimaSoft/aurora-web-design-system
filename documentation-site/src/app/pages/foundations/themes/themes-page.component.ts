@@ -8,13 +8,16 @@ import {
   viewChildren,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { DsBadgeComponent, DsButtonComponent } from '@primasoftllc/design-system/angular';
+import {
+  DsBadgeComponent,
+  DsButtonComponent,
+  DsCardComponent,
+} from '@primasoftllc/design-system/angular';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { ObjectSettingsExampleComponent } from '../../../shared/object-settings-example/object-settings-example.component';
 import { objectSettingsSnippets } from '../../../shared/object-settings-example/object-settings.snippets';
 import { themeRoles } from '../../../data/reference-samples';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 
 @Component({
@@ -22,11 +25,11 @@ import { SiteSettingsService } from '../../../site-settings.service';
   imports: [
     RouterLink,
     ArticleLayoutComponent,
-    ExampleBlockComponent,
     CodeBlockComponent,
     ObjectSettingsExampleComponent,
     DsBadgeComponent,
     DsButtonComponent,
+    DsCardComponent,
   ],
   templateUrl: './themes-page.component.html',
   styleUrl: './themes-page.component.scss',

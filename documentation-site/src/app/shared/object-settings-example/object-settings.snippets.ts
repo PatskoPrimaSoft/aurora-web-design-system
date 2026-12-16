@@ -22,13 +22,18 @@ export function objectSettingsSnippets(page: 'themes' | 'appearance') {
     settings: {
       language: 'typescript',
       code: `import { Component, signal } from '@angular/core';
-import { DsBadgeComponent, DsButtonComponent, DsCheckboxComponent } from '@primasoftllc/design-system/angular';
+import {
+  DsBadgeComponent,
+  DsButtonComponent,
+  DsCardComponent,
+  DsCheckboxComponent,
+} from '@primasoftllc/design-system/angular';
 
 @Component({
   selector: 'app-object-settings',
-  imports: [DsBadgeComponent, DsButtonComponent, DsCheckboxComponent],
+  imports: [DsBadgeComponent, DsButtonComponent, DsCardComponent, DsCheckboxComponent],
   template: \`
-    <section data-ds-theme="${theme}" data-ds-appearance="dark">
+    <ds-card data-ds-theme="${theme}" data-ds-appearance="dark">
       <h3>Настройки объекта</h3>
       <div class="vehicle">
         <span>МАЗ 5440 · Минск — Брест</span>
@@ -37,12 +42,10 @@ import { DsBadgeComponent, DsButtonComponent, DsCheckboxComponent } from '@prima
       <ds-checkbox label="Показывать трек" [checked]="tracks()" (checkedChange)="changeTracks($event)" />
       <button dsButton type="button" (click)="saved.set(true)">Сохранить изменения</button>
       <p role="status">{{ saved() ? 'Изменения сохранены.' : 'Измените настройку и сохраните.' }}</p>
-    </section>
+    </ds-card>
   \`,
   styles: \`
-    section { display: grid; justify-items: start; gap: var(--ds-gap-md); padding: var(--ds-pad-md);
-      background: var(--ds-surface); color: var(--ds-fg); border: 1px solid var(--ds-border);
-      border-radius: var(--ds-radius-lg); }
+    ds-card { display: grid; justify-items: start; gap: var(--ds-gap-md); }
     h3, p { margin: 0; }
     h3 { font: var(--ds-type-section); }
     p { font: var(--ds-type-caption); color: var(--ds-fg-muted); }

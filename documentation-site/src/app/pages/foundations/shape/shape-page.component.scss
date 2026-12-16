@@ -49,10 +49,6 @@ summary:focus-visible {
   display: grid;
   gap: var(--ds-gap-md);
   max-width: 440px;
-  padding: var(--ds-pad-md);
-  background: var(--ds-surface);
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
 }
 .vehicle-heading {
   display: flex;
@@ -248,9 +244,6 @@ summary {
   .pair {
     grid-template-columns: minmax(0, 1fr);
   }
-  .sample {
-    padding: 16px;
-  }
   .choices {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -264,11 +257,4 @@ summary {
   .token-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-
-.sample {
-  color: var(--ds-fg);
-}
-aurora-code-block {
-  margin: 20px 0;
 }

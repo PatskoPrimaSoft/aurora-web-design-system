@@ -1,0 +1,265 @@
+<aurora-article-layout title="Card"
+  subtitle="Объединяет связанные данные на поверхности с границей, скруглением и внутренним отступом.">
+  <div class="guide-content">
+    <section aria-labelledby="examples">
+      <h2 id="examples" tabindex="-1">Живые примеры</h2>
+      <section class="example" aria-labelledby="basic">
+        <h3 id="basic" tabindex="-1">Карточка с текстом</h3>
+        <p>Высота зависит от содержимого. Заголовок и текст передаются обычной разметкой.</p>
+        <ds-card class="demo demo-subtle"
+          id="card-basic-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-card>
+            <h4>Условия доставки</h4>
+            <p class="details">
+              Курьер позвонит за полчаса до приезда. При получении назовите код из сообщения.
+            </p>
+          </ds-card>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.basic" collapsible />
+      </section>
+      <section class="example" aria-labelledby="actions">
+        <h3 id="actions" tabindex="-1">Статус и меню действий</h3>
+        <p>
+          Выберите водителя в меню. Назначение изменится в карточке, а фокус вернётся на кнопку.
+        </p>
+        <ds-card class="demo demo-subtle"
+          id="card-actions-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-card>
+            <div class="controls heading">
+              <div class="controls">
+                <h4>МАЗ 5440</h4>
+                <ds-badge tone="success">На связи</ds-badge>
+              </div>
+              <button dsButton tone="secondary" iconRight="expand_more" [dsMenuTrigger]="drivers">
+                Назначить водителя
+              </button>
+            </div>
+            <ds-menu #drivers>
+              <button type="button" ds-menu-item (click)="driver.set('Андрей Иванов')">
+                Андрей Иванов
+              </button>
+              <button type="button" ds-menu-item (click)="driver.set('Елена Орлова')">
+                Елена Орлова
+              </button>
+            </ds-menu>
+            <p class="details" role="status">
+              {{ driver() ? 'За рулём ' + driver() : 'Водитель не назначен' }}
+            </p>
+          </ds-card>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.actions" collapsible />
+      </section>
+      <section class="example" aria-labelledby="form">
+        <h3 id="form" tabindex="-1">Форма внутри карточки</h3>
+        <p>
+          Измените примечание и сохраните его. Кнопка «Отменить» возвращает последнее сохранённое
+          значение.
+        </p>
+        <ds-card class="demo demo-subtle"
+          id="card-form-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-card>
+            <form class="stack" (submit)="$event.preventDefault(); saved.set(draft())">
+              <ds-form-field label="Примечание к заказу" collapseEmptyMessages>
+                <input dsInput #note [value]="draft()" (input)="draft.set(note.value)" />
+              </ds-form-field>
+              <div class="controls">
+                <button dsButton type="submit" [disabled]="draft() === saved()">Сохранить</button>
+                <button dsButton
+                  tone="secondary"
+                  [disabled]="draft() === saved()"
+                  (click)="draft.set(saved())">
+                  Отменить
+                </button>
+                <span role="status">
+                  {{ draft() === saved() ? 'Изменений нет' : 'Есть несохранённые изменения' }}
+                </span>
+              </div>
+            </form>
+          </ds-card>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.form" collapsible />
+      </section>
+      <section class="example" aria-labelledby="padding">
+        <h3 id="padding" tabindex="-1">Уменьшенный отступ для таблицы</h3>
+        <p>
+          Переключите отступ вокруг таблицы. Размер ячеек остаётся прежним. На узком экране таблицу
+          можно прокручивать по горизонтали.
+        </p>
+        <ds-card class="demo demo-subtle"
+          id="card-padding-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="stack">
+            <ds-checkbox label="Уменьшить отступ"
+              [checked]="tight()"
+              (checkedChange)="tight.set($event)" />
+            <ds-card [tightPadding]="tight()">
+              <div class="trips" role="region" aria-label="Ближайшие рейсы" tabindex="0">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Рейс</th>
+                      <th scope="col">Маршрут</th>
+                      <th scope="col">Водитель</th>
+                      <th scope="col">Отправление</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>184</td>
+                      <td>Минск — Брест</td>
+                      <td>Андрей Иванов</td>
+                      <td>08:30</td>
+                    </tr>
+                    <tr>
+                      <td>215</td>
+                      <td>Минск — Гродно</td>
+                      <td>Елена Орлова</td>
+                      <td>09:15</td>
+                    </tr>
+                    <tr>
+                      <td>306</td>
+                      <td>Минск — Могилёв</td>
+                      <td>Олег Ковалёв</td>
+                      <td>10:00</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </ds-card>
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.padding" collapsible />
+      </section>
+      <section class="example" aria-labelledby="grid">
+        <h3 id="grid" tabindex="-1">Сетка карточек</h3>
+        <p>
+          Родитель задаёт количество колонок и промежутки между карточками. При уменьшении ширины
+          карточки переходят на следующую строку.
+        </p>
+        <ds-card class="demo demo-subtle"
+          id="card-grid-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="fleet">
+            @for (group of fleet; track group.label) {
+              <ds-card>
+                {{ group.label }}
+                <strong>{{ group.count }}</strong>
+              </ds-card>
+            }
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.grid" collapsible />
+      </section>
+    </section>
+    <section aria-labelledby="rules">
+      <h2 id="rules" tabindex="-1">Правила применения</h2>
+      <p>
+        Объединяйте в одной карточке сведения об одном объекте или элементы одной задачи. Выбирайте
+        уровень заголовка по структуре страницы. Для действий внутри карточки используйте кнопки и
+        ссылки. Сама карточка не принимает фокус.
+      </p>
+      <p>
+        Для текста и форм оставляйте обычный отступ. Если таблице или списку нужно больше места,
+        включите
+        <code>tightPadding</code>. Оба отступа зависят от плотности интерфейса.
+      </p>
+      <p>
+        Карточка занимает доступную ширину блока. Ограничивайте размеры и задавайте внешние отступы
+        в родительской раскладке. Для широкого содержимого добавляйте прокрутку внутри карточки.
+      </p>
+    </section>
+    <section aria-labelledby="usage">
+      <h2 id="usage" tabindex="-1">Пример подключения</h2>
+      <aurora-code-block [snippet]="snippets.usage" />
+    </section>
+    <section aria-labelledby="parameters">
+      <h2 id="parameters" tabindex="-1">Параметры</h2>
+      <div class="table-scroll" role="region" aria-label="Параметры Card" tabindex="0">
+        <table class="parameters-table">
+          <colgroup>
+            <col class="parameter-column" />
+            <col class="type-column" />
+            <col class="default-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Тип</th>
+              <th scope="col">По умолчанию</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>tightPadding</code></th>
+              <td>boolean</td>
+              <td>false</td>
+              <td>
+                Уменьшает внутренний отступ со всех сторон. Поддерживает атрибут и привязку
+                значения.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="tokens">
+      <h2 id="tokens" tabindex="-1">Токены</h2>
+      <div class="table-scroll" role="region" aria-label="Токены Card" tabindex="0">
+        <table class="tokens-table">
+          <colgroup>
+            <col class="token-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Токен</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>--ds-surface, --ds-fg</code></th>
+              <td>Фон карточки и основной цвет текста.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-border, --ds-border-width</code></th>
+              <td>Цвет и толщина границы, 1 px.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-radius-lg</code></th>
+              <td>Скругление углов, 12 px.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-pad-md</code></th>
+              <td>Обычный отступ, 16 px в cozy и 12 px в compact.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-pad-tight</code></th>
+              <td>Уменьшенный отступ, 8 px в cozy и 6 px в compact.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</aurora-article-layout>

@@ -7,9 +7,8 @@
         Сортировка меняет порядок, но сохраняет состав списка. Поле и направление выбираются
         раздельно и применяются вместе.
       </p>
-      <aurora-example-block class="scene"
+      <ds-card class="scene demo-subtle"
         id="ready-interface"
-        background="subtle"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
@@ -44,7 +43,7 @@
           }
         </ul>
         <p role="status">Порядок: {{ sortLabel() }}.</p>
-      </aurora-example-block>
+      </ds-card>
     </section>
     <section aria-labelledby="choosing">
       <h2 id="choosing" tabindex="-1">Краткая памятка</h2>

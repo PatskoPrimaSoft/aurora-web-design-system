@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import {
   DsButtonComponent,
+  DsCardComponent,
   DsCheckboxComponent,
   AuroraScopeDirective,
   DsFormFieldComponent,
@@ -13,7 +14,6 @@ import { RouterLink } from '@angular/router';
 import { radiusSamples, shadowSamples } from '../../../data/reference-samples';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 import { shapeSnippets } from './shape-page.snippets';
 
@@ -24,13 +24,13 @@ import { shapeSnippets } from './shape-page.snippets';
     DsFormFieldComponent,
     DsInputDirective,
     DsButtonComponent,
+    DsCardComponent,
     DsCheckboxComponent,
     DsMenuComponent,
     DsMenuItemDirective,
     DsMenuTriggerDirective,
     RouterLink,
     ArticleLayoutComponent,
-    ExampleBlockComponent,
     CodeBlockComponent,
   ],
   templateUrl: './shape-page.component.html',

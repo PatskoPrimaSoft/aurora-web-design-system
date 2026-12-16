@@ -33,13 +33,6 @@ li + li {
 }
 @include article.links($hover: false);
 @include article.inline-code($wrap: false);
-.scene {
-  padding: 20px;
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
-  background: var(--ds-surface);
-  color: var(--ds-fg);
-}
 .row {
   display: flex;
   gap: 16px;
@@ -51,7 +44,7 @@ li + li {
 }
 .dictionary {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
   gap: 12px;
   margin-top: 16px;
 }
@@ -77,6 +70,9 @@ li + li {
 .pair > div {
   min-width: 0;
 }
+.pair ds-card + p {
+  margin-top: var(--ds-gap-md);
+}
 details {
   margin-top: 16px;
 }
@@ -94,7 +90,7 @@ a:focus-visible {
 table {
   border-collapse: collapse;
   width: 100%;
-  margin: 16px 0;
+  margin-bottom: var(--ds-gap-md);
 }
 th,
 td {
@@ -106,22 +102,10 @@ td {
   .pair {
     grid-template-columns: 1fr;
   }
-  .scene {
-    padding: 16px;
-  }
 }
 
 .table-scroll {
   overflow-x: auto;
-}
-.dictionary {
-  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
-}
-.scene.row + p {
-  margin-top: var(--ds-gap-md);
-}
-aurora-code-block {
-  margin: 20px 0;
 }
 
 .action-result {

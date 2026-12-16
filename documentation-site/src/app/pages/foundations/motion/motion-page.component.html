@@ -8,8 +8,7 @@
         любую из двух настроек: оба примера показывают одно состояние, но справа ползунок
         перемещается сразу. Обычный вариант также учитывает системную настройку уменьшения движения.
       </p>
-      <aurora-example-block class="scene"
-        id="demo"
+      <ds-card id="demo"
         [attr.data-ds-theme]="settings.theme()"
         [attr.data-ds-appearance]="settings.appearance()"
         [attr.data-ds-density]="settings.density()">
@@ -23,7 +22,7 @@
             <ds-switch label="Показывать названия" [(checked)]="showNames"></ds-switch>
           </div>
         </div>
-      </aurora-example-block>
+      </ds-card>
     </section>
     <section aria-labelledby="choosing">
       <h2 id="choosing" tabindex="-1">Краткая памятка</h2>
@@ -62,8 +61,7 @@
           Вращение сохраняется как признак выполняющейся операции. Ниже — двухсекундная имитация
           загрузки, без запроса к серверу.
         </p>
-        <aurora-example-block class="scene"
-          id="loading-demo"
+        <ds-card id="loading-demo"
           style="margin-top: 16px"
           [attr.data-ds-theme]="settings.theme()"
           [attr.data-ds-appearance]="settings.appearance()"
@@ -81,7 +79,7 @@
               <p class="loading-message" role="status">{{ loadingMessage() }}</p>
             </div>
           </div>
-        </aurora-example-block>
+        </ds-card>
       </details>
     </section>
     <section aria-labelledby="для-разработчика">

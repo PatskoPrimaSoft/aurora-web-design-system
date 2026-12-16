@@ -8,7 +8,7 @@
           Родитель передаёт массив вкладок и по выбранному периоду показывает число поездок. Годовой
           отчёт пока недоступен.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="tabs-period-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -19,13 +19,13 @@
             [items]="periods"
             [(active)]="period" />
           <p role="status">Поездок за период: {{ period() === 'day' ? 12 : 86 }}</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.period" collapsible />
       </section>
       <section class="example" aria-labelledby="panels">
         <h3 id="panels" tabindex="-1">Карточка с черновиком</h3>
         <p>Введите заметку, откройте «Сведения» и вернитесь к заметке. Текст сохранится в поле.</p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="tabs-details-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -39,7 +39,7 @@
               </ds-form-field>
             </ds-tab-panel>
           </ds-tabs>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.details" collapsible />
       </section>
       <section class="example" aria-labelledby="mail">
@@ -48,7 +48,7 @@
           Отметьте сообщение прочитанным или верните его в непрочитанные. Счётчик рядом с названием
           папки обновится.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="tabs-mail-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -88,7 +88,7 @@
               </ds-tab-panel>
             }
           </ds-tabs>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.mail" collapsible />
       </section>
     </section>

@@ -2,6 +2,76 @@ import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
 import { pageViolations } from './accessibility.mjs';
 
+export async function checkCardPage({ page, url, modes }) {
+  const demo = (id) => page.locator('#card-' + id + '-demo');
+  for (const [theme, appearance, density] of modes) {
+    const regular = density === 'compact' ? '12px' : '16px';
+    const tight = density === 'compact' ? '6px' : '8px';
+    for (const width of [1472, 390]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto(
+        url + `components/card?theme=${theme}&appearance=${appearance}&density=${density}`,
+      );
+      await expect(page.locator('.example')).toHaveCount(5);
+      const wrapper = demo('basic');
+      const card = wrapper.locator('ds-card');
+      await expect(wrapper).toHaveCSS('padding', regular);
+      assert.notEqual(
+        await wrapper.evaluate((el) => getComputedStyle(el).backgroundColor),
+        await card.evaluate((el) => getComputedStyle(el).backgroundColor),
+        'The preview must distinguish the card from its background',
+      );
+      await expect(card).toHaveCSS('padding', regular);
+      await expect(card).toHaveCSS('border-radius', '12px');
+      await expect(card).toHaveCSS('border-width', '1px');
+      await expect(card).toHaveCSS('box-shadow', 'none');
+      await expect(card.getByRole('heading', { name: 'Условия доставки' })).toBeVisible();
+
+      const actions = demo('actions');
+      const trigger = actions.getByRole('button', { name: 'Назначить водителя' });
+      await trigger.press('ArrowDown');
+      const driver = page.getByRole('menuitem', { name: 'Андрей Иванов' });
+      await expect(driver).toBeFocused();
+      await driver.press('Enter');
+      await expect(trigger).toBeFocused();
+      await expect(actions.getByRole('status')).toContainText('Андрей Иванов');
+
+      const form = demo('form');
+      const note = form.getByRole('textbox');
+      await note.fill('Встреча у проходной');
+      await note.press('Enter');
+      await expect(form.getByRole('button', { name: 'Сохранить' })).toBeDisabled();
+      await note.fill('Черновик');
+      await form.getByRole('button', { name: 'Отменить' }).click();
+      await expect(note).toHaveValue('Встреча у проходной');
+
+      const trips = demo('padding');
+      const tableCard = trips.locator('ds-card');
+      const toggle = trips.getByRole('checkbox');
+      const cell = trips.getByRole('cell').first();
+      await expect(tableCard).toHaveCSS('padding', tight);
+      const inset = await cell.evaluate((td) => getComputedStyle(td).padding);
+      await toggle.press('Space');
+      await expect(tableCard).toHaveCSS('padding', regular);
+      await expect(cell).toHaveCSS('padding', inset);
+      await toggle.press('Space');
+      await expect(tableCard).toHaveCSS('padding', tight);
+
+      const grid = demo('grid').locator('ds-card');
+      await expect(grid).toHaveCount(3);
+      const rows = await grid.evaluateAll((cards) =>
+        cards.map((item) => item.getBoundingClientRect().top),
+      );
+      assert.equal(new Set(rows).size, width === 390 ? 3 : 1);
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+        false,
+      );
+      assert.deepEqual(await pageViolations(page), [], 'Card page accessibility');
+    }
+  }
+}
+
 export async function checkStepperPage({ page, url, modes }) {
   const demo = (id) => page.locator('#stepper-' + id + '-demo');
   for (const [theme, appearance, density] of modes) {

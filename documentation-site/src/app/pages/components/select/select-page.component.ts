@@ -3,6 +3,7 @@ import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
   AuroraScopeDirective,
   DsButtonComponent,
+  DsCardComponent,
   DsErrorDirective,
   DsFormFieldComponent,
   DsIconComponent,
@@ -11,7 +12,6 @@ import {
 } from '@primasoftllc/design-system/angular';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 import { ObjectPickerExampleComponent } from './object-picker-example.component';
 import { selectSnippets } from './select-page.snippets';
@@ -27,9 +27,9 @@ interface TransportOption {
   imports: [
     ArticleLayoutComponent,
     CodeBlockComponent,
-    ExampleBlockComponent,
     ObjectPickerExampleComponent,
     AuroraScopeDirective,
+    DsCardComponent,
     DsFormFieldComponent,
     DsButtonComponent,
     DsErrorDirective,

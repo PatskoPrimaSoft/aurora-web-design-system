@@ -3,11 +3,11 @@ import {
   AuroraScopeDirective,
   DsBadgeComponent,
   DsButtonComponent,
+  DsCardComponent,
   DsIconComponent,
 } from '@primasoftllc/design-system/angular';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 import { badgeSnippets } from './badge-page.snippets';
 
@@ -16,10 +16,10 @@ import { badgeSnippets } from './badge-page.snippets';
   imports: [
     ArticleLayoutComponent,
     CodeBlockComponent,
-    ExampleBlockComponent,
     AuroraScopeDirective,
     DsBadgeComponent,
     DsButtonComponent,
+    DsCardComponent,
     DsIconComponent,
   ],
   templateUrl: './badge-page.component.html',

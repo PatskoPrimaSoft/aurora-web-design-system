@@ -6,7 +6,7 @@
       <section class="example" aria-labelledby="single">
         <h3 id="single" tabindex="-1">Отдельная панель</h3>
         <p>Раскройте условия доставки. Одиночная панель работает без обёртки.</p>
-        <aurora-example-block class="demo subtle"
+        <ds-card class="demo demo-subtle"
           id="accordion-single-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -15,7 +15,7 @@
           <ds-expansion-panel label="Условия доставки">
             Курьер позвонит за полчаса до приезда. При получении назовите код из сообщения.
           </ds-expansion-panel>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.single" collapsible />
       </section>
       <section class="example" aria-labelledby="group">
@@ -24,7 +24,7 @@
           Откройте другой этап маршрута. Предыдущий свернётся. Повторное нажатие закроет последнюю
           открытую секцию.
         </p>
-        <aurora-example-block class="demo subtle"
+        <ds-card class="demo demo-subtle"
           id="accordion-group-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -41,7 +41,7 @@
               Брест, терминал № 2. Передать груз до 14:00.
             </ds-expansion-panel>
           </ds-accordion>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.group" collapsible />
       </section>
       <section class="example" aria-labelledby="multiple">
@@ -50,7 +50,7 @@
           В режиме multiple можно сравнить данные двух рейсов или раскрыть сразу все. Кнопки
           вызывают методы группы.
         </p>
-        <aurora-example-block class="demo subtle"
+        <ds-card class="demo demo-subtle"
           id="accordion-multiple-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -75,7 +75,7 @@
               <ds-expansion-panel label="Минск — Могилёв">201 км · 2 ч 50 мин</ds-expansion-panel>
             </ds-accordion>
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.multiple" collapsible />
       </section>
       <section class="example" aria-labelledby="disabled">
@@ -84,7 +84,7 @@
           У первой секции закрыт доступ к настройкам. Вторая остаётся открытой. Атрибут disabled
           блокирует только заголовок.
         </p>
-        <aurora-example-block class="demo subtle"
+        <ds-card class="demo demo-subtle"
           id="accordion-disabled-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -98,7 +98,7 @@
               Сведения о рейсах хранятся 90 дней.
             </ds-expansion-panel>
           </ds-accordion>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.disabled" collapsible />
       </section>
       <section class="example" aria-labelledby="header">
@@ -107,7 +107,7 @@
           Откройте панель и отметьте сообщения прочитанными. Счётчик в заголовке обновится, а панель
           останется открытой.
         </p>
-        <aurora-example-block class="demo subtle"
+        <ds-card class="demo demo-subtle"
           id="accordion-header-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -132,7 +132,7 @@
               </button>
             </div>
           </ds-expansion-panel>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.header" collapsible />
       </section>
       <section class="example" aria-labelledby="form">
@@ -141,7 +141,7 @@
           Измените адрес или флажок и закройте секцию. Откройте её снова кнопкой над формой.
           Значения сохранятся.
         </p>
-        <aurora-example-block class="demo subtle"
+        <ds-card class="demo demo-subtle"
           id="accordion-form-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -160,7 +160,7 @@
               </form>
             </ds-expansion-panel>
           </div>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.form" collapsible />
       </section>
       <section class="example" aria-labelledby="lazy">
@@ -169,7 +169,7 @@
           До первого открытия поля в DOM нет. Введите заметку и сверните секцию. Поле останется на
           странице скрытым и сохранит текст.
         </p>
-        <aurora-example-block class="demo subtle"
+        <ds-card class="demo demo-subtle"
           id="accordion-lazy-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -186,7 +186,7 @@
             </ng-template>
           </ds-expansion-panel>
           <p role="status">{{ draft() ? 'Поле уже создано' : 'Поле ещё не создано' }}</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.lazy" collapsible />
       </section>
     </section>

@@ -9,7 +9,7 @@
           Круглый вариант подходит для знакомого действия. Подпись расширенного варианта явно
           объясняет действие.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="fab-basic-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -23,7 +23,7 @@
               (click)="added.set(added() + 1)"></button>
           </div>
           <p role="status">Добавлено объектов: {{ added() }}</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.basic" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="tones">
@@ -32,7 +32,7 @@
           Primary выделяет главное действие, accent добавляет акцент, surface сохраняет нейтральную
           поверхность.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="fab-tones-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -50,13 +50,13 @@
             }
           </div>
           <p role="status">Выбран тон: {{ selectedTone() }}</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.tones" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="sizes">
         <h3 id="sizes" tabindex="-1">Размеры и плотность</h3>
         <p>Размеры sm/md/lg — 40/48/56 px при любой плотности интерфейса. Иконки — 18/24/24 px.</p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="fab-sizes-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -74,7 +74,7 @@
             }
           </div>
           <p role="status">Выбран размер: {{ selectedSize() }}</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.sizes" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="states">
@@ -83,7 +83,7 @@
           Загрузка сохраняет размеры и фокус, блокируя повторное действие. Disabled использует
           нативную блокировку.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="fab-states-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -106,7 +106,7 @@
             </button>
           </div>
           <p role="status">{{ message() }}</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.states" collapsible></aurora-code-block>
       </section>
       <section class="example" aria-labelledby="tooltip">
@@ -116,7 +116,7 @@
           закрывает её. Полное имя остаётся доступным. Текст и сторону можно задать через
           <a routerLink="/components/tooltip" [queryParams]="settings.queryParams()">Tooltip</a>.
         </p>
-        <aurora-example-block class="demo"
+        <ds-card class="demo"
           id="fab-tooltip-demo"
           auroraScope
           [theme]="settings.theme()"
@@ -129,7 +129,7 @@
               (click)="added.set(added() + 1)"></button>
           </div>
           <p role="status">Добавлено объектов: {{ added() }}</p>
-        </aurora-example-block>
+        </ds-card>
         <aurora-code-block [snippet]="snippets.tooltip" collapsible></aurora-code-block>
       </section>
     </section>

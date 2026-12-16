@@ -9,7 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { DsButtonComponent } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, DsCardComponent } from '@primasoftllc/design-system/angular';
 import { auroraChartChrome, auroraWatchScopes } from '@primasoftllc/design-system/angular/echarts';
 import { init, use, type EChartsType } from 'echarts/core';
 import { LineChart, type LineSeriesOption } from 'echarts/charts';
@@ -17,7 +17,6 @@ import { GridComponent, LegendComponent, TooltipComponent } from 'echarts/compon
 import { SVGRenderer } from 'echarts/renderers';
 import { chartSeries, speedRows } from '../../../data/reference-samples';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
-import { ExampleBlockComponent } from '../../../shared/example-block/example-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';
 
 use([LineChart, GridComponent, LegendComponent, TooltipComponent, SVGRenderer]);
@@ -32,7 +31,7 @@ const fuelLevels = [40, 38, 35, null, 30, 26, 24] as const;
 
 @Component({
   selector: 'aurora-charts-page',
-  imports: [RouterLink, ArticleLayoutComponent, ExampleBlockComponent, DsButtonComponent],
+  imports: [RouterLink, ArticleLayoutComponent, DsButtonComponent, DsCardComponent],
   templateUrl: './charts-page.component.html',
   styleUrl: './charts-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
