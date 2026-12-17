@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideDsLocale } from '../../locale/locale.service';
 import { DsBannerComponent } from './banner.component';
 
 @Component({
@@ -52,6 +53,9 @@ describe('DsBannerComponent', () => {
   });
 
   it('emits a close request and leaves visibility to the parent', () => {
+    TestBed.configureTestingModule({
+      providers: [provideDsLocale({ translations: { banner: { close: 'Скрыть' } } })],
+    });
     const fixture = TestBed.createComponent(BannerHost);
     fixture.detectChanges();
     const close: HTMLButtonElement = fixture.nativeElement.querySelector('button');
@@ -79,7 +83,7 @@ describe('DsBannerComponent', () => {
         expect(live.querySelector('button')).toBeNull();
       }
       expect(el.querySelector('strong')).toBeNull();
-      expect(el.querySelector('button')?.getAttribute('aria-label')).toBe('Закрыть сообщение');
+      expect(el.querySelector('button')?.getAttribute('aria-label')).toBe('Close message');
     }
     fixture.componentRef.setInput('closable', 'false');
     fixture.detectChanges();

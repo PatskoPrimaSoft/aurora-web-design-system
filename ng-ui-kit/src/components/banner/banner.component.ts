@@ -1,4 +1,5 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import { DsLocaleService } from '../../locale/locale.service';
 import { DsButtonComponent } from '../button/button.component';
 import { DsIconComponent } from '../icon/icon.component';
 import { DsTooltipDirective } from '../tooltip/tooltip.directive';
@@ -30,7 +31,7 @@ const icons: Record<DsBannerTone, string> = {
     </div>
     @if (closable()) {
       <button dsButton type="button" tone="ghost" size="sm" icon="close"
-        [attr.aria-label]="closeLabel()" [dsTooltip]="closeLabel()"
+        [attr.aria-label]="resolvedCloseLabel()" [dsTooltip]="resolvedCloseLabel()"
         (click)="closeRequested.emit()"></button>
     }
   `,
@@ -47,10 +48,12 @@ export class DsBannerComponent {
   readonly title = input<string | null>();
   readonly message = input<string | null>();
   readonly closable = input(false, { transform: booleanAttribute });
-  readonly closeLabel = input('Закрыть сообщение');
+  readonly closeLabel = input('');
   readonly closeRequested = output<void>();
   readonly announcement = input<DsBannerAnnouncement>('off');
 
+  private readonly translations = inject(DsLocaleService).translations;
+  protected readonly resolvedCloseLabel = computed(() => this.closeLabel().trim() || this.translations().banner.close);
   protected readonly heading = computed(() => this.title()?.trim());
   protected readonly body = computed(() => this.message()?.trim());
   protected readonly icon = computed(() => icons[this.tone()]);

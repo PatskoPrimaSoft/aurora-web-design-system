@@ -5,6 +5,11 @@ Policy: [Versions and publishing](docs/release.md#versioning).
 
 ## [Unreleased]
 
+- Angular UI kit поддерживает служебные подписи на русском и английском языках
+  и частичные переводы через `provideDsLocale`. Без настройки язык зависит от
+  `LOCALE_ID`. При стандартном `en-US` прежние русские подписи станут английскими.
+  Чтобы сохранить русский язык, укажите `provideDsLocale({ locale: 'ru-RU' })`.
+
 - В Angular UI kit добавлены `DsSkeletonBlockComponent` и `DsSkeletonTextComponent`.
   При загрузке они сохраняют место для изображений и текста. На узкой ширине
   текстовый блок показывает дополнительные строки.

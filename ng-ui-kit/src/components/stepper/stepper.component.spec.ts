@@ -7,7 +7,7 @@ import { DsStepperComponent, DsStepperOrientation } from './stepper.component';
   imports: [DsStepperComponent, DsStepContentDirective],
   template: `
     <ds-stepper aria-label="Импорт" [steps]="steps()" [currentStepId]="current()"
-      [orientation]="orientation()" (stepSelected)="requests.push($event)">
+      [orientation]="orientation()" [completedLabel]="completedLabel()" (stepSelected)="requests.push($event)">
       @if (withContent()) {
         <ng-template dsStepContent let-step>
           <input [attr.aria-label]="step.label" [attr.data-id]="step.id" />
@@ -24,6 +24,7 @@ class Host {
     { id: 30, label: 'Проверка' },
   ]);
   readonly orientation = signal<DsStepperOrientation>('horizontal');
+  readonly completedLabel = signal('');
   readonly withContent = signal(false);
   readonly requests: number[] = [];
 }
@@ -50,11 +51,17 @@ describe('DsStepper', () => {
     expect(file.type).toBe('button');
     expect(file.textContent).toContain('Транспорт.csv');
     expect(file.querySelector('ds-icon')).not.toBeNull();
-    expect(file.getAttribute('aria-description')).toBe('Шаг завершён');
+    expect(file.getAttribute('aria-description')).toBe('Step completed');
     expect(fields.getAttribute('aria-current')).toBe('step');
     expect(fields.textContent).toContain('2');
     expect(check.textContent).toContain('3');
     expect(buttons().map(button => button.disabled)).toEqual([false, false, true]);
+  });
+
+  it('uses the explicit description only for completed steps', () => {
+    host.completedLabel.set('Готово');
+    fixture.detectChanges();
+    expect(buttons().map(button => button.getAttribute('aria-description'))).toEqual(['Готово', null, null]);
   });
 
   it('emits ids for past and current steps and waits for the app to change the current step', () => {

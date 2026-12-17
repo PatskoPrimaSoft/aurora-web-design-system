@@ -1,0 +1,22 @@
+@use '../../../../styles/article';
+
+@include article.document;
+
+.demo {
+  display: grid;
+  justify-items: start;
+  gap: var(--ds-gap-md);
+  margin-top: var(--ds-pad-md);
+}
+
+ds-banner {
+  width: 100%;
+}
+
+table {
+  min-width: 640px;
+}
+
+table code {
+  white-space: nowrap;
+}

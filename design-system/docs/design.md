@@ -31,8 +31,9 @@ Aurora — платформа GPS-мониторинга коммерческо�
 `useDsStrings()` берёт их из словаря, по умолчанию `dsStringsRu`. React-приложение
 ставит язык провайдером `<DsStringsProvider strings={dsStringsEn}>` или частичным
 словарём поверх русского; явный проп (`label`, `actionLabel`, …) побеждает словарь.
-Источник для Crowdin — `dsStringsEn`. Это React API; Angular-компоненты следуют
-[правилам локализации UI kit](../../ng-ui-kit/docs/development.md), Angular-провайдер локализации пока не поставляется.
+Источник для Crowdin — `dsStringsEn`. В Angular UI kit служебные строки берутся
+из словаря по `LOCALE_ID` или из [настроек provideDsLocale](../../ng-ui-kit/docs/localization.md).
+Явная подпись компонента имеет приоритет.
 
 | Правило | |
 |---|---|

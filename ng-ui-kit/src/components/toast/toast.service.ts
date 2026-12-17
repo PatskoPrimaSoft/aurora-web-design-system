@@ -1,7 +1,7 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
   ApplicationRef, ComponentRef, createComponent, DestroyRef, EnvironmentInjector, inject,
-  Injectable, InjectionToken, PLATFORM_ID, type Provider,
+  Injectable, InjectionToken, Injector, PLATFORM_ID, type Provider,
 } from '@angular/core';
 import { ToastStackComponent } from './toast-stack.component';
 import type { DsToastConfig, DsToastOptions, ToastEntry } from './toast.types';
@@ -37,10 +37,13 @@ export class DsToastService {
     if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
     const container = this.config.container?.() ?? this.document.body;
     const app = inject(ApplicationRef);
-    const stack = createComponent(ToastStackComponent, { environmentInjector: inject(EnvironmentInjector) });
+    const stack = createComponent(ToastStackComponent, {
+      environmentInjector: inject(EnvironmentInjector),
+      elementInjector: inject(Injector),
+    });
     this.stack = stack;
     stack.setInput('position', this.position());
-    stack.setInput('closeLabel', this.config.closeLabel?.trim() || 'Закрыть уведомление');
+    stack.setInput('closeLabel', this.config.closeLabel?.trim());
     stack.instance.dismiss.subscribe(entry => this.dismiss(entry));
     container.append(stack.location.nativeElement);
     app.attachView(stack.hostView);

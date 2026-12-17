@@ -10,6 +10,7 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { DsLocaleService } from '../../locale/locale.service';
 import { DsIconComponent } from '../icon/icon.component';
 import { DsSpinnerComponent } from '../spinner/spinner.component';
 import { DsTooltipDirective } from '../tooltip/tooltip.directive';
@@ -72,6 +73,7 @@ export class DsFabComponent {
   readonly ariaBusy = input<string | boolean | null>(null, { alias: 'aria-busy' });
   readonly ariaDisabled = input<string | boolean | null>(null, { alias: 'aria-disabled' });
   readonly ariaDescribedBy = input<string | null>(null, { alias: 'aria-describedby' });
+  protected readonly translations = inject(DsLocaleService).translations;
   protected readonly hovered = signal(false);
   protected readonly pressed = signal(false);
   protected readonly blocked = computed(() => this.disabled() || this.loading());

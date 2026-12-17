@@ -1,0 +1,57 @@
+import {
+  computed, inject, Injectable, InjectionToken, isSignal, LOCALE_ID, type Provider, type Signal,
+} from '@angular/core';
+import en from './en.json';
+import ru from './ru.json';
+
+/** Служебные подписи UI kit. Текст данных и действий задаёт приложение. */
+export interface DsTranslations {
+  readonly banner: { readonly close: string };
+  readonly toast: { readonly close: string };
+  /** В шаблоне remove сохраняйте {{label}} для имени удаляемого значения. */
+  readonly chipList: { readonly remove: string };
+  readonly stepper: { readonly completed: string };
+  readonly button: { readonly loading: string };
+}
+
+export type DsTranslationOverrides = {
+  readonly [K in keyof DsTranslations]?: Partial<DsTranslations[K]>;
+};
+
+export interface DsLocaleConfig {
+  /** По умолчанию используется LOCALE_ID приложения. */
+  readonly locale?: string | Signal<string>;
+  readonly translations?: DsTranslationOverrides | Signal<DsTranslationOverrides>;
+}
+
+const configToken = new InjectionToken<DsLocaleConfig>('Aurora locale configuration');
+
+/** Настройки действуют в том инжекторе, где зарегистрирован провайдер. */
+export function provideDsLocale(config: DsLocaleConfig): Provider[] {
+  return [{ provide: configToken, useValue: config }, DsLocaleService];
+}
+
+function read<T>(value: T | Signal<T>): T {
+  return isSignal(value) ? value() : value;
+}
+
+@Injectable({ providedIn: 'root' })
+export class DsLocaleService {
+  private readonly config = inject(configToken, { optional: true });
+  private readonly defaultLocale = inject(LOCALE_ID);
+  readonly locale = computed(() => read(this.config?.locale)?.trim() || this.defaultLocale);
+  readonly translations = computed<DsTranslations>(() => {
+    const base = /^ru(?:-|$)/i.test(this.locale()) ? ru : en;
+    const overrides = read(this.config?.translations);
+    if (!overrides) return base;
+
+    const remove = overrides.chipList?.remove?.trim();
+    return {
+      banner: { close: overrides.banner?.close?.trim() || base.banner.close },
+      toast: { close: overrides.toast?.close?.trim() || base.toast.close },
+      chipList: { remove: remove?.includes('{{label}}') ? remove : base.chipList.remove },
+      stepper: { completed: overrides.stepper?.completed?.trim() || base.stepper.completed },
+      button: { loading: overrides.button?.loading?.trim() || base.button.loading },
+    };
+  });
+}

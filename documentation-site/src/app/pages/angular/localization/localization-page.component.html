@@ -1,0 +1,142 @@
+<aurora-article-layout title="Локализация"
+  subtitle="Как выбрать язык служебных подписей Angular UI kit и заменить отдельные фразы.">
+  <div class="guide-content">
+    <section aria-labelledby="example">
+      <h2 #exampleHeading id="example" tabindex="-1">Смена языка в примере</h2>
+      <p>
+        Переключите язык и наведите указатель на крестик или перейдите к нему клавишей Tab. UI kit
+        переводит подсказку и доступное имя кнопки закрытия. Текст отчёта меняет само приложение.
+      </p>
+      <ds-card class="demo"
+        auroraScope
+        [theme]="settings.theme()"
+        [appearance]="settings.appearance()"
+        [density]="settings.density()">
+        <ds-switch label="Английский язык"
+          [checked]="language() === 'en-US'"
+          (checkedChange)="language.set($event ? 'en-US' : 'ru-RU')" />
+        <ng-container [ngTemplateOutlet]="example" [ngTemplateOutletInjector]="demoInjector" />
+        <ng-template #example>
+          @if (visible()) {
+            <ds-banner closable
+              [attr.lang]="language()"
+              (closeRequested)="visible.set(false); exampleHeading.focus()"
+              [message]="language() === 'en-US' ? 'Your report is ready.' : 'Отчёт готов.'" />
+          } @else {
+            <button dsButton type="button" (click)="visible.set(true); exampleHeading.focus()">
+              Показать сообщение снова
+            </button>
+          }
+        </ng-template>
+      </ds-card>
+    </section>
+    <section aria-labelledby="setup">
+      <h2 id="setup" tabindex="-1">Настройка приложения</h2>
+      <p>
+        Без провайдера UI kit использует
+        <code>LOCALE_ID</code>
+        Angular. Для
+        <code>ru</code>
+        и его региональных вариантов действует русский словарь, для остальных языков — английский.
+        По умолчанию в Angular задан
+        <code>en-US</code>. На этом сайте явно выбран
+        <code>ru-RU</code>.
+      </p>
+      <p>
+        Чтобы задать язык для UI kit, добавьте
+        <code>provideDsLocale</code>
+        в провайдеры приложения. Можно заменить только нужные фразы. Остальные подписи останутся в
+        выбранном словаре.
+      </p>
+      <aurora-code-block [snippet]="snippets.setup" />
+    </section>
+    <section aria-labelledby="dictionary">
+      <h2 id="dictionary" tabindex="-1">Служебные подписи</h2>
+      <p>
+        Полный набор ключей описывает
+        <code>DsTranslations</code>, частичный перевод —
+        <code>DsTranslationOverrides</code>. Явная подпись компонента имеет приоритет над переводом приложения, затем используется
+        встроенная строка. Пустые подписи и строки из пробелов пропускаются.
+      </p>
+      <div class="table-scroll" role="region" aria-label="Переводы служебных подписей" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Ключ</th>
+              <th scope="col">Русский</th>
+              <th scope="col">Английский</th>
+              <th scope="col">Где используется</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>banner.close</code></th>
+              <td>Закрыть сообщение</td>
+              <td lang="en">Close message</td>
+              <td>
+                Banner,
+                <code>closeLabel</code>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>toast.close</code></th>
+              <td>Закрыть уведомление</td>
+              <td lang="en">Close notification</td>
+              <td>
+                Toast,
+                <code>closeLabel</code>
+                в конфигурации
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>chipList.remove</code></th>
+              <td>Удалить {{ labelToken }}</td>
+              <td lang="en">Remove {{ labelToken }}</td>
+              <td>
+                Chip list,
+                <code>removeLabel</code>
+                элемента
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>stepper.completed</code></th>
+              <td>Шаг завершён</td>
+              <td lang="en">Step completed</td>
+              <td>
+                Stepper,
+                <code>completedLabel</code>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>button.loading</code></th>
+              <td>Выполнение действия</td>
+              <td lang="en">Performing action</td>
+              <td>Внутренний индикатор Button и FAB</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        В
+        <code>chipList.remove</code>
+        сохраните
+        <code>{{ labelToken }}</code>. На это место подставляется название значения. Если метка пропущена, используется
+        встроенный шаблон. В
+        <code>removeLabel</code>
+        передавайте уже готовую фразу.
+      </p>
+    </section>
+    <section aria-labelledby="dynamic">
+      <h2 id="dynamic" tabindex="-1">Переключение без перезагрузки</h2>
+      <p>
+        Оба поля
+        <code>DsLocaleConfig</code>
+        принимают значения или сигналы. При смене языка замените свои переводы вместе с локалью или
+        передайте пустой объект, чтобы вернуть встроенные подписи. UI kit оставляет
+        <code>LOCALE_ID</code>
+        приложения без изменений.
+      </p>
+      <aurora-code-block [snippet]="snippets.dynamic" />
+    </section>
+  </div>
+</aurora-article-layout>

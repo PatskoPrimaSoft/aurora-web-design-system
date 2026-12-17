@@ -14,6 +14,12 @@ const pages = [
     codes: 17,
   },
   {
+    path: 'angular/localization',
+    title: 'Локализация',
+    source: 'ng-ui-kit/docs/localization.md',
+    codes: 2,
+  },
+  {
     path: 'angular/adding-components',
     title: 'Добавление компонентов',
     source: 'ng-ui-kit/docs/adding-components.md',
@@ -96,6 +102,7 @@ export async function checkGuides({ root, page, url, modes }) {
         );
       assert.doesNotMatch(text, /React-компоненты|ReactDOM|Next\.js|\.jsx|onApply|onClear/);
     }
+    if (guide.path === 'angular/localization') await checkLocalization(root, page);
     const fences = tokens.filter((token) => token.type === 'fence');
     assert.deepEqual(
       await page.locator('aurora-code-block pre code').allTextContents(),
@@ -167,6 +174,39 @@ export async function checkGuides({ root, page, url, modes }) {
       .getByRole('navigation', { name: 'Разделы документации' })
       .getByRole('heading', { name: 'Миграция', exact: true }),
   ).toHaveCount(1);
+}
+
+async function checkLocalization(root, page) {
+  const dictionary = (lang) =>
+    JSON.parse(readFileSync(join(root, 'ng-ui-kit/src/locale', lang + '.json'), 'utf8'));
+  const en = dictionary('en');
+  const ru = dictionary('ru');
+  const rows = page.locator('article tbody tr');
+  const keys = Object.entries(en).flatMap(([group, entries]) =>
+    Object.keys(entries).map((key) => [group, key]),
+  );
+  await expect(rows).toHaveCount(keys.length);
+  for (const [group, key] of keys) {
+    const row = rows.filter({ hasText: group + '.' + key });
+    await expect(row.locator('td').first()).toHaveText(ru[group][key]);
+    await expect(row.locator('td[lang=en]')).toHaveText(en[group][key]);
+  }
+
+  const demo = page.locator('article ds-card');
+  const toggle = demo.getByRole('switch');
+  const close = demo.locator('ds-banner button');
+  await expect(close).toHaveAccessibleName(ru.banner.close);
+  await toggle.press('Space');
+  await expect(close).toHaveAccessibleName(en.banner.close);
+  await page.keyboard.press('Tab');
+  await expect(close).toBeFocused();
+  await expect(page.getByRole('tooltip')).toHaveText(en.banner.close);
+  await close.press('Enter');
+  await expect(page.locator('#example')).toBeFocused();
+  await demo.getByRole('button', { name: 'Показать сообщение снова' }).click();
+  await expect(close).toHaveAccessibleName(en.banner.close);
+  await toggle.press('Space');
+  await expect(close).toHaveAccessibleName(ru.banner.close);
 }
 
 export async function checkDocuments(fixture) {

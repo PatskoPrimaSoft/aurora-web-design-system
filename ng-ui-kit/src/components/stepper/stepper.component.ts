@@ -6,12 +6,14 @@ import {
   computed,
   contentChild,
   ElementRef,
+  inject,
   input,
   output,
   signal,
   viewChild,
   viewChildren,
 } from '@angular/core';
+import { DsLocaleService } from '../../locale/locale.service';
 import { DsIconComponent } from '../icon/icon.component';
 import { type DsStep, DsStepContentDirective } from './step-content.directive';
 
@@ -31,9 +33,13 @@ export class DsStepperComponent<TId extends string | number = string | number> {
   readonly currentStepId = input.required<TId>();
   readonly orientation = input<DsStepperOrientation>('horizontal');
   readonly ariaLabel = input<string | null>(null, { alias: 'aria-label' });
-  readonly completedLabel = input('Шаг завершён');
+  readonly completedLabel = input('');
   readonly stepSelected = output<TId>();
 
+  private readonly translations = inject(DsLocaleService).translations;
+  protected readonly resolvedCompletedLabel = computed(
+    () => this.completedLabel().trim() || this.translations().stepper.completed,
+  );
   protected readonly content = contentChild(DsStepContentDirective, { descendants: false });
   protected readonly vertical = computed(() => this.orientation() === 'vertical');
   protected readonly overflowing = signal(false);

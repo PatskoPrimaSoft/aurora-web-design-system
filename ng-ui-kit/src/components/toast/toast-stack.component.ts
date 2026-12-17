@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, input, NgZone, output } from '@angular/core';
+import { DsLocaleService } from '../../locale/locale.service';
 import { ToastCardComponent } from './toast-card.component';
 import type { ToastEntry } from './toast.types';
 
@@ -36,7 +37,8 @@ import type { ToastEntry } from './toast.types';
     @for (entry of entries(); track entry.id) {
       <div data-ds-toast-item #item [attr.data-from-queue]="entry.id === promotedId() ? '' : null">
         <div data-ds-toast-clip>
-          <ds-toast-card [entry]="entry" [closeLabel]="closeLabel()" (dismiss)="close(entry, item)" />
+          <ds-toast-card [entry]="entry" [closeLabel]="closeLabel() || translations().toast.close"
+            (dismiss)="close(entry, item)" />
         </div>
       </div>
     }
@@ -46,8 +48,9 @@ export class ToastStackComponent {
   readonly entries = input<readonly ToastEntry[]>([]);
   readonly promotedId = input<number | null>(null);
   readonly position = input.required<string>();
-  readonly closeLabel = input.required<string>();
+  readonly closeLabel = input<string>();
   readonly dismiss = output<ToastEntry>();
+  protected readonly translations = inject(DsLocaleService).translations;
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly zone = inject(NgZone);
   private home?: HTMLElement;

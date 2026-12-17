@@ -1,0 +1,7 @@
+{
+  "banner": { "close": "Close message" },
+  "toast": { "close": "Close notification" },
+  "chipList": { "remove": "Remove {{label}}" },
+  "stepper": { "completed": "Step completed" },
+  "button": { "loading": "Performing action" }
+}

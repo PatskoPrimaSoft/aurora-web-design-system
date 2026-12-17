@@ -8,6 +8,7 @@ import {
   model,
   viewChildren,
 } from '@angular/core';
+import { DsLocaleService } from '../../locale/locale.service';
 import { DsIconComponent } from '../icon/icon.component';
 
 export interface DsChipListItem {
@@ -32,6 +33,11 @@ export class DsChipListComponent {
 
   private readonly buttons = viewChildren<ElementRef<HTMLButtonElement>>('removeButton');
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly translations = inject(DsLocaleService).translations;
+
+  protected removeLabel(item: DsChipListItem): string {
+    return item.removeLabel?.trim() || this.translations().chipList.remove.replaceAll('{{label}}', () => item.label);
+  }
 
   protected remove(item: DsChipListItem, index: number): void {
     const buttons = this.buttons();

@@ -5,7 +5,7 @@
         <span>{{ item.label }}</span>
         @if (removable()) {
           <button #removeButton type="button"
-            [attr.aria-label]="item.removeLabel?.trim() || 'Удалить ' + item.label"
+            [attr.aria-label]="removeLabel(item)"
             (click)="remove(item, i)">
             <ds-icon name="close" size="xs" />
           </button>

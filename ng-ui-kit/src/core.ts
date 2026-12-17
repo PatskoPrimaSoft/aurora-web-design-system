@@ -1,6 +1,12 @@
 export * from './aurora-tokens';
 export * from './aurora-theme.service';
 export * from './aurora-scope.directive';
+export {
+  provideDsLocale,
+  type DsLocaleConfig,
+  type DsTranslations,
+  type DsTranslationOverrides,
+} from './locale/locale.service';
 export * from './components/accordion/accordion.component';
 export * from './components/accordion/expansion-panel.component';
 export * from './components/accordion/expansion-content.directive';

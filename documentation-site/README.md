@@ -5,6 +5,8 @@
 по названиям и группам меню, настройки демонстраций. По образцу старого сайта перенесены
 22 страницы основ дизайн-системы, включая справочник токенов, и три страницы инструкций:
 «Подключение Angular», «Добавление компонентов», «Брейкпоинты: решения по миграции».
+Для Angular UI kit добавлена общая страница «Локализация». На сайте явно выбран
+русский язык. Переключение языка в примере действует только внутри демонстрации.
 На главной странице есть поиск объектов по имени. Поле собрано из Form field и dsInput,
 статус каждого найденного объекта показан с помощью Badge.
 
@@ -418,9 +420,10 @@ node documentation-site/tests/palette-calculator.mjs
 ## Инструкции Angular и миграция
 
 Группы «Angular UI kit» и «Миграция» находятся в основном меню документации.
-Три страницы имеют отдельные route-компоненты:
+Страницы имеют отдельные route-компоненты:
 
 - `/angular/setup` — `pages/angular/setup/`, источник `design-system/docs/usage.md`;
+- `/angular/localization` — `pages/angular/localization/`, инструкция `ng-ui-kit/docs/localization.md` и словари `ng-ui-kit/src/locale/`;
 - `/angular/adding-components` — `pages/angular/adding-components/`, источник `ng-ui-kit/docs/adding-components.md`;
 - `/migration/breakpoints` — `pages/migration/breakpoints/`, исходные preview и README `DsBreakpointsDecisions`.
 

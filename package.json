@@ -29,6 +29,7 @@
     "docs/usage.md",
     "ng-ui-kit/README.md",
     "ng-ui-kit/docs/development.md",
+    "ng-ui-kit/docs/localization.md",
     "ng-ui-kit/docs/adding-components.md",
     "ng-ui-kit/src/components/button/README.md",
     "ng-ui-kit/src/components/icon/README.md",

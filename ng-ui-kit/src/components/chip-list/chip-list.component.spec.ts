@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideDsLocale } from '../../locale/locale.service';
 import { DsChipListComponent, type DsChipListItem } from './chip-list.component';
 
 @Component({
@@ -39,12 +40,23 @@ describe('DsChipListComponent', () => {
     expect(buttons().length).toBe(0);
   });
 
+  it('inserts literal chip text into the translated template unless removeLabel is supplied', () => {
+    TestBed.configureTestingModule({
+      providers: [provideDsLocale({ translations: { chipList: { remove: '«{{label}}» убрать' } } })],
+    });
+    const { fixture, buttons, page } = setup();
+    page.items.set([{ id: 1, label: '$& {{label}}' }, { id: 2, label: 'Брест', removeLabel: 'Снять Брест' }]);
+    page.editable.set(true);
+    fixture.detectChanges();
+    expect(buttons().map(button => button.getAttribute('aria-label'))).toEqual(['«$& {{label}}» убрать', 'Снять Брест']);
+  });
+
   it('removes just the requested item, preserves the input array and keeps keyboard focus nearby', () => {
     const { fixture, host, buttons, page } = setup();
     page.editable.set(true);
     fixture.detectChanges();
     const [first, second, third] = buttons();
-    expect(second.getAttribute('aria-label')).toBe('Удалить Минск');
+    expect(second.getAttribute('aria-label')).toBe('Remove Минск');
     second.focus();
     second.click();
     fixture.detectChanges();

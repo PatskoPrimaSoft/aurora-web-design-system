@@ -1,4 +1,6 @@
+import { ApplicationRef, signal } from '@angular/core';
 import { fakeAsync, TestBed, tick } from '@angular/core/testing';
+import { provideDsLocale } from '../../locale/locale.service';
 import { DsToastService, provideDsToast, type DsToastConfig } from './toast.service';
 
 describe('DsToastService', () => {
@@ -41,6 +43,22 @@ describe('DsToastService', () => {
     tick(2999);
     expect(messages()).toEqual(['Второе']);
     tick(1);
+    expect(messages()).toEqual([]);
+  }));
+
+  it('updates a visible close label without recreating the card or extending its duration', fakeAsync(() => {
+    const locale = signal('ru-RU');
+    TestBed.configureTestingModule({ providers: [provideDsLocale({ locale })] });
+    const service = setup();
+    service.show('Test');
+    const close = buttons()[0];
+    expect(close.getAttribute('aria-label')).toBe('Закрыть уведомление');
+    tick(2000);
+    locale.set('en');
+    TestBed.inject(ApplicationRef).tick();
+    expect(buttons()[0]).toBe(close);
+    expect(close.getAttribute('aria-label')).toBe('Close notification');
+    tick(1000);
     expect(messages()).toEqual([]);
   }));
 

@@ -5,6 +5,9 @@ for(const [entry,name]of[['./angular','core'],['./angular/echarts','echarts']])a
 const core=read('dist/angular/core.mjs');assert.doesNotMatch(core,/from\s*['"]echarts/);assert.match(core,/ɵɵngDeclareInjectable/);assert.match(core,/ɵɵngDeclareDirective/);
 await import('@angular/compiler');
 const publicApi=await import('../../dist/angular/core.mjs');
+assert.equal(typeof publicApi.provideDsLocale,'function','Angular entry must export locale configuration');
+assert.equal(publicApi.DsLocaleService,undefined,'locale service stays internal');
+assert.doesNotMatch(read('dist/angular/esm/locale/locale.service.d.ts'),/\.json['"]/,'consumers need no JSON imports');
 for (const name of ['DsFormFieldComponent','DsInputDirective','DsPrefixDirective','DsSuffixDirective','DsHintDirective','DsErrorDirective']) assert.equal(typeof publicApi[name],'function',name);
 assert.equal(typeof publicApi.DsSpinnerComponent,'function','Angular entry must export Spinner');
 assert.equal(typeof publicApi.DsSwitchComponent,'function','Angular entry must export Switch');

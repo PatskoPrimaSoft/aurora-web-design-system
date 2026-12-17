@@ -24,6 +24,7 @@ import { ReleasePageComponent } from './pages/documents/release/release-page.com
 import { LintPageComponent } from './pages/documents/lint/lint-page.component';
 import { Routes } from '@angular/router';
 import { AddingComponentsPageComponent } from './pages/angular/adding-components/adding-components-page.component';
+import { LocalizationPageComponent } from './pages/angular/localization/localization-page.component';
 import { AngularSetupPageComponent } from './pages/angular/setup/angular-setup-page.component';
 import { ButtonPageComponent } from './pages/components/button/button-page.component';
 import { IconPageComponent } from './pages/components/icon/icon-page.component';
@@ -178,6 +179,11 @@ export const routes: Routes = [
     path: 'angular/setup',
     component: AngularSetupPageComponent,
     title: 'Подключение Angular — Aurora',
+  },
+  {
+    path: 'angular/localization',
+    component: LocalizationPageComponent,
+    title: 'Локализация — Aurora',
   },
   {
     path: 'angular/adding-components',

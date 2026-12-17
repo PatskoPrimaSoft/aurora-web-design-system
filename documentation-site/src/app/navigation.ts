@@ -102,6 +102,7 @@ export const foundationNavigation: NavigationGroup[] = [
     title: navigationSectionTitles.angular,
     items: [
       { title: 'Подключение Angular', path: '/angular/setup' },
+      { title: 'Локализация', path: '/angular/localization' },
       { title: 'Добавление компонентов', path: '/angular/adding-components' },
     ],
   },

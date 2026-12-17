@@ -6,7 +6,7 @@
 </span>
 @if (loading()) {
   <span data-ds-fab-spinner aria-hidden="true">
-    <ds-spinner label="Выполнение действия"
+    <ds-spinner [label]="translations().button.loading"
       [size]="size() === 'sm' ? 18 : 24"
       [style.width]="'100%'"
       [style.height]="'100%'"

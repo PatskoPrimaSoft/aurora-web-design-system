@@ -9,7 +9,7 @@
 </span>
 @if (loading()) {
   <span data-ds-button-spinner aria-hidden="true">
-    <ds-spinner label="Выполнение действия"
+    <ds-spinner [label]="translations().button.loading"
       [size]="20"
       [style.width]="'100%'"
       [style.height]="'100%'"

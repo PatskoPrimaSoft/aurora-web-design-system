@@ -10,6 +10,7 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { DsLocaleService } from '../../locale/locale.service';
 import { DsIconComponent, type DsIconSize } from '../icon/icon.component';
 import { DsSpinnerComponent } from '../spinner/spinner.component';
 
@@ -62,6 +63,7 @@ export class DsButtonComponent {
   readonly type = input<'button' | 'submit' | 'reset'>('button');
   readonly ariaBusy = input<string | boolean | null>(null, { alias: 'aria-busy' });
   readonly ariaDisabled = input<string | boolean | null>(null, { alias: 'aria-disabled' });
+  protected readonly translations = inject(DsLocaleService).translations;
   protected readonly hovered = signal(false);
   protected readonly pressed = signal(false);
   protected readonly blocked = computed(() => this.disabled() || this.loading());
