@@ -1,0 +1,56 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+/* Each painted line occupies the same line box as the surrounding text. */
+span {
+  display: grid;
+  grid-auto-rows: 1lh;
+  align-items: center;
+}
+
+span::before,
+span::after {
+  height: 0.72em;
+  max-height: 100%;
+  background: var(--ds-skeleton-bg);
+  border-radius: var(--ds-radius-xs);
+}
+
+span::after {
+  content: '';
+}
+
+span:last-child:not(:only-child)::after {
+  width: 60%;
+}
+
+/* Extra lines simulate wrapping according to the available text width, even in a sidebar. */
+@container (max-width: 420px) {
+  span:nth-child(5)::before {
+    content: '';
+  }
+}
+
+@container (max-width: 360px) {
+  span:nth-child(3)::before {
+    content: '';
+  }
+}
+
+@container (max-width: 300px) {
+  span:nth-child(2)::before {
+    content: '';
+  }
+}
+
+@container (max-width: 220px) {
+  span:only-child::before {
+    content: '';
+  }
+
+  span:only-child::after {
+    width: 60%;
+  }
+}

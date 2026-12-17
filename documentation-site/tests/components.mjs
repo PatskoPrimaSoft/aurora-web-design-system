@@ -2,6 +2,79 @@ import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
 import { pageViolations } from './accessibility.mjs';
 
+export async function checkSkeletonPage({ page, url, modes }) {
+  const profile = page.locator('#skeleton-profile-demo');
+  const shapes = page.locator('#skeleton-shapes-demo');
+  const table = page.locator('#skeleton-table-demo');
+  await page.goto(url + 'components');
+  await page.locator('article').getByRole('link', { name: 'Skeleton', exact: true }).click();
+  await expect(page.locator('h1')).toHaveText('Skeleton');
+  const lineCount = (selector) =>
+    profile
+      .locator(selector)
+      .evaluate((el) =>
+        Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)),
+      );
+  for (const [theme, appearance, density] of modes) {
+    for (const width of [1472, 390]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto(
+        url + `components/skeleton?theme=${theme}&appearance=${appearance}&density=${density}`,
+      );
+      await expect(page.locator('.example')).toHaveCount(3);
+      await page.evaluate(() => document.fonts.ready);
+      const circle = shapes.locator('ds-skeleton-block').last();
+      await expect(circle).toHaveCSS('border-radius', '50%');
+      await expect(circle).toHaveCSS('animation-name', 'ds-pulse');
+      await shapes.getByRole('switch').press('Space');
+      await expect(circle).toHaveCSS('animation-name', 'none');
+
+      const text = profile.locator('ds-skeleton-text.bio');
+      await expect(text).toHaveCSS('animation-name', 'ds-pulse');
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await expect(text).toHaveCSS('animation-name', 'none');
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      const slider = profile.getByRole('slider');
+      if (width === 1472) {
+        await expect.poll(() => lineCount('.bio')).toBe(5);
+        await expect.poll(() => lineCount('.name')).toBe(1);
+      }
+      await slider.press('Home');
+      await expect.poll(() => lineCount('.bio')).toBe(8);
+      await expect.poll(() => lineCount('.name')).toBe(2);
+      const toggle = profile.getByRole('switch');
+      await toggle.press('Space');
+      await expect(profile.locator('.name')).toHaveText('Орлова Анна Александровна');
+      await expect(profile.locator('[aria-busy]')).toHaveAttribute('aria-busy', 'false');
+      // Real line breaks depend on font metrics. The preview should stay within one line.
+      assert.ok(Math.abs((await lineCount('.bio')) - 8) <= 1);
+      await expect(toggle).toBeFocused();
+      await toggle.press('Space');
+      await slider.press('End');
+      await expect(text).toBeVisible();
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+        false,
+      );
+      assert.deepEqual(await pageViolations(page), [], 'Skeleton page accessibility');
+    }
+  }
+
+  const retry = table.getByRole('button');
+  const rows = table.locator('tbody tr');
+  const heights = () => rows.evaluateAll((items) => items.map((row) => row.offsetHeight));
+  const ready = await heights();
+  await retry.press('Enter');
+  await expect(table.getByRole('table')).toHaveAttribute('aria-busy', 'true');
+  await expect(table.locator('ds-skeleton-block')).toHaveCount(6);
+  assert.deepEqual(await heights(), ready);
+  await expect(table.getByRole('status')).toHaveText('Загружено рейсов: 3');
+  await expect(table.getByRole('table')).toHaveAttribute('aria-busy', 'false');
+  await expect(rows.first()).toContainText('МАЗ 5440');
+  await expect(retry).toBeFocused();
+  assert.deepEqual(await heights(), ready);
+}
+
 export async function checkCardPage({ page, url, modes }) {
   const demo = (id) => page.locator('#card-' + id + '-demo');
   for (const [theme, appearance, density] of modes) {

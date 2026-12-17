@@ -63,8 +63,8 @@ mise exec -- npm run dev:site-angular
 
 CSS, шрифты, токены, конфиг stylelint и Angular-сервис скоупов с директивой;
 интеграция ECharts подключается отдельно. React-компоненты поставляются готовыми
-и служат эталоном поведения. Angular UI kit поставляется из этого же пакета;
-доступны [Button](ng-ui-kit/src/components/button/README.md),
+и служат эталоном поведения. В этот же пакет входит [Angular UI kit](ng-ui-kit/README.md).
+Среди доступных компонентов — [Button](ng-ui-kit/src/components/button/README.md),
 [Icon](ng-ui-kit/src/components/icon/README.md),
 [FAB](ng-ui-kit/src/components/fab/README.md),
 [Checkbox](ng-ui-kit/src/components/checkbox/README.md),
@@ -74,7 +74,8 @@ CSS, шрифты, токены, конфиг stylelint и Angular-сервис 
 [Select](ng-ui-kit/src/components/select/README.md),
 [Panel](ng-ui-kit/src/components/panel/README.md),
 [Switch](ng-ui-kit/src/components/switch/README.md),
-[Spinner](ng-ui-kit/src/components/spinner/README.md) и
+[Spinner](ng-ui-kit/src/components/spinner/README.md),
+[Skeleton](ng-ui-kit/src/components/skeleton/README.md) и
 [Form field с dsInput](ng-ui-kit/src/components/form-field/README.md).
 Доступ к пакету в GitHub Packages и пошаговая настройка — в [руководстве](design-system/docs/usage.md).
 

@@ -1,5 +1,6 @@
 import { FormFieldPageComponent } from './pages/components/form-field/form-field-page.component';
 import { SpinnerPageComponent } from './pages/components/spinner/spinner-page.component';
+import { SkeletonPageComponent } from './pages/components/skeleton/skeleton-page.component';
 import { AccordionPageComponent } from './pages/components/accordion/accordion-page.component';
 import { BannerPageComponent } from './pages/components/banner/banner-page.component';
 import { ToastPageComponent } from './pages/components/toast/toast-page.component';
@@ -59,6 +60,7 @@ export const routes: Routes = [
     title: 'Form field — Aurora',
   },
   { path: 'components/spinner', component: SpinnerPageComponent, title: 'Spinner — Aurora' },
+  { path: 'components/skeleton', component: SkeletonPageComponent, title: 'Skeleton — Aurora' },
   { path: 'components/accordion', component: AccordionPageComponent, title: 'Accordion — Aurora' },
   { path: 'components/card', component: CardPageComponent, title: 'Card — Aurora' },
   { path: 'components/banner', component: BannerPageComponent, title: 'Banner — Aurora' },

@@ -1,0 +1,272 @@
+<aurora-article-layout title="Skeleton"
+  subtitle="Сохраняет место для изображений и текста, пока загружаются данные.">
+  <div class="guide-content">
+    <section aria-labelledby="examples">
+      <h2 id="examples" tabindex="-1">Живые примеры</h2>
+      <section class="example" aria-labelledby="shapes">
+        <h3 id="shapes" tabindex="-1">Формы и пульсация</h3>
+        <p>
+          Каждая фигура занимает место одного элемента. Отключите пульсацию, чтобы сравнить
+          скругления. Если на устройстве включено уменьшение движения, фигуры всегда статичны.
+        </p>
+        <ds-card class="demo"
+          id="skeleton-shapes-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-switch label="Пульсация"
+            [checked]="animated()"
+            (checkedChange)="animated.set($event)" />
+          <div class="shapes">
+            @for (radius of radii; track radius) {
+              <div class="shape">
+                <ds-skeleton-block [width]="radius === 'circle' ? 40 : 64"
+                  [height]="40"
+                  [radius]="radius"
+                  [animated]="animated()" />
+                <span>{{ radius }}</span>
+              </div>
+            }
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.shapes" collapsible />
+      </section>
+      <section class="example" aria-labelledby="profile">
+        <h3 id="profile" tabindex="-1">Карточка с биографией</h3>
+        <p>
+          Уменьшите ширину карточки и включите «Показать данные». На узкой ширине заголовок и абзац
+          получают дополнительные строки. Для загрузки и результата используется общая сетка.
+        </p>
+        <ds-card class="demo demo-subtle"
+          id="skeleton-profile-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="preview">
+            <div class="controls">
+              <label class="width">
+                Ширина карточки
+                <input type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  [value]="scale()"
+                  #slider
+                  (input)="scale.set(slider.valueAsNumber)" />
+              </label>
+              <ds-switch label="Показать данные"
+                [checked]="ready()"
+                (checkedChange)="ready.set($event)" />
+            </div>
+            <ds-card class="profile" [style.--scale]="scale() / 100">
+              <div class="person" [attr.aria-busy]="!ready()">
+                @if (ready()) {
+                  <span class="avatar" aria-hidden="true">АО</span>
+                  <strong class="name">Орлова Анна Александровна</strong>
+                  <div class="bio">{{ biography }}</div>
+                } @else {
+                  <ng-container [ngTemplateOutlet]="placeholder" />
+                }
+              </div>
+            </ds-card>
+            <div role="status" class="message">
+              {{ ready() ? 'Карточка загружена.' : 'Загрузка карточки…' }}
+            </div>
+          </div>
+
+          <ng-template #placeholder>
+            <ds-skeleton-block class="avatar" [width]="56" [height]="56" radius="circle" />
+            <ds-skeleton-text class="name" width="70%" />
+            <ds-skeleton-text class="bio" [rows]="5" />
+          </ng-template>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.profile" collapsible />
+      </section>
+      <section class="example" aria-labelledby="table">
+        <h3 id="table" tabindex="-1">Загрузка строк таблицы</h3>
+        <p>
+          Запустите загрузку. Заголовки и высота строк сохраняются, а через две секунды вместо
+          полосок появляются данные. В плотной таблице пульсация отключена.
+        </p>
+        <ds-card class="demo"
+          id="skeleton-table-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <button dsButton tone="secondary" [attr.aria-disabled]="loading()" (click)="reload()">
+            Повторить загрузку
+          </button>
+          <table class="trips" aria-label="Рейсы" [attr.aria-busy]="loading()">
+            <thead>
+              <tr>
+                <th scope="col">Объект</th>
+                <th scope="col">Маршрут</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (trip of trips; track trip.vehicle) {
+                <tr>
+                  @if (loading()) {
+                    <td><ds-skeleton-block width="65%" [animated]="false" /></td>
+                    <td><ds-skeleton-block width="90%" [animated]="false" /></td>
+                  } @else {
+                    <td>{{ trip.vehicle }}</td>
+                    <td>{{ trip.route }}</td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+          <div role="status" class="message">
+            {{ loading() ? 'Загрузка рейсов…' : 'Загружено рейсов: ' + trips.length }}
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.table" collapsible />
+      </section>
+    </section>
+    <section aria-labelledby="rules">
+      <h2 id="rules" tabindex="-1">Правила применения</h2>
+      <p>
+        Для аватара, изображения или одной полосы фиксированной высоты используйте
+        <code>ds-skeleton-block</code>. Для заголовка или абзаца подходит
+        <code>ds-skeleton-text</code>. Он наследует размер шрифта и высоту строки.
+      </p>
+      <p>
+        Разместите заглушки и данные в одной сетке. Когда ширина текста уменьшается, число полос
+        растёт. Например, пять строк становятся шестью при ширине до 420 px, семью до 360 px и
+        восемью до 300 px. Одна строка становится двумя при ширине до 220 px. Длина будущего текста
+        неизвестна, поэтому высота приблизительная.
+      </p>
+      <p>
+        Пока идёт запрос, задайте области данных
+        <code>aria-busy="true"</code>. О загрузке сообщите один раз через
+        <code>role="status"</code>
+        рядом с областью. Сами фигуры скрыты от скринридера.
+      </p>
+      <p>
+        При обновлении по возможности оставляйте уже загруженные данные на месте. Для операции с
+        неизвестной структурой результата используйте
+        <a routerLink="/components/spinner" [queryParams]="settings.queryParams()">Spinner</a>.
+      </p>
+    </section>
+    <section aria-labelledby="usage">
+      <h2 id="usage" tabindex="-1">Пример подключения</h2>
+      <aurora-code-block [snippet]="snippets.usage" />
+    </section>
+    <section aria-labelledby="parameters">
+      <h2 id="parameters" tabindex="-1">Параметры</h2>
+      <p>
+        Оба компонента принимают
+        <code>width</code>
+        и
+        <code>animated</code>. Числовые размеры задаются в пикселях. Строкой можно передать CSS-размер, например
+        <code>70%</code>.
+      </p>
+      <div class="table-scroll" role="region" aria-label="Параметры Skeleton" tabindex="0">
+        <table class="parameters-table">
+          <colgroup>
+            <col class="parameter-column" />
+            <col class="type-column" />
+            <col class="default-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Тип</th>
+              <th scope="col">По умолчанию</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>width</code></th>
+              <td>number | string</td>
+              <td>100%</td>
+              <td>Ширина фигуры или текстового блока.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>animated</code></th>
+              <td>boolean</td>
+              <td>true</td>
+              <td>Включает пульсацию, если разрешено движение.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>height</code></th>
+              <td>number | string</td>
+              <td>12 px</td>
+              <td>Высота фигуры Block.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>radius</code></th>
+              <td>DsSkeletonRadius</td>
+              <td>xs</td>
+              <td>
+                Скругление Block. Допустимы xs, sm, md, lg, xl, pill и circle. Для круга задайте
+                равные ширину и высоту.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>rows</code></th>
+              <td>number</td>
+              <td>1</td>
+              <td>
+                Базовое число строк Text до переноса. Последняя полоса абзаца занимает 60% ширины.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="tokens">
+      <h2 id="tokens" tabindex="-1">Токены</h2>
+      <div class="table-scroll" role="region" aria-label="Токены Skeleton" tabindex="0">
+        <table class="tokens-table">
+          <colgroup>
+            <col class="token-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Токен</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>--ds-skeleton-bg</code></th>
+              <td>Заливка всех фигур и полос.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-radius-xs</code></th>
+              <td>Скругление полос и фигуры по умолчанию.</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>--ds-radius-sm</code>,
+                <code>--ds-radius-md</code>,
+                <code>--ds-radius-lg</code>,
+                <code>--ds-radius-xl</code>
+              </th>
+              <td>Скругления для блоков разного размера.</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>--ds-radius-pill</code>,
+                <code>--ds-radius-circle</code>
+              </th>
+              <td>Капсула и круг.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-ease</code></th>
+              <td>Плавность пульсации. Один цикл длится 1,4 секунды.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</aurora-article-layout>

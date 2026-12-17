@@ -5,6 +5,10 @@ Policy: [Versions and publishing](docs/release.md#versioning).
 
 ## [Unreleased]
 
+- В Angular UI kit добавлены `DsSkeletonBlockComponent` и `DsSkeletonTextComponent`.
+  При загрузке они сохраняют место для изображений и текста. На узкой ширине
+  текстовый блок показывает дополнительные строки.
+
 - В Angular UI kit добавлен `DsCardComponent`. Карточка наследует оформление
   и плотность, а атрибут `tightPadding` уменьшает внутренние отступы.
 

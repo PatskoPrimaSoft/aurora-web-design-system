@@ -186,6 +186,7 @@ export const componentNavigation: NavigationGroup[] = [
       { title: 'Banner', path: '/components/banner' },
       { title: 'Toast', path: '/components/toast' },
       { title: 'Spinner', path: '/components/spinner' },
+      { title: 'Skeleton', path: '/components/skeleton' },
     ],
   },
 ];

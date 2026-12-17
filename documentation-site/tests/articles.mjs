@@ -152,10 +152,7 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         /React|DsAppHeader|DsUserMenu|DsPageLayout|DsFilterMenu|DsIconButton|onApply|onClear/,
         `${slug}: do not expose legacy API or promise unapproved components`,
       );
-      const missingLinks = { motion: ['Skeleton'] };
-      await expect(page.locator('[data-migration-placeholder]')).toHaveText(
-        missingLinks[slug] ?? [],
-      );
+      await expect(page.locator('[data-migration-placeholder]')).toHaveCount(0);
       assert.equal(await page.locator('iframe').count(), 0);
       await page.evaluate(() => document.fonts.ready);
       if (slug === 'colors') {
@@ -555,6 +552,9 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         );
       }
       if (slug === 'motion') {
+        await expect(
+          page.locator('article').getByRole('link', { name: 'Skeleton', exact: true }),
+        ).toHaveAttribute('href', /\/components\/skeleton(?:\?|$)/);
         await page.locator('section[aria-labelledby="reduced"] summary').focus();
         await page.keyboard.press('Enter');
         const loadingDemo = page.locator('#loading-demo');

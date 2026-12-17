@@ -31,6 +31,8 @@ export * from './components/tabs/tab-label.directive';
 export { DsTabPanelComponent } from './components/tabs/tab-panel.component';
 export * from './components/switch/switch.component';
 export * from './components/spinner/spinner.component';
+export * from './components/skeleton/skeleton-block.component';
+export * from './components/skeleton/skeleton-text.component';
 export * from './components/form-field/form-field.component';
 export * from './components/form-field/input.directive';
 export * from './components/form-field/field-slots.directive';
