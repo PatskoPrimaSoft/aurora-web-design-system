@@ -130,9 +130,6 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         await expect(checkbox).not.toBeChecked();
         await checkbox.check();
         await expect(checkbox).toBeChecked();
-        await expect(page.locator('#checkbox-demo')).not.toHaveAttribute(
-          'data-migration-placeholder',
-        );
         assert.ok(
           (await page.locator('section[aria-labelledby="usage"]').textContent()).includes(
             '--ds-fg-disabled;',
@@ -209,9 +206,6 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         await expect(checkbox).toBeChecked();
         await expect(page.locator('#component-shapes button[dsButton]')).toHaveText(
           'Кнопка · 8 px',
-        );
-        await expect(page.locator('#component-shapes')).not.toHaveAttribute(
-          'data-migration-placeholder',
         );
         await page.locator('#radius-reference summary').focus();
         await page.keyboard.press('Enter');
@@ -559,7 +553,6 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         await page.keyboard.press('Enter');
         const loadingDemo = page.locator('#loading-demo');
         await expect(loadingDemo).toBeVisible();
-        await expect(loadingDemo).not.toHaveAttribute('data-migration-placeholder');
         const startLoading = loadingDemo.getByRole('button', { name: 'Проверить загрузку' });
         await expect(loadingDemo.getByRole('status')).toHaveText('Готово к проверке.');
         await startLoading.click();

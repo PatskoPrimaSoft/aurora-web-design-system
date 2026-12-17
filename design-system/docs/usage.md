@@ -190,17 +190,10 @@ import {auroraChartChrome, auroraWatchScopes} from '@primasoftllc/design-system/
 
 ## 10. Компоненты
 
-Angular UI-компоненты разрабатываются централизованно в этом репозитории
-и импортируются из `/angular` по [правилам UI kit](../../ng-ui-kit/docs/development.md).
-Доступны [Button](../../ng-ui-kit/src/components/button/README.md),
-[Icon](../../ng-ui-kit/src/components/icon/README.md),
-[FAB](../../ng-ui-kit/src/components/fab/README.md),
-[Checkbox](../../ng-ui-kit/src/components/checkbox/README.md),
-[Switch](../../ng-ui-kit/src/components/switch/README.md),
-[Spinner](../../ng-ui-kit/src/components/spinner/README.md) и
-[Form field с dsInput](../../ng-ui-kit/src/components/form-field/README.md).
-Для примера кнопки добавьте её в `imports` standalone-компонента
-и используйте `<button dsButton>`.
+Выберите компонент в [каталоге Angular UI kit](../../ng-ui-kit/README.md).
+Импортируйте компоненты и директивы из `@primasoftllc/design-system/angular`
+по [правилам UI kit](../../ng-ui-kit/docs/development.md).
+
 Корневой импорт пакета уже поставляет скомпилированные React-компоненты.
 Поддерживаются React / React DOM `^18.3.0 || ^19.3.1`; проверены 18.3.1 и 19.3.1.
 Типы проверены с `@types/react` / `@types/react-dom` 18.3.31 / 18.3.7 и 19.3.0 / 19.3.0,

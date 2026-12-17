@@ -321,12 +321,6 @@
   }
 }
 
-@mixin migration-note {
-  [data-migration-placeholder] {
-    color: var(--ds-fg-muted);
-  }
-}
-
 // Standalone reference documents share the approved centered reading layout.
 @mixin standalone-document {
   @include links;

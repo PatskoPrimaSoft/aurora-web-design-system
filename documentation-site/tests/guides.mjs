@@ -151,6 +151,9 @@ export async function checkGuides({ root, page, url, modes }) {
   await page.getByRole('link', { name: 'Подключение в Angular', exact: true }).click();
   await expect(page.locator('h1')).toHaveText('Подключение Angular');
   assert.equal(new URL(page.url()).searchParams.get('theme'), 'RED2');
+  await page.getByRole('link', { name: 'каталоге Angular UI kit', exact: true }).click();
+  await expect(page.locator('h1')).toHaveText('Компоненты');
+  assert.equal(new URL(page.url()).searchParams.get('theme'), 'RED2');
   await page.goto(url);
   await page.getByRole('link', { name: 'руководство по подключению', exact: true }).click();
   await expect(page.locator('h1')).toHaveText('Подключение Angular');

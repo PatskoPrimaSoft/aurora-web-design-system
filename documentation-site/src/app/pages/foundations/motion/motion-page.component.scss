@@ -72,8 +72,6 @@ details p {
   color: var(--ds-fg-muted);
   font-weight: var(--ds-weight-semibold);
 }
-@include article.migration-note;
-
 .row > .loading-message {
   margin: 0;
 }

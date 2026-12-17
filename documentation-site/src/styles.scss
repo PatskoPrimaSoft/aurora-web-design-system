@@ -20,12 +20,6 @@ ds-card.demo-subtle {
   background: var(--ds-bg);
 }
 
-// Temporary review marker; override local demo colours without changing their spacing.
-body .migration-placeholder[data-migration-placeholder] {
-  background-color: var(--ds-warning-bg);
-  color: var(--ds-warning-fg);
-}
-
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,

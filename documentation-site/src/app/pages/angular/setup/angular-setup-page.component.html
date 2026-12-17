@@ -382,29 +382,19 @@
     <section aria-labelledby="10-компоненты">
       <h2 id="10-компоненты" tabindex="-1">10. Компоненты</h2>
       <p>
-        Angular UI-компоненты импортируются из
-        <code>&#64;primasoftllc/design-system/angular</code>. В текущей реализации доступны
-        <a routerLink="/components/button" [queryParams]="settings.queryParams()">Button</a>,
-        <a routerLink="/components/icon" [queryParams]="settings.queryParams()">Icon</a>,
-        <a routerLink="/components/fab" [queryParams]="settings.queryParams()">FAB</a>,
-        <a routerLink="/components/checkbox" [queryParams]="settings.queryParams()">Checkbox</a>,
-        <a routerLink="/components/switch" [queryParams]="settings.queryParams()">Switch</a>,
-        <a routerLink="/components/spinner" [queryParams]="settings.queryParams()">Spinner</a>
-        и
-        <a routerLink="/components/form-field" [queryParams]="settings.queryParams()">
-          Form field с dsInput
-        </a>. Добавьте нужные компоненты и директивы в
-        <code>imports</code>
-        компонента приложения, чей шаблон их использует. Наличие другого примера в дизайн-системе не
-        означает наличия готового Angular-компонента; проверяйте текущий состав каталога.
+        Выберите компонент в
+        <a routerLink="/components" [queryParams]="settings.queryParams()">
+          каталоге Angular UI kit
+        </a>. На его странице есть примеры, параметры и правила применения.
       </p>
       <p>
-        Standalone-компоненты UI kit добавляются в
+        Импортируйте компоненты и директивы из
+        <code>&#64;primasoftllc/design-system/angular</code>
+        и добавьте их в
         <code>imports</code>
-        каждого компонента, чей шаблон их использует. Провайдер темы не регистрирует компоненты
-        автоматически. Полный пример кнопки приведён ниже;
-        <code>loading</code>
-        управляется приложением.
+        каждого компонента, чей шаблон их использует. Провайдер темы не регистрирует их
+        автоматически. В примере ниже приложение управляет состоянием кнопки через
+        <code>loading</code>.
       </p>
       <aurora-code-block [snippet]="snippets.button"></aurora-code-block>
       <p>
@@ -412,10 +402,8 @@
         <a routerLink="/components/button" [queryParams]="settings.queryParams()">API кнопки</a>.
       </p>
       <p>
-        Правила применения, состояния и токены сверяйте со статьями дизайн-системы. Доступные
-        Angular-компоненты и их API ищите в разделе
-        <a routerLink="/components" [queryParams]="settings.queryParams()">«Компоненты»</a>. Для ещё не реализованного элемента приложение может создать собственную разметку по
-        правилам системы. Не используйте внутренние пути репозитория как публичные импорты пакета.
+        Если готового компонента нет, используйте собственную разметку и токены дизайн-системы. Не
+        импортируйте файлы по внутренним путям репозитория.
       </p>
       <p>
         Не хватило токена или компонента, спецификация не покрывает состояние — не изобретайте:

@@ -87,8 +87,7 @@ Reactive Forms/ошибка, readonly/disabled, textarea/счётчик, рез�
 В примере ngModel родитель показывает dsError при `company.touched &&
 company.hasError('required')`, где `#company="ngModel"` — ссылка на директиву.
 Required сам по себе не задаёт момент появления сообщения или красной рамки.
-Связка также применяется в поиске сайта и восстановленных самостоятельных примерах
-статей. Сценарии с недостающими компонентами остаются заглушками.
+Form field и dsInput также используются в поиске сайта и живых примерах статей.
 Unit-тесты находятся рядом в form-field.component.spec.ts и запускаются обычной
 командой test:angular с --include. Общий пример consumers/shared/form-field-demo.*
 также проверяет установленный tarball в Angular 19.2.25 и 20.3.34 через существующий
