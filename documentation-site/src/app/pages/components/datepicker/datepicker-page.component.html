@@ -386,6 +386,14 @@
         <code>range</code>. Внутри кнопки дня можно показывать текст и графику без ссылок и других кнопок.
       </p>
       <p>
+        Если для границ периода нужно указать время, посмотрите
+        <a routerLink="/components/timepicker"
+          fragment="range"
+          [queryParams]="settings.queryParams()">
+          пример Datepicker и Timepicker в одной панели
+        </a>.
+      </p>
+      <p>
         Язык и подписи календаря задаются в
         <a routerLink="/angular/localization"
           fragment="calendar"

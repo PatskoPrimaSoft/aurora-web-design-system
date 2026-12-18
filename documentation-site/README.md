@@ -15,6 +15,12 @@
 ограничения, расписание и поле с панелью. Отдельные примеры Calendar показывают
 сетку с собственной навигацией и переменной высотой. Браузерная группа — `calendar`.
 
+На странице [Timepicker](http://127.0.0.1:4200/components/timepicker) можно проверить
+ввод времени, выбор в колонках, NgModel и Reactive Forms. В разделе
+[«Дата и время в одной панели»](http://127.0.0.1:4200/components/timepicker#range)
+показан период с двумя полями времени, проверкой границ и подтверждением.
+Браузерная группа — `timepicker`.
+
 На странице [Skeleton](http://127.0.0.1:4200/components/skeleton) можно проверить
 скругления и пульсацию, изменить ширину карточки с биографией и повторить загрузку
 таблицы. Статья об анимации и страница Spinner ведут к этим примерам.
@@ -342,6 +348,7 @@ node documentation-site/tests/smoke.mjs tooltip
 node documentation-site/tests/smoke.mjs accordion
 node documentation-site/tests/smoke.mjs card
 node documentation-site/tests/smoke.mjs stepper
+node documentation-site/tests/smoke.mjs timepicker
 node documentation-site/tests/smoke.mjs toast
 node documentation-site/tests/smoke.mjs checkbox
 node documentation-site/tests/smoke.mjs articles --pages=colors,shape,iconography,status,charts,themes

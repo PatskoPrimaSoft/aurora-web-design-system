@@ -6,6 +6,7 @@ const core=read('dist/angular/core.mjs');assert.doesNotMatch(core,/from\s*['"]ec
 await import('@angular/compiler');
 const publicApi=await import('../../dist/angular/core.mjs');
 assert.doesNotMatch(core, /@js-joda/);
+assert.equal(typeof publicApi.DsTimepickerComponent, 'function');
 const dates = await import('../../dist/angular/datepicker.mjs');
 assert.equal(typeof dates.DsCalendarComponent, 'function');
 assert.equal(typeof dates.DsDatepickerComponent, 'function');

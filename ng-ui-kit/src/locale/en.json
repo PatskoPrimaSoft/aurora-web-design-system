@@ -4,6 +4,12 @@
   "chipList": { "remove": "Remove {{label}}" },
   "stepper": { "completed": "Step completed" },
   "button": { "loading": "Performing action" },
+  "timepicker": {
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "selectTime": "Select time"
+  },
   "datepicker": {
     "previousMonth": "Previous month",
     "nextMonth": "Next month",

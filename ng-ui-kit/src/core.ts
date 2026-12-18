@@ -37,6 +37,7 @@ export * from './components/tabs/tabs.component';
 export * from './components/tabs/tab-label.directive';
 export { DsTabPanelComponent } from './components/tabs/tab-panel.component';
 export * from './components/switch/switch.component';
+export * from './components/timepicker/timepicker.component';
 export * from './components/spinner/spinner.component';
 export * from './components/skeleton/skeleton-block.component';
 export * from './components/skeleton/skeleton-text.component';

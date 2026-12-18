@@ -4,6 +4,12 @@
   "chipList": { "remove": "Удалить {{label}}" },
   "stepper": { "completed": "Шаг завершён" },
   "button": { "loading": "Выполнение действия" },
+  "timepicker": {
+    "hours": "Часы",
+    "minutes": "Минуты",
+    "seconds": "Секунды",
+    "selectTime": "Выбрать время"
+  },
   "datepicker": {
     "previousMonth": "Предыдущий месяц",
     "nextMonth": "Следующий месяц",

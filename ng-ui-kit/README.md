@@ -9,7 +9,7 @@ Angular 19.2.25 и 20.3.34.
 | Путь | Назначение |
 | --- | --- |
 | `src/` | Компоненты, сервис темы, директива скоупа и интеграция ECharts |
-| `src/core.ts`, `src/echarts.ts` | Публичные экспорты |
+| `src/core.ts`, `src/datepicker.ts`, `src/echarts.ts` | Публичные экспорты |
 | `src/components/` | Компоненты, директивы и документация их API |
 | `docs/development.md` | Правила разработки Angular-компонентов |
 | `tools/` | Сборка библиотеки и проверки установленного пакета |
@@ -84,6 +84,7 @@ mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-legacy
 - [Badge DsBadgeComponent](src/components/badge/README.md)
 - [Chip list DsChipListComponent](src/components/chip-list/README.md)
 - [Switch DsSwitchComponent](src/components/switch/README.md)
+- [Timepicker — ввод и выбор времени суток](src/components/timepicker/README.md)
 - [Form field и dsInput](src/components/form-field/README.md)
 - [Spinner DsSpinnerComponent](src/components/spinner/README.md)
 - [Skeleton DsSkeletonBlockComponent и DsSkeletonTextComponent](src/components/skeleton/README.md)

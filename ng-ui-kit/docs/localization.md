@@ -41,6 +41,9 @@ export const appConfig: ApplicationConfig = {
 - `chipList.remove` задаёт шаблон имени кнопки удаления. Сохраните `{{label}}` для названия элемента, иначе сработает встроенный шаблон. В `removeLabel` элемента передавайте готовую фразу.
 - `stepper.completed` описывает завершённый шаг. Его можно заменить через `completedLabel`.
 - `button.loading` задаёт подпись внутреннего индикатора Button и FAB.
+- В группе `timepicker` ключи `hours`, `minutes`, `seconds` задают названия полей
+  и колонок. `selectTime` задаёт имя кнопки часов и панели. При смене языка
+  сохраняется 24-часовой формат.
 - В группе `datepicker` подписи стрелок меняются в зависимости от экрана.
   Пары previousMonth/nextMonth, previousYear/nextYear и previousYears/nextYears отвечают
   за переход на месяц, год и страницу из 12 лет соответственно.

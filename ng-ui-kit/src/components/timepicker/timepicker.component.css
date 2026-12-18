@@ -1,0 +1,110 @@
+:host {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.field {
+  display: inline-flex;
+  box-sizing: border-box;
+  min-height: var(--ds-field-h);
+  align-items: center;
+  gap: var(--ds-gap-2xs);
+  padding: 0 var(--ds-gap-xs) 0 var(--ds-gap-sm);
+  background: var(--ds-surface);
+  color: var(--ds-fg);
+  font: var(--ds-type-mono);
+  transition: var(--ds-transition-control);
+}
+.field[data-ds-field-disabled] {
+  color: var(--ds-fg-disabled);
+  background: var(--ds-surface-disabled);
+  border-color: var(--ds-border-control-disabled);
+}
+.field.embedded {
+  padding: 0;
+  min-height: 0;
+  background: transparent;
+}
+input,
+button {
+  box-sizing: border-box;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  font: var(--ds-type-mono);
+  border-radius: var(--ds-radius-xs);
+}
+input {
+  width: var(--ds-control-h-sm);
+  height: var(--ds-control-h);
+  text-align: center;
+}
+input:focus {
+  outline: none;
+  background: var(--ds-surface-selected);
+}
+.embedded input:focus,
+.clock:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-focus-color);
+  outline-offset: var(--ds-focus-offset);
+}
+input::placeholder {
+  color: var(--ds-fg-subtle);
+  opacity: 1;
+}
+button {
+  cursor: pointer;
+}
+button:hover {
+  background: var(--ds-surface-hover);
+}
+.clock {
+  display: grid;
+  place-items: center;
+  margin-left: var(--ds-gap-xs);
+  color: var(--ds-fg-muted);
+  width: var(--ds-control-h);
+  height: var(--ds-control-h);
+}
+input:disabled::placeholder,
+:is(input, button):disabled {
+  color: var(--ds-fg-disabled);
+  background: transparent;
+  cursor: not-allowed;
+}
+.columns {
+  display: flex;
+  gap: var(--ds-gap-sm);
+}
+.column {
+  flex: 1;
+  min-width: 64px;
+  text-align: center;
+  color: var(--ds-fg-muted);
+  font: var(--ds-type-caption);
+  overflow-wrap: anywhere;
+}
+.options {
+  position: relative;
+  margin-top: var(--ds-gap-xs);
+  max-height: calc(5 * var(--ds-row-h));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--ds-fg);
+}
+.options button {
+  display: block;
+  width: 100%;
+  min-height: var(--ds-row-h);
+}
+.options button[aria-selected="true"] {
+  background: var(--ds-brand);
+  color: var(--ds-on-brand);
+}
+.options button:focus-visible {
+  outline: var(--ds-focus-width) solid currentColor;
+  outline-offset: calc(-1 * var(--ds-focus-width));
+}

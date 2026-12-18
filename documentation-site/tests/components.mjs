@@ -2,6 +2,122 @@ import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
 import { pageViolations } from './accessibility.mjs';
 
+export async function checkTimepickerPage({ page, url, modes }) {
+  await page.goto(url + 'components/datepicker');
+  await page.getByRole('link', { name: 'пример Datepicker и Timepicker в одной панели' }).click();
+  await expect(page).toHaveURL(/components\/timepicker.*#range$/);
+  await expect(page.locator('#range')).toBeInViewport();
+
+  const basic = page.locator('#timepicker-basic-demo');
+  const range = page.locator('#timepicker-range-demo');
+  const panel = range.getByRole('dialog', { name: 'Период отчёта' });
+  const trigger = range.getByRole('button', { name: 'Выбрать период' });
+  const start = panel.getByRole('group', { name: 'Время начала' });
+  const apply = panel.getByRole('button', { name: 'Применить' });
+  const result = range.getByRole('status');
+  for (const [theme, appearance, density] of modes) {
+    for (const width of [1472, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(
+        url + `components/timepicker?theme=${theme}&appearance=${appearance}&density=${density}`,
+      );
+      const hours = basic.getByRole('textbox', { name: 'Часы' });
+      await expect(hours).toHaveValue('08');
+      const field = basic.locator('[data-ds-field]');
+      await expect(field).toHaveCSS(
+        'height',
+        await field.evaluate((el) => getComputedStyle(el).getPropertyValue('--ds-field-h').trim()),
+      );
+      await hours.press('x');
+      await page.keyboard.press('Tab');
+      await expect(hours).toHaveValue('08');
+      await basic.getByRole('button', { name: 'Очистить' }).click();
+      await basic.getByRole('textbox', { name: 'Часы' }).pressSequentially('12');
+      await expect(basic.getByRole('textbox', { name: 'Минуты' })).toBeFocused();
+      await page.keyboard.type('34');
+      await page.keyboard.press('Tab');
+      await expect(basic.getByRole('status')).toContainText('45240');
+      const seconds = page.locator('#timepicker-seconds-demo');
+      const clock = seconds.getByRole('button', { name: 'Выбрать время' });
+      await clock.press('Enter');
+      await expect(seconds.getByRole('listbox')).toHaveCount(3);
+      await expect(
+        seconds.getByRole('listbox').first().getByRole('option', { name: '00' }),
+      ).toBeFocused();
+      await seconds.getByText('Часы', { exact: true }).click();
+      await expect(seconds.getByRole('dialog')).toBeFocused();
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('End');
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('ArrowUp');
+      await expect(seconds.getByRole('status')).toContainText('82919');
+      await page.keyboard.press('Escape');
+      await expect(clock).toBeFocused();
+
+      const form = page.locator('#timepicker-form-demo');
+      await form.getByRole('button', { name: 'Сохранить' }).click();
+      await expect(form.getByRole('alert')).toHaveText('Обязательное поле');
+      await form.getByRole('textbox').first().fill('07');
+      await form.getByRole('button', { name: 'Сохранить' }).click();
+      await expect(form.getByRole('status')).toContainText('25200');
+      await form.getByRole('textbox').first().clear();
+      await form.getByRole('textbox').last().clear();
+      await form.getByRole('button', { name: 'Сохранить' }).click();
+      await expect(form.getByRole('alert')).toHaveText('Обязательное поле');
+      await expect(form.getByRole('status')).toHaveCount(0);
+
+      const states = page.locator('#timepicker-states-demo');
+      const entry = states.getByRole('group', { name: 'Время въезда' });
+      const exit = states.getByRole('group', { name: 'Время выезда' });
+      await expect(entry.locator('[data-ds-field]')).toHaveAttribute('data-ds-field', 'warning');
+      await expect(exit.locator('[data-ds-field]')).toHaveAttribute('data-ds-field', 'error');
+      await entry.getByRole('textbox').first().fill('08');
+      await exit.getByRole('textbox').first().fill('21');
+      await expect(states.locator('[data-ds-field="default"]')).toHaveCount(3);
+
+      const original = await result.innerText();
+      await trigger.evaluate((el) => el.scrollIntoView({ block: 'start' }));
+      await trigger.click();
+      await expect(panel.getByRole('grid')).toHaveCount(width === 390 ? 1 : 2);
+      await expect(apply).toBeInViewport({ ratio: 1 });
+      const innerClock = start.getByRole('button', { name: 'Выбрать время' });
+      await innerClock.click();
+      await expect(start.getByRole('listbox')).toHaveCount(2);
+      await start.getByRole('listbox').first().getByRole('option', { name: '09' }).click();
+      await page.keyboard.press('Escape');
+      await expect(innerClock).toBeFocused();
+      await expect(panel).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(panel).toBeHidden();
+      await expect(result).toHaveText(original);
+
+      await trigger.click();
+      await expect(start.getByRole('textbox').first()).toHaveValue('08');
+      const day = panel.locator('[data-date]').first();
+      await day.click();
+      await expect(apply).toBeDisabled();
+      await day.click();
+      await start.getByRole('textbox').first().fill('19');
+      await expect(apply).toBeDisabled();
+      await start.getByRole('textbox').first().fill('09');
+      await expect(apply).toBeEnabled();
+      const bounds = await panel.boundingBox();
+      assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= width);
+      assert.ok(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+      await apply.click();
+      await expect(result).toContainText('09:00');
+      await expect(trigger).toBeFocused();
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+        false,
+      );
+      assert.deepEqual(await pageViolations(page), [], 'Timepicker page accessibility');
+    }
+  }
+}
+
 export async function checkCalendarPage({ page, url, modes }) {
   const single = page.locator('#datepicker-single-demo');
   const double = page.locator('#datepicker-double-demo');

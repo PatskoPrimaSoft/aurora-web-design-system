@@ -5,6 +5,10 @@ Policy: [Versions and publishing](docs/release.md#versioning).
 
 ## [Unreleased]
 
+- В основной вход Angular UI kit добавлен `DsTimepickerComponent`. Время можно
+  ввести с клавиатуры или выбрать в колонках часов, минут и секунд. Поле работает
+  с Angular Forms и двусторонней привязкой, поддерживает русские и английские подписи.
+
 - В `@primasoftllc/design-system/angular/datepicker` добавлены Datepicker и Calendar.
   Datepicker поддерживает выбор даты или периода на одном и двух месяцах,
   навигацию по годам, ограничения и шаблоны. Calendar предоставляет сетку

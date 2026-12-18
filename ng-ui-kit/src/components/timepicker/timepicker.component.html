@@ -1,0 +1,38 @@
+@let appearance = visualState;
+<div class="field" [class.embedded]="embedded()"
+  [attr.data-ds-field]="embedded() ? null : appearance"
+  [attr.data-ds-field-disabled]="isDisabled() ? '' : null">
+  @for (field of fields(); track field.key; let i = $index) {
+    @if (i) { <span aria-hidden="true">:</span> }
+    <input #part type="text" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="00"
+      [attr.aria-label]="labels()[field.key]"
+      [attr.aria-invalid]="appearance === 'error'"
+      [value]="parts()[i]" [disabled]="isDisabled()"
+      (focus)="focusPart(part)" (blur)="commitPart(i)"
+      (input)="typePart(i, part)" (keydown)="step($event, i, part)" />
+  }
+  <button type="button" class="clock" [disabled]="isDisabled()" [dsTrigger]="panel"
+    [attr.aria-label]="labels().selectTime" aria-haspopup="dialog">
+    <ds-icon name="schedule" size="sm" />
+  </button>
+</div>
+
+<ds-panel #panel role="dialog" tabindex="-1" [attr.aria-label]="labels().selectTime" (opened)="openColumns()">
+  @if (panel.open()) {
+    <div class="columns">
+      @for (field of fields(); track field.key; let i = $index) {
+        <div class="column">
+          <span aria-hidden="true">{{ labels()[field.key] }}</span>
+          <div class="options" #list role="listbox" [attr.aria-label]="labels()[field.key]"
+            (keydown)="navigate($event, i, list)">
+            @for (value of field.options; track value) {
+              @let selected = (parts()[i] || '00') === value;
+              <button type="button" role="option" [attr.aria-selected]="selected"
+                [attr.tabindex]="selected ? 0 : -1" (click)="choose(i, value)">{{ value }}</button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</ds-panel>

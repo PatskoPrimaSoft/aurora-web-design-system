@@ -80,6 +80,14 @@ export const routes: Routes = [
     title: 'Datepicker — Aurora',
   },
   {
+    path: 'components/timepicker',
+    loadComponent: () =>
+      import('./pages/components/timepicker/timepicker-page.component').then(
+        (m) => m.TimepickerPageComponent,
+      ),
+    title: 'Timepicker — Aurora',
+  },
+  {
     path: 'components/radio-group',
     component: RadioGroupPageComponent,
     title: 'Radio group — Aurora',

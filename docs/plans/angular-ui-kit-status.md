@@ -123,17 +123,17 @@
 затем реализуем его в отдельной ветке с примерами и тестами. По ходу проверяем,
 какие демонстрации на сайте уже можно собрать целиком.
 
+[Calendar](../../ng-ui-kit/src/components/calendar/README.md) и
+[Datepicker](../../ng-ui-kit/src/components/datepicker/README.md) доступны через
+`/angular/datepicker`, [Timepicker](../../ng-ui-kit/src/components/timepicker/README.md)
+через основной вход `/angular`. Приложение связывает даты и время и проверяет
+порядок границ, как в примере `/components/timepicker#range`.
+
 ### Очередь компонентов
 
-1. **Timepicker** — следующий отдельный компонент для выбора времени.
-   [Calendar](../../ng-ui-kit/src/components/calendar/README.md) и
-   [Datepicker](../../ng-ui-kit/src/components/datepicker/README.md) перенесены
-   из `locator-front` в отдельный вход `/angular/datepicker`. На общей странице
-   `/components/datepicker` показан в том числе пример поля даты с панелью.
-   Поле даты и времени собирает приложение.
-2. **File dropzone** — выбор файлов через системное окно или перетаскивание.
+1. **File dropzone** — выбор файлов через системное окно или перетаскивание.
    Загрузкой файлов на сервер управляет приложение.
-3. **Tree** (`ds-tree`) — обсудить рекурсивные списки, раскрытие узлов и групповой
+2. **Tree** (`ds-tree`) — обсудить рекурсивные списки, раскрытие узлов и групповой
    выбор отдельно от Accordion.
 
 ### После очереди компонентов

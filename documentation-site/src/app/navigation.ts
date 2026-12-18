@@ -127,6 +127,7 @@ export const componentNavigation: NavigationGroup[] = [
       { title: 'Radio group', path: '/components/radio-group' },
       { title: 'Select', path: '/components/select' },
       { title: 'Switch', path: '/components/switch' },
+      { title: 'Timepicker', path: '/components/timepicker' },
     ],
   },
   {

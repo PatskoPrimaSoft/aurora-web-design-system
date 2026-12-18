@@ -15,6 +15,7 @@ import {
   checkSpinnerPage,
   checkStepperPage,
   checkToastPage,
+  checkTimepickerPage,
   checkTooltipPage,
 } from './components.mjs';
 
@@ -28,6 +29,7 @@ const checks = {
   components: checkComponents,
   banner: checkBannerPage,
   calendar: checkCalendarPage,
+  timepicker: checkTimepickerPage,
   card: checkCardPage,
   checkbox: checkCheckboxPage,
   skeleton: checkSkeletonPage,

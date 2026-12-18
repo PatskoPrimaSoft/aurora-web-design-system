@@ -6,6 +6,12 @@ import ru from './ru.json';
 
 /** Служебные подписи UI kit. Текст данных и действий задаёт приложение. */
 export interface DsTranslations {
+  readonly timepicker: {
+    readonly hours: string;
+    readonly minutes: string;
+    readonly seconds: string;
+    readonly selectTime: string;
+  };
   readonly datepicker: {
     readonly previousMonth: string;
     readonly nextMonth: string;
@@ -64,6 +70,12 @@ export class DsLocaleService {
 
     const remove = overrides.chipList?.remove?.trim();
     return {
+      timepicker: {
+        hours: overrides.timepicker?.hours?.trim() || base.timepicker.hours,
+        minutes: overrides.timepicker?.minutes?.trim() || base.timepicker.minutes,
+        seconds: overrides.timepicker?.seconds?.trim() || base.timepicker.seconds,
+        selectTime: overrides.timepicker?.selectTime?.trim() || base.timepicker.selectTime,
+      },
       datepicker: {
         previousMonth: overrides.datepicker?.previousMonth?.trim() || base.datepicker.previousMonth,
         nextMonth: overrides.datepicker?.nextMonth?.trim() || base.datepicker.nextMonth,

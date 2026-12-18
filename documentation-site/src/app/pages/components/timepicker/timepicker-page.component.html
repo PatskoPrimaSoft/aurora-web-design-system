@@ -1,0 +1,400 @@
+<aurora-article-layout title="Timepicker"
+  subtitle="Ввод времени суток с клавиатуры или выбор в списке часов, минут и секунд.">
+  <div class="guide-content">
+    <section aria-labelledby="examples">
+      <h2 id="examples" tabindex="-1">Живые примеры</h2>
+      <section class="example" aria-labelledby="basic">
+        <h3 id="basic" tabindex="-1">Время отправления</h3>
+        <p>
+          Введите часы и минуты или нажмите на значок часов. После двух цифр фокус переходит к
+          следующей части. Стрелки вверх и вниз меняют значение.
+        </p>
+        <ds-card class="demo"
+          id="timepicker-basic-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="stack">
+            <div class="row">
+              <ds-timepicker aria-label="Время отправления" [(value)]="departure" />
+              <button dsButton
+                type="button"
+                tone="secondary"
+                [disabled]="departure() === null"
+                (click)="departure.set(null)">
+                Очистить
+              </button>
+            </div>
+            <span role="status">
+              {{ departure() === null ? 'Время не выбрано' : departure() + ' с от полуночи' }}
+            </span>
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.basic" collapsible />
+      </section>
+      <section class="example" aria-labelledby="seconds">
+        <h3 id="seconds" tabindex="-1">Секунды и NgModel</h3>
+        <p>
+          Для точного времени включите showSeconds. В панели появится третья колонка. Нулевое
+          значение соответствует полуночи.
+        </p>
+        <ds-card class="demo"
+          id="timepicker-seconds-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="stack">
+            <ds-timepicker aria-label="Время записи" showSeconds [(ngModel)]="recorded" />
+            <span role="status">
+              {{ recorded === null ? 'Время не задано' : recorded + ' с от полуночи' }}
+            </span>
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.seconds" collapsible />
+      </section>
+      <section class="example" aria-labelledby="form">
+        <h3 id="form" tabindex="-1">Обязательное поле в Reactive Forms</h3>
+        <p>
+          Попробуйте сохранить пустое поле. Ошибка появится после выхода из поля или попытки
+          сохранить форму.
+        </p>
+        <ds-card class="demo"
+          id="timepicker-form-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="stack">
+            <form (ngSubmit)="save()" class="stack">
+              <span id="arrival-label">Время прибытия *</span>
+              <ds-timepicker aria-labelledby="arrival-label"
+                [formControl]="arrival"
+                (valueChange)="saved.set(null)"
+                [attr.aria-describedby]="
+                  arrival.invalid && arrival.touched ? 'arrival-error' : null
+                " />
+              @if (arrival.invalid && arrival.touched) {
+                <span id="arrival-error" class="error" role="alert">Обязательное поле</span>
+              }
+              <div class="row">
+                <button dsButton type="submit">Сохранить</button>
+                <button dsButton
+                  type="button"
+                  tone="secondary"
+                  (click)="arrival.reset(); saved.set(null)">
+                  Сбросить
+                </button>
+              </div>
+              @if (saved() !== null) {
+                <span role="status">Сохранено {{ saved() }} с от полуночи</span>
+              }
+            </form>
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.form" collapsible />
+      </section>
+      <section class="example" aria-labelledby="states">
+        <h3 id="states" tabindex="-1">Предупреждение, ошибка и недоступное поле</h3>
+        <p>
+          Измените время въезда и выезда. До 08:00 приложение показывает предупреждение о раннем
+          въезде, после 21:00 — ошибку выезда. Подтверждённое время менять нельзя.
+        </p>
+        <ds-card class="demo"
+          id="timepicker-states-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="stack">
+            <div class="row">
+              <ds-timepicker aria-label="Время въезда"
+                [(value)]="entry"
+                [state]="beforeShift() ? 'warning' : 'default'"
+                aria-describedby="shift-info" />
+              <span id="shift-info">Начало смены в 08:00</span>
+            </div>
+            <div class="row">
+              <ds-timepicker aria-label="Время выезда"
+                [(value)]="exit"
+                [state]="afterClosing() ? 'error' : 'default'"
+                aria-describedby="exit-info" />
+              <span [class.error]="afterClosing()" id="exit-info">Выезд разрешён до 21:00</span>
+            </div>
+            <div class="row">
+              <ds-timepicker aria-label="Подтверждённое время" [value]="12 * 3600" disabled />
+              <span>Расписание подтверждено</span>
+            </div>
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.states" collapsible />
+      </section>
+      <section class="example" aria-labelledby="embedded">
+        <h3 id="embedded" tabindex="-1">Время внутри общей рамки</h3>
+        <p>
+          В режиме embedded внешнюю рамку и отступы задаёт приложение. Клавиатурный фокус остаётся
+          видимым на каждой части.
+        </p>
+        <ds-card class="demo"
+          id="timepicker-embedded-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="stack">
+            <div class="hours" role="group" aria-label="Часы работы">
+              <ds-timepicker embedded aria-label="Открытие" [(value)]="opening" />
+              <span aria-hidden="true">—</span>
+              <ds-timepicker embedded aria-label="Закрытие" [(value)]="closing" />
+            </div>
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.embedded" collapsible />
+      </section>
+      <section class="example" aria-labelledby="range">
+        <h3 id="range" tabindex="-1">Дата и время в одной панели</h3>
+        <p>
+          Выберите две даты в Datepicker и задайте время начала и окончания. Для одного дня нажмите
+          на дату дважды. До нажатия «Применить» изменения остаются в панели.
+        </p>
+        <ds-card class="demo"
+          id="timepicker-range-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="stack">
+            <button dsButton
+              type="button"
+              tone="secondary"
+              [dsTrigger]="periodPanel"
+              (click)="beginPeriod()">
+              Выбрать период
+            </button>
+            <span role="status">{{ result() }}</span>
+            <ds-panel #periodPanel
+              [maxHeight]="640"
+              role="dialog"
+              aria-label="Период отчёта"
+              (closed)="anchor.set(null)">
+              @if (anchor(); as month) {
+                <div class="period">
+                  <ds-datepicker viewMode="double"
+                    selectionMode="range"
+                    fixedSixWeeks
+                    compactOnSmallScreens
+                    [anchorMonth]="month"
+                    [selected]="dates()"
+                    (selectionStarted)="first.set($event)"
+                    (selectedChange)="$event && dates.set($event); first.set(null)" />
+                  <div class="bounds">
+                    <div class="bound">
+                      <span>С {{ (first() ?? dates().start).toString() }}</span>
+                      <ds-timepicker aria-label="Время начала" [(value)]="start" />
+                    </div>
+                    <div class="bound">
+                      <span>По {{ first() ? '—' : dates().end.toString() }}</span>
+                      <ds-timepicker aria-label="Время окончания" [(value)]="end" />
+                    </div>
+                  </div>
+                  @if (problem()) {
+                    <span class="error" role="status">{{ problem() }}</span>
+                  }
+                  <div class="row actions">
+                    <button dsButton type="button" tone="secondary" (click)="periodPanel.close()">
+                      Отмена
+                    </button>
+                    <button dsButton
+                      type="button"
+                      [disabled]="!!problem()"
+                      (click)="applyPeriod(); periodPanel.close()">
+                      Применить
+                    </button>
+                  </div>
+                </div>
+              }
+            </ds-panel>
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.range" collapsible />
+      </section>
+    </section>
+    <section aria-labelledby="rules">
+      <h2 id="rules" tabindex="-1">Правила применения</h2>
+      <p>
+        Timepicker использует 24-часовой формат. Значение
+        <code>0</code>
+        означает полночь,
+        <code>null</code>
+        очищает поле. Для длительности и отклонений используйте отдельные поля с единицами
+        измерения.
+      </p>
+      <p>
+        Для подтверждения ввода перейдите к следующей части поля или нажмите Enter. Максимальное
+        значение часов — 23, минут и секунд — 59. Стрелки вверх и вниз меняют только текущую часть.
+        После изменения времени в режиме
+        <code>HH:mm</code>
+        секунды обнуляются.
+      </p>
+      <p>
+        Нажмите Tab для перехода между колонками, Home или End для выбора первого или последнего
+        значения. Escape закрывает список и возвращает фокус на кнопку часов.
+      </p>
+      <p>
+        Подписи меняются через
+        <a routerLink="/angular/localization" [queryParams]="settings.queryParams()">
+          настройки локализации
+        </a>. Для периода добавьте
+        <a routerLink="/components/datepicker" [queryParams]="settings.queryParams()">Datepicker</a>. Приложение проверяет порядок границ и определяет часовой пояс.
+      </p>
+    </section>
+    <section aria-labelledby="usage">
+      <h2 id="usage" tabindex="-1">Пример подключения</h2>
+      <p>
+        Импортируйте Timepicker из основного входа Angular. Для совместного примера с календарём
+        дополнительно понадобится
+        <code>&#64;js-joda/core</code>.
+      </p>
+      <aurora-code-block [snippet]="snippets.usage" />
+    </section>
+    <section aria-labelledby="parameters">
+      <h2 id="parameters" tabindex="-1">Параметры</h2>
+      <div class="table-scroll" role="region" aria-label="Параметры Timepicker" tabindex="0">
+        <table class="parameters-table">
+          <colgroup>
+            <col class="parameter-column" />
+            <col class="type-column" />
+            <col class="default-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Тип</th>
+              <th scope="col">По умолчанию</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>value</code></th>
+              <td>number | null</td>
+              <td>null</td>
+              <td>Целые секунды от полуночи, от 0 до 86 399. Поддерживает [(value)].</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>showSeconds</code></th>
+              <td>boolean</td>
+              <td>false</td>
+              <td>Добавляет третью часть поля и колонку секунд.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>embedded</code></th>
+              <td>boolean</td>
+              <td>false</td>
+              <td>Убирает фон, рамку и отступы для встраивания в общую оболочку.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>disabled</code></th>
+              <td>boolean</td>
+              <td>false</td>
+              <td>Запрещает ввод и закрывает список. Также управляется через Angular Forms.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>state</code></th>
+              <td>DsTimepickerState</td>
+              <td>default</td>
+              <td>
+                Варианты default, warning и error. Ошибка формы имеет приоритет над предупреждением.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>valueChange</code></th>
+              <td>number | null</td>
+              <td>—</td>
+              <td>Сообщает об изменении времени пользователем.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>focused / blurred</code></th>
+              <td>void</td>
+              <td>—</td>
+              <td>Вход и выход из всего поля, включая панель выбора.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="tokens">
+      <h2 id="tokens" tabindex="-1">Токены</h2>
+      <div class="table-scroll" role="region" aria-label="Токены Timepicker" tabindex="0">
+        <table class="tokens-table">
+          <colgroup>
+            <col class="token-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Токен</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>--ds-field-h</code></th>
+              <td>Высота поля с учётом плотности.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-control-h-sm</code></th>
+              <td>Ширина каждой части времени.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-surface</code></th>
+              <td>Фон поля.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-border-field</code></th>
+              <td>Рамка в обычном состоянии.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-radius-md</code></th>
+              <td>Скругление рамки.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-type-mono</code></th>
+              <td>Шрифт цифр.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-focus-color</code></th>
+              <td>Контур фокуса.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-row-h</code></th>
+              <td>Высота варианта в списке.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-brand</code></th>
+              <td>Заливка выбранного варианта.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-on-brand</code></th>
+              <td>Цвет выбранных цифр.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-warning-solid</code></th>
+              <td>Рамка предупреждения.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-danger-solid</code></th>
+              <td>Рамка ошибки.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-surface-disabled</code></th>
+              <td>Фон недоступного поля.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</aurora-article-layout>
