@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
 import{readFileSync,existsSync,readdirSync}from'node:fs';import{join,dirname,resolve}from'node:path';import{fileURLToPath}from'node:url';
 const root=fileURLToPath(new URL('../../',import.meta.url)),read=path=>readFileSync(join(root,path),'utf8'),pkg=JSON.parse(read('package.json'));
-for(const [entry,name]of[['./angular','core'],['./angular/echarts','echarts']])assert.deepEqual(pkg.exports[entry],{types:`./dist/angular/${name}.d.mts`,default:`./dist/angular/${name}.mjs`});
+for(const [entry,name]of[['./angular','core'],['./angular/echarts','echarts'],['./angular/datepicker','datepicker']])assert.deepEqual(pkg.exports[entry],{types:`./dist/angular/${name}.d.mts`,default:`./dist/angular/${name}.mjs`});
 const core=read('dist/angular/core.mjs');assert.doesNotMatch(core,/from\s*['"]echarts/);assert.match(core,/ɵɵngDeclareInjectable/);assert.match(core,/ɵɵngDeclareDirective/);
 await import('@angular/compiler');
 const publicApi=await import('../../dist/angular/core.mjs');
+assert.doesNotMatch(core, /@js-joda/);
+const dates = await import('../../dist/angular/datepicker.mjs');
+assert.equal(typeof dates.DsCalendarComponent, 'function');
+assert.equal(typeof dates.DsDatepickerComponent, 'function');
 assert.equal(typeof publicApi.provideDsLocale,'function','Angular entry must export locale configuration');
 assert.equal(publicApi.DsLocaleService,undefined,'locale service stays internal');
 assert.doesNotMatch(read('dist/angular/esm/locale/locale.service.d.ts'),/\.json['"]/,'consumers need no JSON imports');

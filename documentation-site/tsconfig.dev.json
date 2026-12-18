@@ -3,6 +3,9 @@
   "compilerOptions": {
     "paths": {
       "@primasoftllc/design-system/angular": ["../.tmp/documentation-site-resources/angular/core"],
+      "@primasoftllc/design-system/angular/datepicker": [
+        "../.tmp/documentation-site-resources/angular/datepicker"
+      ],
       "@primasoftllc/design-system/angular/echarts": [
         "../.tmp/documentation-site-resources/angular/echarts"
       ],

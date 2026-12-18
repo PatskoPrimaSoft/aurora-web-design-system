@@ -3,6 +3,7 @@ export * from './aurora-theme.service';
 export * from './aurora-scope.directive';
 export {
   provideDsLocale,
+  type DsCalendarLabels,
   type DsLocaleConfig,
   type DsTranslations,
   type DsTranslationOverrides,

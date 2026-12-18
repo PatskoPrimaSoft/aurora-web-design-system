@@ -42,6 +42,8 @@
     "ng-ui-kit/src/components/menu/README.md",
     "ng-ui-kit/src/components/accordion/README.md",
     "ng-ui-kit/src/components/card/README.md",
+    "ng-ui-kit/src/components/calendar/README.md",
+    "ng-ui-kit/src/components/datepicker/README.md",
     "ng-ui-kit/src/components/stepper/README.md",
     "ng-ui-kit/src/components/tabs/README.md",
     "ng-ui-kit/src/components/badge/README.md",
@@ -64,6 +66,10 @@
     "./angular": {
       "types": "./dist/angular/core.d.mts",
       "default": "./dist/angular/core.mjs"
+    },
+    "./angular/datepicker": {
+      "types": "./dist/angular/datepicker.d.mts",
+      "default": "./dist/angular/datepicker.mjs"
     },
     "./angular/echarts": {
       "types": "./dist/angular/echarts.d.mts",
@@ -113,12 +119,16 @@
     "@angular/common": "^19.2.25 || >=20.3.34",
     "@angular/core": "^19.2.25 || >=20.3.34",
     "@angular/forms": "^19.2.25 || >=20.3.34",
+    "@js-joda/core": "^5.7.0",
     "echarts": "^6.1.0",
     "react": "^18.3.0 || ^19.3.1",
     "react-dom": "^18.3.0 || ^19.3.1",
     "stylelint": "^16.10.0 || ^17.0.0"
   },
   "peerDependenciesMeta": {
+    "@js-joda/core": {
+      "optional": true
+    },
     "react": {
       "optional": true
     },
@@ -142,6 +152,7 @@
     }
   },
   "devDependencies": {
+    "@js-joda/core": "5.7.0",
     "@angular/build": "19.2.27",
     "@angular/cli": "19.2.27",
     "@angular/common": "19.2.25",

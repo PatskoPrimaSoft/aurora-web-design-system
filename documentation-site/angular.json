@@ -59,6 +59,7 @@
             "prebundle": {
               "exclude": [
                 "@primasoftllc/design-system/angular",
+                "@primasoftllc/design-system/angular/datepicker",
                 "@primasoftllc/design-system/angular/echarts"
               ]
             }

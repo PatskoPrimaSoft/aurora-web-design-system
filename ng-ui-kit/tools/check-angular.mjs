@@ -26,7 +26,7 @@ export async function checkAngular({root=toolRoot,tarball,workRoot,consumerNames
   for(const name of consumerNames){
    const consumer=join(work,name);copy(join(root,'ng-ui-kit/tests/consumers/angular-'+name),consumer);
    if(name==='19'||name==='base'){
-    for(const file of ['accordion-demo.ts','card-demo.ts','skeleton-demo.ts','button-demo.ts','button-example.ts','icon-demo.ts','icon-demo.html','fab-demo.ts','checkbox-demo.ts','radio-group-demo.ts','menu-demo.ts','stepper-demo.ts','tabs-demo.ts','labels-demo.ts','banner-demo.ts','toast-demo.ts','switch-demo.ts','spinner-demo.ts','spinner-demo.html','form-field-demo.ts','form-field-demo.html','form-field-demo.css']){
+    for(const file of ['accordion-demo.ts','calendar-demo.ts','card-demo.ts','skeleton-demo.ts','button-demo.ts','button-example.ts','icon-demo.ts','icon-demo.html','fab-demo.ts','checkbox-demo.ts','radio-group-demo.ts','menu-demo.ts','stepper-demo.ts','tabs-demo.ts','labels-demo.ts','banner-demo.ts','toast-demo.ts','switch-demo.ts','spinner-demo.ts','spinner-demo.html','form-field-demo.ts','form-field-demo.html','form-field-demo.css']){
      copyFileSync(join(root,'ng-ui-kit/tests/consumers/shared',file),join(consumer,'src',file));
     }
    }
@@ -66,6 +66,7 @@ export async function assertConsumers(page,consumers){
  await assertAngularStepper(page,url);
  await assertAngularCard(page,url);
  await assertAngularSkeleton(page,url);
+ await assertAngularCalendar(page,url);
  }
  await page.goto(consumers.legacyUrl+'/index.html');await page.waitForFunction(()=>window.legacyCheck);assert.deepEqual(await page.evaluate(()=>[window.legacyCheck.sameService,window.legacyCheck.sameConfig,window.legacyCheck.sameInstance,window.legacyCheck.chart,window.legacyCheck.watch]),[true,true,true,true,true]);
  await page.goto(consumers.chartsUrl+'/index.html');await page.waitForFunction(()=>window.auroraCheck);assert.equal(await page.evaluate(()=>window.auroraCheck.sameTheme),true);const before=await page.evaluate(()=>window.auroraCheck.read.fg);
@@ -73,6 +74,27 @@ export async function assertConsumers(page,consumers){
  const stopped=await page.evaluate(()=>{window.auroraCheck.stop();const n=window.auroraCheck.callbacks;document.getElementById('panel').setAttribute('data-ds-appearance','dark');return n;});await page.evaluate(()=>new Promise(r=>setTimeout(r,30)));assert.equal(await page.evaluate(()=>window.auroraCheck.callbacks),stopped);
  await page.goto(consumers.chartsUrl+'/global.html');await page.waitForFunction(()=>window.globalCheck);assert.equal(await page.evaluate(()=>window.globalCheck.registered),true);assert.ok(await page.evaluate(()=>window.globalCheck.option.color.length>0&&window.globalCheck.read.fg));assert.deepEqual(errors,[]);
 }
+export async function assertAngularCalendar(page, url) {
+  await page.goto(url + '/index.html');
+  const demo = page.locator('calendar-demo');
+  // The installed datepicker entry must share the application's locale provider with core.
+  await expect(demo.getByRole('columnheader').first()).toHaveAccessibleName(/понедельник/i);
+  const leap = demo.locator('[data-date="2024-02-29"]');
+  await expect(leap).toHaveAccessibleName(/29 февраля 2024/);
+  await leap.press('ArrowRight');
+  const march = demo.locator('[data-date="2024-03-01"]');
+  await expect(march).toBeFocused();
+  await march.press('Enter');
+  await expect(demo.locator('td[aria-selected="true"] button')).toHaveText('1');
+  const picker = demo.locator('ds-datepicker');
+  await expect(picker.locator('tbody tr')).toHaveCount(6);
+  await picker.locator('[data-date="2021-02-28"]').click();
+  await expect(demo.locator('output')).toHaveCount(0);
+  await picker.getByRole('button', { name: 'Следующий месяц' }).click();
+  await picker.locator('[data-date="2021-03-02"]').press('Enter');
+  await expect(demo.locator('output')).toHaveText('2021-02-28 — 2021-03-02');
+}
+
 export async function assertAngularSkeleton(page, url) {
   await page.goto(url + '/index.html');
   const demo = page.locator('skeleton-demo');

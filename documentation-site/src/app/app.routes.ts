@@ -72,6 +72,14 @@ export const routes: Routes = [
   { path: 'components/switch', component: SwitchPageComponent, title: 'Switch — Aurora' },
   { path: 'components/checkbox', component: CheckboxPageComponent, title: 'Checkbox — Aurora' },
   {
+    path: 'components/datepicker',
+    loadComponent: () =>
+      import('./pages/components/datepicker/datepicker-page.component').then(
+        (m) => m.DatepickerPageComponent,
+      ),
+    title: 'Datepicker — Aurora',
+  },
+  {
     path: 'components/radio-group',
     component: RadioGroupPageComponent,
     title: 'Radio group — Aurora',

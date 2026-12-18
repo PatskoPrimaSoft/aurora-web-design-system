@@ -54,9 +54,10 @@ mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-legacy
 
 ## Подключение и общие ресурсы
 
-Пакет и импорты сохраняются: `@primasoftllc/design-system/angular` и
-`@primasoftllc/design-system/angular/echarts`. Результат сборки находится
-в `dist/angular/` в корне репозитория.
+Основной вход — `@primasoftllc/design-system/angular`. Графики подключаются
+через `@primasoftllc/design-system/angular/echarts`, Datepicker и Calendar — через
+`@primasoftllc/design-system/angular/datepicker` вместе с `@js-joda/core@^5.7.0`.
+Результат сборки находится в `dist/angular/` в корне репозитория.
 
 Токены, стили, шрифты, npm-зависимости и CI общие для дизайн-системы.
 Прежние пути `components/src/templates/angular/` и `templates/angular/`
@@ -64,6 +65,8 @@ mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-legacy
 
 - [Правила разработки](docs/development.md)
 - [Локализация служебных подписей через provideDsLocale](docs/localization.md)
+- [Datepicker — выбор даты или периода, вход `/angular/datepicker`](src/components/datepicker/README.md)
+- [Calendar — сетка месяца, вход `/angular/datepicker`](src/components/calendar/README.md)
 - [Добавление компонентов](docs/adding-components.md)
 - [Кнопка DsButtonComponent](src/components/button/README.md)
 - [Иконка DsIconComponent](src/components/icon/README.md)

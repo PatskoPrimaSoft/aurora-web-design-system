@@ -24,6 +24,8 @@ Peer range — `^19.2.25 || >=20.3.34`: поддержка ветки 19.2 до�
 Компоненты и директивы Angular экспортируются через `@primasoftllc/design-system/angular`.
 Список компонентов и ссылки на их API находятся в [README библиотеки](../README.md).
 Интеграция ECharts доступна через отдельный вход `@primasoftllc/design-system/angular/echarts`.
+Calendar и Datepicker импортируются из `@primasoftllc/design-system/angular/datepicker`, которому
+нужен `@js-joda/core` версии `^5.7.0`. Сборка сохраняет общую локализацию с основным входом.
 React-компоненты поставляются из корневого входа до завершения миграции. Tarball устанавливается
 в четыре независимых consumer-приложения: Angular 19 core/components, Angular 20 core/components,
 Angular 20 charts и Angular 20 legacy. Проверки графиков и старых импортов сохраняются
@@ -39,14 +41,16 @@ Angular 19 уже вне upstream LTS; здесь он выбран как ве�
 
 ## Расположение и поставка
 
-- Реализации: `ng-ui-kit/src/components/<name>/`; публичные экспорты: `ng-ui-kit/src/core.ts`.
+- Реализации находятся в `ng-ui-kit/src/components/<name>/`. Публичные экспорты
+  основного входа находятся в `ng-ui-kit/src/core.ts`, календарей — в
+  `ng-ui-kit/src/datepicker.ts`, графиков — в `ng-ui-kit/src/echarts.ts`.
 - Standalone-компоненты с `ChangeDetectionStrategy.OnPush`, строгими шаблонами и типами.
 - Начиная с Angular 19 компоненты, директивы и pipes standalone по умолчанию;
   избыточный `standalone: true` в реализации и примерах не указывать.
 - Библиотека поставляется с partial compilation и сгенерированными декларациями.
   Потребитель не компилирует исходники из репозитория через `tsconfig.paths`.
-- Angular остаётся peer dependency. Базовый Angular-вход не импортирует React или ECharts;
-  графики остаются в `/angular/echarts`. Не добавлять зависимость от приложения.
+- Angular остаётся peer dependency. Базовый Angular-вход не импортирует React,
+  ECharts или js-joda. Не добавлять зависимость от приложения.
 - Стили и шрифты подключаются один раз через пакетный `styles.css`, как в руководстве.
   Компонентные стили поставляются вместе с компонентом; установка не требует копирования файлов.
 - Текущие публичные имена `provideAurora`, `AuroraThemeService` и `AuroraScopeDirective` сохраняются.
@@ -82,6 +86,10 @@ Inputs объявляются через стабильный Angular 19 `input(
 input/textarea, как dsInput, используются штатные value accessors Angular Forms;
 дублирующий CVA не добавляется. Form field отвечает за оболочку, а момент показа
 ошибки и содержимое dsError задаёт приложение. Для кнопки CVA не нужен.
+Calendar и Datepicker используются как части поля даты. Оба поддерживают
+`[(selected)]`. Calendar передаёт `LocalDate`, Datepicker — `DsDatepickerValue`.
+Связь с Angular Forms и подтверждение выбора остаются в поле приложения.
+
 Тексты интерфейса передаёт приложение. Внутренние служебные строки добавляйте
 в `DsTranslations`, оба словаря `src/locale/{en,ru}.json` и обработку частичных
 переводов в `DsLocaleService`. Сохраняйте приоритет явной подписи компонента.

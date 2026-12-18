@@ -1,0 +1,752 @@
+<aurora-article-layout title="Datepicker"
+  subtitle="Выбор даты или периода на одном или двух месяцах. Calendar позволяет собрать собственную навигацию.">
+  <div class="guide-content">
+    <section aria-labelledby="examples">
+      <h2 id="examples" tabindex="-1">Живые примеры</h2>
+      <section class="example" aria-labelledby="single">
+        <h3 id="single" tabindex="-1">Выбор даты</h3>
+        <p>
+          Выберите день. Для быстрого перехода нажмите на месяц или год в заголовке. Перелистывание
+          сохраняет выбранную дату.
+        </p>
+        <ds-card class="demo"
+          id="datepicker-single-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="picker-example">
+            <ds-datepicker [(selected)]="meeting" />
+            <span role="status">
+              Дата встречи: {{ meeting()?.start?.toString() ?? 'не выбрана' }}
+            </span>
+            <button dsButton
+              type="button"
+              tone="secondary"
+              [disabled]="!meeting()"
+              (click)="meeting.set(null)">
+              Сбросить
+            </button>
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.single" collapsible />
+      </section>
+      <section class="example" aria-labelledby="double">
+        <h3 id="double" tabindex="-1">Диапазон на двух месяцах</h3>
+        <p>
+          Нажмите на первую дату и наведите указатель на вторую. Границы можно выбирать в любом
+          порядке. На узком экране перелистывайте один месяц стрелками.
+        </p>
+        <ds-card class="demo"
+          id="datepicker-double-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="picker-example pair">
+            <ds-datepicker selectionMode="range"
+              viewMode="double"
+              anchorPosition="right"
+              [anchorMonth]="arrivalMonth"
+              [(selected)]="trip"
+              fixedSixWeeks
+              (selectionStarted)="draft.set($event)"
+              (selectedChange)="draft.set(null)" />
+            <span role="status">
+              @let dates = trip();
+              @if (draft(); as day) {
+                Первая дата {{ day.toString() }}. Выберите вторую дату.
+              } @else if (dates) {
+                Период поездки: {{ dates.start.toString() }} — {{ dates.end.toString() }}
+              }
+            </span>
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.double" collapsible />
+      </section>
+      <section class="example" aria-labelledby="field">
+        <h3 id="field" tabindex="-1">Поле с календарём в панели</h3>
+        <p>
+          Откройте календарь кнопкой в конце поля. Выберите дату и нажмите «Применить». Отмена или
+          Escape сохранят прежнее значение поля.
+        </p>
+        <ds-card class="demo"
+          id="datepicker-field-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="picker-example">
+            <ds-form-field label="Дата отправки" collapseEmptyMessages>
+              <input dsInput
+                readonly
+                placeholder="Выберите дату"
+                [value]="shipment()?.start?.toString() ?? ''" />
+              <button dsSuffix
+                dsButton
+                type="button"
+                tone="ghost"
+                icon="calendar_month"
+                aria-label="Открыть календарь"
+                (click)="beginEdit()"
+                [dsTrigger]="panel"></button>
+            </ds-form-field>
+            <ds-panel #panel (closed)="openingMonth.set(null)">
+              <div class="date-panel">
+                @if (openingMonth(); as anchor) {
+                  <ds-datepicker [(selected)]="pending" [anchorMonth]="anchor" />
+                }
+                <div class="date-actions">
+                  <button dsButton type="button" tone="ghost" (click)="panel.close()">
+                    Отмена
+                  </button>
+                  <button dsButton
+                    type="button"
+                    [disabled]="!pending()"
+                    (click)="shipment.set(pending()); panel.close()">
+                    Применить
+                  </button>
+                </div>
+              </div>
+            </ds-panel>
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.field" collapsible />
+      </section>
+      <section class="example" aria-labelledby="limits">
+        <h3 id="limits" tabindex="-1">Выбор года и ограничения</h3>
+        <p>
+          Начните с года, затем выберите месяц и рабочий день. Запись доступна с 15 сентября 2026
+          года по 30 апреля 2028 года. По выходным и в январе записи нет.
+        </p>
+        <ds-card class="demo"
+          id="datepicker-limits-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="picker-example">
+            <ds-datepicker startView="year"
+              [anchorMonth]="earliest"
+              [minDate]="earliest"
+              [maxDate]="latest"
+              [dateFilter]="canBook"
+              [(selected)]="booking" />
+            <span role="status">
+              Дата записи: {{ booking()?.start?.toString() ?? 'не выбрана' }}
+            </span>
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.limits" collapsible />
+      </section>
+      <section class="example" aria-labelledby="fixedStart">
+        <h3 id="fixedStart" tabindex="-1">Фиксированное начало периода</h3>
+        <p>
+          Аренда начинается 10 июня. Каждый клик выбирает только дату окончания. Последний доступный
+          день — 30 июня.
+        </p>
+        <ds-card class="demo"
+          id="datepicker-fixedStart-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="picker-example">
+            <ds-datepicker selectionMode="range"
+              [fixedStartDate]="pickup"
+              [anchorMonth]="pickup"
+              [maxDate]="returnBy"
+              [(selected)]="rental" />
+            <span role="status">Возврат: {{ rental()?.end?.toString() ?? 'выберите дату' }}</span>
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.fixedStart" collapsible />
+      </section>
+      <section class="example" aria-labelledby="annual">
+        <h3 id="annual" tabindex="-1">День и месяц без выбора года</h3>
+        <p>
+          Выберите месяц и день ежегодного напоминания. После декабря снова откроется январь того же
+          года. Приложение берёт из результата только день и месяц.
+        </p>
+        <ds-card class="demo"
+          id="datepicker-annual-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="picker-example">
+            <ds-datepicker dateMode="annual" startView="month" [(selected)]="reminder" />
+            <span role="status">
+              @if (reminder(); as date) {
+                Ежегодно: {{ date.start.dayOfMonth() }}.{{
+                  date.start.monthValue().toString().padStart(2, '0')
+                }}
+              } @else {
+                Напоминание не задано
+              }
+            </span>
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.annual" collapsible />
+      </section>
+      <section class="example" aria-labelledby="schedule">
+        <h3 id="schedule" tabindex="-1">Расписание с данными в ячейках</h3>
+        <p>
+          Под числом дня показано количество рейсов. При перелистывании приложение получает границы
+          видимого месяца. Под сеткой можно вывести итог за этот месяц.
+        </p>
+        <ds-card class="demo"
+          id="datepicker-schedule-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="picker-example wide">
+            <ds-datepicker layout="page"
+              [anchorMonth]="scheduleStart"
+              [dayContent]="trips"
+              [monthFooter]="summary"
+              [(selected)]="workday"
+              (visibleRangeChange)="visible.set($event)" />
+            <ng-template #trips let-day>
+              @if (flights(day); as count) {
+                <span [attr.aria-label]="count + ' рейса'">+{{ count }}</span>
+              }
+            </ng-template>
+            <ng-template #summary let-month="month">
+              Рейсов за месяц: {{ total(month) }}
+            </ng-template>
+            @if (visible(); as days) {
+              <span>На экране: {{ days.start.toString() }} — {{ days.end.toString() }}</span>
+            }
+            <span role="status">
+              @if (workday(); as date) {
+                {{ date.start.toString() }} · рейсов: {{ flights(date.start) }}
+              } @else {
+                Выберите день
+              }
+            </span>
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.schedule" collapsible />
+      </section>
+      <section class="example" aria-labelledby="calendar">
+        <h3 id="calendar" tabindex="-1">Calendar · выбор даты</h3>
+        <p>
+          Сетка показывает один месяц. Стрелки в заголовке добавляет приложение. Выберите день или
+          перейдите к нему с клавиатуры и нажмите Enter.
+        </p>
+        <ds-card class="demo"
+          id="datepicker-calendar-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="calendar-example">
+            <div class="month-nav">
+              <button dsButton
+                type="button"
+                tone="ghost"
+                icon="chevron_left"
+                aria-label="Предыдущий месяц"
+                (click)="month.set(month().minusMonths(1))"></button>
+              <strong aria-live="polite">{{ title(month()) }}</strong>
+              <button dsButton
+                type="button"
+                tone="ghost"
+                icon="chevron_right"
+                aria-label="Следующий месяц"
+                (click)="month.set(month().plusMonths(1))"></button>
+            </div>
+            <ds-calendar [(month)]="month"
+              [(selected)]="selected"
+              [today]="markToday() ? undefined : null" />
+            <span role="status">Выбрано: {{ selected()?.toString() ?? 'нет даты' }}</span>
+            <ds-switch label="Отмечать сегодня" [(checked)]="markToday" />
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.calendar" collapsible />
+      </section>
+      <section class="example" aria-labelledby="range">
+        <h3 id="range" tabindex="-1">Calendar · свой выбор рабочих дат</h3>
+        <p>
+          Первый клик задаёт начало периода, второй — конец. Выходные могут попасть внутрь периода.
+          Выбрать их границами нельзя. Правила выбора задаёт приложение.
+        </p>
+        <ds-card class="demo"
+          id="datepicker-range-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="calendar-example">
+            <div class="month-nav">
+              <button dsButton
+                type="button"
+                tone="ghost"
+                icon="chevron_left"
+                aria-label="Предыдущий месяц"
+                (click)="periodMonth.set(periodMonth().minusMonths(1))"></button>
+              <strong aria-live="polite">{{ title(periodMonth()) }}</strong>
+              <button dsButton
+                type="button"
+                tone="ghost"
+                icon="chevron_right"
+                aria-label="Следующий месяц"
+                (click)="periodMonth.set(periodMonth().plusMonths(1))"></button>
+            </div>
+            <ds-calendar [(month)]="periodMonth"
+              [dateFilter]="weekday"
+              [range]="range()"
+              (selectedChange)="pick($event)" />
+            <span role="status">
+              @if (choosingEnd()) {
+                Начало: {{ range().start }}. Выберите конец периода.
+              } @else {
+                {{ range().start }} — {{ range().end }}
+              }
+            </span>
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.range" collapsible />
+      </section>
+      <section class="example" aria-labelledby="weeks">
+        <h3 id="weeks" tabindex="-1">Высота месяца и шаблон дня</h3>
+        <p>
+          Сравните февраль, апрель и май 2021 года. Они занимают четыре, пять и шесть строк.
+          Включите фиксированную высоту и перелистните месяц. Под числами по средам показано
+          количество рейсов.
+        </p>
+        <ds-card class="demo"
+          id="datepicker-weeks-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="calendar-example">
+            <div class="months">
+              @for (date of samples; track date.monthValue()) {
+                <button dsButton
+                  type="button"
+                  size="sm"
+                  tone="secondary"
+                  (click)="sample.set(date)">
+                  {{ monthName(date) }}
+                </button>
+              }
+            </div>
+            <ds-switch label="Всегда шесть недель" [(checked)]="fixed" />
+            <strong aria-live="polite">{{ title(sample()) }}</strong>
+            <ds-calendar [(month)]="sample"
+              [(selected)]="tripDate"
+              [fixedSixWeeks]="fixed()"
+              [dayContent]="trips"
+              [today]="null" />
+            <ng-template #trips let-day>
+              @if (day.dayOfWeek().value() === 3) {
+                <span role="img" aria-label="Два рейса">+2</span>
+              }
+            </ng-template>
+          </div>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.weeks" collapsible />
+      </section>
+    </section>
+    <section aria-labelledby="rules">
+      <h2 id="rules" tabindex="-1">Правила применения</h2>
+      <p>
+        Для выбора даты или периода используйте
+        <code>ds-datepicker</code>. Событие
+        <code>selectedChange</code>
+        передаёт обе границы периода. При выборе одного дня они совпадают. При выборе диапазона
+        двумя кликами первый вызывает
+        <code>selectionStarted</code>, второй подтверждает выбор. Если задана
+        <code>fixedStartDate</code>, каждый клик сразу выбирает конец периода.
+      </p>
+      <p>
+        <code>selected</code>
+        задаёт выделение,
+        <code>anchorMonth</code>
+        — видимый месяц. Чтобы открыть календарь на сохранённой дате, передайте её в
+        <code>anchorMonth</code>. Значение для формы и момент его подтверждения определяет приложение.
+      </p>
+      <p>
+        Неделя начинается с понедельника. Дни соседних месяцев остаются пустыми. По умолчанию в
+        сетке от четырёх до шести недель. Для двух месяцев рядом удобно включить
+        <code>fixedSixWeeks</code>. В компактном режиме одного месяца без шаблона дня Datepicker резервирует высоту шести
+        недель, чтобы при перелистывании панель сохраняла размер.
+      </p>
+      <p>
+        Стрелки перемещают фокус на день или неделю. Home и End ведут к границам недели, Page Up и
+        Page Down меняют месяц. Нажмите Enter или Пробел для выбора.
+      </p>
+      <p>
+        Для собственной шапки и правил выбора используйте
+        <code>ds-calendar</code>. Эта сетка передаёт одну дату, подсветку периода задаёт приложение через
+        <code>range</code>. Внутри кнопки дня можно показывать текст и графику без ссылок и других кнопок.
+      </p>
+      <p>
+        Язык и подписи календаря задаются в
+        <a routerLink="/angular/localization"
+          fragment="calendar"
+          [queryParams]="settings.queryParams()">
+          настройках локализации
+        </a>.
+      </p>
+    </section>
+    <section aria-labelledby="usage">
+      <h2 id="usage" tabindex="-1">Пример подключения</h2>
+      <p>
+        Для работы с датами установите
+        <code>npm install &#64;js-joda/core&#64;^5.7.0</code>. Для остальных компонентов UI kit эта зависимость необязательна.
+      </p>
+      <aurora-code-block [snippet]="snippets.usage" />
+    </section>
+    <section aria-labelledby="parameters">
+      <h2 id="parameters" tabindex="-1">Параметры Datepicker</h2>
+      <div class="table-scroll" role="region" aria-label="Параметры Datepicker" tabindex="0">
+        <table class="parameters-table">
+          <colgroup>
+            <col class="parameter-column" />
+            <col class="type-column" />
+            <col class="default-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Тип</th>
+              <th scope="col">По умолчанию</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>selected</code></th>
+              <td>DsDatepickerValue | null</td>
+              <td>null</td>
+              <td>
+                Выбор с включительными границами start и end. Поддерживает двустороннюю привязку.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>selectionMode</code></th>
+              <td>'single' | 'range'</td>
+              <td>single</td>
+              <td>Один день или диапазон.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>viewMode</code></th>
+              <td>'single' | 'double'</td>
+              <td>single</td>
+              <td>Один или два соседних месяца. Число месяцев не зависит от режима выбора.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>anchorMonth</code></th>
+              <td>LocalDate</td>
+              <td>Сегодня</td>
+              <td>Опорный месяц при открытии или изменении параметра.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>anchorPosition</code></th>
+              <td>'left' | 'right'</td>
+              <td>left</td>
+              <td>Положение опорного месяца в паре.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>startView</code></th>
+              <td>'day' | 'month' | 'year'</td>
+              <td>day</td>
+              <td>Начальный экран выбора.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>fixedStartDate</code></th>
+              <td>LocalDate | null</td>
+              <td>null</td>
+              <td>
+                Фиксированное начало диапазона должно проходить ограничения и фильтр. Каждый выбор
+                меняет конец.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>dateMode</code></th>
+              <td>'date' | 'annual'</td>
+              <td>date</td>
+              <td>
+                В annual выбирают день и месяц текущего года. Только для одиночного выбора на одном
+                месяце.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>minDate, maxDate</code></th>
+              <td>LocalDate | null</td>
+              <td>null</td>
+              <td>Ограничения выбора с включительными границами.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>dateFilter</code></th>
+              <td>DsDatepickerDateFilter | null</td>
+              <td>null</td>
+              <td>
+                Разрешает выбор дня или границы периода. Дни внутри диапазона могут быть недоступны.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>today</code></th>
+              <td>LocalDate | null</td>
+              <td>Сегодня</td>
+              <td>Отметка текущей даты. Значение null скрывает её.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>layout</code></th>
+              <td>'compact' | 'page'</td>
+              <td>compact</td>
+              <td>В режиме page кнопки занимают всю ширину ячейки.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>fixedSixWeeks</code></th>
+              <td>boolean</td>
+              <td>false</td>
+              <td>Дополняет сетку до шести недель пустыми ячейками.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>mobileLayout</code></th>
+              <td>boolean | null</td>
+              <td>null</td>
+              <td>
+                Автоматически до 600 px включительно виден один месяц. Можно задать режим явно.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>compactOnSmallScreens</code></th>
+              <td>boolean</td>
+              <td>false</td>
+              <td>Убирает пустые недели и резерв высоты в мобильной компоновке.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>showNavigation</code></th>
+              <td>boolean</td>
+              <td>true</td>
+              <td>Показывает кнопки перелистывания.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>previousDisabled, nextDisabled</code></th>
+              <td>boolean</td>
+              <td>false</td>
+              <td>
+                Блокируют перелистывание назад и вперёд кнопками и клавиатурой на экране дней.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>dayContent</code></th>
+              <td>TemplateRef&lt;DsDatepickerDayContext&gt; | null</td>
+              <td>null</td>
+              <td>Шаблон под номером дня. Получает дату, selected и disabled.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>monthFooter</code></th>
+              <td>TemplateRef&lt;DsDatepickerMonthContext&gt; | null</td>
+              <td>null</td>
+              <td>
+                Шаблон под сеткой. Получает сторону left или right и месяц в month. В double
+                доступны обе стороны даже на мобильном экране.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>selectionStarted</code></th>
+              <td>Событие LocalDate</td>
+              <td>—</td>
+              <td>Первая дата при выборе диапазона двумя кликами.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>selectedChange</code></th>
+              <td>Событие DsDatepickerValue | null</td>
+              <td>—</td>
+              <td>Завершённый выбор. При выборе одного дня start и end равны.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>visibleRangeChange</code></th>
+              <td>Событие DsDatepickerValue</td>
+              <td>—</td>
+              <td>
+                Начало первого и конец последнего видимого месяца при первом показе и смене периода.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="calendar-parameters">
+      <h2 id="calendar-parameters" tabindex="-1">Параметры Calendar</h2>
+      <div class="table-scroll" role="region" aria-label="Параметры Calendar" tabindex="0">
+        <table class="parameters-table">
+          <colgroup>
+            <col class="parameter-column" />
+            <col class="type-column" />
+            <col class="default-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Тип</th>
+              <th scope="col">По умолчанию</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>month</code></th>
+              <td>LocalDate | null</td>
+              <td>null</td>
+              <td>Видимый месяц. Без значения календарь сам перелистывает месяцы.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>selected</code></th>
+              <td>LocalDate | null</td>
+              <td>null</td>
+              <td>Одиночная отметка. Поддерживает двустороннюю привязку.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>range</code></th>
+              <td>DsDatepickerValue | null</td>
+              <td>null</td>
+              <td>Подсветка от start до end включительно. Обе границы имеют тип LocalDate.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>today</code></th>
+              <td>LocalDate | null</td>
+              <td>Сегодня</td>
+              <td>Местная дата обновляется в полночь. Передайте null, чтобы убрать отметку.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>minDate, maxDate</code></th>
+              <td>LocalDate | null</td>
+              <td>null</td>
+              <td>Первая и последняя даты, доступные для выбора.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>dateFilter</code></th>
+              <td>DsDatepickerDateFilter | null</td>
+              <td>null</td>
+              <td>Функция получает дату и возвращает true, если её можно выбрать.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>dayContent</code></th>
+              <td>TemplateRef&lt;DsDatepickerDayContext&gt; | null</td>
+              <td>null</td>
+              <td>
+                В шаблоне доступны дата ($implicit), признак выбора или границы (selected) и
+                недоступности (disabled).
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>fixedSixWeeks</code></th>
+              <td>boolean</td>
+              <td>false</td>
+              <td>Дополняет сетку пустыми строками до шести недель.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>annualYear</code></th>
+              <td>number | null</td>
+              <td>null</td>
+              <td>
+                Закрепляет год при переходе через декабрь и январь. В доступных именах год скрыт.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>focusDate</code></th>
+              <td>LocalDate | null</td>
+              <td>null</td>
+              <td>При изменении переводит фокус на день без выбора.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>selectedChange</code></th>
+              <td>Событие LocalDate</td>
+              <td>—</td>
+              <td>Пользователь выбрал доступный день.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>monthChange</code></th>
+              <td>Событие LocalDate</td>
+              <td>—</td>
+              <td>Первое число месяца при переходе клавиатурой через границу месяца.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>datePreview</code></th>
+              <td>Событие LocalDate</td>
+              <td>—</td>
+              <td>Дата под указателем или в фокусе, в том числе недоступная.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>navigationDate</code></th>
+              <td>LocalDate</td>
+              <td>—</td>
+              <td>Текущая дата клавиатурной навигации. Только для чтения.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>showDate</code></th>
+              <td>Метод (date: LocalDate) =&gt; void</td>
+              <td>—</td>
+              <td>Переводит сетку к дате без захвата фокуса и изменения выбора.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="tokens">
+      <h2 id="tokens" tabindex="-1">Токены</h2>
+      <div class="table-scroll"
+        role="region"
+        aria-label="Токены Datepicker и Calendar"
+        tabindex="0">
+        <table class="tokens-table">
+          <colgroup>
+            <col class="token-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Токен</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>--ds-brand</code></th>
+              <td>Заливка выбранной даты и границ диапазона, контур сегодняшней даты.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-on-brand</code></th>
+              <td>Текст на выбранном дне.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-surface-selected</code></th>
+              <td>Фон периода между границами.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-fg-disabled</code></th>
+              <td>Недоступные дни, месяцы и годы.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-control-h-sm</code></th>
+              <td>Высота кнопок навигации.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-control-h</code></th>
+              <td>Высота дня с учётом плотности.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-control-h-lg</code></th>
+              <td>Высота дня на узком экране.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-focus-color</code></th>
+              <td>Видимый фокус при работе с клавиатурой.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</aurora-article-layout>

@@ -1,0 +1,46 @@
+<table role="grid" [class.with-content]="!!dayContent()" [attr.aria-label]="monthLabel()"
+  [attr.aria-multiselectable]="range() ? true : null">
+  <thead>
+    <tr>
+      @for (weekday of labels().weekdays; track $index) {
+        <th scope="col" [attr.aria-label]="weekday.full">{{ weekday.short }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (week of weeks(); track $index) {
+      <tr>
+        @for (day of week; track day?.date?.toString() ?? $index) {
+          <td [attr.aria-selected]="day ? day.selected || day.inRange : null">
+            @if (day) {
+              <button #dayButton type="button"
+                [attr.data-date]="day.date.toString()"
+                [attr.aria-label]="day.label"
+                [attr.aria-describedby]="dayContent() ? contentId + day.date.toString() : null"
+                [attr.aria-current]="currentDay()?.equals(day.date) ? 'date' : null"
+                [attr.aria-disabled]="day.disabled"
+                [class.selected]="day.selected"
+                [class.in-range]="day.inRange"
+                [class.range-start]="day.start"
+                [class.range-end]="day.end"
+                [class.has-content]="!!dayContent()"
+                [tabIndex]="active().equals(day.date) ? 0 : -1"
+                (pointerenter)="datePreview.emit(day.date)"
+                (focus)="datePreview.emit(day.date)"
+                (click)="select(day.date)"
+                (keydown)="onKeydown($event, day.date)">
+                {{ day.date.dayOfMonth() }}
+                @if (dayContent(); as content) {
+                  <span class="day-content" [id]="contentId + day.date.toString()">
+                    <ng-container [ngTemplateOutlet]="content"
+                      [ngTemplateOutletContext]="{ $implicit: day.date, selected: day.selected, disabled: day.disabled }" />
+                  </span>
+                }
+              </button>
+            }
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

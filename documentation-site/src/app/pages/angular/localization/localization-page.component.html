@@ -113,6 +113,42 @@
               <td lang="en">Performing action</td>
               <td>Внутренний индикатор Button и FAB</td>
             </tr>
+            <tr>
+              <th scope="row"><code>datepicker.previousMonth</code></th>
+              <td>Предыдущий месяц</td>
+              <td lang="en">Previous month</td>
+              <td>К предыдущему месяцу</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>datepicker.nextMonth</code></th>
+              <td>Следующий месяц</td>
+              <td lang="en">Next month</td>
+              <td>К следующему месяцу</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>datepicker.previousYear</code></th>
+              <td>Предыдущий год</td>
+              <td lang="en">Previous year</td>
+              <td>К предыдущему году</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>datepicker.nextYear</code></th>
+              <td>Следующий год</td>
+              <td lang="en">Next year</td>
+              <td>К следующему году</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>datepicker.previousYears</code></th>
+              <td>Предыдущие годы</td>
+              <td lang="en">Previous years</td>
+              <td>Назад на 12 лет</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>datepicker.nextYears</code></th>
+              <td>Следующие годы</td>
+              <td lang="en">Next years</td>
+              <td>Вперёд на 12 лет</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -129,7 +165,7 @@
     <section aria-labelledby="dynamic">
       <h2 id="dynamic" tabindex="-1">Переключение без перезагрузки</h2>
       <p>
-        Оба поля
+        Поля
         <code>DsLocaleConfig</code>
         принимают значения или сигналы. При смене языка замените свои переводы вместе с локалью или
         передайте пустой объект, чтобы вернуть встроенные подписи. UI kit оставляет
@@ -137,6 +173,26 @@
         приложения без изменений.
       </p>
       <aurora-code-block [snippet]="snippets.dynamic" />
+    </section>
+    <section aria-labelledby="calendar">
+      <h2 id="calendar" tabindex="-1">Названия в календаре</h2>
+      <p>
+        Месяцы и дни недели форматирует
+        <code>Intl.DateTimeFormat</code>
+        по текущей локали. Чтобы задать свои названия, передайте в
+        <code>provideDsLocale</code>
+        поле
+        <code>calendar</code>
+        типа
+        <code>DsCalendarLabels</code>
+        или сигнал. Массив
+        <code>months</code>
+        начинается с января. Короткие подписи
+        <code>weekdays</code>
+        и полные названия
+        <code>weekdayLabels</code>
+        для экранного диктора начинаются с понедельника. Пропуски и пустые строки заполняет Intl.
+      </p>
     </section>
   </div>
 </aurora-article-layout>

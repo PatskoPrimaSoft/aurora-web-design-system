@@ -2,6 +2,155 @@ import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
 import { pageViolations } from './accessibility.mjs';
 
+export async function checkCalendarPage({ page, url, modes }) {
+  const single = page.locator('#datepicker-single-demo');
+  const double = page.locator('#datepicker-double-demo');
+  const field = page.locator('#datepicker-field-demo');
+  const panel = field.locator('ds-panel');
+  const limits = page.locator('#datepicker-limits-demo');
+  const first = page.locator('#datepicker-calendar-demo');
+  const range = page.locator('#datepicker-range-demo');
+  const sample = page.locator('#datepicker-weeks-demo');
+  const rows = sample.locator('tbody tr');
+  await page.goto(url + 'components');
+  await page.locator('article').getByRole('link', { name: 'Datepicker' }).click();
+  await expect(page.locator('h1')).toHaveText('Datepicker');
+
+  for (const [theme, appearance, density] of modes) {
+    for (const width of [1472, 390]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto(
+        url + `components/datepicker?theme=${theme}&appearance=${appearance}&density=${density}`,
+      );
+      await expect(single.locator('ds-calendar')).toBeVisible();
+      await single.locator('ds-calendar [tabindex="0"]').press('Enter');
+      await expect(single.getByRole('status')).toContainText(/\d{4}-\d{2}-\d{2}/);
+      await single.getByRole('button', { name: 'Сбросить' }).click();
+      await expect(single.getByRole('status')).toContainText('не выбрана');
+      const count = width === 390 ? 1 : 2;
+      await expect(double.getByRole('grid')).toHaveCount(count);
+      await expect(double.locator('tbody tr')).toHaveCount(6 * count);
+      await double.locator('[data-date="2027-01-03"]').click();
+      await expect(double.getByRole('status')).toContainText('Выберите вторую дату');
+      if (count === 2) {
+        await page.setViewportSize({ width: 390, height: 1000 });
+        await expect(double.getByRole('grid')).toHaveCount(1);
+        await expect(double.locator('[data-date="2027-01-03"]')).toBeFocused();
+        await expect(double.getByRole('status')).toContainText('Выберите вторую дату');
+        await page.setViewportSize({ width, height: 1000 });
+        await expect(double.getByRole('grid')).toHaveCount(2);
+      }
+      await double.getByRole('button', { name: 'Предыдущий месяц' }).click();
+      await double.locator('[data-date="2026-12-30"]').click();
+      await expect(double.getByRole('status')).toContainText('2026-12-30 — 2027-01-03');
+
+      const trigger = field.getByRole('button', { name: 'Открыть календарь' });
+      await trigger.click();
+      await panel.getByRole('button', { name: 'Следующий месяц' }).click();
+      const day = panel.locator('[data-date$="-15"]');
+      const date = await day.getAttribute('data-date');
+      await day.click();
+      await panel.getByRole('button', { name: 'Применить' }).click();
+      await expect(field.getByRole('textbox')).toHaveValue(date);
+      await expect(trigger).toBeFocused();
+      for (const cancel of ['Отмена', 'Escape']) {
+        await trigger.press('Enter');
+        await panel.getByRole('button', { name: 'Следующий месяц' }).click();
+        await panel.locator('[data-date$="-16"]').click();
+        if (cancel === 'Escape') await page.keyboard.press('Escape');
+        else await panel.getByRole('button', { name: 'Отмена' }).click();
+        await expect(panel).toBeHidden();
+        await expect(field.getByRole('textbox')).toHaveValue(date);
+        await trigger.click();
+        await expect(panel.locator('td[aria-selected="true"] button')).toHaveAttribute(
+          'data-date',
+          date,
+        );
+        await page.keyboard.press('Escape');
+        await expect(panel).toBeHidden();
+      }
+
+      const fixed = page.locator('#datepicker-fixedStart-demo');
+      const last = fixed.locator('[data-date="2026-06-30"]');
+      await last.press('ArrowRight');
+      await expect(last).toBeFocused();
+      await last.press('PageUp');
+      await expect(last).toBeFocused();
+
+      await limits.locator('[data-period="2027"]').press('Enter');
+      await expect(limits.locator('[data-period="1"]')).toHaveAttribute('aria-disabled', 'true');
+      await limits.locator('[data-period="2"]').press('Enter');
+      const monday = limits.locator('[data-date="2027-02-01"]');
+      await expect(monday).toBeFocused();
+      await monday.press('Enter');
+      await expect(limits.getByRole('status')).toContainText('2027-02-01');
+      await expect(first.getByRole('columnheader').first()).toHaveAccessibleName(/понедельник/i);
+      await expect(first.locator('[aria-current="date"]')).toHaveCount(1);
+      await first.getByRole('switch').press('Space');
+      await expect(first.locator('[aria-current="date"]')).toHaveCount(0);
+      await first.getByRole('button', { name: 'Следующий месяц' }).click();
+      await expect(first.locator('ds-calendar [tabindex="0"]')).toHaveCount(1);
+
+      await expect(rows).toHaveCount(4);
+      await page.evaluate(() => document.fonts.ready);
+      const positions = await rows
+        .first()
+        .locator('button')
+        .evaluateAll((buttons) =>
+          buttons.map((button) => {
+            const number = document.createRange();
+            number.selectNodeContents(button.firstChild);
+            return number.getBoundingClientRect().top;
+          }),
+        );
+      assert.ok(
+        Math.max(...positions) - Math.min(...positions) < 1,
+        'Day numbers line up above additional content',
+      );
+      await sample.getByRole('button', { name: 'апрель' }).click();
+      await expect(rows).toHaveCount(5);
+      await sample.getByRole('button', { name: 'май' }).click();
+      await expect(rows).toHaveCount(6);
+      await sample.getByRole('switch').press('Space');
+      const full = await sample.locator('table').boundingBox();
+      await sample.getByRole('button', { name: 'февраль' }).click();
+      await expect(rows).toHaveCount(6);
+      const padded = await sample.locator('table').boundingBox();
+      assert.equal(padded.height, full.height, 'Fixed weeks preserve grid height');
+      await expect(sample.locator('ds-calendar button')).toHaveCount(28);
+      await sample.locator('[data-date="2021-02-28"]').press('ArrowRight');
+      const march = sample.locator('[data-date="2021-03-01"]');
+      await expect(march).toBeFocused();
+      await march.press('Enter');
+      await expect(march.locator('..')).toHaveAttribute('aria-selected', 'true');
+
+      await expect(range.locator('[data-date="2026-06-13"]')).toHaveAttribute(
+        'aria-disabled',
+        'true',
+      );
+      await range.locator('[data-date="2026-06-17"]').click();
+      await range.locator('[data-date="2026-06-12"]').click();
+      await expect(range.getByRole('status')).toContainText('2026-06-12 — 2026-06-17');
+      const working = range.locator('[data-date="2026-06-15"]');
+      const weekend = range.locator('[data-date="2026-06-13"]');
+      await expect(weekend).toHaveCSS(
+        'background-color',
+        await working.evaluate((el) => getComputedStyle(el).backgroundColor),
+      );
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+        false,
+      );
+      assert.ok(
+        await page
+          .locator('ds-calendar, ds-datepicker, .parameters-table td, .parameters-table th')
+          .evaluateAll((grids) => grids.every((grid) => grid.scrollWidth <= grid.clientWidth + 1)),
+      );
+      assert.deepEqual(await pageViolations(page), [], 'Calendar page accessibility');
+    }
+  }
+}
+
 export async function checkSkeletonPage({ page, url, modes }) {
   const profile = page.locator('#skeleton-profile-demo');
   const shapes = page.locator('#skeleton-shapes-demo');

@@ -54,7 +54,8 @@ npm i -E @primasoftllc/design-system # точная версия, без ^: об
 npm i -D stylelint postcss-scss      # линтер (шаг 8)
 ```
 
-Базовый Angular-вход не требует ECharts. Устанавливайте `echarts` отдельно, если используете графики.
+Для Calendar и Datepicker выполните `npm install @js-joda/core@^5.7.0`.
+Для графиков установите `echarts`. Оба пакета необязательны для базового входа `/angular`.
 Выбирайте выпущенную версию, в которой уже есть нужный Angular-компонент:
 наличие компонента в ветке разработки не означает его наличие в реестре.
 
@@ -82,7 +83,8 @@ CSS пакета должен идти перед стилями приложе�
 
 | Импорт от `@primasoftllc/design-system` | Что подключает |
 |---|---|
-| `/angular` | `provideAurora`, `AuroraThemeService`, `AuroraScopeDirective`, Button, Icon, FAB, Checkbox, Radio group, Select, Menu, Tabs, Switch, Spinner, Form field/dsInput, Panel с триггером, директивы областей и их типы |
+| `/angular` | Базовые компоненты и директивы, `provideAurora`, `AuroraThemeService`, `AuroraScopeDirective`, настройка локализации через `provideDsLocale` |
+| `/angular/datepicker` | `DsCalendarComponent`, `DsDatepickerComponent` и типы для работы с датами. Требуется `@js-joda/core@^5.7.0` |
 | `/angular/echarts` | Angular-интеграция графиков; требует отдельной установки ECharts |
 | `/styles.css` | Общие стили, токены, шрифты и иконки; физический путь для `angular.json` показан выше |
 | `/tokens.css`, `/tokens.json` | Отдельные CSS-токены и JSON-справочник; для обычного UI kit достаточно `styles.css` |
@@ -516,6 +518,7 @@ CSS-путь, имена токенов и SCSS-партиал сохраняю�
 | `npm i` — 401/403 от `npm.pkg.github.com` | проверьте `NODE_AUTH_TOKEN`, PAT classic со scope `read:packages` и права на пакет; публичность исходников не отменяет авторизацию npm |
 | `npm i` — ERESOLVE по `echarts` или `stylelint` | проверьте диапазоны: echarts 6.1+, stylelint 16–17 |
 | `Cannot find module 'echarts'` при сборке | установите ECharts при использовании `/angular/echarts` |
+| `Cannot find module '@js-joda/core'` при сборке | установите `@js-joda/core@^5.7.0` в приложении, которое импортирует `/angular/datepicker` |
 | Не найден `/angular` | проверьте установленную версию и оставшийся старый `paths` |
 | Интерфейс в Helvetica, иконки — текстом | проверьте массив `styles` в `angular.json`, порядок CSS и загрузку шрифтов; путь — `node_modules/@primasoftllc/design-system/dist/styles.css` |
 | Angular не распознаёт `dsButton`, `loading` или `auroraScope` | проверьте версию пакета и наличие `DsButtonComponent` / `AuroraScopeDirective` в `imports` компонента |

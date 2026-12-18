@@ -37,7 +37,9 @@
   <p>
     Импортируйте компоненты, директивы и сервис темы из
     <code>&#64;primasoftllc/design-system/angular</code>. Для ECharts используйте отдельный вход
-    <code>&#64;primasoftllc/design-system/angular/echarts</code>. Актуальный список компонентов, примеры и параметры опубликованы в
+    <code>&#64;primasoftllc/design-system/angular/echarts</code>. Calendar и Datepicker импортируйте из
+    <code>&#64;primasoftllc/design-system/angular/datepicker</code>. Для них установите
+    <code>&#64;js-joda/core&#64;^5.7.0</code>. Актуальный список компонентов, примеры и параметры опубликованы в
     <a routerLink="/components" [queryParams]="settings.queryParams()">
       каталоге Angular-компонентов
     </a>.
@@ -57,9 +59,11 @@
   <h2 id="расположение-и-поставка" tabindex="-1">Расположение и поставка</h2>
   <ul>
     <li>
-      Реализации:
-      <code>ng-ui-kit/src/components/&lt;name&gt;/</code>; публичные экспорты:
-      <code>ng-ui-kit/src/core.ts</code>.
+      Реализации находятся в
+      <code>ng-ui-kit/src/components/&lt;name&gt;/</code>. Публичные экспорты основного входа находятся в
+      <code>ng-ui-kit/src/core.ts</code>, календарей — в
+      <code>ng-ui-kit/src/datepicker.ts</code>, графиков — в
+      <code>ng-ui-kit/src/echarts.ts</code>.
     </li>
     <li>
       Standalone-компоненты с
@@ -76,9 +80,8 @@
       <code>tsconfig.paths</code>.
     </li>
     <li>
-      Angular остаётся peer dependency. Базовый Angular-вход не импортирует React или ECharts;
-      графики остаются в
-      <code>/angular/echarts</code>. Не добавлять зависимость от приложения.
+      Angular остаётся peer dependency. Базовый Angular-вход не импортирует React, ECharts или
+      js-joda. Не добавлять зависимость от приложения.
     </li>
     <li>
       Стили и шрифты подключаются один раз через пакетный
@@ -141,8 +144,16 @@
     Компоненты ввода значений поддерживают Angular Forms через ControlValueAccessor: значение,
     touched, disabled и reset проверяются в форме. DsInput использует штатные value accessors
     нативных input/textarea без дополнительного CVA. Form field отвечает за оболочку; момент показа
-    ошибки через dsError задаёт приложение. Для кнопки CVA не нужен. Тексты интерфейса передаёт
-    приложение. Служебные строки добавляйте в оба словаря UI kit и в
+    ошибки через dsError задаёт приложение. Для кнопки CVA не нужен.
+  </p>
+  <p>
+    Calendar и Datepicker используются как части поля даты. Оба поддерживают
+    <code>[(selected)]</code>. Calendar передаёт
+    <code>LocalDate</code>, Datepicker —
+    <code>DsDatepickerValue</code>. Связь с Angular Forms и подтверждение выбора остаются в поле приложения.
+  </p>
+  <p>
+    Тексты интерфейса передаёт приложение. Служебные строки добавляйте в оба словаря UI kit и в
     <a routerLink="/angular/localization" [queryParams]="settings.queryParams()">
       справочник локализации
     </a>.

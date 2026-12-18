@@ -3,5 +3,13 @@
   "toast": { "close": "Закрыть уведомление" },
   "chipList": { "remove": "Удалить {{label}}" },
   "stepper": { "completed": "Шаг завершён" },
-  "button": { "loading": "Выполнение действия" }
+  "button": { "loading": "Выполнение действия" },
+  "datepicker": {
+    "previousMonth": "Предыдущий месяц",
+    "nextMonth": "Следующий месяц",
+    "previousYear": "Предыдущий год",
+    "nextYear": "Следующий год",
+    "previousYears": "Предыдущие годы",
+    "nextYears": "Следующие годы"
+  }
 }

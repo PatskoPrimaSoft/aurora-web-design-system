@@ -6,6 +6,14 @@ import ru from './ru.json';
 
 /** Служебные подписи UI kit. Текст данных и действий задаёт приложение. */
 export interface DsTranslations {
+  readonly datepicker: {
+    readonly previousMonth: string;
+    readonly nextMonth: string;
+    readonly previousYear: string;
+    readonly nextYear: string;
+    readonly previousYears: string;
+    readonly nextYears: string;
+  };
   readonly banner: { readonly close: string };
   readonly toast: { readonly close: string };
   /** В шаблоне remove сохраняйте {{label}} для имени удаляемого значения. */
@@ -18,10 +26,18 @@ export type DsTranslationOverrides = {
   readonly [K in keyof DsTranslations]?: Partial<DsTranslations[K]>;
 };
 
+/** Названия месяцев с января, дней недели с понедельника. Пропуски заполняет Intl. */
+export interface DsCalendarLabels {
+  readonly months?: readonly string[];
+  readonly weekdays?: readonly string[];
+  readonly weekdayLabels?: readonly string[];
+}
+
 export interface DsLocaleConfig {
   /** По умолчанию используется LOCALE_ID приложения. */
   readonly locale?: string | Signal<string>;
   readonly translations?: DsTranslationOverrides | Signal<DsTranslationOverrides>;
+  readonly calendar?: DsCalendarLabels | Signal<DsCalendarLabels>;
 }
 
 const configToken = new InjectionToken<DsLocaleConfig>('Aurora locale configuration');
@@ -40,6 +56,7 @@ export class DsLocaleService {
   private readonly config = inject(configToken, { optional: true });
   private readonly defaultLocale = inject(LOCALE_ID);
   readonly locale = computed(() => read(this.config?.locale)?.trim() || this.defaultLocale);
+  readonly calendar = computed(() => read(this.config?.calendar));
   readonly translations = computed<DsTranslations>(() => {
     const base = /^ru(?:-|$)/i.test(this.locale()) ? ru : en;
     const overrides = read(this.config?.translations);
@@ -47,6 +64,14 @@ export class DsLocaleService {
 
     const remove = overrides.chipList?.remove?.trim();
     return {
+      datepicker: {
+        previousMonth: overrides.datepicker?.previousMonth?.trim() || base.datepicker.previousMonth,
+        nextMonth: overrides.datepicker?.nextMonth?.trim() || base.datepicker.nextMonth,
+        previousYear: overrides.datepicker?.previousYear?.trim() || base.datepicker.previousYear,
+        nextYear: overrides.datepicker?.nextYear?.trim() || base.datepicker.nextYear,
+        previousYears: overrides.datepicker?.previousYears?.trim() || base.datepicker.previousYears,
+        nextYears: overrides.datepicker?.nextYears?.trim() || base.datepicker.nextYears,
+      },
       banner: { close: overrides.banner?.close?.trim() || base.banner.close },
       toast: { close: overrides.toast?.close?.trim() || base.toast.close },
       chipList: { remove: remove?.includes('{{label}}') ? remove : base.chipList.remove },

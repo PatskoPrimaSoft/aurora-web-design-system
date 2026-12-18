@@ -1,0 +1,177 @@
+:host {
+  display: block;
+  min-width: 0;
+  background: var(--ds-surface);
+  color: var(--ds-fg);
+  font: var(--ds-type-body);
+  --_header-size: var(--ds-control-h-sm);
+  --_month-width: calc(7 * var(--ds-control-h) + 8 * var(--ds-gap-2xs));
+}
+
+:host(.mobile-layout) {
+  --_header-size: var(--ds-control-h);
+}
+
+.months {
+  display: flex;
+  gap: var(--ds-gap-lg);
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.month {
+  flex: 1 1 var(--_month-width);
+  width: var(--_month-width);
+  min-width: 0;
+}
+
+:host(.page-layout) .month {
+  flex-basis: 0;
+  width: auto;
+}
+
+:host(.mobile-layout) .month-footers {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ds-gap-sm);
+}
+
+:host(.mobile-layout) .month-footers .month {
+  flex: auto;
+  width: 100%;
+}
+
+.calendar-header,
+.calendar-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-gap-2xs);
+}
+
+.calendar-header {
+  justify-content: space-between;
+  min-height: var(--_header-size);
+  margin-bottom: var(--ds-gap-sm);
+  font: var(--ds-type-body-strong);
+}
+
+.calendar-title {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.navigation-slot {
+  flex: 0 0 var(--_header-size);
+  color: var(--ds-fg-muted);
+}
+
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--_header-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-md);
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+button:disabled {
+  visibility: hidden;
+}
+
+.period-cell button,
+.title-button {
+  display: block;
+}
+
+.title-button {
+  width: auto;
+  padding-inline: var(--ds-gap-xs);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+button:hover:not(.disabled):not(.selected) {
+  background: var(--ds-surface-hover);
+}
+
+button:active:not(.disabled):not(.selected) {
+  background: var(--ds-surface-active);
+}
+
+button:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-focus-color);
+  outline-offset: var(--ds-focus-offset);
+}
+
+/* Сетка дней сохраняет размеры и позицию фокуса под экраном выбора периода. */
+.calendar-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.day-months,
+.navigation-panel {
+  grid-area: 1 / 1;
+}
+
+.navigation-open {
+  visibility: hidden;
+}
+
+.navigation-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.period-grid,
+.period-row {
+  display: flex;
+  flex: 1;
+  gap: var(--ds-gap-sm);
+}
+
+.period-grid {
+  flex-direction: column;
+  padding: var(--ds-gap-xs);
+}
+
+.period-cell {
+  flex: 1;
+  min-width: 0;
+}
+
+.period-cell button {
+  height: 100%;
+  overflow-wrap: anywhere;
+}
+
+.period-cell button::first-letter,
+.title-button::first-letter {
+  text-transform: uppercase;
+}
+
+button.active-view {
+  background: var(--ds-surface-selected);
+}
+
+button.selected {
+  color: var(--ds-on-brand);
+  background: var(--ds-brand);
+  font: var(--ds-type-body-strong);
+}
+
+button.disabled {
+  color: var(--ds-fg-disabled);
+  cursor: not-allowed;
+}
+
+button.selected.disabled {
+  background: var(--ds-surface-selected);
+}

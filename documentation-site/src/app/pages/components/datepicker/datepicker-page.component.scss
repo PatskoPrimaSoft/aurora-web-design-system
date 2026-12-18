@@ -1,0 +1,71 @@
+@use '../../../../styles/article';
+
+@include article.document;
+@include article.example-layout;
+@include article.component-tables;
+
+.picker-example {
+  width: min(100%, 288px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--ds-gap-md);
+}
+.picker-example ds-datepicker,
+.picker-example ds-form-field {
+  width: 100%;
+}
+.picker-example.pair {
+  width: min(100%, 600px);
+}
+.picker-example.wide {
+  width: min(100%, 400px);
+}
+.date-panel {
+  width: 288px;
+  max-width: 100%;
+}
+.date-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--ds-gap-sm);
+  margin-top: var(--ds-gap-md);
+}
+
+.calendar-example {
+  width: min(100%, 288px);
+  display: grid;
+  gap: var(--ds-gap-sm);
+  justify-items: start;
+}
+.month-nav,
+.months {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--ds-gap-xs);
+}
+.calendar-example strong {
+  font: var(--ds-type-body-strong);
+}
+.calendar-example strong::first-letter {
+  text-transform: uppercase;
+}
+
+.parameters-table {
+  .parameter-column {
+    width: 208px;
+  }
+  .type-column {
+    width: 224px;
+  }
+  th,
+  td,
+  code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

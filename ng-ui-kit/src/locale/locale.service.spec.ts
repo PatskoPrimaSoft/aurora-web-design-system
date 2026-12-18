@@ -8,6 +8,14 @@ describe('Angular UI kit locale', () => {
     const service = TestBed.inject(DsLocaleService);
     expect(service.locale()).toBe('ru-BY');
     expect(service.translations()).toEqual({
+      datepicker: {
+        previousMonth: 'Предыдущий месяц',
+        nextMonth: 'Следующий месяц',
+        previousYear: 'Предыдущий год',
+        nextYear: 'Следующий год',
+        previousYears: 'Предыдущие годы',
+        nextYears: 'Следующие годы',
+      },
       banner: { close: 'Закрыть сообщение' },
       toast: { close: 'Закрыть уведомление' },
       chipList: { remove: 'Удалить {{label}}' },

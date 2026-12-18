@@ -42,7 +42,7 @@ try {
   symlinkSync(join(root, 'node_modules/stylelint'), join(work, 'node_modules/stylelint'), 'junction');
 
   await check('входы резолвятся', () => {
-    for (const entry of ['styles.css', 'tokens.css', 'stylelint-config', 'tokens.json', 'package.json','echarts-theme','angular','angular/echarts']) {
+    for (const entry of ['styles.css', 'tokens.css', 'stylelint-config', 'tokens.json', 'package.json','echarts-theme','angular','angular/echarts','angular/datepicker']) {
       assert.ok(existsSync(req.resolve(`@primasoftllc/design-system/${entry}`)), entry);
     }
   });

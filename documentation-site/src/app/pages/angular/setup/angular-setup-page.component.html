@@ -135,10 +135,14 @@
       <h2 id="3-установка" tabindex="-1">3. Установка</h2>
       <aurora-code-block [snippet]="snippets.install"></aurora-code-block>
       <p>
-        Базовый Angular-вход не требует ECharts. Устанавливайте
-        <code>echarts</code>
-        отдельно, если используете графики. Выбирайте выпущенную версию, в которой уже есть нужный
-        Angular-компонент: наличие компонента в ветке разработки не означает его наличие в реестре.
+        Для Calendar и Datepicker выполните
+        <code>npm install &#64;js-joda/core&#64;^5.7.0</code>. Для графиков установите
+        <code>echarts</code>. Оба пакета необязательны для базового входа
+        <code>/angular</code>.
+      </p>
+      <p>
+        Выбирайте выпущенную версию, в которой уже есть нужный Angular-компонент: наличие компонента
+        в ветке разработки не означает его наличие в реестре.
       </p>
     </section>
     <section aria-labelledby="4-стили-angularjson">
@@ -183,10 +187,20 @@
             <tr>
               <td><code>/angular</code></td>
               <td>
+                Базовые компоненты и директивы,
                 <code>provideAurora</code>,
                 <code>AuroraThemeService</code>,
-                <code>AuroraScopeDirective</code>, Button, Icon, FAB, Checkbox, Radio group, Select, Menu, Tabs, Switch, Spinner,
-                Form field/dsInput, Panel с триггером, директивы областей и их типы
+                <code>AuroraScopeDirective</code>, настройка локализации через
+                <code>provideDsLocale</code>
+              </td>
+            </tr>
+            <tr>
+              <td><code>/angular/datepicker</code></td>
+              <td>
+                <code>DsCalendarComponent</code>,
+                <code>DsDatepickerComponent</code>
+                и типы для работы с датами. Требуется
+                <code>&#64;js-joda/core&#64;^5.7.0</code>
               </td>
             </tr>
             <tr>
@@ -844,6 +858,18 @@
               <td>
                 установите ECharts при использовании
                 <code>/angular/echarts</code>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <code>Cannot find module '&#64;js-joda/core'</code>
+                при сборке
+              </td>
+              <td>
+                установите
+                <code>&#64;js-joda/core&#64;^5.7.0</code>
+                в приложении, которое импортирует
+                <code>/angular/datepicker</code>
               </td>
             </tr>
             <tr>

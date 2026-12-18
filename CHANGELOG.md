@@ -5,6 +5,11 @@ Policy: [Versions and publishing](docs/release.md#versioning).
 
 ## [Unreleased]
 
+- В `@primasoftllc/design-system/angular/datepicker` добавлены Datepicker и Calendar.
+  Datepicker поддерживает выбор даты или периода на одном и двух месяцах,
+  навигацию по годам, ограничения и шаблоны. Calendar предоставляет сетку
+  месяца отдельно. Для этого входа установите `@js-joda/core@^5.7.0`.
+
 - Angular UI kit поддерживает служебные подписи на русском и английском языках
   и частичные переводы через `provideDsLocale`. Без настройки язык зависит от
   `LOCALE_ID`. При стандартном `en-US` прежние русские подписи станут английскими.

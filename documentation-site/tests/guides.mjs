@@ -187,7 +187,9 @@ async function checkLocalization(root, page) {
   );
   await expect(rows).toHaveCount(keys.length);
   for (const [group, key] of keys) {
-    const row = rows.filter({ hasText: group + '.' + key });
+    const row = rows.filter({
+      has: page.getByRole('rowheader', { name: group + '.' + key, exact: true }),
+    });
     await expect(row.locator('td').first()).toHaveText(ru[group][key]);
     await expect(row.locator('td[lang=en]')).toHaveText(en[group][key]);
   }
