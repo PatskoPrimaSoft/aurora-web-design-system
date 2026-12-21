@@ -4,6 +4,12 @@
   "chipList": { "remove": "Удалить {{label}}" },
   "stepper": { "completed": "Шаг завершён" },
   "button": { "loading": "Выполнение действия" },
+  "filePicker": {
+    "dropFile": "Перетащите файл сюда",
+    "dropFiles": "Перетащите файлы сюда",
+    "choose": "Выбрать на устройстве",
+    "release": "Отпустите для выбора"
+  },
   "timepicker": {
     "hours": "Часы",
     "minutes": "Минуты",

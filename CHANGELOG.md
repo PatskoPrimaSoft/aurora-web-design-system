@@ -5,6 +5,10 @@ Policy: [Versions and publishing](docs/release.md#versioning).
 
 ## [Unreleased]
 
+- В Angular UI kit добавлены директива `button[dsFilePicker]` и область
+  `ds-file-dropzone`. Выбор с устройства и перетаскивание используют общие
+  ограничения по формату, размеру и количеству файлов.
+
 - В основной вход Angular UI kit добавлен `DsTimepickerComponent`. Время можно
   ввести с клавиатуры или выбрать в колонках часов, минут и секунд. Поле работает
   с Angular Forms и двусторонней привязкой, поддерживает русские и английские подписи.

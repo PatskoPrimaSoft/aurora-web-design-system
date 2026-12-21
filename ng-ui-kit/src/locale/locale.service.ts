@@ -6,6 +6,12 @@ import ru from './ru.json';
 
 /** Служебные подписи UI kit. Текст данных и действий задаёт приложение. */
 export interface DsTranslations {
+  readonly filePicker: {
+    readonly dropFile: string;
+    readonly dropFiles: string;
+    readonly choose: string;
+    readonly release: string;
+  };
   readonly timepicker: {
     readonly hours: string;
     readonly minutes: string;
@@ -70,6 +76,12 @@ export class DsLocaleService {
 
     const remove = overrides.chipList?.remove?.trim();
     return {
+      filePicker: {
+        dropFile: overrides.filePicker?.dropFile?.trim() || base.filePicker.dropFile,
+        dropFiles: overrides.filePicker?.dropFiles?.trim() || base.filePicker.dropFiles,
+        choose: overrides.filePicker?.choose?.trim() || base.filePicker.choose,
+        release: overrides.filePicker?.release?.trim() || base.filePicker.release,
+      },
       timepicker: {
         hours: overrides.timepicker?.hours?.trim() || base.timepicker.hours,
         minutes: overrides.timepicker?.minutes?.trim() || base.timepicker.minutes,

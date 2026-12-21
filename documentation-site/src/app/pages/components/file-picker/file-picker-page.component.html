@@ -1,0 +1,329 @@
+<aurora-article-layout title="File picker"
+  subtitle="Выбор файлов с кнопки или перетаскиванием с проверкой формата, количества и размера.">
+  <div class="guide-content">
+    <section aria-labelledby="examples">
+      <h2 id="examples" tabindex="-1">Живые примеры</h2>
+      <section class="example" aria-labelledby="basic">
+        <h3 id="basic" tabindex="-1">Выбор с кнопки</h3>
+        <p>
+          Выберите один файл любого формата. Повторный выбор того же файла снова вызывает событие.
+        </p>
+        <ds-card class="demo"
+          id="file-picker-basic-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <button dsButton
+            dsFilePicker
+            type="button"
+            icon="file_upload"
+            (filesSelected)="choose($event)">
+            Выбрать файл
+          </button>
+          <p role="status">{{ selection() }}</p>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.basic" collapsible />
+      </section>
+      <section class="example" aria-labelledby="attachments">
+        <h3 id="attachments" tabindex="-1">Несколько файлов с удалением</h3>
+        <p>
+          Добавьте до трёх документов за один или несколько раз. Если хотя бы один файл не подходит,
+          весь новый набор отклоняется. Ранее выбранные документы остаются в списке.
+        </p>
+        <ds-card class="demo"
+          id="file-picker-attachments-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-file-dropzone #dropzone
+            multiple
+            accept=".pdf,.xlsx"
+            [maxFileSize]="5 * 1024 * 1024"
+            [maxFiles]="3 - attachments().length"
+            (filesSelected)="add($event)"
+            (filesRejected)="reject($event)">
+            PDF или XLSX · до 5 МБ на файл
+          </ds-file-dropzone>
+          <p role="status">Выбрано {{ attachments().length }} из 3</p>
+          @if (error()) {
+            <p role="alert">{{ error() }}</p>
+          }
+          @if (attachments().length) {
+            <ul class="files">
+              @for (file of attachments(); track file) {
+                <li>
+                  <span>{{ file.name }}</span>
+                  <button #removeButton
+                    dsButton
+                    type="button"
+                    tone="ghost"
+                    size="sm"
+                    icon="close"
+                    [attr.aria-label]="'Удалить ' + file.name"
+                    (click)="remove($index)"></button>
+                </li>
+              }
+            </ul>
+          }
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.attachments" collapsible />
+      </section>
+      <section class="example" aria-labelledby="field">
+        <h3 id="field" tabindex="-1">Кнопка в поле формы</h3>
+        <p>
+          Нажмите на скрепку. Приложение записывает в текстовое поле только имя выбранного файла.
+          При ошибке сохраняется прежнее значение.
+        </p>
+        <ds-card class="demo"
+          id="file-picker-field-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-form-field label="Логотип">
+            <input dsInput readonly [formControl]="logoName" placeholder="Файл не выбран" />
+            <button dsButton
+              dsSuffix
+              dsFilePicker
+              type="button"
+              tone="ghost"
+              size="sm"
+              icon="attach_file"
+              aria-label="Выбрать логотип"
+              accept=".png"
+              [maxFileSize]="1024 * 1024"
+              (filesSelected)="setLogo($event)"
+              (filesRejected)="logoError.set(true)"></button>
+            @if (logoError()) {
+              <span dsError role="alert">Выберите PNG до 1 МБ.</span>
+            } @else {
+              <span dsHint>PNG до 1 МБ</span>
+            }
+          </ds-form-field>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.field" collapsible />
+      </section>
+      <section class="example" aria-labelledby="processing">
+        <h3 id="processing" tabindex="-1">Обработка после выбора</h3>
+        <p>
+          Выберите файл. Кнопка блокируется на время имитации обработки. Индикатором управляет
+          приложение, файлы остаются на устройстве.
+        </p>
+        <ds-card class="demo"
+          id="file-picker-processing-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <button dsButton
+            dsFilePicker
+            type="button"
+            [loading]="busy()"
+            icon="file_upload"
+            (filesSelected)="processFile($event)">
+            Импортировать
+          </button>
+          <p role="status">{{ result() }}</p>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.processing" collapsible />
+      </section>
+      <section class="example" aria-labelledby="disabled">
+        <h3 id="disabled" tabindex="-1">Недоступный выбор</h3>
+        <p>
+          Включите выбор, чтобы проверить кнопку и область перетаскивания. В отключённом состоянии
+          файлы не принимаются.
+        </p>
+        <ds-card class="demo"
+          id="file-picker-disabled-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="sample">
+            <ds-switch label="Разрешить выбор" [(checked)]="enabled" />
+            <button dsButton
+              dsFilePicker
+              type="button"
+              [disabled]="!enabled()"
+              (filesSelected)="last.set($event[0].name)">
+              Выбрать файл
+            </button>
+          </div>
+          <ds-file-dropzone [disabled]="!enabled()"
+            (filesSelected)="last.set($event[0].name)"
+            (filesRejected)="last.set('Выберите один файл')" />
+          <p role="status">{{ last() }}</p>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.disabled" collapsible />
+      </section>
+    </section>
+    <section aria-labelledby="rules">
+      <h2 id="rules" tabindex="-1">Правила применения</h2>
+      <p>
+        Для действия в панели или в поле добавьте
+        <code>dsFilePicker</code>
+        на кнопку. Если пользователи часто перетаскивают документы, используйте
+        <code>ds-file-dropzone</code>. В обоих случаях Enter и пробел открывают системный диалог.
+      </p>
+      <p>
+        Заранее укажите допустимые форматы и ограничения. В область подсказки можно передать текст
+        или метки. Размещайте другие кнопки и ссылки за её пределами.
+      </p>
+      <p>
+        При отмене диалога событий нет. При успешном выборе приложение получает файлы текущей
+        попытки. Оно управляет списком, полем формы и отправкой на сервер. Проверяйте содержимое
+        отдельно. Выбор по расширению или MIME-типу учитывает только свойства файла.
+      </p>
+    </section>
+    <section aria-labelledby="usage">
+      <h2 id="usage" tabindex="-1">Пример подключения</h2>
+      <aurora-code-block [snippet]="snippets.usage" />
+    </section>
+    <section aria-labelledby="parameters">
+      <h2 id="parameters" tabindex="-1">Параметры</h2>
+      <div class="table-scroll" role="region" aria-label="Параметры File picker" tabindex="0">
+        <table class="parameters-table">
+          <colgroup>
+            <col class="parameter-column" />
+            <col class="type-column" />
+            <col class="default-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Тип</th>
+              <th scope="col">По умолчанию</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>accept</code></th>
+              <td>string</td>
+              <td>Все форматы</td>
+              <td>
+                Расширения и MIME-типы через запятую, например
+                <code>.csv,image/*</code>. Достаточно одного совпадения.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>multiple</code></th>
+              <td>boolean</td>
+              <td>false</td>
+              <td>Разрешает несколько файлов за один раз.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>maxFiles</code></th>
+              <td>number</td>
+              <td>Без лимита</td>
+              <td>
+                Максимум за одну попытку. Без
+                <code>multiple</code>
+                принимается не более одного файла. Ноль запрещает добавлять файлы.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>maxFileSize</code></th>
+              <td>number</td>
+              <td>Без лимита</td>
+              <td>Верхняя граница размера каждого файла в байтах включительно.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>disabled</code></th>
+              <td>boolean</td>
+              <td>false</td>
+              <td>
+                Блокирует выбор и перетаскивание. Также учитывается
+                <code>fieldset disabled</code>.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>filesSelected</code></th>
+              <td>readonly File[]</td>
+              <td>Событие</td>
+              <td>Все файлы прошли проверку.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>filesRejected</code></th>
+              <td>readonly DsFileRejection[]</td>
+              <td>Событие</td>
+              <td>Вся попытка отклонена. Возвращает причины отказа.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        При превышении количества
+        <code>tooMany</code>
+        содержит
+        <code>count</code>
+        и
+        <code>limit</code>. Иначе для каждого неподходящего файла возвращается
+        <code>invalidType</code>
+        с полями
+        <code>file</code>
+        и
+        <code>accept</code>
+        либо
+        <code>tooLarge</code>
+        с полями
+        <code>file</code>
+        и
+        <code>limit</code>.
+      </p>
+    </section>
+    <section aria-labelledby="tokens">
+      <h2 id="tokens" tabindex="-1">Токены</h2>
+      <p>
+        Директива сохраняет оформление кнопки. Область перетаскивания использует следующие токены.
+      </p>
+      <div class="table-scroll" role="region" aria-label="Токены File picker" tabindex="0">
+        <table class="tokens-table">
+          <colgroup>
+            <col class="token-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Токен</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>--ds-surface, --ds-surface-hover</code></th>
+              <td>Обычный фон и наведение.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-surface-selected, --ds-brand</code></th>
+              <td>Подсветка при перетаскивании и нажатии.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-border-control, --ds-radius-lg</code></th>
+              <td>Пунктирная граница и скругление.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-brand-text, --ds-fg-muted</code></th>
+              <td>Иконка, действие и подсказка.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-pad-lg, --ds-gap-sm</code></th>
+              <td>Внутренние отступы и промежутки.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-focus-color, --ds-focus-width</code></th>
+              <td>Контур клавиатурного фокуса.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-surface-disabled, --ds-fg-disabled</code></th>
+              <td>Недоступное состояние.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</aurora-article-layout>

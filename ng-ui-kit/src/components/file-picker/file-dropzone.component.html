@@ -1,0 +1,7 @@
+@let active = dragging() && !disabled();
+<button #button type="button" [disabled]="disabled()" [class.dragging]="active" (click)="picker.open()">
+  <ds-icon name="file_upload" size="lg" />
+  <span>{{ active ? labels().release : multiple() ? labels().dropFiles : labels().dropFile }}</span>
+  <span class="choose">{{ labels().choose }}</span>
+  <span class="hints"><ng-content /></span>
+</button>

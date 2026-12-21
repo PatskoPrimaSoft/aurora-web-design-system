@@ -15,6 +15,11 @@
 ограничения, расписание и поле с панелью. Отдельные примеры Calendar показывают
 сетку с собственной навигацией и переменной высотой. Браузерная группа — `calendar`.
 
+На странице [File picker](http://127.0.0.1:4200/components/file-picker) можно выбрать
+файл с кнопки, собрать список вложений, проверить отказ при ошибке в группе,
+записать имя в поле формы и посмотреть состояния обработки и блокировки.
+Все файлы остаются на устройстве. Браузерная группа — `file-picker`.
+
 На странице [Timepicker](http://127.0.0.1:4200/components/timepicker) можно проверить
 ввод времени, выбор в колонках, NgModel и Reactive Forms. В разделе
 [«Дата и время в одной панели»](http://127.0.0.1:4200/components/timepicker#range)
@@ -349,6 +354,7 @@ node documentation-site/tests/smoke.mjs accordion
 node documentation-site/tests/smoke.mjs card
 node documentation-site/tests/smoke.mjs stepper
 node documentation-site/tests/smoke.mjs timepicker
+node documentation-site/tests/smoke.mjs file-picker
 node documentation-site/tests/smoke.mjs toast
 node documentation-site/tests/smoke.mjs checkbox
 node documentation-site/tests/smoke.mjs articles --pages=colors,shape,iconography,status,charts,themes

@@ -2,6 +2,69 @@ import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
 import { pageViolations } from './accessibility.mjs';
 
+export async function checkFilePickerPage({ page, url, modes }) {
+  const basic = page.locator('#file-picker-basic-demo');
+  const list = page.locator('#file-picker-attachments-demo');
+  const zone = list.getByRole('button').first();
+  const field = page.locator('#file-picker-field-demo');
+  const disabled = page.locator('#file-picker-disabled-demo');
+  const choose = async (button, name, key) => {
+    const [chooser] = await Promise.all([
+      page.waitForEvent('filechooser', { timeout: 5000 }),
+      key ? button.press(key) : button.click(),
+    ]);
+    await chooser.setFiles({
+      name,
+      mimeType: 'application/octet-stream',
+      buffer: Buffer.from('ok'),
+    });
+  };
+  for (const [theme, appearance, density] of modes) {
+    for (const width of [1472, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(
+        url + `components/file-picker?theme=${theme}&appearance=${appearance}&density=${density}`,
+      );
+      await choose(basic.getByRole('button'), 'example.csv', 'Enter');
+      await expect(basic.getByRole('status')).toContainText('example.csv');
+      await choose(zone, 'first.pdf', 'Space');
+      await expect(list.getByRole('listitem')).toHaveCount(1);
+      const transfer = await page.evaluateHandle(() => {
+        const data = new DataTransfer();
+        data.items.add(new File(['ok'], 'second.xlsx'));
+        data.items.add(new File(['bad'], 'third.txt'));
+        return data;
+      });
+      try {
+        await zone.dispatchEvent('dragover', { dataTransfer: transfer });
+        await expect(zone).toContainText('Отпустите');
+        await zone.dispatchEvent('drop', { dataTransfer: transfer });
+      } finally {
+        await transfer.dispose();
+      }
+      await expect(list.getByRole('alert')).toContainText('third.txt');
+      await expect(list.getByRole('listitem')).toHaveCount(1);
+      await choose(zone, 'second.xlsx');
+      await list.getByRole('button', { name: 'Удалить first.pdf' }).press('Enter');
+      const last = list.getByRole('button', { name: 'Удалить second.xlsx' });
+      await expect(last).toBeFocused();
+      await last.press('Enter');
+      await expect(list.getByRole('listitem')).toHaveCount(0);
+      await expect(zone).toBeFocused();
+      await choose(field.getByRole('button'), 'logo.PNG');
+      await expect(field.getByRole('textbox')).toHaveValue('logo.PNG');
+      await expect(disabled.locator('ds-file-dropzone button')).toBeDisabled();
+      await disabled.getByRole('switch').press('Space');
+      await expect(disabled.locator('ds-file-dropzone button')).toBeEnabled();
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+        false,
+      );
+      assert.deepEqual(await pageViolations(page), [], 'File picker accessibility');
+    }
+  }
+}
+
 export async function checkTimepickerPage({ page, url, modes }) {
   await page.goto(url + 'components/datepicker');
   await page.getByRole('link', { name: 'пример Datepicker и Timepicker в одной панели' }).click();

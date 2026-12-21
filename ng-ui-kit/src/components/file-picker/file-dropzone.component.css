@@ -1,0 +1,81 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--ds-pad-lg);
+  gap: var(--ds-gap-sm);
+  border: var(--ds-border-width-control) dashed var(--ds-border-control);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+  color: var(--ds-fg);
+  font: var(--ds-type-body);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: var(--ds-transition-control);
+}
+
+/* Переход через иконку и подписи не должен сбрасывать dragover. */
+button > * {
+  pointer-events: none;
+  max-width: 100%;
+}
+
+ds-icon,
+.choose {
+  color: var(--ds-brand-text);
+}
+
+.choose {
+  font: var(--ds-type-ui);
+  text-decoration: underline;
+}
+
+.hints {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ds-gap-sm);
+  font: var(--ds-type-caption);
+  color: var(--ds-fg-muted);
+}
+
+.hints:empty {
+  display: none;
+}
+
+button:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-focus-color);
+  outline-offset: var(--ds-focus-offset);
+}
+
+@media (hover: hover) {
+  button:enabled:hover {
+    border-color: var(--ds-border-control-hover);
+    background: var(--ds-surface-hover);
+  }
+}
+
+button:enabled.dragging,
+button:enabled:active {
+  border-color: var(--ds-brand);
+  background: var(--ds-surface-selected);
+}
+
+button:disabled {
+  pointer-events: none;
+  border-color: var(--ds-border-control-disabled);
+  background: var(--ds-surface-disabled);
+  color: var(--ds-fg-disabled);
+  cursor: default;
+}
+
+button:disabled > * {
+  color: inherit;
+}

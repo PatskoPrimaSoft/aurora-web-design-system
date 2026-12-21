@@ -8,6 +8,12 @@ describe('Angular UI kit locale', () => {
     const service = TestBed.inject(DsLocaleService);
     expect(service.locale()).toBe('ru-BY');
     expect(service.translations()).toEqual({
+      filePicker: {
+        dropFile: 'Перетащите файл сюда',
+        dropFiles: 'Перетащите файлы сюда',
+        choose: 'Выбрать на устройстве',
+        release: 'Отпустите для выбора',
+      },
       timepicker: { hours: 'Часы', minutes: 'Минуты', seconds: 'Секунды', selectTime: 'Выбрать время' },
       datepicker: {
         previousMonth: 'Предыдущий месяц',

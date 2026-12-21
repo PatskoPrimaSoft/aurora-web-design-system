@@ -1,4 +1,5 @@
 import {TimepickerDemo} from './timepicker-demo';
+import {FilePickerDemo} from './file-picker-demo';
 import {CalendarDemo} from './calendar-demo';
 import {CardDemo} from './card-demo';
 import {SkeletonDemo} from './skeleton-demo';
@@ -20,7 +21,7 @@ import {bootstrapApplication} from '@angular/platform-browser';
 import {ButtonDemo} from './button-demo';
 import {IconDemo} from './icon-demo';
 import {provideAurora,provideDsLocale,provideDsToast,AuroraScopeDirective,AuroraThemeService} from '@primasoftllc/design-system/angular';
-@Component({selector:'app-root',imports:[AuroraScopeDirective,ButtonDemo,IconDemo,FabDemo,CheckboxDemo,SwitchDemo,RadioGroupDemo,MenuDemo,TabsDemo,LabelsDemo,BannerDemo,ToastDemo,SpinnerDemo,FormFieldDemo,AccordionDemo,StepperDemo,CardDemo,SkeletonDemo,CalendarDemo,TimepickerDemo],template:`<h1>Angular core</h1><section auroraScope density="compact"><button id="theme-toggle" (click)="toggle()">Переключить оформление</button></section><button-demo /><icon-demo /><fab-demo /><checkbox-demo /><switch-demo /><radio-group-demo /><menu-demo /><tabs-demo /><labels-demo /><banner-demo /><toast-demo /><spinner-demo /><form-field-demo /><accordion-demo /><stepper-demo /><card-demo /><skeleton-demo /><calendar-demo /><timepicker-demo />`,host:{'data-ready':'true'}})
+@Component({selector:'app-root',imports:[AuroraScopeDirective,ButtonDemo,IconDemo,FabDemo,CheckboxDemo,SwitchDemo,RadioGroupDemo,MenuDemo,TabsDemo,LabelsDemo,BannerDemo,ToastDemo,SpinnerDemo,FormFieldDemo,AccordionDemo,StepperDemo,CardDemo,SkeletonDemo,CalendarDemo,TimepickerDemo,FilePickerDemo],template:`<h1>Angular core</h1><section auroraScope density="compact"><button id="theme-toggle" (click)="toggle()">Переключить оформление</button></section><button-demo /><icon-demo /><fab-demo /><checkbox-demo /><switch-demo /><radio-group-demo /><menu-demo /><tabs-demo /><labels-demo /><banner-demo /><toast-demo /><spinner-demo /><form-field-demo /><accordion-demo /><stepper-demo /><card-demo /><skeleton-demo /><calendar-demo /><timepicker-demo /><file-picker-demo />`,host:{'data-ready':'true'}})
 class Root {
   private readonly injector=inject(Injector);
   toggle(){const service=this.injector.get(AuroraThemeService);service.setAppearance(service.appearance()==='dark'?'light':'dark');}

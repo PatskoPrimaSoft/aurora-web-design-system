@@ -85,6 +85,7 @@ mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-legacy
 - [Chip list DsChipListComponent](src/components/chip-list/README.md)
 - [Switch DsSwitchComponent](src/components/switch/README.md)
 - [Timepicker — ввод и выбор времени суток](src/components/timepicker/README.md)
+- [File picker — выбор файлов с кнопки и перетаскиванием](src/components/file-picker/README.md)
 - [Form field и dsInput](src/components/form-field/README.md)
 - [Spinner DsSpinnerComponent](src/components/spinner/README.md)
 - [Skeleton DsSkeletonBlockComponent и DsSkeletonTextComponent](src/components/skeleton/README.md)

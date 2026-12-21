@@ -1,0 +1,44 @@
+@use '../../../../styles/article';
+
+@include article.document;
+@include article.example-layout;
+@include article.component-tables;
+
+.demo p {
+  overflow-wrap: anywhere;
+}
+
+.demo [role='alert'] {
+  color: var(--ds-danger-fg);
+}
+
+.files {
+  list-style: none;
+  padding: 0;
+  margin: var(--ds-gap-sm) 0 0;
+}
+.files li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-gap-sm);
+  padding-block: var(--ds-gap-xs);
+  border-top: var(--ds-border-width) solid var(--ds-divider);
+}
+.files span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.demo .sample {
+  gap: var(--ds-gap-md);
+  margin-bottom: var(--ds-gap-md);
+}
+
+.parameters-table .type-column {
+  width: 204px;
+}
+
+.tokens-table code {
+  overflow-wrap: anywhere;
+}

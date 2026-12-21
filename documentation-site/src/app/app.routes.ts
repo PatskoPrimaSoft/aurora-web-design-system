@@ -80,6 +80,14 @@ export const routes: Routes = [
     title: 'Datepicker — Aurora',
   },
   {
+    path: 'components/file-picker',
+    loadComponent: () =>
+      import('./pages/components/file-picker/file-picker-page.component').then(
+        (m) => m.FilePickerPageComponent,
+      ),
+    title: 'File picker — Aurora',
+  },
+  {
     path: 'components/timepicker',
     loadComponent: () =>
       import('./pages/components/timepicker/timepicker-page.component').then(
