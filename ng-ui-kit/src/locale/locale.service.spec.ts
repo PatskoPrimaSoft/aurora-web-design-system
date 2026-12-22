@@ -27,6 +27,7 @@ describe('Angular UI kit locale', () => {
       toast: { close: 'Закрыть уведомление' },
       chipList: { remove: 'Удалить {{label}}' },
       stepper: { completed: 'Шаг завершён' },
+      tree: { label: 'Дерево', expand: 'Развернуть', collapse: 'Свернуть' },
       button: { loading: 'Выполнение действия' },
     });
   });

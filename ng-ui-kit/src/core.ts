@@ -33,6 +33,8 @@ export * from './components/menu/menu-item.directive';
 export * from './components/menu/menu-trigger.directive';
 export * from './components/stepper/stepper.component';
 export * from './components/stepper/step-content.directive';
+export * from './components/tree/tree.component';
+export * from './components/tree/tree-node.directive';
 export * from './components/tabs/tabs.component';
 export * from './components/tabs/tab-label.directive';
 export { DsTabPanelComponent } from './components/tabs/tab-panel.component';

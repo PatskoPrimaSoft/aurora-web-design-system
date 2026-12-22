@@ -3,6 +3,7 @@
   "toast": { "close": "Close notification" },
   "chipList": { "remove": "Remove {{label}}" },
   "stepper": { "completed": "Step completed" },
+  "tree": { "label": "Tree", "expand": "Expand", "collapse": "Collapse" },
   "button": { "loading": "Performing action" },
   "filePicker": {
     "dropFile": "Drop a file here",

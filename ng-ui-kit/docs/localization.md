@@ -40,6 +40,8 @@ export const appConfig: ApplicationConfig = {
 - `toast.close` задаёт имя кнопки закрытия Toast. Его можно заменить через `provideDsToast({ closeLabel })`.
 - `chipList.remove` задаёт шаблон имени кнопки удаления. Сохраните `{{label}}` для названия элемента, иначе сработает встроенный шаблон. В `removeLabel` элемента передавайте готовую фразу.
 - `stepper.completed` описывает завершённый шаг. Его можно заменить через `completedLabel`.
+- `tree.label` задаёт доступное имя дерева, если приложение не передало `aria-label`.
+  Подписи `tree.expand` и `tree.collapse` дополняются названием ветки.
 - `button.loading` задаёт подпись внутреннего индикатора Button и FAB.
 - В группе `filePicker` ключи `dropFile` и `dropFiles` задают приглашение для одного
   и нескольких файлов, `choose` — действие выбора на устройстве, `release` — подпись

@@ -1,0 +1,43 @@
+@use '../../../../styles/article';
+
+@include article.document;
+@include article.example-layout;
+@include article.component-tables;
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-gap-sm);
+  margin-bottom: var(--ds-gap-md);
+}
+
+.vehicle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-gap-sm);
+}
+
+.detail {
+  display: block;
+  font: var(--ds-type-caption);
+  color: var(--ds-fg-muted);
+}
+
+.demo p + button {
+  margin-top: var(--ds-gap-sm);
+}
+
+.parameters-table .parameter-column {
+  width: 25%;
+}
+
+.parameters-table .type-column {
+  width: 20%;
+}
+
+.parameters-table code,
+.parameters-table td,
+.tokens-table code {
+  overflow-wrap: anywhere;
+}

@@ -31,6 +31,7 @@ export interface DsTranslations {
   /** В шаблоне remove сохраняйте {{label}} для имени удаляемого значения. */
   readonly chipList: { readonly remove: string };
   readonly stepper: { readonly completed: string };
+  readonly tree: { readonly label: string; readonly expand: string; readonly collapse: string };
   readonly button: { readonly loading: string };
 }
 
@@ -100,6 +101,11 @@ export class DsLocaleService {
       toast: { close: overrides.toast?.close?.trim() || base.toast.close },
       chipList: { remove: remove?.includes('{{label}}') ? remove : base.chipList.remove },
       stepper: { completed: overrides.stepper?.completed?.trim() || base.stepper.completed },
+      tree: {
+        label: overrides.tree?.label?.trim() || base.tree.label,
+        expand: overrides.tree?.expand?.trim() || base.tree.expand,
+        collapse: overrides.tree?.collapse?.trim() || base.tree.collapse,
+      },
       button: { loading: overrides.button?.loading?.trim() || base.button.loading },
     };
   });

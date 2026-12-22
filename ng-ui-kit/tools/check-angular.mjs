@@ -26,7 +26,7 @@ export async function checkAngular({root=toolRoot,tarball,workRoot,consumerNames
   for(const name of consumerNames){
    const consumer=join(work,name);copy(join(root,'ng-ui-kit/tests/consumers/angular-'+name),consumer);
    if(name==='19'||name==='base'){
-    for(const file of ['accordion-demo.ts','calendar-demo.ts','timepicker-demo.ts','file-picker-demo.ts','card-demo.ts','skeleton-demo.ts','button-demo.ts','button-example.ts','icon-demo.ts','icon-demo.html','fab-demo.ts','checkbox-demo.ts','radio-group-demo.ts','menu-demo.ts','stepper-demo.ts','tabs-demo.ts','labels-demo.ts','banner-demo.ts','toast-demo.ts','switch-demo.ts','spinner-demo.ts','spinner-demo.html','form-field-demo.ts','form-field-demo.html','form-field-demo.css']){
+    for(const file of ['accordion-demo.ts','calendar-demo.ts','timepicker-demo.ts','file-picker-demo.ts','tree-demo.ts','card-demo.ts','skeleton-demo.ts','button-demo.ts','button-example.ts','icon-demo.ts','icon-demo.html','fab-demo.ts','checkbox-demo.ts','radio-group-demo.ts','menu-demo.ts','stepper-demo.ts','tabs-demo.ts','labels-demo.ts','banner-demo.ts','toast-demo.ts','switch-demo.ts','spinner-demo.ts','spinner-demo.html','form-field-demo.ts','form-field-demo.html','form-field-demo.css']){
      copyFileSync(join(root,'ng-ui-kit/tests/consumers/shared',file),join(consumer,'src',file));
     }
    }
@@ -69,6 +69,7 @@ export async function assertConsumers(page,consumers){
  await assertAngularCalendar(page,url);
  await assertAngularTimepicker(page,url);
  await assertAngularFilePicker(page,url);
+ await assertAngularTree(page,url);
  }
  await page.goto(consumers.legacyUrl+'/index.html');await page.waitForFunction(()=>window.legacyCheck);assert.deepEqual(await page.evaluate(()=>[window.legacyCheck.sameService,window.legacyCheck.sameConfig,window.legacyCheck.sameInstance,window.legacyCheck.chart,window.legacyCheck.watch]),[true,true,true,true,true]);
  await page.goto(consumers.chartsUrl+'/index.html');await page.waitForFunction(()=>window.auroraCheck);assert.equal(await page.evaluate(()=>window.auroraCheck.sameTheme),true);const before=await page.evaluate(()=>window.auroraCheck.read.fg);
@@ -76,6 +77,22 @@ export async function assertConsumers(page,consumers){
  const stopped=await page.evaluate(()=>{window.auroraCheck.stop();const n=window.auroraCheck.callbacks;document.getElementById('panel').setAttribute('data-ds-appearance','dark');return n;});await page.evaluate(()=>new Promise(r=>setTimeout(r,30)));assert.equal(await page.evaluate(()=>window.auroraCheck.callbacks),stopped);
  await page.goto(consumers.chartsUrl+'/global.html');await page.waitForFunction(()=>window.globalCheck);assert.equal(await page.evaluate(()=>window.globalCheck.registered),true);assert.ok(await page.evaluate(()=>window.globalCheck.option.color.length>0&&window.globalCheck.read.fg));assert.deepEqual(errors,[]);
 }
+export async function assertAngularTree(page, url) {
+  await page.goto(url + '/index.html');
+  const demo = page.locator('tree-demo');
+  const branch = demo.getByRole('treeitem', { name: 'Документы' });
+  await branch.press('ArrowRight');
+  await branch.press('ArrowDown');
+  const leaf = demo.getByRole('treeitem', { name: 'Договор' });
+  await expect(leaf).toBeFocused();
+  await expect(leaf).toContainText('Договор · 1');
+  await leaf.press('Enter');
+  await expect(demo.locator('output')).toHaveText('Договор · 1');
+  await demo.getByRole('button', { name: 'Свернуть Документы' }).click();
+  await expect(leaf).toHaveCount(0);
+  await expect(demo.locator('output')).toHaveText('Договор · 0');
+}
+
 export async function assertAngularFilePicker(page, url) {
   await page.goto(url + '/index.html');
   const demo = page.locator('file-picker-demo');

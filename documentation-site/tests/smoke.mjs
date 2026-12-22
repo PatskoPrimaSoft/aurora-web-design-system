@@ -17,6 +17,7 @@ import {
   checkStepperPage,
   checkToastPage,
   checkTimepickerPage,
+  checkTreePage,
   checkTooltipPage,
 } from './components.mjs';
 
@@ -32,6 +33,7 @@ const checks = {
   calendar: checkCalendarPage,
   'file-picker': checkFilePickerPage,
   timepicker: checkTimepickerPage,
+  tree: checkTreePage,
   card: checkCardPage,
   checkbox: checkCheckboxPage,
   skeleton: checkSkeletonPage,

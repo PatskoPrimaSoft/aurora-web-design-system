@@ -158,6 +158,7 @@ export const componentNavigation: NavigationGroup[] = [
     items: [
       { title: 'Tabs', path: '/components/tabs' },
       { title: 'Stepper', path: '/components/stepper' },
+      { title: 'Tree', path: '/components/tree' },
     ],
   },
   {

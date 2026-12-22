@@ -1,0 +1,365 @@
+<aurora-article-layout title="Tree" subtitle="Показ и раскрытие вложенных групп объектов.">
+  <div class="guide-content">
+    <section aria-labelledby="examples">
+      <h2 id="examples" tabindex="-1">Живые примеры</h2>
+      <section class="example" aria-labelledby="basic">
+        <h3 id="basic" tabindex="-1">Раскрытие и открытие узла</h3>
+        <p>
+          Нажмите на шеврон, чтобы раскрыть папку. Нажмите на название, чтобы открыть её. Папка
+          «Архив» недоступна.
+        </p>
+        <ds-card class="demo"
+          id="tree-basic-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-tree aria-label="Документы"
+            [nodes]="folders"
+            (nodeClick)="opened.set($event.label)" />
+          <p role="status">
+            {{ opened() ? 'Открыто — ' + opened() : 'Выберите папку или документ' }}
+          </p>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.basic" collapsible />
+      </section>
+      <section class="example" aria-labelledby="control">
+        <h3 id="control" tabindex="-1">Управление раскрытием из приложения</h3>
+        <p>
+          Первая ветка раскрыта при загрузке. Сверните всё и нажмите «Показать МАЗ», чтобы раскрыть
+          путь к объекту. Состояние кнопок и шевронов отражается в общем наборе ключей.
+        </p>
+        <ds-card class="demo"
+          id="tree-control-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <div class="actions">
+            <button type="button" dsButton (click)="fleet.expand(3)">Показать МАЗ</button>
+            <button type="button" dsButton tone="secondary" (click)="fleet.expandAll()">
+              Раскрыть всё
+            </button>
+            <button type="button" dsButton tone="secondary" (click)="fleet.collapseAll()">
+              Свернуть всё
+            </button>
+          </div>
+          <ds-tree #fleet aria-label="Автопарк" [nodes]="vehicles" [(expandedKeys)]="expanded" />
+          <p role="status">Раскрыто веток — {{ expanded().size }}</p>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.control" collapsible />
+      </section>
+      <section class="example" aria-labelledby="custom">
+        <h3 id="custom" tabindex="-1">Своя модель и многострочные строки</h3>
+        <p>
+          У группы и машины разные подписи и иконки. Обновите данные автомобиля. Состав групп и
+          раскрытие сохранятся, даже если приложение передаст новые объекты.
+        </p>
+        <ds-card class="demo"
+          id="tree-custom-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-tree aria-label="Объекты на карте"
+            [nodes]="objects()"
+            [(expandedKeys)]="groups"
+            [keyAccessor]="keyOf"
+            [labelAccessor]="nameOf"
+            [childrenAccessor]="childrenOf"
+            [disabledAccessor]="isBlocked"
+            (nodeClick)="viewed.set($event.name)">
+            <ng-template [dsTreeNode]="objects()"
+              let-item
+              let-branch="hasChildren"
+              let-open="expanded">
+              <div class="vehicle">
+                <span>
+                  {{ item.name }}
+                  @if (item.status) {
+                    <span class="detail">{{ item.status }}</span>
+                  }
+                </span>
+                <ds-icon [name]="branch ? (open ? 'folder_open' : 'folder') : 'local_shipping'" />
+              </div>
+            </ng-template>
+          </ds-tree>
+          <p role="status">
+            {{ viewed() ? 'На карте — ' + viewed() : 'Выберите объект для просмотра' }}
+          </p>
+          <button type="button" dsButton tone="secondary" (click)="update()">
+            Обновить данные
+          </button>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.custom" collapsible />
+      </section>
+      <section class="example" aria-labelledby="selection">
+        <h3 id="selection" tabindex="-1">Выбор группы с чекбоксами</h3>
+        <p>
+          Отметьте отдельные модели или всю марку. Нажатие на минус выбирает все модели марки. Выбор
+          сохраняется и в свёрнутых группах.
+        </p>
+        <ds-card class="demo"
+          id="tree-selection-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-tree aria-label="Модели" [nodes]="brands" [(expandedKeys)]="brandKeys">
+            <ng-template [dsTreeNode]="brands" let-item>
+              @let models = item.children ?? [item];
+              @let count = countSelected(models);
+              <ds-checkbox [label]="item.label"
+                [checked]="count === models.length"
+                [indeterminate]="count > 0 && count < models.length"
+                (checkedChange)="select(models, $event)" />
+            </ng-template>
+          </ds-tree>
+          <p role="status">Выбрано моделей — {{ selected().size }}</p>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.selection" collapsible />
+      </section>
+      <section class="example" aria-labelledby="permissions">
+        <h3 id="permissions" tabindex="-1">Права доступа без сворачивания</h3>
+        <p>
+          Выключите «Мониторинг». Приложение сбросит дочерние разрешения и заблокирует
+          переключатели. При повторном включении доступ к настройкам вернётся, разрешения нужно
+          выдать заново.
+        </p>
+        <ds-card class="demo"
+          id="tree-permissions-demo"
+          auroraScope
+          [theme]="settings.theme()"
+          [appearance]="settings.appearance()"
+          [density]="settings.density()">
+          <ds-tree aria-label="Права пользователя" [nodes]="permissions" [expandable]="false">
+            <ng-template [dsTreeNode]="permissions" let-item let-level="level">
+              <ds-switch [label]="item.label"
+                [checked]="allowed().has(item.id)"
+                [disabled]="level > 0 && !allowed().has('monitoring')"
+                (checkedChange)="setPermission(item.id, $event)" />
+            </ng-template>
+          </ds-tree>
+        </ds-card>
+        <aurora-code-block [snippet]="snippets.permissions" collapsible />
+      </section>
+    </section>
+    <section aria-labelledby="rules">
+      <h2 id="rules" tabindex="-1">Правила применения</h2>
+      <p>
+        Используйте дерево для иерархии объектов. Для простого списка с общим выбором достаточно
+        чекбоксов. Приложение хранит выбор и решает, как связаны права.
+      </p>
+      <p>
+        При обновлении передавайте новый массив со стабильными ключами. По ним дерево сохраняет
+        раскрытие. Если один объект входит в разные группы, задайте каждому вхождению свой ключ.
+      </p>
+      <p>
+        Дерево создаёт все строки раскрытых веток, включая строки за пределами экрана. В больших
+        списках раскрывайте только нужные ветки. При сворачивании дочерние строки удаляются из DOM,
+        поэтому храните выбор в приложении.
+      </p>
+      <p>
+        Стрелки вверх и вниз перемещают фокус. Стрелка вправо раскрывает ветку или переходит к
+        первому доступному потомку, влево — сворачивает или возвращается к родителю. Home и End
+        ведут к первой и последней доступным строкам. Enter и пробел вызывают
+        <code>nodeClick</code>. Клавиша Tab позволяет перейти к вложенным элементам управления.
+      </p>
+    </section>
+    <section aria-labelledby="usage">
+      <h2 id="usage" tabindex="-1">Пример подключения</h2>
+      <aurora-code-block [snippet]="snippets.usage" />
+    </section>
+    <section aria-labelledby="parameters">
+      <h2 id="parameters" tabindex="-1">Параметры</h2>
+      <div class="table-scroll" role="region" aria-label="Параметры Tree" tabindex="0">
+        <table class="parameters-table">
+          <colgroup>
+            <col class="parameter-column" />
+            <col class="type-column" />
+            <col class="default-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Тип</th>
+              <th scope="col">По умолчанию</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>nodes</code></th>
+              <td>readonly T[]</td>
+              <td>Обязателен</td>
+              <td>Вложенные объекты. По умолчанию дерево читает id, label, children и disabled.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>expandable</code></th>
+              <td>boolean</td>
+              <td>true</td>
+              <td>При false все уровни видны, шевронов нет.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>expandedKeys</code></th>
+              <td>ReadonlySet&lt;K&gt;</td>
+              <td>Пустой набор</td>
+              <td>
+                Передавайте новый набор ключей раскрытых веток со всеми их предками. Для
+                двусторонней привязки используйте [(expandedKeys)].
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>expandedKeysChange</code></th>
+              <td>Событие ReadonlySet&lt;K&gt;</td>
+              <td>—</td>
+              <td>Новый набор ключей при изменении раскрытия самим деревом.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>keyAccessor</code></th>
+              <td>(node) ⇒ K</td>
+              <td>id</td>
+              <td>Уникальный ключ строки во всём дереве, строка или число.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>childrenAccessor</code></th>
+              <td>(node) ⇒ readonly T[] | null | undefined</td>
+              <td>children</td>
+              <td>Дочерние элементы. Пустой массив, null и undefined обозначают лист.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>labelAccessor</code></th>
+              <td>(node) ⇒ string</td>
+              <td>label</td>
+              <td>Подпись и доступное имя строки, включая строки со своим шаблоном.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>disabledAccessor</code></th>
+              <td>(node) ⇒ boolean</td>
+              <td>disabled</td>
+              <td>
+                Блокирует строку целиком. Для блокировки только переключателя задайте disabled на
+                нём.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>aria-label</code></th>
+              <td>string</td>
+              <td>Из словаря</td>
+              <td>Доступное имя дерева. Уточните назначение, если деревьев несколько.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>nodeClick</code></th>
+              <td>Событие T</td>
+              <td>—</td>
+              <td>
+                Исходный объект при выборе строки. Шеврон и вложенные контролы действуют отдельно.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>dsTreeNode</code></th>
+              <td>ng-template</td>
+              <td>Текст</td>
+              <td>
+                Шаблон получает сам объект, level от нуля, expanded и hasChildren. Передайте массив
+                в [dsTreeNode] для вывода типа.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>expand(key)</code></th>
+              <td>Метод</td>
+              <td>—</td>
+              <td>Раскрывает ветку и путь к ней. Для листа раскрывает только его предков.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>collapse(key)</code></th>
+              <td>Метод</td>
+              <td>—</td>
+              <td>Сворачивает ветку со всеми вложенными ветками.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>toggle(key)</code></th>
+              <td>Метод</td>
+              <td>—</td>
+              <td>Меняет раскрытие ветки. Для листа ничего не делает.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>expandAll()</code></th>
+              <td>Метод</td>
+              <td>—</td>
+              <td>Раскрывает все доступные ветки.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>collapseAll()</code></th>
+              <td>Метод</td>
+              <td>—</td>
+              <td>Сворачивает все ветки.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>isExpanded(key)</code></th>
+              <td>Метод</td>
+              <td>—</td>
+              <td>Возвращает true для раскрытой ветки.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="tokens">
+      <h2 id="tokens" tabindex="-1">Токены</h2>
+      <div class="table-scroll" role="region" aria-label="Токены Tree" tabindex="0">
+        <table class="tokens-table">
+          <colgroup>
+            <col class="token-column" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Токен</th>
+              <th scope="col">Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>--ds-row-h, --ds-control-h-sm</code></th>
+              <td>Минимальная высота строки и размер области шеврона.</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>--ds-pad-lg, --ds-pad-sm, --ds-pad-tight, --ds-gap-sm</code>
+              </th>
+              <td>Шаг вложенности, отступы внутри строки и зазор у шеврона.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-type-body, --ds-type-body-strong</code></th>
+              <td>Подпись листа и заголовок ветки.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--ds-fg, --ds-fg-subtle, --ds-fg-disabled</code></th>
+              <td>Текст, шеврон и недоступное состояние.</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>--ds-surface-hover, --ds-surface-active, --ds-radius-sm</code>
+              </th>
+              <td>Подсветка строки по всей ширине, отдельная подсветка шеврона и скругление.</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>--ds-icon, --ds-dur-fast, --ds-ease, --ds-transition-control</code>
+              </th>
+              <td>Размер и поворот шеврона, переходы подложки.</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>--ds-focus-width, --ds-focus-offset, --ds-focus-color</code>
+              </th>
+              <td>Видимый клавиатурный фокус.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</aurora-article-layout>

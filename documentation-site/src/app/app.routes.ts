@@ -103,6 +103,12 @@ export const routes: Routes = [
   { path: 'components/menu', component: MenuPageComponent, title: 'Menu — Aurora' },
   { path: 'components/panel', component: PanelPageComponent, title: 'Panel — Aurora' },
   { path: 'components/stepper', component: StepperPageComponent, title: 'Stepper — Aurora' },
+  {
+    path: 'components/tree',
+    loadComponent: () =>
+      import('./pages/components/tree/tree-page.component').then((m) => m.TreePageComponent),
+    title: 'Tree — Aurora',
+  },
   { path: 'components/tabs', component: TabsPageComponent, title: 'Tabs — Aurora' },
   { path: 'components/select', component: SelectPageComponent, title: 'Select — Aurora' },
   { path: 'components/fab', component: FabPageComponent, title: 'FAB — Aurora' },

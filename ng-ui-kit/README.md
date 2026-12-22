@@ -81,6 +81,7 @@ mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-legacy
 - [Card DsCardComponent, обычные и уменьшенные отступы](src/components/card/README.md)
 - [Tabs DsTabsComponent, панели и шаблон подписи](src/components/tabs/README.md)
 - [Stepper DsStepperComponent, переходы и содержимое шага](src/components/stepper/README.md)
+- [Tree DsTreeComponent, раскрытие и шаблон строки](src/components/tree/README.md)
 - [Badge DsBadgeComponent](src/components/badge/README.md)
 - [Chip list DsChipListComponent](src/components/chip-list/README.md)
 - [Switch DsSwitchComponent](src/components/switch/README.md)

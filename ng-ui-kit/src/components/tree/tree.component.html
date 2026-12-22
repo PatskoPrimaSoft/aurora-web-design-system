@@ -1,0 +1,39 @@
+@for (row of tree.visible(); track row.key; let i = $index) {
+  @let branch = row.children.length > 0;
+  @let expanded = tree.open(row);
+  <div #item class="row" role="treeitem"
+    [class.branch]="branch"
+    [style.--level]="row.level"
+    [attr.aria-level]="row.level + 1"
+    [attr.aria-posinset]="row.position"
+    [attr.aria-setsize]="row.siblings"
+    [attr.aria-label]="row.label"
+    [attr.aria-expanded]="branch && expandable() ? expanded : null"
+    [attr.aria-disabled]="row.disabled || null"
+    [attr.tabindex]="i === tabIndex() ? 0 : -1"
+    (focusin)="remember(row, $event)"
+    (keydown)="navigate($event, row, i)"
+    (click)="activate($event, row)">
+    @if (expandable()) {
+      @if (branch) {
+        <button type="button" class="toggle" tabindex="-1"
+          [disabled]="row.disabled"
+          [attr.aria-label]="(expanded ? labels().collapse : labels().expand) + ' ' + row.label"
+          [attr.aria-expanded]="expanded"
+          (click)="item.focus({preventScroll: true}); toggle(row.key)">
+          <ds-icon name="chevron_right" [rotate]="expanded ? 90 : 0" />
+        </button>
+      } @else {
+        <span class="space" aria-hidden="true"></span>
+      }
+    }
+    <div class="content" [attr.inert]="row.disabled ? '' : null">
+      @if (content(); as custom) {
+        <ng-container [ngTemplateOutlet]="custom.template"
+          [ngTemplateOutletContext]="{ $implicit: row.node, level: row.level, expanded: expanded, hasChildren: branch }" />
+      } @else {
+        {{ row.label }}
+      }
+    </div>
+  </div>
+}

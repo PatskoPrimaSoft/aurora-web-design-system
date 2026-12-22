@@ -2,6 +2,65 @@ import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
 import { pageViolations } from './accessibility.mjs';
 
+export async function checkTreePage({ page, url, modes }) {
+  const basic = page.locator('#tree-basic-demo');
+  const control = page.locator('#tree-control-demo');
+  const custom = page.locator('#tree-custom-demo');
+  const selection = page.locator('#tree-selection-demo');
+  const permissions = page.locator('#tree-permissions-demo');
+  for (const [theme, appearance, density] of modes) {
+    for (const width of [1472, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(
+        url + `components/tree?theme=${theme}&appearance=${appearance}&density=${density}`,
+      );
+      const reports = basic.getByRole('treeitem', { name: 'Отчёты' });
+      await reports.getByRole('button').click();
+      await expect(basic.getByRole('status')).toContainText('Выберите');
+      await page.keyboard.press('ArrowDown');
+      const monthly = basic.getByRole('treeitem', { name: 'За месяц' });
+      await expect(monthly).toBeFocused();
+      await monthly.press('Enter');
+      await expect(basic.getByRole('status')).toContainText('За месяц');
+      await expect(monthly).toHaveAttribute('aria-expanded', 'false');
+      const parentBox = await reports.boundingBox();
+      const childBox = await monthly.boundingBox();
+      assert.equal(childBox.x, parentBox.x);
+      assert.equal(childBox.width, parentBox.width);
+      await monthly.hover({ position: { x: 2, y: childBox.height / 2 } });
+      await expect(monthly).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      const chevron = monthly.getByRole('button');
+      await chevron.hover();
+      await expect(chevron).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      await expect(monthly).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      await control.getByRole('button', { name: 'Свернуть всё' }).click();
+      await expect(control.getByRole('treeitem')).toHaveCount(2);
+      await control.getByRole('button', { name: 'Показать МАЗ' }).click();
+      await expect(control.getByRole('treeitem', { name: 'МАЗ 5440' })).toBeVisible();
+      await custom.getByRole('button', { name: 'Обновить данные' }).click();
+      await expect(custom).toContainText('Остановка');
+      const group = selection.getByRole('checkbox', { name: 'МАЗ', exact: true });
+      await expect(group).toHaveAttribute('aria-checked', 'mixed');
+      await group.press('Space');
+      await expect(selection.getByRole('status')).toContainText('2');
+      await expect(selection.getByRole('checkbox', { name: 'МАЗ 6430' })).toBeChecked();
+      await expect(permissions.getByRole('button')).toHaveCount(0);
+      const master = permissions.getByRole('switch', { name: 'Мониторинг' });
+      const view = permissions.getByRole('switch', { name: 'Просмотр объектов' });
+      await permissions.getByText('Мониторинг', { exact: true }).click();
+      await expect(view).toBeDisabled();
+      await master.press('Space');
+      await expect(view).toBeEnabled();
+      await expect(view).not.toBeChecked();
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+        false,
+      );
+      assert.deepEqual(await pageViolations(page), [], 'Tree accessibility');
+    }
+  }
+}
+
 export async function checkFilePickerPage({ page, url, modes }) {
   const basic = page.locator('#file-picker-basic-demo');
   const list = page.locator('#file-picker-attachments-demo');
