@@ -1,7 +1,7 @@
 @if (hasLabel() || !collapseEmptyLabel()) {
   <div class="ds-field-label-row">
     @if (hasLabel()) {
-      <label [attr.for]="control()?.controlId()" [attr.id]="hasLabel() ? labelId : null">
+      <label [attr.for]="control()?.controlId()" [attr.id]="labelId" (click)="focusControl($event)">
         {{ label() }}
         @if (control()?.required()) {
           <span class="ds-field-required" aria-hidden="true">*</span>

@@ -3,21 +3,23 @@
   class="field"
   role="combobox"
   aria-haspopup="listbox"
-  [attr.tabindex]="isDisabled() ? -1 : 0"
+  [attr.tabindex]="disabled() ? -1 : 0"
   [attr.id]="controlId()"
   [attr.aria-expanded]="open()"
   [attr.aria-controls]="open() ? listId : null"
   [attr.aria-activedescendant]="activeDescendant()"
-  [attr.aria-labelledby]="labelId()"
-  [attr.aria-disabled]="isDisabled() ? 'true' : null"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-labelledby]="labelledBy()"
+  [attr.aria-disabled]="disabled() ? 'true' : null"
   [attr.aria-required]="required() ? 'true' : null"
-  [attr.aria-describedby]="descriptionId()"
+  [attr.aria-describedby]="describedBy()"
   [attr.aria-invalid]="invalid() ? 'true' : null"
   [attr.data-ds-select-open]="open() ? '' : null"
-  [attr.data-ds-select-disabled]="isDisabled() ? '' : null"
+  [attr.data-ds-select-disabled]="disabled() ? '' : null"
   (click)="togglePanel()"
   (keydown)="onFieldKeydown($event)"
-  (blur)="onTouched()"
+  (focus)="touchedOnClose = false"
+  (blur)="onFieldBlur()"
 >
   <span class="value" [class.placeholder]="!displayLabel()">{{
     displayLabel()
@@ -29,6 +31,8 @@
   <div
     class="options"
     role="listbox"
+    [attr.aria-label]="ariaLabel()"
+    [attr.aria-labelledby]="labelledBy()"
     [attr.id]="listId"
     (click)="onListClick($event)"
   >

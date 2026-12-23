@@ -9,19 +9,23 @@
 
 ```html
 <button dsButton type="button" [dsMenuTrigger]="periodMenu">Период</button>
-<ds-menu #periodMenu [items]="items" (itemActivated)="period.set($event)"></ds-menu>
+<ds-menu #periodMenu [items]="items()" (itemActivated)="period.set($event)"></ds-menu>
 <p role="status">Период: {{ periodLabel() }}.</p>
 ```
 
 ```ts
-readonly items: DsMenuItem[] = [
+readonly period = signal('day');
+readonly items = computed<readonly DsMenuItem[]>(() => [
   { id: 'day', label: 'Сегодня', checked: this.period() === 'day' },
   { id: 'week', label: 'За неделю', checked: this.period() === 'week' },
   { id: 'custom', label: 'Произвольный период', disabled: true },
-];
+]);
+readonly periodLabel = computed(() => this.items().find(item => item.checked)?.label);
 ```
 
-Импортируйте DsMenuComponent и DsMenuTriggerDirective в imports компонента.
+Импортируйте `computed` и `signal` из `@angular/core`, а `DsMenuItem`, `DsButtonComponent`,
+`DsMenuComponent` и `DsMenuTriggerDirective` из `@primasoftllc/design-system/angular`.
+Добавьте компоненты и директиву в `imports`.
 Триггер ставится на любую нативную кнопку (включая DsButton); доступное имя
 панели — содержимое кнопки.
 
@@ -29,7 +33,9 @@ readonly items: DsMenuItem[] = [
 
 | Сущность | Параметры | Обязанность |
 | --- | --- | --- |
-| ds-menu | items?: DsMenuItem[] | Пункты данными: id, label, необязательные icon, disabled, danger, checked. |
+| ds-menu | items?: readonly DsMenuItem[] | Укажите id и label. Можно добавить icon, disabled, danger, checked. |
+| ds-menu | open() | Сигнал только для чтения. Возвращает true, пока меню открыто. |
+| ds-menu | openAt(position, trigger?), toggle(position, trigger?), close() | При открытии передайте 'first' или 'last' для выбора начального фокуса. По умолчанию используется связанная кнопка. |
 | ds-menu | itemActivated | Событие активации пункта: передаёт id действия или варианта. |
 | [dsMenuTrigger]="menu" | обязательная ссылка на ds-menu | Атрибуты раскрытия (aria-haspopup, aria-expanded, aria-controls) и клавиатура триггера. |
 | button[ds-menu-item] | checked?: boolean | Свой пункт с любой разметкой; привязанный checked переводит пункт в menuitemradio. Нативный id кнопки — идентификатор действия. |
@@ -50,7 +56,9 @@ readonly items: DsMenuItem[] = [
 - Состояние выбора хранит приложение: поле checked варианта привязывается
   к значению приложения, выбор обрабатывается в обработчике itemActivated
   по id пункта. В одном меню используйте одну логическую группу checked-пунктов.
-- Активация пункта закрывает меню и возвращает фокус на триггер.
+- Если меню связано с несколькими кнопками, активация пункта возвращает фокус на
+  кнопку, открывшую меню. Ссылку в `[dsMenuTrigger]` можно менять.
+- Кнопка `ds-menu-item` по умолчанию имеет `type="button"` и не отправляет форму.
 - Ввод первых букв переводит фокус на совпадающую подпись; повтор одной буквы
   перебирает совпадения. Недоступные пункты пропускаются стрелками по кругу.
 - Enter, Space и ArrowDown открывают меню с фокусом на первом доступном пункте,

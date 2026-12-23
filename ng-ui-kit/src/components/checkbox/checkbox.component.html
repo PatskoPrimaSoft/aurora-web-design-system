@@ -1,5 +1,5 @@
 <label class="control" [class.disabled]="isDisabled()">
-  <input type="checkbox"
+  <input #control type="checkbox"
     [id]="nativeId()"
     [attr.name]="name() || null"
     [checked]="currentChecked()"

@@ -16,7 +16,7 @@
 
 ```ts
 readonly group = signal<string | null>('trucks');
-readonly groups: DsSelectOption<string>[] = [
+readonly groups: readonly DsSelectOption<string>[] = [
   { id: 'trucks', label: 'Грузовики' },
   { id: 'cars', label: 'Легковые' },
   { id: 'bikes', label: 'Велосипеды', disabled: true },
@@ -31,13 +31,19 @@ readonly groups: DsSelectOption<string>[] = [
 
 | Параметр | Тип | По умолчанию |
 | --- | --- | --- |
-| options | DsSelectOption&lt;T&gt;[]: id, label, disabled? | [] |
+| options | readonly DsSelectOption&lt;T&gt;[] с id, label и необязательным disabled | [] |
 | value | T \| null; выбранный id, [(value)] | null |
 | valueChange | output&lt;T&gt;; событие выбора, работает без форм | Нет |
 | placeholder | string; текст пустого поля | Нет |
-| id | string; ID поля для связки с оболочкой | Генерируется |
+| id | string, ID интерактивного поля с ролью combobox | Генерируется |
+| aria-label | string, доступное имя самостоятельного поля | Нет |
+| aria-labelledby | string, ID подписей через пробел | Подпись ds-form-field, если нет aria-label |
+| aria-describedby | string, ID дополнительных описаний через пробел | Добавляется подсказка или ошибка ds-form-field, если она есть |
 | disabled | boolean; блокирует поле, дополняя disabled формы | false |
 | required | boolean; обязательность для звёздочки и aria-required; также учитывается Validators.required формы | false |
+
+Сигнал `open()` позволяет читать состояние списка. Метод `focus()` переводит фокус
+на поле. Для самостоятельного селекта укажите `aria-label` или `aria-labelledby`.
 
 Вариант — объект минимум `{ id, label }`: label отображается в строке и в
 закрытом поле, id — уникальный идентификатор и значение селекта. Тип id —
@@ -53,7 +59,7 @@ readonly groups: DsSelectOption<string>[] = [
 при изменении подписи. В открытой строке можно показать иконку и дополнительные сведения.
 
 ```html
-<ds-select [(value)]="sensor">
+<ds-select aria-label="Датчик" [(value)]="sensor">
   @for (item of sensors; track item.id) {
     <div dsSelectItem [value]="item.id" [label]="item.label">
       <ds-icon [name]="item.icon" /> {{ item.label }}

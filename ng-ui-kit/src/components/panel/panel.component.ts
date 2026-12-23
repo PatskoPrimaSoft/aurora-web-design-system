@@ -55,19 +55,19 @@ export class DsPanelComponent {
   readonly maxWidth = input<number | undefined, unknown>(undefined, {
     transform: numberAttribute,
   });
-  /** Управляемое состояние; источник истины — нативное состояние popover. */
-  readonly open = signal(false);
+  private readonly openState = signal(false);
+  /** Состояние нативной панели доступно только для чтения. */
+  readonly open = this.openState.asReadonly();
 
   readonly opened = output<void>();
   readonly closed = output<void>();
 
-  /** Стабильный ID: сборки передают свой, иначе генерируется. */
+  /** ID панели для связи с внешними элементами через aria-controls. */
   readonly panelId = input<string>();
-  readonly actualId = computed(
-    () => this.panelId() || `ds-panel-${nextPanelId++}`,
-  );
+  private readonly generatedId = `ds-panel-${nextPanelId++}`;
+  readonly actualId = computed(() => this.panelId() || this.generatedId);
 
-  /** Хост-элемент панели: для точечных запросов сборок (например, фокус пункта). */
+  /** @internal Доступ к содержимому панели для фокуса и прокрутки. */
   get element(): HTMLElement {
     return this.host.nativeElement;
   }
@@ -75,25 +75,43 @@ export class DsPanelComponent {
   private readonly zone = inject(NgZone);
   private readonly destroyRef = inject(DestroyRef);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private anchor: HTMLElement | null = null;
+  private readonly anchor = signal<HTMLElement | null>(null);
   private detachViewport: (() => void) | null = null;
 
   constructor() {
     this.destroyRef.onDestroy(() => {
+      // Триггер может освободить якорь уже после уничтожения панели.
+      this.openState.set(false);
+      this.anchor.set(null);
       this.detachViewport?.();
       this.removeFromOpenPanels();
     });
   }
 
-  /** Элемент-якорь для триггеров: панель прижмётся к нему при открытии. */
-  registerAnchor(element: HTMLElement): void {
-    this.anchor = element;
+  /** @internal Связь с dsTrigger, включая смену панели и удаление кнопки. */
+  registerAnchor(element: HTMLElement): () => void {
+    if (!this.anchor()) this.anchor.set(element);
+    return () => {
+      if (this.anchor() !== element) return;
+      this.close({ returnFocus: false });
+      this.anchor.set(null);
+    };
+  }
+
+  /** @internal Нативное действие кнопки откроет панель после click. */
+  setInvoker(element: HTMLElement): void {
+    if (!this.isOpen()) this.anchor.set(element);
+  }
+
+  /** @internal */
+  isOpenFor(element: HTMLElement): boolean {
+    return this.open() && this.anchor() === element;
   }
 
   /** Открыть панель у якоря; без якоря используется зарегистрированный. */
   openAt(anchor?: HTMLElement): void {
-    if (anchor) this.anchor = anchor;
-    if (!this.anchor) return;
+    if (anchor) this.anchor.set(anchor);
+    if (!this.anchor()) return;
     if (this.host.nativeElement.matches(":popover-open")) {
       this.reposition();
       return;
@@ -111,7 +129,7 @@ export class DsPanelComponent {
     const returnFocus = options.returnFocus ?? true;
     layer.hidePopover();
     this.syncNativeState();
-    if (returnFocus) this.anchor?.focus();
+    if (returnFocus) this.anchor()?.focus();
   }
 
   /** Открыть или закрыть панель у якоря. */
@@ -128,7 +146,7 @@ export class DsPanelComponent {
   /** Синхронная фиксация открытия: сигнал, событие, слушатели, позиция. */
   private markOpened(): void {
     if (this.open()) return;
-    this.open.set(true);
+    this.openState.set(true);
     openPanels.push(this);
     this.attachViewportListeners();
     this.reposition();
@@ -138,7 +156,7 @@ export class DsPanelComponent {
   /** Синхронная фиксация закрытия: сигнал, событие, очистка. */
   private markClosed(): void {
     const wasOpen = this.open();
-    this.open.set(false);
+    this.openState.set(false);
     this.removeFromOpenPanels();
     this.host.nativeElement.removeAttribute("data-positioned");
     if (!wasOpen) return;
@@ -164,7 +182,7 @@ export class DsPanelComponent {
   /** Показ и позиционирование в одном таске: кадра без стилей не бывает. */
   private reposition(): void {
     const layer = this.host.nativeElement;
-    const anchorRect = this.anchor?.getBoundingClientRect();
+    const anchorRect = this.anchor()?.getBoundingClientRect();
     if (!anchorRect) return;
     layer.style.maxWidth = "none";
     layer.style.maxHeight = "none";

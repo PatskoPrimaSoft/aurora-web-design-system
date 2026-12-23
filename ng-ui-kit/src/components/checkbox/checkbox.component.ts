@@ -4,10 +4,12 @@ import {
   Component,
   computed,
   effect,
+  ElementRef,
   forwardRef,
   input,
   output,
   signal,
+  viewChild,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@angular/forms';
 
@@ -49,6 +51,7 @@ export class DsCheckboxComponent implements ControlValueAccessor {
   // Local interaction state also supports standalone usage; input updates resynchronize it.
   protected readonly currentChecked = signal(false);
   protected readonly currentMixed = signal(false);
+  private readonly nativeControl = viewChild<ElementRef<HTMLInputElement>>('control');
   private readonly formAttached = signal(false);
   private readonly formDisabled = signal(false);
   private readonly generatedId = 'ds-checkbox-' + nextCheckboxId++;
@@ -79,8 +82,13 @@ export class DsCheckboxComponent implements ControlValueAccessor {
   writeValue(value: unknown): void {
     this.formAttached.set(true);
     this.currentChecked.set(value === true);
-    // Reset/programmatic writes reflect the visual flag without emitting user events.
     this.currentMixed.set(this.indeterminate());
+    // A synchronous reset can restore the old binding before Angular sees the native toggle.
+    const control = this.nativeControl()?.nativeElement;
+    if (control) {
+      control.checked = this.currentChecked();
+      control.indeterminate = this.currentMixed();
+    }
   }
   registerOnChange(fn: (value: boolean) => void): void {
     this.onChange = fn;

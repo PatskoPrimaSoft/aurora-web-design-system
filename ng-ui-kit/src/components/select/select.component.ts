@@ -62,16 +62,24 @@ interface SelectRow<T> {
   imports: [DsPanelComponent],
   host: {
     "data-ds-select": "",
+    // Static attributes belong to the interactive combobox, not to both elements.
+    "[attr.id]": "null",
+    "[attr.aria-label]": "null",
+    "[attr.aria-labelledby]": "null",
+    "[attr.aria-describedby]": "null",
   },
 })
 export class DsSelectComponent<T>
   implements ControlValueAccessor, DsFieldControl, DoCheck
 {
-  readonly options = input<DsSelectOption<T>[]>([]);
+  readonly options = input<readonly DsSelectOption<T>[]>([]);
   readonly value = input<T | null>(null);
   readonly valueChange = output<T>();
   readonly placeholder = input<string>();
   readonly id = input<string>();
+  readonly ariaLabel = input<string | null>(null, { alias: "aria-label" });
+  readonly ariaLabelledBy = input<string | null>(null, { alias: "aria-labelledby" });
+  readonly ariaDescribedBy = input<string | null>(null, { alias: "aria-describedby" });
   /** Публичный параметр блокировки; состояние складывается с отключением формой. */
   readonly disabledInput = input(false, {
     alias: "disabled",
@@ -88,7 +96,7 @@ export class DsSelectComponent<T>
   private readonly panel = viewChild.required(DsPanelComponent);
 
   private readonly generatedId = `ds-select-${nextSelectId++}`;
-  readonly listId = `${this.generatedId}-list`;
+  protected readonly listId = `${this.generatedId}-list`;
 
   /** @internal ID контрола для связки с ds-form-field. */
   readonly controlId = computed(() => this.id() || this.generatedId);
@@ -99,24 +107,27 @@ export class DsSelectComponent<T>
   readonly required = computed(
     () => this.requiredInput() || this.formRequired(),
   );
-  readonly readOnly = signal(false);
+  readonly readOnly = signal(false).asReadonly();
   readonly multiline = false;
 
-  readonly open = signal(false);
+  private readonly openState = signal(false);
+  readonly open = this.openState.asReadonly();
   protected readonly currentValue = signal<T | null>(null);
   protected readonly activeIndex = signal<number | null>(null);
   private readonly formAttached = signal(false);
   private readonly formDisabled = signal(false);
-  /** @internal Связка сообщений ds-form-field. */
-  readonly descriptionId = signal<string | null>(null);
-  /** @internal ID подписи ds-form-field для aria-labelledby. */
-  readonly labelId = signal<string | null>(null);
-  /** @internal Ошибка показывается оболочкой; селект отражает aria-invalid. */
-  readonly invalid = signal(false);
-
-  readonly isDisabled = computed(
-    () => this.disabledInput() || this.formDisabled(),
+  private readonly descriptionId = signal<string | null>(null);
+  private readonly labelId = signal<string | null>(null);
+  protected readonly invalid = signal(false);
+  protected readonly labelledBy = computed(
+    () => this.ariaLabelledBy() || (this.ariaLabel() ? null : this.labelId()),
   );
+  protected readonly describedBy = computed(() => {
+    const ids = (this.ariaDescribedBy() ?? "").split(/\s+/).filter(Boolean);
+    const message = this.descriptionId();
+    if (message) ids.push(message);
+    return [...new Set(ids)].join(" ") || null;
+  });
 
   protected readonly displayLabel = computed(() => {
     const value = this.currentValue();
@@ -155,7 +166,8 @@ export class DsSelectComponent<T>
   });
 
   private onChange: (value: T | null) => void = () => {};
-  protected onTouched: () => void = () => {};
+  private onTouched: () => void = () => {};
+  protected touchedOnClose = false;
 
   constructor() {
     afterRenderEffect({
@@ -179,7 +191,7 @@ export class DsSelectComponent<T>
       },
     });
     effect(() => {
-      if (this.isDisabled() && this.open())
+      if (this.disabled() && this.open())
         this.closePanel({ returnFocus: false });
     });
     effect(() => {
@@ -250,19 +262,19 @@ export class DsSelectComponent<T>
     this.labelId.set(labelId);
   }
 
-  /** @internal Вызывается только содержащим полем ds-form-field. */
+  /** Переводит фокус на поле без раскрытия списка. */
   focus(): void {
-    if (!this.isDisabled()) this.field().nativeElement.focus();
+    if (!this.disabled()) this.field().nativeElement.focus();
   }
 
   protected togglePanel(): void {
-    if (this.isDisabled()) return;
+    if (this.disabled()) return;
     if (this.open()) this.closePanel({ returnFocus: true });
     else this.openPanel("first");
   }
 
   protected onFieldKeydown(event: KeyboardEvent): void {
-    if (this.isDisabled()) return;
+    if (this.disabled()) return;
     const key = event.key;
     if (key === "Escape" && this.open()) {
       event.preventDefault();
@@ -299,7 +311,7 @@ export class DsSelectComponent<T>
 
   /** Клик по строкам панели: массив и проекция разбираются одной точкой. */
   protected onListClick(event: MouseEvent): void {
-    if (this.isDisabled()) return;
+    if (this.disabled()) return;
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
     const item = this.items().find((candidate) =>
@@ -318,13 +330,19 @@ export class DsSelectComponent<T>
   }
 
   protected onPanelClosed(): void {
-    this.open.set(false);
+    this.openState.set(false);
     this.activeIndex.set(null);
+    this.touchedOnClose = true;
     this.onTouched();
   }
 
+  protected onFieldBlur(): void {
+    // Tab can close the panel before blur, an outside click can blur before close.
+    if (!this.open() && !this.touchedOnClose) this.onTouched();
+  }
+
   private choose(value: T): void {
-    if (this.isDisabled()) return;
+    if (this.disabled()) return;
     this.currentValue.set(value);
     this.onChange(value);
     this.valueChange.emit(value);
@@ -341,7 +359,8 @@ export class DsSelectComponent<T>
 
   private openPanel(position: "first" | "last"): void {
     this.panel().openAt(this.field().nativeElement);
-    this.open.set(true);
+    this.openState.set(true);
+    this.touchedOnClose = false;
     // Подсветка на выбранном варианте, иначе на краю списка.
     const value = this.currentValue();
     const selectedIndex =
@@ -359,9 +378,6 @@ export class DsSelectComponent<T>
 
   private closePanel(options: { returnFocus: boolean }): void {
     this.panel().close(options);
-    this.open.set(false);
-    this.activeIndex.set(null);
-    this.onTouched();
   }
 
   private moveHighlight(step: 1 | -1): void {

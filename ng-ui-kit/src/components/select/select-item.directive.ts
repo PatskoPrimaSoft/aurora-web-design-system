@@ -28,8 +28,10 @@ export class DsSelectItemDirective<T = unknown> implements OnInit {
   readonly label = input.required<string>();
   readonly disabled = input(false, { transform: booleanAttribute });
 
+  /** @internal */
   readonly nativeElement: HTMLElement = inject(ElementRef).nativeElement;
   private readonly generatedId = `ds-select-item-${nextSelectItemId++}`;
+  /** @internal */
   readonly elementId = computed(() => this.generatedId);
 
   /** @internal В @for запрос контента может увидеть директиву до привязки value и label. */

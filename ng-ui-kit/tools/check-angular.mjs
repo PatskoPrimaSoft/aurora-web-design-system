@@ -755,6 +755,9 @@ export async function assertAngularFormField(page, url) {
 export async function assertAngularMenu(page, url) {
   await page.goto(url + '/index.html');
   const demo = page.locator('menu-demo');
+  const standalone = demo.getByRole('combobox', { name: 'Формат выгрузки', exact: true });
+  await expect(standalone).toHaveAttribute('id', 'export-format');
+  await expect(demo.locator('#export-format')).toHaveCount(1);
   const trigger = demo.getByRole('button', { name: 'Период', exact: true });
   const panel = demo.getByRole('menu', { name: 'Период', exact: true });
   const value = demo.locator('#menu-value');

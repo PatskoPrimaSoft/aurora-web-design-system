@@ -57,13 +57,13 @@
   color: var(--ds-danger-fg);
 }
 [data-ds-menu] .row.disabled,
-[data-ds-menu] [data-ds-menu-item][disabled] {
+[data-ds-menu] [data-ds-menu-item]:is(:disabled, [aria-disabled="true"]) {
   color: var(--ds-fg-subtle);
   cursor: not-allowed;
 }
 @media (hover: hover) {
   [data-ds-menu] .row:not(.disabled):hover,
-  [data-ds-menu] [data-ds-menu-item]:not([disabled]):hover {
+  [data-ds-menu] [data-ds-menu-item]:not(:disabled, [aria-disabled="true"]):hover {
     background: var(--ds-surface-hover);
   }
 }

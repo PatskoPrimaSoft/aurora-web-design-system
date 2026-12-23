@@ -50,6 +50,7 @@ import {
       </ds-form-field>
       <output id="popup-format">{{ format() }}</output>
     </ds-panel>
+    <ds-select id="export-format" aria-label="Формат выгрузки" [options]="formats" />
   `,
 })
 export class MenuDemo {
@@ -57,10 +58,11 @@ export class MenuDemo {
 
   readonly period = signal<string | null>('week');
   readonly format = signal<string | null>(null);
+  readonly formats = [{ id: 'csv', label: 'CSV' }] as const;
   readonly periodLabel = computed(
     () => ({ day: 'Сегодня', week: 'За неделю', custom: 'Произвольный' })[this.period() ?? ''] ?? 'Не выбран',
   );
-  readonly periodItems = computed<DsMenuItem[]>(() => [
+  readonly periodItems = computed<readonly DsMenuItem[]>(() => [
     { id: 'day', label: 'Сегодня', checked: this.period() === 'day' },
     { id: 'week', label: 'За неделю', checked: this.period() === 'week' },
     { id: 'custom', label: 'Произвольный', disabled: true },

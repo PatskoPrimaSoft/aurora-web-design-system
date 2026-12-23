@@ -20,7 +20,7 @@ ReactiveFormsModule и используйте FormControl со строковы�
 
 | Input | Тип | По умолчанию |
 | --- | --- | --- |
-| options | DsRadioOption[]; value, label, description?, disabled? | [] |
+| options | readonly DsRadioOption[] с value, label и необязательными description и disabled | [] |
 | value | string \| null; выбранное значение, [(value)] | null |
 | label | string; видимый заголовок группы | Нет |
 | hint | string; подсказка под группой | Нет |

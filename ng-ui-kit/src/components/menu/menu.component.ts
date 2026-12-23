@@ -59,18 +59,19 @@ interface MenuRow {
 })
 export class DsMenuComponent {
   /** Пункты данными; альтернатива — проекция ds-menu-item. */
-  readonly items = input<DsMenuItem[]>();
+  readonly items = input<readonly DsMenuItem[]>();
   /** Активация пункта: id из модели или нативный id кнопки проекции. */
   readonly itemActivated = output<string>();
 
   /** Открытое состояние; источник истины — нативное состояние панели. */
-  readonly open = signal(false);
+  private readonly openState = signal(false);
+  readonly open = this.openState.asReadonly();
 
   protected readonly projected = contentChildren(DsMenuItemDirective);
   private readonly panel = viewChild.required(DsPanelComponent);
 
-  private readonly generatedListId = `ds-menu-list-${nextMenuListId++}`;
-  readonly listId = this.generatedListId;
+  /** @internal Связь с кнопкой через aria-controls. */
+  readonly listId = `ds-menu-list-${nextMenuListId++}`;
 
   protected readonly triggerId = signal<string | null>(null);
   protected readonly activeIndex = signal<number | null>(null);
@@ -84,14 +85,15 @@ export class DsMenuComponent {
     if (projected.length > 0) {
       return projected.map((item, index) => ({
         id: item.itemId,
-        label: item.label,
+        // Проецируемые подпись и блокировка меняются независимо от contentChildren.
+        get label() { return item.label; },
         icon: null,
-        disabled: item.disabled,
+        get disabled() { return item.disabled; },
         danger: item.danger(),
         checked: item.checked(),
         item,
         elementId:
-          item.nativeElement.id || `${this.generatedListId}-item-${index}`,
+          item.nativeElement.id || `${this.listId}-item-${index}`,
       }));
     }
     return (this.items() ?? []).map((item, index) => ({
@@ -102,7 +104,7 @@ export class DsMenuComponent {
       danger: item.danger === true,
       checked: item.checked,
       item: null,
-      elementId: `${this.generatedListId}-item-${index}`,
+      elementId: `${this.listId}-item-${index}`,
     }));
   });
 
@@ -123,17 +125,32 @@ export class DsMenuComponent {
     });
   }
 
-  /** Регистрация триггера: источник доступного имени и точки привязки. */
-  registerTrigger(element: HTMLElement): void {
+  /** @internal Регистрация якоря для программного открытия. */
+  registerTrigger(element: HTMLElement): () => void {
+    if (!this.triggerElement) this.setTrigger(element);
+    return () => {
+      if (this.triggerElement !== element) return;
+      this.close({ returnFocus: false });
+      this.setTrigger(null);
+    };
+  }
+
+  /** @internal Только кнопка, открывшая меню, получает aria-expanded. */
+  isOpenFor(element: HTMLElement): boolean {
+    return this.open() && this.triggerId() === element.id;
+  }
+
+  private setTrigger(element: HTMLElement | null): void {
     this.triggerElement = element;
-    this.triggerId.set(element.id);
+    this.triggerId.set(element?.id ?? null);
   }
 
   /** Открыть меню и поместить фокус на первый или последний доступный пункт. */
-  openAt(position: "first" | "last"): void {
+  openAt(position: "first" | "last", trigger?: HTMLElement): void {
+    if (trigger) this.setTrigger(trigger);
     if (!this.triggerElement) return;
     this.panel().openAt(this.triggerElement);
-    this.open.set(true);
+    this.openState.set(true);
     this.focusAt(position);
   }
 
@@ -143,13 +160,13 @@ export class DsMenuComponent {
     const returnFocus = options.returnFocus ?? true;
     this.panel().close({ returnFocus });
     this.markClosed();
-    if (returnFocus) this.triggerElement?.focus();
   }
 
   /** Открыть или закрыть меню у триггера. */
-  toggle(position: "first" | "last"): void {
-    if (this.open()) this.close({ returnFocus: false });
-    else this.openAt(position);
+  toggle(position: "first" | "last", trigger?: HTMLElement): void {
+    if (this.open() && (!trigger || trigger === this.triggerElement))
+      this.close({ returnFocus: false });
+    else this.openAt(position, trigger);
   }
 
   protected onPanelClosed(): void {
@@ -215,8 +232,9 @@ export class DsMenuComponent {
 
   private markClosed(): void {
     if (!this.open()) return;
-    this.open.set(false);
+    this.openState.set(false);
     this.activeIndex.set(null);
+    this.typeaheadBuffer = "";
   }
 
   private rowElement(row: MenuRow): HTMLElement | null {

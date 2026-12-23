@@ -46,6 +46,19 @@ class PanelHost {
 })
 class NestedHost {}
 
+@Component({
+  imports: [DsPanelComponent, DsTriggerDirective],
+  template: `
+    <button type="button" data-testid="trigger" [dsTrigger]="other() ? second : first">Открыть</button>
+    <ds-panel #first>Первая</ds-panel>
+    <ds-panel #second [panelId]="id()">Вторая</ds-panel>
+  `,
+})
+class DynamicPanelHost {
+  readonly other = signal(false);
+  readonly id = signal<string | undefined>(undefined);
+}
+
 describe("DsPanelComponent", () => {
   let fixture: ComponentFixture<unknown>;
 
@@ -73,6 +86,33 @@ describe("DsPanelComponent", () => {
     ) as HTMLButtonElement;
   const isOpen = (): boolean => panel().matches(":popover-open");
   const visibility = (): string => getComputedStyle(panel()).visibility;
+
+  it("меняет якорь и popovertarget вместе со ссылкой на панель и её ID", async () => {
+    const host = TestBed.createComponent(DynamicPanelHost);
+    fixture = host;
+    fixture.detectChanges();
+    trigger().click();
+    await settle();
+    expect(isOpen()).toBeTrue();
+    host.componentInstance.other.set(true);
+    fixture.detectChanges();
+    expect(isOpen()).toBeFalse();
+    const second = fixture.nativeElement.querySelectorAll("ds-panel")[1];
+    const generated = second.id;
+    for (const id of ["custom-panel", undefined]) {
+      host.componentInstance.id.set(id);
+      fixture.detectChanges();
+      expect(second.id).toBe(id ?? generated);
+      expect(trigger().getAttribute("aria-controls")).toBe(second.id);
+      expect(trigger().getAttribute("popovertarget")).toBe(second.id);
+    }
+    trigger().click();
+    await settle();
+    expect(second.matches(":popover-open")).toBeTrue();
+    expect(trigger().getAttribute("aria-expanded")).toBe("true");
+    second.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    expect(document.activeElement).toBe(trigger());
+  });
 
   it("панель скрыта, пока не открыта, и связана с триггером через popovertarget", () => {
     bootHost();

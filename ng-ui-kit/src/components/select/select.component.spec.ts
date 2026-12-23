@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from "@angular/core";
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
 import { DsFormFieldComponent } from "../form-field/form-field.component";
+import { DsHintDirective } from "../form-field/field-slots.directive";
 import { DsPanelComponent } from "../panel/panel.component";
 import { DsSelectComponent } from "./select.component";
 import { DsSelectItemDirective } from "./select-item.directive";
@@ -102,6 +103,23 @@ class DynamicProjectionHost {
 })
 class MixedHost {}
 
+@Component({
+  imports: [DsSelectComponent, DsFormFieldComponent, DsHintDirective],
+  template: `
+    <ds-select id="vehicles" aria-label="Транспорт" [options]="options" />
+    <span id="external">Описание</span>
+    <main tabindex="-1">
+      <ds-form-field label="Группа">
+        <ds-select id="groups" aria-describedby="external" />
+        <span dsHint>Подсказка</span>
+      </ds-form-field>
+    </main>
+  `,
+})
+class AccessibleHost {
+  readonly options = [{ id: "car", label: "Автомобиль" }] as const;
+}
+
 function field(fixture: ComponentFixture<unknown>): HTMLElement {
   return fixture.nativeElement.querySelector(
     '[data-testid="select"] .field',
@@ -123,6 +141,52 @@ function value(fixture: ComponentFixture<unknown>): string {
 }
 
 describe("DsSelectComponent", () => {
+  it("оставляет ID и доступное имя на combobox, сохраняет внешнее описание и подсказку", () => {
+    const fixture = TestBed.createComponent(AccessibleHost);
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    expect(root.querySelectorAll("#vehicles").length).toBe(1);
+    const standalone = root.querySelector("#vehicles")!;
+    expect(standalone.getAttribute("role")).toBe("combobox");
+    expect(standalone.getAttribute("aria-label")).toBe("Транспорт");
+    expect(root.querySelector("ds-select")!.hasAttribute("aria-label")).toBeFalse();
+    const grouped = root.querySelector("#groups")!;
+    const ids = grouped.getAttribute("aria-describedby")!.split(" ");
+    expect(ids[0]).toBe("external");
+    expect(document.getElementById(ids[1])?.textContent).toContain("Подсказка");
+    root.querySelector("label")!.click();
+    expect(document.activeElement).toBe(grouped);
+    root.querySelector("main")!.focus();
+    root.querySelector<HTMLElement>(".ds-field-shell")!.click();
+    expect(document.activeElement).toBe(grouped);
+  });
+
+  it("сообщает touched один раз за выбор, Tab или клик вне панели", () => {
+    const fixture = TestBed.createComponent(FormsHost);
+    fixture.detectChanges();
+    const control = fixture.componentInstance.format;
+    const touched = spyOn(control, "markAsTouched").and.callThrough();
+    const element = field(fixture);
+    for (const action of ["Enter", "Tab", "outside"]) {
+      element.focus();
+      element.click();
+      fixture.detectChanges();
+      if (action === "outside") {
+        element.blur();
+        const layer = fixture.debugElement.query(node => node.name === "ds-panel");
+        (layer.componentInstance as DsPanelComponent).close({ returnFocus: false });
+      } else {
+        element.dispatchEvent(new KeyboardEvent("keydown", { key: action }));
+        element.blur();
+      }
+      fixture.detectChanges();
+      expect(touched).withContext(action).toHaveBeenCalledTimes(1);
+      touched.calls.reset();
+    }
+    element.focus();
+    element.blur();
+    expect(touched).toHaveBeenCalledTimes(1);
+  });
   it("показывает начальное значение из @for и обновляет список без клика", async () => {
     const fixture = TestBed.createComponent(DynamicProjectionHost);
     fixture.detectChanges();

@@ -42,7 +42,7 @@ let nextRadioGroupId = 0;
   },
 })
 export class DsRadioGroupComponent implements ControlValueAccessor {
-  readonly options = input<DsRadioOption[]>([]);
+  readonly options = input<readonly DsRadioOption[]>([]);
   readonly value = input<string | null>(null);
   readonly label = input<string>();
   readonly hint = input<string>();

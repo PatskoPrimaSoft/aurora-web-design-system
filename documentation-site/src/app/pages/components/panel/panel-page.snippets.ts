@@ -80,7 +80,7 @@ import { DsPanelComponent, DsTriggerDirective } from '@primasoftllc/design-syste
   selector: 'app-notes-popup',
   imports: [DsPanelComponent, DsTriggerDirective],
   template: \`
-    <button [dsTrigger]="notes">Заметки</button>
+    <button type="button" [dsTrigger]="notes">Заметки</button>
     <ds-panel #notes placement="auto" [maxHeight]="280">
       <textarea rows="4" placeholder="Заметки по объекту"></textarea>
     </ds-panel>

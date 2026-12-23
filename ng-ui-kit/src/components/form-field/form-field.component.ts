@@ -78,12 +78,11 @@ export class DsFormFieldComponent {
 
   protected focusControl(event: MouseEvent): void {
     if (event.defaultPrevented) return;
-    const target = event.target;
-    if (
-      target instanceof Element &&
-      target.closest("button, a, input, textarea, select, [tabindex]")
-    )
-      return;
+    const { target, currentTarget } = event;
+    if (!(target instanceof Element) || !(currentTarget instanceof Element)) return;
+    // Внешний контейнер страницы или диалога тоже может иметь tabindex.
+    const interactive = target.closest("button, a, input, textarea, select, [tabindex]");
+    if (interactive && currentTarget.contains(interactive)) return;
     this.control()?.focus();
   }
 }

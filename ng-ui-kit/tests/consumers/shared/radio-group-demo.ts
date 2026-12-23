@@ -23,7 +23,7 @@ export class RadioGroupDemo {
     { value: 'all', label: 'Все события' },
     { value: 'important', label: 'Только важные', description: 'Тревоги и потеря связи' },
     { value: 'none', label: 'Не получать', disabled: true },
-  ];
+  ] as const;
   readonly format = new FormControl('csv', { nonNullable: true });
   readonly formatOptions = [
     { value: 'csv', label: 'CSV' },

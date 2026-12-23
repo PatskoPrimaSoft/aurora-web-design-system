@@ -1,7 +1,4 @@
-import { booleanAttribute, Directive, ElementRef, inject, input } from '@angular/core';
-
-/** Тон пункта: danger выделяет действия с существенными последствиями. */
-export type DsMenuItemTone = 'default' | 'danger';
+import { booleanAttribute, DestroyRef, Directive, ElementRef, inject, input } from '@angular/core';
 
 /**
  * Пункт меню на нативной кнопке (селектор ограничен по тегу: фокус, Enter
@@ -12,6 +9,7 @@ export type DsMenuItemTone = 'default' | 'danger';
 @Directive({
   selector: 'button[ds-menu-item]',
   host: {
+    type: 'button',
     'data-ds-menu-item': '',
     '[attr.tabindex]': '-1',
     '[attr.role]': `checked() === undefined ? 'menuitem' : 'menuitemradio'`,
@@ -24,19 +22,31 @@ export class DsMenuItemDirective {
   /** Последний выбор пункта; без привязки пункт остаётся обычным действием. */
   readonly checked = input<boolean | undefined>(undefined);
   readonly danger = input(false, { transform: booleanAttribute });
+  /** @internal */
   readonly nativeElement: HTMLButtonElement = inject(ElementRef).nativeElement;
 
-  /** Видимый текст пункта; по нему работает ввод первых букв. */
+  constructor() {
+    // aria-disabled сам по себе не блокирует (click) приложения на кнопке.
+    const guard = (event: MouseEvent) => {
+      if (!this.disabled) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+    this.nativeElement.addEventListener('click', guard, true);
+    inject(DestroyRef).onDestroy(() => this.nativeElement.removeEventListener('click', guard, true));
+  }
+
+  /** @internal Видимый текст пункта для поиска по первым буквам. */
   get label(): string {
     return (this.nativeElement.textContent ?? '').replace(/\s+/g, ' ').trim();
   }
 
-  /** Нативная блокировка кнопки или aria-disabled, заданный приложением. */
+  /** @internal Нативная блокировка кнопки или aria-disabled. */
   get disabled(): boolean {
-    return this.nativeElement.disabled || this.nativeElement.getAttribute('aria-disabled') === 'true';
+    return this.nativeElement.matches(':disabled, [aria-disabled="true"]');
   }
 
-  /** Идентификатор действия: нативный id кнопки. */
+  /** @internal Идентификатор действия берётся из id кнопки. */
   get itemId(): string {
     return this.nativeElement.id;
   }

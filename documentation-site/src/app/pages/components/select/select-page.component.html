@@ -182,7 +182,7 @@
           <tbody>
             <tr>
               <th scope="row"><code>options</code></th>
-              <td><code>DsSelectOption[]</code></td>
+              <td><code>readonly DsSelectOption&lt;T&gt;[]</code></td>
               <td><code>[]</code></td>
               <td>
                 Варианты:
@@ -195,7 +195,7 @@
               <th scope="row"><code>value</code></th>
               <td><code>T | null</code></td>
               <td>null</td>
-              <td>Выбранный id; поддерживается [(value)].</td>
+              <td>Выбранный id. Поддерживается [(value)].</td>
             </tr>
             <tr>
               <th scope="row"><code>placeholder</code></th>
@@ -210,6 +210,36 @@
               <td>Блокирует поле, дополняя disabled формы.</td>
             </tr>
             <tr>
+              <th scope="row"><code>required</code></th>
+              <td><code>boolean</code></td>
+              <td>false</td>
+              <td>Добавляет звёздочку к подписи и aria-required. Учитывает Validators.required.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>id</code></th>
+              <td><code>string</code></td>
+              <td>Генерируется</td>
+              <td>Уникальный ID интерактивного поля с ролью combobox.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>aria-label</code></th>
+              <td><code>string</code></td>
+              <td>Нет</td>
+              <td>Доступное имя поля без видимой подписи.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>aria-labelledby</code></th>
+              <td><code>string</code></td>
+              <td>Подпись поля</td>
+              <td>ID подписей через пробел. Имеет приоритет перед aria-label.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>aria-describedby</code></th>
+              <td><code>string</code></td>
+              <td>Нет</td>
+              <td>ID дополнительных описаний. Подсказка или ошибка поля сохраняется.</td>
+            </tr>
+            <tr>
               <th scope="row"><code>dsSelectItem</code></th>
               <td>
                 <code>value</code>,
@@ -217,15 +247,19 @@
                 <code>disabled</code>
               </td>
               <td>Нет</td>
-              <td>Свой пункт выбора с любой разметкой внутри; label обязателен.</td>
+              <td>Свой пункт выбора с произвольной разметкой. Обязательны value и label.</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p>
         Событие valueChange передаёт id выбранного варианта и работает без форм. Не задавайте value
-        одновременно с formControl или formControlName. Тип id — любой уникальный идентификатор:
-        строка или число.
+        одновременно с formControl или formControlName. Для каждого варианта нужен уникальный id.
+        Сигнал
+        <code>open()</code>
+        показывает, открыт ли список. Метод
+        <code>focus()</code>
+        переводит фокус на поле.
       </p>
     </section>
     <section aria-labelledby="tokens">

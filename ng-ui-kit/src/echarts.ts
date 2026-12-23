@@ -1,1 +1,1 @@
-export * from './aurora-echarts';
+export { auroraChartChrome, auroraWatchScopes, type AuroraChartChrome } from './aurora-echarts';

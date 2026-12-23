@@ -52,6 +52,31 @@ class ProjectionHost {
   readonly activated = signal("");
 }
 
+@Component({
+  imports: [DsMenuComponent, DsMenuTriggerDirective, DsMenuItemDirective],
+  template: `
+    <form (submit)="$event.preventDefault(); submitted = true">
+      <button type="button" data-testid="trigger" [dsMenuTrigger]="other() ? second : first">A</button>
+      <button type="button" id="another-trigger" [dsMenuTrigger]="first">B</button>
+      <ds-menu #first (itemActivated)="action = $event">
+        <button ds-menu-item id="first">Первый</button>
+        <button ds-menu-item id="dynamic" [disabled]="disabled()">Второй</button>
+        <button ds-menu-item id="blocked" aria-disabled="true" (click)="blocked = true">Закрытый</button>
+        <button ds-menu-item id="last">Последний</button>
+      </ds-menu>
+      <ds-menu #second [items]="options" />
+    </form>
+  `,
+})
+class DynamicMenuHost {
+  readonly options = [{ id: "action", label: "Действие" }] as const;
+  readonly other = signal(false);
+  readonly disabled = signal(false);
+  blocked = false;
+  submitted = false;
+  action = "";
+}
+
 describe("DsMenuComponent", () => {
   let fixture: ComponentFixture<unknown>;
 
@@ -95,6 +120,55 @@ describe("DsMenuComponent", () => {
   const activated = (): string =>
     fixture.nativeElement.querySelector('[data-testid="activated"]')
       ?.textContent ?? "";
+
+  it("учитывает изменения disabled, блокирует обработчик aria-disabled и не отправляет форму", () => {
+    const host = TestBed.createComponent(DynamicMenuHost);
+    fixture = host;
+    fixture.detectChanges();
+    trigger().click();
+    fixture.detectChanges();
+    const [first, dynamic, blocked, last] = items();
+    host.componentInstance.disabled.set(true);
+    fixture.detectChanges();
+    key(first, "ArrowDown");
+    expect(activeElement()).toBe(last);
+    key(last, "в");
+    expect(activeElement()).toBe(last);
+    blocked.click();
+    expect(host.componentInstance.blocked).toBeFalse();
+    expect(host.componentInstance.action).toBe("");
+    expect(isOpen()).toBeTrue();
+    host.componentInstance.disabled.set(false);
+    fixture.detectChanges();
+    key(last, "ArrowUp");
+    expect(activeElement()).toBe(dynamic);
+    dynamic.click();
+    expect(host.componentInstance.action).toBe("dynamic");
+    expect(host.componentInstance.submitted).toBeFalse();
+  });
+
+  it("связывает меню с нажавшей кнопкой и отслеживает смену dsMenuTrigger", () => {
+    const host = TestBed.createComponent(DynamicMenuHost);
+    fixture = host;
+    fixture.detectChanges();
+    const other = fixture.nativeElement.querySelector("#another-trigger");
+    for (const button of [other, trigger()]) {
+      button.click();
+      fixture.detectChanges();
+      expect(button.getAttribute("aria-expanded")).toBe("true");
+      expect((button === other ? trigger() : other).getAttribute("aria-expanded")).toBe("false");
+      expect(panel().querySelector('[role="menu"]')?.getAttribute("aria-labelledby")).toBe(button.id);
+      key(items()[0], "Escape");
+      expect(activeElement()).toBe(button);
+    }
+    host.componentInstance.other.set(true);
+    fixture.detectChanges();
+    key(trigger(), "ArrowDown");
+    fixture.detectChanges();
+    expect(isOpen()).toBeFalse();
+    expect(activeElement()?.textContent?.trim()).toBe("Действие");
+    expect(trigger().getAttribute("aria-expanded")).toBe("true");
+  });
 
   it("панель скрыта, пока меню не открыто, и связана с триггером", () => {
     bootHost();

@@ -30,6 +30,27 @@ describe('DsCheckboxComponent', () => {
     });
   }
 
+  for (const mixed of [false, true]) {
+    it('restores native state after a synchronous form reset, mixed=' + mixed, () => {
+      const component = fixture.componentInstance;
+      fixture.componentRef.setInput('indeterminate', mixed);
+      component.writeValue(false);
+      fixture.detectChanges();
+      const changes: boolean[] = [];
+      component.checkedChange.subscribe(value => {
+        changes.push(value);
+        component.writeValue(false);
+      });
+      for (let i = 0; i < 2; i++) {
+        input.click();
+        fixture.detectChanges();
+        expect(input.checked).toBeFalse();
+        expect(input.indeterminate).toBe(mixed);
+      }
+      expect(changes).toEqual([true, true]);
+    });
+  }
+
   it('keeps CVA writes silent and reports user changes and blur', () => {
     const component = fixture.componentInstance;
     const values: boolean[] = [];

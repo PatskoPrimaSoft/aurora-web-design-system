@@ -5,6 +5,16 @@ for(const [entry,name]of[['./angular','core'],['./angular/echarts','echarts'],['
 const core=read('dist/angular/core.mjs');assert.doesNotMatch(core,/from\s*['"]echarts/);assert.match(core,/ɵɵngDeclareInjectable/);assert.match(core,/ɵɵngDeclareDirective/);
 await import('@angular/compiler');
 const publicApi=await import('../../dist/angular/core.mjs');
+for (const name of ['DsPanelComponent', 'DsTriggerDirective', 'DsMenuComponent', 'DsSelectComponent']) {
+  assert.equal(typeof publicApi[name], 'function', name);
+}
+assert.equal(publicApi.computePanelPlacement, undefined);
+assert.ok(!Object.keys(publicApi).some(name => name.startsWith('DS_PANEL_')));
+for (const component of ['panel', 'menu', 'select']) {
+  const declaration = read(`dist/angular/esm/components/${component}/${component}.component.d.ts`);
+  assert.match(declaration, /readonly open: .*\bSignal<boolean>/, component);
+  assert.doesNotMatch(declaration, /\b(registerAnchor|setInvoker|isOpenFor|registerTrigger|connect)\(/, component);
+}
 assert.doesNotMatch(core, /@js-joda/);
 assert.equal(typeof publicApi.DsTimepickerComponent, 'function');
 assert.equal(typeof publicApi.DsTreeComponent, 'function');
