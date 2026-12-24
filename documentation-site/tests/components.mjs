@@ -67,6 +67,11 @@ export async function checkFilePickerPage({ page, url, modes }) {
   const zone = list.getByRole('button').first();
   const field = page.locator('#file-picker-field-demo');
   const disabled = page.locator('#file-picker-disabled-demo');
+  const pickerButton = disabled.locator('button[dsFilePicker]');
+  const dropzoneButton = disabled.locator('ds-file-dropzone button');
+  const transitionCount = (demo) =>
+    demo.getAnimations({ subtree: true }).filter((animation) => animation instanceof CSSTransition)
+      .length;
   const choose = async (button, name, key) => {
     const [chooser] = await Promise.all([
       page.waitForEvent('filechooser', { timeout: 5000 }),
@@ -112,9 +117,13 @@ export async function checkFilePickerPage({ page, url, modes }) {
       await expect(zone).toBeFocused();
       await choose(field.getByRole('button'), 'logo.PNG');
       await expect(field.getByRole('textbox')).toHaveValue('logo.PNG');
-      await expect(disabled.locator('ds-file-dropzone button')).toBeDisabled();
+      await expect(pickerButton).toBeDisabled();
+      await expect(dropzoneButton).toBeDisabled();
       await disabled.getByRole('switch').press('Space');
-      await expect(disabled.locator('ds-file-dropzone button')).toBeEnabled();
+      await expect(pickerButton).toBeEnabled();
+      await expect(dropzoneButton).toBeEnabled();
+      // The controls become enabled before their foreground and background colors settle.
+      await expect.poll(() => disabled.evaluate(transitionCount)).toBe(0);
       assert.equal(
         await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
         false,
