@@ -69,8 +69,8 @@ mise exec -- npm run dev
 [Form field с dsInput](ng-ui-kit/src/components/form-field/README.md).
 Доступ к пакету в GitHub Packages и пошаговая настройка — в [руководстве](design-system/docs/usage.md).
 
-Angular-вход собран на 19.2.25 и проверяется в Angular 19.2.25 и 20.3.34;
-интеграция графиков — ECharts 6.1+.
+UI kit и сайт собираются на Angular 20.3.34. Установку пакета также проверяем
+в тестовом приложении на Angular 19.2.25. Для графиков нужен ECharts 6.1+.
 Peer range — `^19.2.25 || >=20.3.34`; более новые major требуют отдельной проверки.
 Архитектура и критерии готовности — в [правилах UI kit](ng-ui-kit/docs/development.md).
 Стили и токены можно использовать без этих зависимостей.

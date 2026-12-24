@@ -5,7 +5,7 @@ Consumer setup belongs in [the usage guide](design-system/docs/usage.md); this f
 changes to the design system itself.
 
 Angular UI kit development follows [its component rules](ng-ui-kit/docs/development.md).
-The library compiler is Angular 19.2.25 with TypeScript 5.8.3. Installed consumers
+The library and site use Angular 20.3.34, CLI 20.3.40 and TypeScript 5.9.3. Installed consumers
 verify Angular 19.2.25 and 20.3.34. Do not expand compatibility by changing peer
 dependencies alone; add a real tarball/AOT consumer check.
 

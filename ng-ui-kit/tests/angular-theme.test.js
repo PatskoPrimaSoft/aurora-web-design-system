@@ -6,8 +6,9 @@ await import('zone.js');await import('zone.js/testing');
 const saved=new Map();for(const name of ['window','document','HTMLElement','Element','Node','MutationObserver']){saved.set(name,Object.getOwnPropertyDescriptor(globalThis,name));Object.defineProperty(globalThis,name,{value:environment.window[name],configurable:true,writable:true});}
 try{
  await import('@angular/compiler');
- const{TestBed}=await import('@angular/core/testing');const{BrowserDynamicTestingModule,platformBrowserDynamicTesting}=await import('@angular/platform-browser-dynamic/testing');
- TestBed.initTestEnvironment(BrowserDynamicTestingModule,platformBrowserDynamicTesting());
+ const {TestBed} = await import('@angular/core/testing');
+ const {BrowserTestingModule, platformBrowserTesting} = await import('@angular/platform-browser/testing');
+ TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
  mkdirSync(join(root,'.tmp'),{recursive:true});const output=join(root,'.tmp/angular-theme-host.mjs');
  await build({entryPoints:[join(root,'ng-ui-kit/tests/fixtures/angular-theme-host.ts')],outfile:output,bundle:true,packages:'external',platform:'node',format:'esm',target:'es2022'});
  const{checkTheme,checkMissingBody}=await import(pathToFileURL(output));
