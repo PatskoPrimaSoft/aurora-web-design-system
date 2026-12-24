@@ -1,8 +1,18 @@
-import {copyFileSync, readdirSync, statSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync, mkdtempSync} from 'node:fs';
+import {copyFileSync, globSync, readdirSync, statSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync, mkdtempSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {buildCompatibility} from './build-compatibility.mjs';
 
 export const packageDirectory = root => join(root, '.tmp/package');
+
+// Expand patterns before staging. Keep the original patterns in the npm manifest.
+export function packageSourcePaths(root, files) {
+  return files.flatMap(path => {
+    if (path.startsWith('!')) return [];
+    if (!path.includes('*')) return [path];
+    return globSync(path, {cwd: root}).map(match => match.replaceAll('\\', '/')).sort();
+  });
+}
+
 function copy(source, target) {
   if (statSync(source).isDirectory()) {
     mkdirSync(target, {recursive: true});
@@ -19,7 +29,7 @@ export function buildPackage({root}) {
   mkdirSync(stage);
   try {
     const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
-    for (const path of [...manifest.files.filter(path => !path.startsWith('!')), 'README.md']) {
+    for (const path of [...packageSourcePaths(root, manifest.files), 'README.md']) {
       const source = join(root, path), target = join(stage, path);
       if (!existsSync(source)) continue;
       // Compatibility copies are made only from their canonical sources below.

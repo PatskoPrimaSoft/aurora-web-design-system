@@ -29,6 +29,12 @@ try {
   assert.equal(packed.files.some(f=>f.path!=='design-system/lint/README.md'&&/^(?:design-system\/(?:tests|tools|lint)|site|catalog|tests|tools|\.tmp)\//.test(f.path)),false,'catalogue and build/test tooling must not ship');
   assert.ok(packed.files.some(f=>f.path==='design-system/lint/README.md'),'canonical lint guide linked from usage documentation must ship');
   const files = packed.files.map(file => file.path);
+  const components = 'ng-ui-kit/src/components';
+  const guides = readdirSync(join(root, components))
+    .map(name => `${components}/${name}/README.md`)
+    .filter(path => existsSync(join(root, path)));
+  assert.deepEqual(files.filter(path => path.startsWith(components + '/')).sort(), guides.sort(),
+    'component folders must ship all README files and no sources');
   for (const file of ['dist/styles.css', 'dist/tokens.css', 'tokens.json']) {
     assert.ok(files.includes(file), file);
   }

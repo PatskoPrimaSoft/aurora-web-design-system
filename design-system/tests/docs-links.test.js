@@ -10,6 +10,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { validateLinks } from "../tools/docs/links.mjs";
+import { packageSourcePaths } from "../../tools/build-package.mjs";
 const fixture = mkdtempSync(join(tmpdir(), "aurora-links-"));
 try {
   mkdirSync(join(fixture, "ng-ui-kit/src/components/demo"), {
@@ -63,7 +64,7 @@ try {
 }
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-const documents = pkg.files.filter(
+const documents = packageSourcePaths(root, pkg.files).filter(
   (file) =>
     file.endsWith(".md") &&
     file !== "CHANGELOG.md" &&

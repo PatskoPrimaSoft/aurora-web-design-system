@@ -98,8 +98,9 @@ export * from './components/example/example.component';
 типичный шаблон, inputs, события, значения по умолчанию и ограничения.
 Укажите путь к странице компонента на Angular-сайте и ссылки на связанные правила.
 
-Добавьте ссылку на README компонента в `ng-ui-kit/README.md`, а путь к файлу —
-в список `files` корневого `package.json`. Проверьте ссылку из распакованного tarball.
+Добавьте ссылку на README компонента в `ng-ui-kit/README.md`. Сборка автоматически
+включает в пакет файлы `ng-ui-kit/src/components/*/README.md`.
+Проверьте ссылку в распакованном архиве.
 
 Добавьте пример в независимые потребители Angular 19 и 20:
 `ng-ui-kit/tests/consumers/angular-19/` и `angular-base/`.
