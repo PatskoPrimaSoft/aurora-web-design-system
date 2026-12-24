@@ -1,5 +1,6 @@
 # Каркас приложения (пустой)
 
-Шапка, шапка страницы и три региона DsPageLayout уже связаны — каркас, с которого начинается экран
+Шапка приложения, заголовок страницы и три региона. Раскладка определяет, где меняется содержимое и какие панели прокручиваются независимо.
 
-The Каркас приложения (пустой) showcase page from the standalone version (`copy-a-screen/app-shell.html`): plain HTML with the system’s classes — copy the markup.
+Архивный пример компоновки доступен в коммите `65d7fbf` в файле
+`design-system/components/AppShell/preview.html`. Правила оформления — в [дизайн-системе](../../docs/design.md#раскладка).

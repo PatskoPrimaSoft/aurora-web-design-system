@@ -1,6 +1,5 @@
-import { buildLegacyCatalogue } from "../design-system/tools/catalog/build.mjs";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { buildAll } from "../tools/build.js";
 import { fixtureRoot } from "../design-system/tests/helpers/build-root.js";
@@ -14,6 +13,7 @@ try {
   await buildAll({ root });
   for (const file of [
     "dist/styles.css",
+    ".tmp/package/components/src/components/charts/echartsTheme.mjs",
     "dist/tokens.css",
     ".tmp/package/package.json",
     ".tmp/package/tokens.json",
@@ -38,6 +38,7 @@ try {
     );
   for (const file of [
     "dist/react",
+    "design-system/components/bundle.css",
     "site",
     ".tmp/runtime",
     "design-system/components/bundle.js",
@@ -47,23 +48,9 @@ try {
   ]) {
     assert.equal(existsSync(join(root, file)), false, file);
   }
-  await buildLegacyCatalogue({ root });
-  for (const file of [
-    "site/index.html",
-    "site/cards.json",
-    "site/runtime.js",
-    ".tmp/runtime/components.js",
-    "design-system/components/bundle.js",
-  ]) {
-    assert.ok(existsSync(join(root, file)), file);
-  }
-  assert.equal(
-    JSON.parse(readFileSync(join(root, "site/cards.json"))).length,
-    2,
-  );
 } finally {
   rmSync(root, { recursive: true, force: true });
 }
 console.log(
-  "clean-build: sources in a spaced/Cyrillic path produce package and catalogue without saved bundles",
+  "clean-build: sources in a spaced/Cyrillic path produce package without saved bundles",
 );

@@ -30,9 +30,9 @@ npm run test:site-angular -- --code-coverage
 
 Unit-тесты сайта импортируют исходный `core.ts` через `tsconfig.spec.json`.
 Dev-сервер читает отдельную сборку UI-kit в `.tmp/documentation-site-resources/angular/`,
-а production-сайт использует публичные экспорты из `dist/angular/`. Unit-spec исключены
-из сборки библиотеки. Прежние JS-unit-тесты и ручное jsdom-окружение удалены.
-Зависимость jsdom оставлена для прежних проверок репозитория.
+а production-сайт использует публичные экспорты из `dist/angular/`. Тесты `*.spec.ts`
+исключены из сборки библиотеки. Для отдельной проверки инициализации темы и её
+настроек в `angular-theme.test.js` используется `jsdom`.
 
 Отчёты покрытия: ng-ui-kit/coverage/ui-kit/ и
 documentation-site/coverage/documentation-site/. Они исключены из Git.
@@ -41,10 +41,10 @@ documentation-site/coverage/documentation-site/. Они исключены из 
 
 ## Существующие интеграционные проверки
 
-Браузерные проверки сайта и установленных Angular-потребителей сохранены
-в прежних файлах и прежнем процессе запуска. Они проверяют поставку, реальные
-формы, клавиатуру, фокус, геометрию и доступность. Новых браузерных запускателей,
-кеширования и отдельных файлов на каждый компонент не добавляется.
+В `documentation-site/tests/smoke.mjs` собраны проверки страниц, навигации и
+компонентов в Chromium. `documentation-site/tests/compat.mjs` отдельно проверяет
+Menu и Select в Chromium, Firefox и WebKit. Для обеих команд нужна сборка
+`npm run build:pages -- /site-check/`.
 
 После `npm run build` команда `npm run check:angular` проверяет установленный
 tarball в Angular 19.2.25 и 20.3.34. При запуске через Playwright отдельная фикстура
@@ -70,9 +70,7 @@ Forms, ngModel, touched, ошибки, disabled/readonly, reset, проекци�
 и стили четырёх режимов. Это интеграционный пример приложения, а не замена unit-spec.
 Новых npm-команд, зависимостей или отдельного JS-раннера для Form field нет.
 
-Полный npm run verify по-прежнему объединяет существующие проверки. В него
-добавлены только два Karma-шага: angular-unit и documentation-site-unit.
+В CI тесты библиотеки выполняются в группе `angular`, тесты сайта — в `catalogue`.
 Самостоятельный запуск unit-тестов не означает прохождение полного verify.
-Пакет собирается без React. Для тестов прежнего каталога в CI отдельно выполняется `npm run build:catalog`.
 
 Текущие результаты — в [статусе](../../docs/plans/angular-ui-kit-status.md).

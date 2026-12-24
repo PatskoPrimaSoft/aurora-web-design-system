@@ -5,6 +5,8 @@ Policy: [Versions and publishing](docs/release.md#versioning).
 
 ## [Unreleased]
 
+- Каталог и примеры на GitHub Pages теперь собираются из Angular-сайта. Для локального запуска используйте `npm run dev`.
+
 - **Ломающее изменение.** Удалены корневой импорт `@primasoftllc/design-system`,
   React-компоненты, их декларации и peer-зависимости React и React DOM.
   Для Angular используйте `/ui-kit` и его специализированные входы. Пути стилей,

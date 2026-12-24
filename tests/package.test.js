@@ -41,6 +41,9 @@ check('peer-зависимости необязательны', () => {
   }
   for (const dep of ['react', 'react-dom']) {
     for (const manifest of [pkg, lock.packages['']]) {
+      assert.ok(!(dep in (manifest.dependencies ?? {})));
+      assert.ok(!(dep in (manifest.devDependencies ?? {})));
+      assert.ok(!('@types/'+dep in (manifest.devDependencies ?? {})));
       assert.ok(!(dep in manifest.peerDependencies));
       assert.ok(!(dep in manifest.peerDependenciesMeta));
     }
@@ -54,7 +57,7 @@ check('состав пакета', () => {
     assert.ok(pkg.files.includes(entry), `files: ${entry}`);
   }
   assert.ok(!pkg.files.includes('dist/'), 'only named distribution files may ship');
-  assert.ok(!pkg.files.includes('components/src/'), 'catalogue sources must stay local');
+  assert.ok(!pkg.files.includes('components/src/'), 'only the chart theme belongs in the package');
   assert.ok(pkg.files.includes('!lint/test/'), 'фикстуры линтера не публикуются');
 });
 check('staging сохраняет контракт и не создаёт копии в корне', () => {

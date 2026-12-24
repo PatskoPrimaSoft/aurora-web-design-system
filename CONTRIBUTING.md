@@ -11,115 +11,55 @@ dependencies alone; add a real tarball/AOT consumer check.
 
 ## Development
 
-Use Node 22 through mise. Run commands from the repository root:
+Use Node 22 from `mise.toml`. Run the following in the repository root.
 
-```bash
+```sh
 mise exec -- npm ci
 mise exec -- npm run dev
 ```
 
-The Angular documentation site runs at http://127.0.0.1:4200 and rebuilds when sources change.
-Use `npm run dev:react` for the previous catalogue at http://127.0.0.1:5173.
-For the static Pages build and browser checks, see the [site guide](documentation-site/README.md).
-
-| Source | Purpose |
-|---|---|
-| `design-system/tokens/source.json` | Token values, roles and scopes; follow the [naming rules](design-system/docs/tokens.md) |
-| `design-system/styles/` | Shared styles |
-| `design-system/components/src/` | Component implementations |
-| `ng-ui-kit/src/` | Angular integration and future standalone UI components |
-| `design-system/components/<Name>/` | Declarations, README and preview with `@dsCard` metadata |
-| `design-system/docs/` | Usage, design, token naming and migration guides |
-| `docs/` | Release guide and implementation plans |
-| `design-system/tests/`, `design-system/tools/`, `design-system/lint/` | Design-system checks, fixtures, tooling and lint rules |
-| `tests/`, `tools/` | Shared build orchestration, package delivery, CI, release and Pages checks |
-
-The React catalogue discovers previews automatically and derives API props from public
-sources and declarations. A prop change updates the implementation, `.d.ts` and
-`@dsCard` together. Preserve public names, paths, CSS variables and behaviour.
+Open http://127.0.0.1:4200/. The [documentation site](documentation-site/README.md)
+watches changes to the site, UI kit, styles and tokens.
+Edit tokens in `design-system/tokens/source.json`, shared CSS in `design-system/styles/`
+and Angular components in `ng-ui-kit/src/components/`. Keep the public inputs,
+examples, tests and usage instructions in sync.
 
 ## Checks
 
-Browser tests prepare one catalogue in a unique `.tmp/migration/browser-run-*`
-directory per Playwright invocation. They do not require an existing root `site/`.
-Use `siteRoot()` and `catalogueCards()` from `design-system/tests/helpers/browser-snapshot.mjs`
-for scenarios that read the catalogue. Do not build it again inside those tests.
-Teardown checks that the shared sources, site and pinned baseline stayed unchanged.
-
-Tests that edit a generated page must copy it with `copyTree()` into
-`testInfo.outputPath(...)`; use that location for screenshots and other diagnostics
-as well. Dev-server tests keep independent `fixtureRoot()` source trees because
-rebuilding and recovery are the behaviour under test.
-
-For example, run a single scenario with
-`mise exec -- npx playwright test design-system/tests/browser/menu.spec.js`.
-The compatibility configuration prepares its own catalogue:
-`mise exec -- npx playwright test --config=playwright.compat.config.mjs`.
-The default is two workers. Catalogue files run in parallel; the `raster` and
-`angular` projects each use one worker. Do not restore writes into shared paths
-when adding tests. After changing viewport width, use the polling geometry helper
-`expectPreviewFits(page)` before asserting iframe overflow: ResizeObserver and
-the iframe layout can settle on different animation frames. Persistent overflow
-must fail; fixed sleeps and retries are not a substitute for that condition.
-Raster captures fulfill local fixture requests through the same resolver as the
-HTTP server, avoiding thousands of loopback sockets on Windows. HTTP/fixture
-body and MIME parity, missing-file errors, external-request blocking and exact
-pixel comparisons remain checked. Interactive catalogue tests still use HTTP.
-
-`npm test` builds the project and runs lint, UI, package and release-guard checks.
-`npm run verify` also checks the catalogue, documentation links, browser CSS cascade
-and installed tarball consumers. Before the first full run, prepare the browser engines and
-consumer caches (this preparation uses the network):
-
-```bash
-mise exec -- npx playwright install chromium firefox webkit
-mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-19
-mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-base
-mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-charts
-mise exec -- npm run verify
+```sh
+mise exec -- npm test
+mise exec -- npm run test:angular
+mise exec -- npm run test:site-angular
+mise exec -- npm run format:site:check
+mise exec -- npm run check:pack
+mise exec -- npm run check:angular
 ```
 
-For Angular alone: `mise exec -- npm run build`, then
-`mise exec -- npm run check:angular` to check the built tarball.
-`npm run check:names` checks token names, ladders, status slots and uniqueness.
+`npm test` builds the package before checking lint, design tokens, documentation,
+Angular contracts and release rules. The two Karma commands run library and site
+unit tests. Use [the consumer instructions](ng-ui-kit/tests/README.md) to prepare
+the offline dependencies for installed Angular apps. For a full local run install
+the Playwright browsers and run `mise exec -- npm run verify`.
 
 ### Independent CI groups
 
-`npm run verify` still runs the complete set. CI builds once and passes the same
-`dist/`, `site/` and `.tmp/package/` to four independent jobs. To run a group
-locally, first build, then select the group:
+CI runs `node tools/verify.mjs build` once. The following jobs use that build.
+To reproduce one job locally, run `mise exec -- npm run build` first, then
+`mise exec -- node tools/verify.mjs <group>`.
 
-```bash
-mise exec -- npm run build
-mise exec -- node tools/verify.mjs components
-mise exec -- node tools/verify.mjs catalogue
-mise exec -- node tools/verify.mjs raster
-mise exec -- node tools/verify.mjs angular
-```
-
-`components` includes unit, documentation, build, release guard and npm tarball checks.
-`catalogue` includes the Angular site and the legacy interactive catalogue.
-`raster` owns pixel/computed-style baselines and baseline accessibility checks.
-`angular` owns Angular unit checks and the three installed Angular consumers.
-Only that job prepares Angular consumer caches.
-`fail-fast` is disabled: failed jobs can be rerun without repeating successful
-groups. The verified artifact is saved only after every group succeeds.
-
-Browser groups copy the already built catalogue into their own snapshot.
-Standalone Playwright commands without `AURORA_PREBUILT=1` still prepare a fresh
-catalogue. Do not set that variable when the build is stale.
+| Group | Coverage |
+| --- | --- |
+| `components` | Lint, token model, CSS cascade and focus, fonts, documentation links, package, reproducibility, CI and release guards |
+| `catalogue` | Angular site formatting, static Pages build, Karma, navigation, examples and browser compatibility |
+| `angular` | Angular library tests, API examples and installed Angular 19 and 20 consumers |
 
 ### Package and catalogue
 
-`npm run build` prepares the UI kit, design resources and package in `.tmp/package/`.
-`npm run check:pack` checks the installed archive and rejects a root entry or React payload.
-The previous React catalogue still uses local development dependencies.
-Build it separately with `npm run build:catalog` before running its standalone tests.
-Both the CI build group and `npm test` prepare it automatically.
-
-For every affected example, apply the [screen acceptance criteria](design-system/docs/usage.md#приёмка-экрана):
-four theme/appearance/density combinations, AXE, keyboard focus and loading states.
-Use the [copy rules](design-system/docs/design.md#язык-и-тексты) as well.
+`npm run pack` builds and packs `.tmp/package/`. For static Pages use
+`npm run build:pages -- /site-check/` and `node documentation-site/tests/smoke.mjs`.
+When packaging Markdown, keep references to installed files relative. Links to files
+that only exist in the repository point to the release branch on GitHub.
+The site and library have separate outputs. See [the copy rules](design-system/docs/design.md#язык-и-тексты).
 
 ## Dependency security
 
@@ -143,10 +83,8 @@ The target is current stable desktop Chrome/Edge (Chromium), Firefox and Safari
 are outside the tested contract. A 390 px viewport checks responsive layout, not
 mobile-device certification.
 
-`playwright.compat.config.mjs` runs the same behavioral smoke tests in Chromium,
-Firefox and WebKit: keyboard menus, select validation/submission/reset, popovers
-inside dialogs and Escape/focus handling, four theme/density scopes, and narrow
-contents navigation without horizontal overflow. The Playwright version in the
+`documentation-site/tests/compat.mjs` checks keyboard control, Escape and focus return in Menu,
+selection at 390 px and four brand, appearance and density combinations in Chromium, Firefox and WebKit. The Playwright version in the
 lockfile pins the actual engine builds. Update Playwright and reinstall all three
 engines when checking a new browser generation.
 
@@ -158,16 +96,13 @@ the bundled Chromium check does not certify every Chrome/Edge integration.
 Run the short cross-engine suite independently after building:
 
 ```bash
-mise exec -- npm run build
-mise exec -- npm run build:catalog
-mise exec -- npx playwright test --config=playwright.compat.config.mjs
+mise exec -- npm run build:pages -- /site-check/
+mise exec -- node documentation-site/tests/compat.mjs
 ```
 
 `npm run verify` includes this suite. CI installs all engines with their Linux
-dependencies (`playwright install --with-deps chromium firefox webkit`). The full
-browser suite and raster baselines retain their existing Chromium configuration;
-pixel comparisons are not shared across engines. Failed smoke tests retain traces
-in `.tmp/browser-compat-results/`, included in CI failure artifacts.
+dependencies (`playwright install --with-deps chromium firefox webkit`). Other
+browser checks run in Chromium.
 
 ## Pull requests
 
@@ -178,14 +113,8 @@ in `.tmp/browser-compat-results/`, included in CI failure artifacts.
 
 ## Generated files
 
-`npm run build` creates `dist/`, `site/`, scoped CSS, component bundles and the
-complete npm package in `.tmp/package/`. Compatibility paths exist only inside
-that staging directory. Edit source files, never generated copies.
-
-Use `npm run pack` to build and create a tarball in the repository root, or
-`npm pack ./.tmp/package --ignore-scripts` to pack an already built package.
-Packing the repository directly is rejected to prevent incomplete packages.
-CI publishes the verified staging directory with lifecycle scripts disabled.
+Keep `dist/`, `.tmp/`, `documentation-site/dist/`, generated scoped tokens and the lint
+allowlist out of Git. Change the source and rebuild.
 
 ## Releasing
 
@@ -195,13 +124,12 @@ Follow [versions and publishing](docs/release.md). Agent restrictions are in
 ## Documentation
 
 New and reworked component pages follow the [component page standard](design-system/docs/component-pages.md),
-with `DsCheckbox` as the reference and `layout="component"` in `@dsCard`.
-The shared catalogue renders examples, usage, one code example, generated props
-and component tokens on the same page. Do not duplicate API tables in README files.
+using the Angular Checkbox page as the reference. Keep runnable examples, usage,
+parameters and tokens on the same page.
 
 README is the entry point; each guide owns one subject. Link to an existing rule
 instead of repeating it. Component READMEs hold usage and design decisions;
-generated API pages show checked props. Keep guide links and package documentation
+site API tables describe public Angular types. Keep guide links and package documentation
 in sync when moving files.
 
 Completed plans live in `docs/plans/` and `docs/superpowers/`; migration notes are

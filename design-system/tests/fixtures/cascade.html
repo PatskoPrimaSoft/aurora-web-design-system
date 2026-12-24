@@ -22,11 +22,11 @@
   <div id="bare-compact" data-ds-density="compact"></div>
   <pre id="out"></pre>
   <script>
-    // Все кастомные свойства --ds-* каждого элемента: Chrome перечисляет их в getComputedStyle.
+    // Сохраняем все вычисленные CSS-переменные каждой области.
     const out = {};
     for (const el of document.querySelectorAll('[id^="c-"],[id^="n-"],[id^="bare-"]')) {
       const cs = getComputedStyle(el);
-      const props = [...cs].filter((p) => p.startsWith('--ds-'));
+      const props = [...cs].filter((p) => p.startsWith('--'));
       out[el.id] = Object.fromEntries(props.map((p) => [p, cs.getPropertyValue(p).trim().toLowerCase()]));
     }
     document.getElementById('out').textContent = JSON.stringify(out);

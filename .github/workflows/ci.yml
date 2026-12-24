@@ -61,7 +61,7 @@ jobs:
         run: node tools/ci-artifact.mjs plan
 
   build:
-    name: Build package and catalogue
+    name: Build package
     needs: plan
     if: needs.plan.outputs.reused != 'true'
     runs-on: ubuntu-latest
@@ -75,7 +75,7 @@ jobs:
       - run: npm ci
       - run: node tools/verify.mjs build
       - name: Archive common build
-        run: tar -cf .tmp/build.tar dist site .tmp/package .tmp/runtime design-system/components/bundle.js design-system/components/bundle.css design-system/tokens/scoped.css design-system/lint/tokens.allowed.json
+        run: tar -cf .tmp/build.tar dist .tmp/package design-system/tokens/scoped.css design-system/lint/tokens.allowed.json
       - uses: actions/upload-artifact@v4
         with:
           name: build
@@ -93,7 +93,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [components, catalogue, raster, angular]
+        group: [components, catalogue, angular]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -120,7 +120,7 @@ jobs:
         if: matrix.group == 'catalogue'
         run: npx playwright install --with-deps chromium firefox webkit
       - name: Install isolated browser
-        if: matrix.group == 'components' || matrix.group == 'raster' || matrix.group == 'angular'
+        if: matrix.group == 'components' || matrix.group == 'angular'
         run: npx playwright install --with-deps chromium
       - name: Verify
         env:
@@ -134,9 +134,8 @@ jobs:
           overwrite: true
           include-hidden-files: true
           path: |
-            .tmp/migration/
+            .tmp/migration/angular/
             .tmp/browser-results/
-            .tmp/browser-compat-results/
 
   verified:
     name: Certify verified package

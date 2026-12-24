@@ -8,8 +8,7 @@
 [Angular UI kit](ng-ui-kit/README.md). Их тесты и инструменты находятся рядом
 с исходниками. Общая сборка, проверки поставки/CI и выпуск пакета находятся в корне.
 
-`npm run build` готовит npm-пакет в `.tmp/package/`. Прежний каталог в `site/`
-собирается отдельно командой `npm run build:catalog`.
+`npm run build` готовит npm-пакет в `.tmp/package/`.
 `npm run pack` создаёт архив пакета. Команды основного
 Angular-сайта подготавливают CSS и шрифты в `.tmp/documentation-site-resources/`,
 сохраняя относительные пути ресурсов. Корневые копии шрифтов не создаются.
@@ -46,8 +45,6 @@ mise exec -- npm run dev
 - `npm run build:pages -- /aurora-web-design-system/` готовит статические страницы
   в `.tmp/pages/browser/`. Их [публикация](docs/release.md#каталог-на-github-pages)
   привязана к релизному тегу.
-- Для сравнения прежний React-каталог доступен через `npm run dev:react`
-  на http://127.0.0.1:5173.
 
 [Запуск и проверки сайта](documentation-site/README.md#быстрый-запуск).
 

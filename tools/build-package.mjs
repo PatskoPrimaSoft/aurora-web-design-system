@@ -27,8 +27,8 @@ export function buildPackage({root}) {
       mkdirSync(dirname(target), {recursive: true});
       copy(source, target);
     }
-    buildCompatibility({root, outDir: stage});
     copyFileSync(join(root, 'dist/tokens.json'), join(stage, 'tokens.json'));
+    buildCompatibility({root, outDir: stage, repository: manifest.repository.url});
     // Published packages must not run repository build hooks during pack/install.
     delete manifest.scripts;
     delete manifest.devDependencies;

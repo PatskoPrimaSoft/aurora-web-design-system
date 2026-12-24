@@ -1,26 +1,18 @@
 # Old Angular names → system names
 
-**The v1 layer was deleted from this design system in September 2026.** The design
-system is v2-only: one token set, one component set, one way to build a screen.
-
-The *product* is not. The shipped Angular code still uses the old component and
-token names, and will until every screen is migrated. This document is the name map
-for that work — read it when you hand a design to engineering or migrate a screen,
-not when you design. Every old name below has a named destination; nothing was
-lost in the deletion except the visuals, which are recoverable by running the
-Angular app.
+Historical guide to the September 2026 transition from v1 to v2. The destination names below refer to that catalogue. For current entry points and supported Angular components, see the [usage guide](usage.md) and [UI kit](../../ng-ui-kit/README.md).
 
 ---
 
 ## 1. Scope the switch
 
-### Upcoming breaking change: selection strip
+### Historical change: selection strip
 
 `DsSelectionBar` and `DsSelectionBarProps` have been removed without compatibility aliases.
 Compose selection controls in the application using `DsCheckbox`, a count and action buttons.
 For a contextual toolbar of bulk actions, use `DsBulkActionsBar`.
 
-### Upcoming breaking change: object row
+### Historical change: object row
 
 `DsObjectRow`, `DsObjectRowProps` and `dsObjectRowDescription` have been removed.
 Use `DsListRow` with `title` instead of `name` and `subtitle` instead of `details`.
@@ -29,19 +21,9 @@ service and unread indicators belong to the application until their design is ap
 There is no compatibility alias.
 
 
-### Upcoming breaking change: user menu
+### User menu
 
-`DsHeaderChip`, `DsHeaderChipProps` and `DsAppHeader.user` have been removed.
-Render `DsUserMenu` in the header's `actions` prop or slot instead:
-
-```jsx
-<DsAppHeader actions={
-  <DsUserMenu name="a.ivanov" items={userItems} onSelect={handleUserAction} />
-} />
-```
-
-The menu owns its trigger, including the optional `avatarSrc`. There is no
-standalone chip, compatibility export or redirect for the removed card.
+The application composes its own header and user menu. See the [menu trigger and items](../../ng-ui-kit/src/components/menu/README.md).
 
 ### Theme scope
 
@@ -96,7 +78,7 @@ reduction on the v1 side comes from v1 encoding variants as separate components.
 | `HeaderNav` | `DsTabs` | folded in | `tone="onHeader"`. Adds `underline` and `segmented` so content tabs stop borrowing header styling. |
 | `AuthUserChip + HeaderMenuItem` | `DsUserMenu` | folded in | Built on DsMenu, so the user menu and a table row menu are the same object. |
 | `HeaderDivider` | — | dropped | A 1px `rgba(255,255,255,0.15)` rule is one span; it does not need a component. |
-| `PageHeader` | Разметка в приложении | Удалён | Заголовок, хлебные крошки и действия собираются в приложении; `DsPageLayout.pageHeader` принимает готовый React-узел. |
+| `PageHeader` | Разметка в приложении | Удалён | Заголовок, хлебные крошки и действия собираются в приложении; `DsPageLayout.pageHeader` принимал содержимое заголовка. |
 | `StepperHeader` | `DsStepper` | 1:1 | Completed steps stay clickable; future steps are inert. |
 | `Card` | `DsPanel` | 1:1 | Radius 0 + 2px primary rule → 12px radius + 1px border. Adds header / footer / `flush` / `scroll`. |
 | `Dialog` | `DsDialog` | 1:1 | Content-driven height instead of a fixed 65vh; actions right-aligned, not centred; `tone` glyph for destructive confirms. |

@@ -237,8 +237,7 @@ const cliCases = [];
     ok: field.every((c) => c < 3), got: field.map((c) => c.toFixed(2)).join(', ') });
 }
 
-// Каталог определяет светлость темы только по её имени (/dark|night/i): тема
-// «DEFAULT · тёмная» считалась светлой, и превью в ней лежали на светлом столе.
+// Сохраняем совпадение имён и идентификаторов тёмных тем.
 {
   const themes = JSON.parse(readFileSync(fileURLToPath(new URL('../../../dist/tokens.json', import.meta.url)), 'utf8')).color.themes;
   const wrong = themes.filter((t) => /dark/.test(t.id) !== /dark|night/i.test(t.name));
@@ -252,7 +251,7 @@ const cliCases = [];
   const cfg = JSON.parse(readFileSync(fileURLToPath(new URL('../naming.config.json', import.meta.url)), 'utf8'));
   const root = fileURLToPath(new URL('../../..', import.meta.url));
   const read = (f) => readFileSync(join(root, f), 'utf8');
-  const bundleCss = read('design-system/components/bundle.css'), tokensCss = read('dist/legacy-tokens.css'), bundleJs = read('design-system/components/bundle.js');
+  const bundleCss = read('dist/styles.css'), tokensCss = read('dist/legacy-tokens.css'), bundleJs = ['core', 'datepicker', 'echarts'].map(name => read('dist/angular/' + name + '.mjs')).join('\n');
   for (const { old, new: next } of cfg.aliases ?? []) {
     const decl = new RegExp('--' + old + ':\\s*([^;]+);', 'g');
     const values = [...(bundleCss + tokensCss).matchAll(decl)].map((m) => m[1].trim());
@@ -276,53 +275,27 @@ const cliCases = [];
 {
   const root = mkdtempSync(join(tmpdir(), 'aurora поставка '));
   try {
-    mkdirSync(join(root, 'design-system/components', 'A'), { recursive: true });
-    mkdirSync(join(root, 'design-system/components', 'B'), { recursive: true });
+    mkdirSync(join(root, 'documentation-site/src/examples', 'A'), { recursive: true });
+    mkdirSync(join(root, 'documentation-site/src/examples', 'B'), { recursive: true });
     mkdirSync(join(root, 'design-system/assets', 'notes'), { recursive: true });
-    writeFileSync(join(root, 'design-system/components', 'B', 'preview.html'), '<p>ok</p>');
-    writeFileSync(join(root, 'design-system/components', 'A', 'preview.html'),
-      '<a href="../B/preview.html">ok</a><a href="./gone.html">x</a><a href="https://e.x/">ext</a>' +
+    writeFileSync(join(root, 'documentation-site/src/examples', 'B', 'index.html'), '<p>ok</p>');
+    writeFileSync(join(root, 'documentation-site/src/examples', 'A', 'index.html'),
+      '<a href="../B/index.html">ok</a><a href="./gone.html">x</a><a href="https://e.x/">ext</a>' +
       '<img src="\'+src+\'"><script src="../../' + '_ds_' + 'bundle.js"></script>');
-    writeFileSync(join(root, 'design-system/components', 'A', 'x.js'), 'window.NS.' + 'V2' + 'Button; var(--' + 'v2-gap);');
-    mkdirSync(join(root, 'design-system/components', 'assets'), { recursive: true });
-    writeFileSync(join(root, 'design-system/components', 'assets', 'logo.png'), 'x');
-    mkdirSync(join(root, 'design-system/components', 'C'), { recursive: true });
-    writeFileSync(join(root, 'design-system/components', 'C', 'preview.html'),
-      '<img src="../assets/logo.png"><img src="data:image/png;base64,AA=="><script>h(X,{logoSrc:"../assets/logo.png"})</script>');
+    writeFileSync(join(root, 'documentation-site/src/examples', 'A', 'x.js'), 'window.NS.' + 'V2' + 'Button; var(--' + 'v2-gap);');
+    mkdirSync(join(root, 'documentation-site/src/examples', 'assets'), { recursive: true });
+    writeFileSync(join(root, 'documentation-site/src/examples', 'assets', 'logo.png'), 'x');
+    mkdirSync(join(root, 'documentation-site/src/examples', 'C'), { recursive: true });
+    writeFileSync(join(root, 'documentation-site/src/examples', 'C', 'index.html'),
+      '<img src="../assets/logo.png"><img src="data:image/png;base64,AA==">');
     writeFileSync(join(root, 'design-system/assets', 'notes', 'history.js'), 'V2' + 'Table');
     writeFileSync(join(root, 'README.md'), 'V2' + 'Table в прозе не проверяется');
     const got = checkDelivery(root).map((p) => `${p.file}:${p.code}`).sort();
     const want = [
-      'design-system/components/A/preview.html:broken-link', 'design-system/components/A/preview.html:broken-link',
-      'design-system/components/A/preview.html:legacy', 'design-system/components/A/x.js:legacy', 'design-system/components/A/x.js:legacy',
+      'documentation-site/src/examples/A/index.html:broken-link', 'documentation-site/src/examples/A/index.html:broken-link',
+      'documentation-site/src/examples/A/index.html:legacy', 'documentation-site/src/examples/A/x.js:legacy', 'documentation-site/src/examples/A/x.js:legacy',
     ].sort();
     cliCases.push({ title: 'поставка: ловит старые имена и битые ссылки; разрешает существующие локальные ресурсы, историю и прозу',
-      ok: JSON.stringify(got) === JSON.stringify(want), got: JSON.stringify(got) });
-  } finally {
-    rmSync(root, { recursive: true, force: true });
-  }
-}
-// Стартовая страница ссылается на результат сборки, а не на HTML в исходниках.
-{
-  const root = mkdtempSync(join(tmpdir(), 'aurora каталог '));
-  try {
-    mkdirSync(join(root, 'design-system'), { recursive: true });
-    mkdirSync(join(root, 'site', 'design-system', 'docs'), { recursive: true });
-    writeFileSync(join(root, 'site', 'design-system', 'index.html'), '<p>catalogue</p>');
-    writeFileSync(join(root, 'site', 'design-system', 'docs', 'guide.html'), '<p>guide</p>');
-    writeFileSync(join(root, 'source-only.html'), '<p>not delivered</p>');
-    writeFileSync(join(root, 'design-system/overview.html'),
-      '<a href="index.html?card=DsButton">component</a>' +
-      '<a href="docs/guide.html#usage">guide</a>' +
-      '<a href="missing.html">missing</a><a href="source-only.html">not delivered</a>' +
-      '<script>window.' + 'V2' + 'Button</script>');
-    const got = checkDelivery(root).map(p => `${p.code}: ${p.message}`).sort();
-    const want = [
-      'broken-link: нет файла: missing.html',
-      'broken-link: нет файла: source-only.html',
-      'legacy: компонент V2*: ' + 'V2' + 'Button',
-    ].sort();
-    cliCases.push({ title: 'поставка: ссылки overview разрешаются в site; битые ссылки и старые имена не скрываются',
       ok: JSON.stringify(got) === JSON.stringify(want), got: JSON.stringify(got) });
   } finally {
     rmSync(root, { recursive: true, force: true });

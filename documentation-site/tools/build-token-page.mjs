@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { renderTokenReference } from '../../design-system/tools/docs/tokens.mjs';
 import { readTokenModel } from '../../design-system/tools/tokens/model.mjs';
 
-// Reuse the canonical token catalogue at build time; no old site scripts run in Angular.
+// Build the searchable reference from the same model as the published CSS.
 export function buildTokenPage() {
   const root = fileURLToPath(new URL('../../', import.meta.url));
   const out = join(root, 'documentation-site/.tmp');
@@ -26,8 +26,10 @@ export function buildTokenPage() {
     if (!group) throw new Error(`Token page: category ${category} was not found for ${name}`);
     return { name, category, group, search: (name + ' ' + usage).toLocaleLowerCase('ru') };
   });
-  let html = reference.html.replace(/<link[^>]+>/, '').replace(/<script[\s\S]*?<\/script>/, '');
-  html = html.replaceAll('@', '&#64;').replaceAll('{', '&#123;').replaceAll('}', '&#125;');
+  let html = reference.html
+    .replaceAll('@', '&#64;')
+    .replaceAll('{', '&#123;')
+    .replaceAll('}', '&#125;');
   html = html.replace(
     '<div class="token-reference">',
     '<div class="token-reference" [attr.data-brand]="settings.theme()" (click)="handleClick($event)">',

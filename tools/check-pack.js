@@ -12,6 +12,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 import stylelint from 'stylelint';
+import { validateLinks } from '../design-system/tools/docs/links.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
@@ -48,6 +49,14 @@ try {
   sh(['install', '--offline', '--no-audit', '--no-fund', join(work, tgz)], work);
   const pkgDir = join(work, 'node_modules/@primasoftllc/design-system');
   const req = createRequire(join(work, 'index.js'));
+
+  await check('ссылки и якоря документации установленного пакета', () => {
+    const documents = files.filter(path => path.endsWith('.md') && path !== 'CHANGELOG.md');
+    assert.deepEqual(validateLinks({root: pkgDir, documents}), []);
+    const readme = readFileSync(join(pkgDir, 'README.md'), 'utf8');
+    assert.ok(readme.includes('/blob/master/documentation-site/README.md#быстрый-запуск'));
+    assert.ok(readme.includes('](ng-ui-kit/README.md)'));
+  });
 
   // lint/rules/*.js импортируют голый 'stylelint' (стандартный паттерн плагина, как stylelint-scss) —
   // он резолвится у РЕАЛЬНОГО потребителя, потому что stylelint-config нельзя применить без своего

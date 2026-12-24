@@ -9,10 +9,10 @@ assert.match(workflow,/node tools\/release-check\.mjs > \/dev\/null/,'CI must ve
 assert.match(workflow,/registry_state=\$\(node tools\/release-check\.mjs registry "\$VERSION"\)/,'registry failures must stop publication');
 assert.match(workflow,/if \[ "\$registry_state" = present \]; then[\s\S]*else\s+npm publish/,'existing package must skip publication');
 assert.match(workflow,/npm publish \.\/\.tmp\/package --ignore-scripts/,'CI must publish the verified staging directory without rebuilding');
-assert.match(workflow,/group: \[components, catalogue, raster, angular\]/,'four independent verification jobs');
+assert.match(workflow,/group: \[components, catalogue, angular\]/,'three independent verification jobs');
 assert.match(workflow,/fail-fast: false/,'one failed group must not cancel others');
-assert.match(workflow,/tar -cf \.tmp\/build\.tar dist site \.tmp\/package \.tmp\/runtime design-system\/components\/bundle\.js/,'shared build includes the unit-test runtime and legacy bundle');
-assert.match(workflow,/design-system\/components\/bundle\.css design-system\/tokens\/scoped\.css design-system\/lint\/tokens\.allowed\.json/,'shared build includes generated CSS and the lint allowlist');
+assert.match(workflow,/name: Upload diagnostics[\s\S]*?\.tmp\/migration\/angular\//,'keep Angular consumer install and build logs on failure');
+assert.match(workflow,/tar -cf \.tmp\/build\.tar dist \.tmp\/package design-system\/tokens\/scoped\.css design-system\/lint\/tokens\.allowed\.json\s*$/m,'shared build contains only package outputs, scoped CSS and allowlist');
 assert.match(workflow,/needs: \[plan, build, checks\]/,'certification must wait for every verification job');
 assert.match(workflow,/needs\.build\.result == 'success' && needs\.checks\.result == 'success'/,'unchecked builds cannot be certified');
 assert.match(workflow,/needs\.verified\.result == 'success'/,'publication requires a successful artifact gate');

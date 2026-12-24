@@ -37,10 +37,14 @@
   </p>
   <h3 id="проверки-и-продвижение-артефакта" tabindex="-1">Проверки и продвижение артефакта</h3>
   <p>
-    CI собирает пакет один раз и проверяет его независимыми заданиями: компоненты и npm-поставка,
-    каталог, растровые эталоны, Angular-потребители. Каталог использует два worker; растровые
-    сравнения и Angular выполняются отдельно. При падении можно повторить только неуспешные задания
-    через
+    CI собирает пакет один раз. Группа
+    <code>components</code>
+    проверяет стили, токены, линтер, упаковку и правила релиза. Группа
+    <code>catalogue</code>
+    собирает и проверяет Angular-сайт, а
+    <code>angular</code>
+    проверяет UI kit и установку архива в приложениях Angular 19 и 20. При падении можно повторить
+    только неуспешные задания через
     <strong>Re-run failed jobs</strong>.
   </p>
   <p>
@@ -282,11 +286,11 @@
   <p>
     Перед публикацией
     <code>npm run verify</code>
-    собирает пакет и каталог, проверяет исходный Git-эталон в установленном Playwright Chromium и
-    устанавливает tarball в пустой offline-каталог.
-    <code>site/</code>, исходники каталога и инструменты браузерных тестов не поставляются потребителю.
-    <code>prepack</code>
-    создаёт совместимые файлы из исходников.
+    собирает пакет и сайт, проверяет каскад CSS в Chromium и устанавливает tarball в тестовые
+    приложения без обращения к сети. Сайт и инструменты тестирования в пакет не входят. Для
+    локальной упаковки используйте
+    <code>npm run pack</code>. CI публикует проверенный каталог
+    <code>.tmp/package/</code>.
   </p>
   <p>
     <code>UNLICENSED</code>
@@ -375,8 +379,8 @@
     </li>
     <li>
       Generated files (
-      <code>dist/</code>,
-      <code>site/</code>, compatible token CSS/JSON and component bundles) come from repository sources via
+      <code>dist/</code>, staging package, compatible token CSS/JSON and Angular bundles) come from repository sources
+      via
       <code>npm run build</code>. Do not edit generated copies; describe the consumer-facing change in the changelog.
     </li>
   </ol>

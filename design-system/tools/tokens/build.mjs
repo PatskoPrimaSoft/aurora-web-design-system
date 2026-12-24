@@ -28,7 +28,6 @@ export function writeTokenOutputs({ root, outDir = join(root, 'dist') }) {
   writeFileSync(join(outDir, 'tokens.json'), serializePublicTokens(output.source));
   writeFileSync(join(outDir, 'legacy-tokens.css'), output.legacy);
   writeFileSync(join(root, 'design-system/tokens/scoped.css'), output.native);
-  writeFileSync(join(root, 'design-system/components/bundle.css'), output.styles);
   mkdirSync(join(root, 'design-system/lint'), {recursive: true});
   writeFileSync(join(root, 'design-system/lint/tokens.allowed.json'), JSON.stringify({ $comment: 'Generated from design-system/tokens/source.json. Do not edit.', tokensVersion: output.source.version, namespaces: ['--ds-', '--font-ds-'], names: customPropertiesFromTokens(output.source) }, null, 2) + '\n');
   return output;

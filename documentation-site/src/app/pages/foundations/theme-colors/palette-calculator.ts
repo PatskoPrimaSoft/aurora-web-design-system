@@ -1,4 +1,4 @@
-// Algorithm preserved from DsBrandPick/preview.html; this module only calculates preview data.
+// Preview calculations only. Reference results live in tests/fixtures/palettes.mjs.
 const S = (v: number) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)),
   G = (v: number) => (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055);
 function hex2rgb(h: string) {

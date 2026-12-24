@@ -18,10 +18,10 @@ CI публикует проверенную staging-директорию ком
 
 ### Проверки и продвижение артефакта
 
-CI собирает пакет один раз и проверяет его независимыми заданиями: компоненты
-и npm-поставка, каталог, растровые эталоны, Angular-потребители. Каталог использует
-два worker; растровые сравнения и Angular выполняются отдельно. При падении можно
-повторить только неуспешные задания через **Re-run failed jobs**.
+CI собирает пакет один раз. Группа `components` проверяет стили, токены, линтер,
+упаковку и правила релиза. Группа `catalogue` собирает и проверяет Angular-сайт,
+а `angular` проверяет UI kit и установку архива в приложениях Angular 19 и 20.
+При падении можно повторить только неуспешные задания через **Re-run failed jobs**.
 
 После полного успеха сохраняется `verified-package` на 90 дней. В нём находятся
 архив staging-пакета, SHA исходного коммита, отпечаток Git-исходников и SHA256
@@ -150,10 +150,10 @@ Environment `github-pages` должен разрешать master, develop (ру
 
 ## Лицензия
 
-Перед публикацией `npm run verify` собирает пакет и каталог, проверяет исходный
-Git-эталон в установленном Playwright Chromium и устанавливает tarball в пустой
-offline-каталог. `site/`, исходники каталога и инструменты браузерных тестов не
-поставляются потребителю. `prepack` создаёт совместимые файлы из исходников.
+Перед публикацией `npm run verify` собирает пакет и сайт, проверяет каскад CSS
+в Chromium и устанавливает tarball в тестовые приложения без обращения к сети.
+Сайт и инструменты тестирования в пакет не входят. Для локальной упаковки
+используйте `npm run pack`. CI публикует проверенный каталог `.tmp/package/`.
 
 `UNLICENSED` — внутренний пакет. Шрифты — SIL OFL 1.1 (`design-system/assets/fonts/*/OFL.txt`).
 
@@ -197,6 +197,6 @@ and reference screens are documentation — they never drive the number alone.
    ("`DsChip` gains `count`"), not for the author ("refactored chip").
 4. A theme added for a new tenant is a minor, even though it is only a CSS block:
    consumers list themes in their own settings UI.
-5. Generated files (`dist/`, `site/`, compatible token CSS/JSON and component bundles)
+5. Generated files (`dist/`, staging package, compatible token CSS/JSON and Angular bundles)
    come from repository sources via `npm run build`. Do not edit generated copies;
    describe the consumer-facing change in the changelog.

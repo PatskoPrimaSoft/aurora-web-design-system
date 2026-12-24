@@ -1,4 +1,3 @@
-import { buildLegacyCatalogue } from "../design-system/tools/catalog/build.mjs";
 import assert from "node:assert/strict";
 import {
   mkdirSync,
@@ -26,13 +25,11 @@ const digest = () => {
     }
   };
   walk("dist");
-  walk("site");
   walk(".tmp/package");
   return files;
 };
 try {
   await buildAll({ root });
-  await buildLegacyCatalogue({ root });
   const first = digest();
   const removed = join(root, "dist/react");
   mkdirSync(removed);
@@ -40,33 +37,19 @@ try {
   const stale = join(root, ".tmp/package/removed-source.js");
   writeFileSync(stale, "stale");
   await buildAll({ root });
-  await buildLegacyCatalogue({ root });
   assert.equal(existsSync(stale), false, "stale package files must be removed");
   assert.equal(existsSync(join(root, ".tmp/package/dist/react")), false);
   rmSync(removed, { recursive: true });
   assert.deepEqual(digest(), first);
-  const file = join(root, "design-system/components/Example/preview.html");
-  writeFileSync(
-    file,
-    readFileSync(file, "utf8").replace("hello", "new source"),
-  );
-  await buildAll({ root });
-  await buildLegacyCatalogue({ root });
-  assert.notEqual(
-    digest()["site/design-system/components/Example/preview.html"],
-    first["site/design-system/components/Example/preview.html"],
-  );
-  const source = join(root, "design-system/tokens/source.json");
-  writeFileSync(source, "{");
-  await assert.rejects(buildAll({ root }));
-  await assert.rejects(buildLegacyCatalogue({ root }));
-  assert.ok(
-    readFileSync(
-      join(root, "site/design-system/components/Example/preview.html"),
-      "utf8",
-    ).includes("new source"),
-    "last complete catalogue survives build failure",
-  );
+  const source = join(root, 'design-system/styles/motion.css');
+  writeFileSync(source, readFileSync(source, 'utf8') + '\n/* changed source */\n');
+  await buildAll({root});
+  const updated = digest();
+  assert.notEqual(updated['dist/styles.css'],first['dist/styles.css']);
+  assert.notEqual(updated['.tmp/package/dist/styles.css'],first['.tmp/package/dist/styles.css']);
+  writeFileSync(join(root, 'design-system/tokens/source.json'), '{');
+  await assert.rejects(buildAll({root}));
+  assert.deepEqual(digest(),updated,'invalid tokens must leave the previous package intact');
 } finally {
   rmSync(root, { recursive: true, force: true });
 }

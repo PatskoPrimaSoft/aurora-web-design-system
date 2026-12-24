@@ -1,6 +1,6 @@
 /**
- * Паритет копий токенов в design-system/components/bundle.css с tokens.css.
- * bundle.css несёт свои копии значений tokens.css, и в каскаде они работают (сборка их не вырезает):
+ * Паритет копий токенов в dist/styles.css с tokens.css.
+ * styles.css несёт свои копии значений tokens.css, и в каскаде они работают (сборка их не вырезает):
  * - `[data-ds-appearance="light"|"dark"]` — цветовые токены светлости, сверяются с DEFAULT·light / DEFAULT·dark;
  * - `[data-ds-theme="DEFAULT"|"RED2"]` — входы механизма бренда `--ds-_X--light|dark`, сверяются с `--ds-X`
  *   набора `<тема>·<светлость>` (с откатом на DEFAULT·<светлость>); по ним правило пересчёта собирает `--ds-brand` и др.;
@@ -63,7 +63,7 @@ export function checkParity(tokensCss, bundleCss) {
       mismatches.push(`${where}: в tokens.css нет ${c.token} (${c.set})`);
     } else if (normalize(c.value) !== normalize(c.expected)
       && resolve(sets, c.set, c.value) !== resolve(sets, c.set, c.expected)) {
-      mismatches.push(`${where}: bundle.css «${c.value}» ≠ tokens.css ${c.set} ${c.token} «${c.expected}»`);
+      mismatches.push(`${where}: styles.css «${c.value}» ≠ tokens.css ${c.set} ${c.token} «${c.expected}»`);
     }
   }
   return { compared: list.length, kinds, mismatches };
@@ -73,7 +73,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const root = new URL('../..', import.meta.url);
   const { mismatches, compared, kinds } = checkParity(
     readFileSync(new URL('dist/legacy-tokens.css', root), 'utf8'),
-    readFileSync(new URL('design-system/components/bundle.css', root), 'utf8'),
+    readFileSync(new URL('dist/styles.css', root), 'utf8'),
   );
   for (const m of mismatches) console.error(`FAIL паритет: ${m}`);
   const detail = Object.entries(kinds).map(([k, n]) => `${k} ${n}`).join(', ');

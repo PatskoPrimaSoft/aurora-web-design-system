@@ -1,5 +1,6 @@
 # Экран администрирования
 
-admin-portal: панель фильтров с видимыми применёнными фильтрами, таблица с границами, панель деталей
+В администрировании за видимыми фильтрами следует таблица с границами. Данные выбранной строки открываются в панели деталей.
 
-The Экран администрирования showcase page from the standalone version (`ui_kits/admin.html`): plain HTML with the system’s classes — copy the markup.
+Архивный пример компоновки доступен в коммите `65d7fbf` в файле
+`design-system/components/Admin/preview.html`. Правила оформления — в [дизайн-системе](../../docs/design.md#раскладка).

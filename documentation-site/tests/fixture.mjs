@@ -8,7 +8,7 @@ import { checkPaletteCalculator } from './palette-calculator.mjs';
 import { listenForBrowser } from '../../tools/listen-for-browser.mjs';
 import { readRoutePaths } from '../../tools/pages.mjs';
 
-export async function createSiteFixture() {
+export async function createSiteFixture(engine = chromium) {
   const root = fileURLToPath(new URL('../../', import.meta.url));
   const output = join(root, '.tmp/pages/browser');
   const base = '/site-check/';
@@ -79,7 +79,9 @@ export async function createSiteFixture() {
     }
   }
   try {
-    browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || undefined });
+    browser = await engine.launch({
+      channel: engine === chromium ? process.env.PLAYWRIGHT_CHANNEL || undefined : undefined,
+    });
     const context = await browser.newContext({ viewport: { width: 1472, height: 1000 } });
     const page = await context.newPage();
     const url = `http://127.0.0.1:${server.address().port}${base}`;

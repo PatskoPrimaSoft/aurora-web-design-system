@@ -1,20 +1,5 @@
 // @ds-adherence-ignore -- omelette starter scaffold (raw elements/hex/px by design)
 // Copied omelette starter. Re-running copy_starter_component with this kind overwrites this file with the latest version (page content is unaffected).
-/* ═══ THIS PROJECT USES DESIGN COMPONENTS (.dc.html) ═══
- * Reference this stage from your <x-dc> template as an import — NEVER as a
- * raw <deck-stage> tag plus a <script src> (that hides the whole deck until
- * the stream finishes):
- *
- *   <x-import component-from-global-scope="deck-stage" from="./deck-stage.js"
- *             width="1920" height="1080" hint-size="100%,100%">
- *     <section data-label="Title" style="...">…</section>
- *     <section data-label="Agenda" style="...">…</section>
- *   </x-import>
- *
- * Slides are inline-styled <section> siblings; do not add a stylesheet or a
- * deck-stage:not(:defined) rule. The plain-HTML "Usage" block in the comment
- * below does NOT apply to .dc.html templates.
- */
 /* BEGIN USAGE */
 /**
  * <deck-stage> — reusable web component for HTML decks.
@@ -72,7 +57,7 @@
  *
  * Slides are HIDDEN, not unmounted. Non-active slides stay in the DOM with
  * `visibility: hidden` + `opacity: 0`, so their state (videos, iframes,
- * form inputs, React trees) is preserved across navigation.
+ * form inputs, custom elements) is preserved across navigation.
  *
  * Lifecycle event — the component dispatches a `slidechange` CustomEvent on
  * itself whenever the active slide changes (including the initial mount).
@@ -116,7 +101,7 @@
  *     CSS custom properties in a <style> block rather than JS constants.
  *     Static slide markup is what lets the user click a heading in edit mode
  *     and retype it directly; a slide rendered through <script type="text/babel">,
- *     React, or a loop over a JS array has to round-trip every tweak through a
+ *     a framework, or a loop over a JS array has to round-trip every tweak through a
  *     chat message instead. Reach for script-generated slides only when the
  *     content genuinely needs interactive behaviour static HTML can't express.
  *   - Do NOT set position/inset/width/height on the slide <section> elements —
