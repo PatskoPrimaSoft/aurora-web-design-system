@@ -1,18 +1,18 @@
 <label class="control" [class.disabled]="isDisabled()">
-  <input #control type="checkbox"
-    [id]="nativeId()"
-    [attr.name]="name() || null"
-    [checked]="currentChecked()"
-    [indeterminate]="currentMixed()"
-    [disabled]="isDisabled()"
-    [attr.aria-label]="ariaLabel() || null"
-    [attr.aria-labelledby]="labelledBy()"
-    [attr.aria-describedby]="describedBy()"
-    [attr.aria-checked]="currentMixed() ? 'mixed' : null"
-    (change)="change($event)"
-    (blur)="onTouched()" />
-  <span class="hit" [class.unlabelled]="!label()" aria-hidden="true">
-    <span class="mark" [class.selected]="currentChecked() || currentMixed()">
+  <span class="hit" [class.unlabelled]="!label()">
+    <input #control type="checkbox"
+      [id]="nativeId()"
+      [attr.name]="name() || null"
+      [checked]="currentChecked()"
+      [indeterminate]="currentMixed()"
+      [disabled]="isDisabled()"
+      [attr.aria-label]="ariaLabel() || null"
+      [attr.aria-labelledby]="labelledBy()"
+      [attr.aria-describedby]="describedBy()"
+      [attr.aria-checked]="currentMixed() ? 'mixed' : null"
+      (change)="change($event)"
+      (blur)="onTouched()" />
+    <span class="mark" aria-hidden="true" [class.selected]="currentChecked() || currentMixed()">
       @if (currentChecked() || currentMixed()) {
         <span class="material-symbols-outlined">{{ currentMixed() ? 'remove' : 'check' }}</span>
       }

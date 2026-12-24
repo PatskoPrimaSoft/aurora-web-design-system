@@ -10,6 +10,7 @@ Angular 19.2.25 и 20.3.34.
 | --- | --- |
 | `src/` | Компоненты, сервис темы, директива скоупа и интеграция ECharts |
 | `src/core.ts`, `src/datepicker.ts`, `src/echarts.ts` | Публичные экспорты |
+| `src/echarts/` | Преобразование CSS-токенов в настройки ECharts и наблюдение за сменой оформления |
 | `src/components/` | Компоненты, директивы и документация их API |
 | `docs/development.md` | Правила разработки Angular-компонентов |
 | `tools/` | Сборка библиотеки и проверки установленного пакета |
@@ -58,6 +59,12 @@ mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-legacy
 через `@primasoftllc/design-system/angular/echarts`, Datepicker и Calendar — через
 `@primasoftllc/design-system/angular/datepicker` вместе с `@js-joda/core@^5.7.0`.
 Результат сборки находится в `dist/angular/` в корне репозитория.
+
+`auroraChartChrome(host)` читает CSS-переменные с узла графика. При смене бренда,
+оформления или плотности вызовите его снова в обработчике `auroraWatchScopes` и обновите
+график через `setOption`. При уничтожении графика вызовите функцию отписки.
+Angular-вход работает самостоятельно и не регистрирует глобальную функцию `dsEChartsTheme`.
+Отдельный JavaScript-вход `/echarts-theme` сохраняется для совместимости.
 
 Токены, стили, шрифты, npm-зависимости и CI общие для дизайн-системы.
 Прежние пути `components/src/templates/angular/` и `templates/angular/`

@@ -5,7 +5,6 @@
   vertical-align: middle;
 }
 .control {
-  position: relative;
   min-width: 0;
   display: inline-flex;
   align-items: center;
@@ -29,6 +28,7 @@ input {
   cursor: inherit;
 }
 .hit {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -87,7 +87,7 @@ input {
 .description:first-child {
   margin-top: 0;
 }
-input:focus-visible + .hit .mark {
+input:focus-visible + .mark {
   outline: var(--ds-focus-width) solid var(--ds-focus-color);
   outline-offset: var(--ds-focus-offset);
 }

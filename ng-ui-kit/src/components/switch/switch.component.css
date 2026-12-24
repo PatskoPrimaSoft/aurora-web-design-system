@@ -33,6 +33,7 @@ input {
   border-radius: var(--ds-radius-pill);
 }
 [data-ds-switch-track] {
+  --hover-ink: var(--ds-fg);
   position: relative;
   box-sizing: border-box;
   width: 36px;
@@ -54,8 +55,17 @@ input {
   transition: left var(--ds-dur-fast) var(--ds-ease);
 }
 [data-checked='true'] [data-ds-switch-track] {
+  --hover-ink: var(--ds-on-brand);
   background-color: var(--ds-brand);
   border-color: var(--ds-brand);
+}
+input:focus-visible + [data-ds-switch-track] {
+  outline: var(--ds-focus-width) solid var(--ds-focus-color);
+  outline-offset: var(--ds-focus-offset);
+}
+[data-ds-switch]:hover input:enabled + [data-ds-switch-track] {
+  --hover-overlay: color-mix(in oklab, var(--hover-ink) var(--ds-overlay-hover), transparent);
+  background-image: linear-gradient(0deg, var(--hover-overlay), var(--hover-overlay));
 }
 [data-checked='true'] .thumb {
   left: 18px;

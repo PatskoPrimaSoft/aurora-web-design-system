@@ -42,7 +42,7 @@ export class DriverComponent {
 
 Оба компонента принимают `width` (по умолчанию `100%`) и `animated` (по умолчанию
 `true`). Числа задают пиксели, строки допускают CSS-размеры, например `70%`.
-Общая анимация `ds-pulse` отключается при `[animated]="false"` или системном
+Пульсация обоих компонентов отключается при `[animated]="false"` или системном
 `prefers-reduced-motion: reduce`. Фон задаёт `--ds-skeleton-bg`.
 
 - `ds-skeleton-block` рисует одну фигуру. Высота `height` по умолчанию 12 px.

@@ -184,8 +184,8 @@ import {auroraChartChrome, auroraWatchScopes} from '@primasoftllc/design-system/
 - Цвет — только `var(--ds-*)`. Размеры — только `px`, без `rem`.
 - Свой `:focus`, рамку текстового поля и `box-shadow` не рисовать: кольцо фокуса и рамка уже в системе.
 - Шрифт — ролью: `font: var(--ds-type-body)`.
-- Литералы цветов в TypeScript (конфиги ECharts) линтер не видит — берите `dsEChartsTheme` из
-  `@primasoftllc/design-system/echarts-theme` и перестраивайте график при смене скоупа (`auroraWatchScopes`,
+- Литералы цветов в TypeScript (конфиги ECharts) линтер не видит — берите `auroraChartChrome` из
+  `@primasoftllc/design-system/angular/echarts` и перестраивайте график при смене скоупа (`auroraWatchScopes`,
   [графики](#echarts)).
 
 Пример — [стили компонентов](#стили-компонентов).

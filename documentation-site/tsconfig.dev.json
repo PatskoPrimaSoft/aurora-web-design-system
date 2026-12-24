@@ -8,9 +8,6 @@
       ],
       "@primasoftllc/design-system/angular/echarts": [
         "../.tmp/documentation-site-resources/angular/echarts"
-      ],
-      "@primasoftllc/design-system/echarts-theme": [
-        "../design-system/components/src/components/charts/echartsTheme.mjs"
       ]
     }
   }

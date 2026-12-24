@@ -2,6 +2,20 @@ import { fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { DsSpinnerComponent } from './spinner.component';
 
 describe('DsSpinnerComponent', () => {
+  it('rotates the ring and keeps the accessible label visually hidden without global CSS', async () => {
+    const fixture = TestBed.createComponent(DsSpinnerComponent);
+    fixture.componentRef.setInput('label', 'Загрузка');
+    fixture.autoDetectChanges();
+    await fixture.whenStable();
+    const spinner: HTMLElement = fixture.nativeElement;
+    const ring = getComputedStyle(spinner.querySelector('[data-ds-spinner-ring]')!);
+    expect(ring.animationDuration).toBe('0.7s');
+    expect(ring.animationIterationCount).toBe('infinite');
+    const label = getComputedStyle(spinner.querySelector('[data-ds-spinner-label]')!);
+    expect(label.position).toBe('absolute');
+    expect(label.clipPath).toBe('inset(50%)');
+  });
+
   for (const [size, expected] of [
     [0, 20],
     [-1, 20],

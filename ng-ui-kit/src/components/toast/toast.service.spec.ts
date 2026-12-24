@@ -31,6 +31,21 @@ describe('DsToastService', () => {
     return Array.from(container.querySelectorAll<HTMLButtonElement>('[data-ds-toast] button'));
   }
 
+  it('positions the stack and lays out each card without global CSS', () => {
+    const service = setup({ position: { vertical: 'top', horizontal: 'right' } });
+    service.show('Отчёт готов', { durationMs: 0 });
+    const stack = container.querySelector('ds-toast-stack')!;
+    const item = container.querySelector('[data-ds-toast-item]')!;
+    expect(getComputedStyle(stack).position).toBe('fixed');
+    expect(stack.getBoundingClientRect().top).toBe(24);
+    expect(item.getBoundingClientRect().right).toBeCloseTo(stack.getBoundingClientRect().right);
+    expect(getComputedStyle(stack).pointerEvents).toBe('none');
+    expect(getComputedStyle(item).pointerEvents).toBe('auto');
+    expect(getComputedStyle(item).maxWidth).toBe('520px');
+    expect(getComputedStyle(container.querySelector('ds-toast-card')!).display).toBe('grid');
+    expect(getComputedStyle(container.querySelector('[aria-live]')!).clipPath).toBe('inset(50%)');
+  });
+
   it('creates a single empty stack on injection and starts the default timer only on display', fakeAsync(() => {
     const service = setup();
     expect(container.querySelectorAll('[data-ds-toast-stack]').length).toBe(1);

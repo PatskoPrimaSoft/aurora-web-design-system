@@ -33,7 +33,6 @@
 }
 /* The native input covers the hit area; the surrounding label forwards text clicks natively. */
 .option {
-  position: relative;
   display: flex;
   align-items: center;
   min-width: 0;
@@ -56,6 +55,7 @@ input {
   cursor: inherit;
 }
 .hit {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -112,7 +112,7 @@ input {
 .help.error {
   color: var(--ds-danger-fg);
 }
-input:focus-visible + .hit .mark {
+input:focus-visible + .mark {
   outline: var(--ds-focus-width) solid var(--ds-focus-color);
   outline-offset: var(--ds-focus-offset);
 }

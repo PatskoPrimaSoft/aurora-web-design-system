@@ -1,0 +1,14 @@
+@keyframes ds-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+:host([data-animated='true']) {
+  animation: ds-pulse 1.4s var(--ds-ease) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host([data-animated='true']) {
+    animation: none;
+  }
+}

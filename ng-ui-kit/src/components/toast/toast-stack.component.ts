@@ -3,33 +3,12 @@ import { DsLocaleService } from '../../locale/locale.service';
 import { ToastCardComponent } from './toast-card.component';
 import type { ToastEntry } from './toast.types';
 
-/** Stack geometry, item spacing and reduced-motion rules come from Aurora styles.css. */
 @Component({
   selector: 'ds-toast-stack',
   imports: [ToastCardComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { 'data-ds-toast-stack': '', '[attr.data-position]': 'position()' },
-  styles: `
-    :host([popover]) {
-      top: auto;
-      width: auto;
-      height: auto;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      overflow: visible;
-      background: transparent;
-      color: inherit;
-    }
-    :host::backdrop { background: transparent; pointer-events: none; }
-    :host([data-position^='top-']) { top: max(24px, env(safe-area-inset-top)); bottom: auto; }
-    :host([data-position$='-left']) { align-items: flex-start; }
-    :host([data-position$='-right']) { align-items: flex-end; }
-    [data-layer-moved] ds-toast-card { animation-name: none; }
-    @starting-style {
-      [data-from-queue]:not([data-layer-moved]) { grid-template-rows: 0fr; padding-top: 0; }
-    }
-  `,
+  styleUrl: './toast-stack.component.css',
   template: `
     <div data-ds-toast-label aria-live="polite" aria-relevant="additions">
       @for (entry of entries(); track entry.id) { <div>{{ entry.message }}</div> }

@@ -10,6 +10,10 @@ class Root implements AfterViewInit {
  ngAfterViewInit(){
   const host=document.getElementById('chart')!,chart=init(host);let callbacks=0;
   const state:any={sameTheme:theme===dsEChartsTheme,read:dsEChartsTheme.read(host)};
+  state.options = (zoom: boolean) => ({
+    angular: auroraChartChrome(host, { zoom }),
+    standalone: dsEChartsTheme(host, { zoom }),
+  });
   const update=()=>{callbacks++;state.callbacks=callbacks;state.option=auroraChartChrome(host);state.read=dsEChartsTheme.read(host);chart.setOption({...state.option,xAxis:{...state.option.xAxis,data:['A','B','C']},series:[{type:'line',data:[1,2,3]}]},true);};
   update();state.stop=auroraWatchScopes(host,update);(window as any).auroraCheck=state;
  }

@@ -8,19 +8,19 @@
   <div class="options" [class.horizontal]="orientation() === 'horizontal'">
     @for (option of options(); track option.value; let index = $index) {
       <label class="option">
-        <input #radio type="radio"
-          [name]="groupName()"
-          [value]="option.value"
-          [checked]="isSelected(option)"
-          [disabled]="isOptionDisabled(option)"
-          [required]="required()"
-          [attr.aria-labelledby]="optionLabelId(index)"
-          [attr.aria-describedby]="optionDescribedBy(option, index)"
-          [attr.aria-invalid]="error() ? true : null"
-          (change)="change($event)"
-          (blur)="onTouched()" />
-        <span class="hit" aria-hidden="true">
-          <span class="mark" [class.selected]="isSelected(option)">
+        <span class="hit">
+          <input #radio type="radio"
+            [name]="groupName()"
+            [value]="option.value"
+            [checked]="isSelected(option)"
+            [disabled]="isOptionDisabled(option)"
+            [required]="required()"
+            [attr.aria-labelledby]="optionLabelId(index)"
+            [attr.aria-describedby]="optionDescribedBy(option, index)"
+            [attr.aria-invalid]="error() ? true : null"
+            (change)="change($event)"
+            (blur)="onTouched()" />
+          <span class="mark" aria-hidden="true" [class.selected]="isSelected(option)">
             @if (isSelected(option)) {<span class="dot"></span>}
           </span>
         </span>

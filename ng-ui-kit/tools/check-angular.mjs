@@ -72,10 +72,41 @@ export async function assertConsumers(page,consumers){
  await assertAngularTree(page,url);
  }
  await page.goto(consumers.legacyUrl+'/index.html');await page.waitForFunction(()=>window.legacyCheck);assert.deepEqual(await page.evaluate(()=>[window.legacyCheck.sameService,window.legacyCheck.sameConfig,window.legacyCheck.sameInstance,window.legacyCheck.chart,window.legacyCheck.watch]),[true,true,true,true,true]);
- await page.goto(consumers.chartsUrl+'/index.html');await page.waitForFunction(()=>window.auroraCheck);assert.equal(await page.evaluate(()=>window.auroraCheck.sameTheme),true);const before=await page.evaluate(()=>window.auroraCheck.read.fg);
- await page.locator('#panel').evaluate(el=>{el.setAttribute('data-ds-theme','RED2');el.setAttribute('data-ds-appearance','light');});await page.waitForFunction(before=>window.auroraCheck.read.fg!==before,before);assert.equal(await page.locator('canvas').count(),1);
- const stopped=await page.evaluate(()=>{window.auroraCheck.stop();const n=window.auroraCheck.callbacks;document.getElementById('panel').setAttribute('data-ds-appearance','dark');return n;});await page.evaluate(()=>new Promise(r=>setTimeout(r,30)));assert.equal(await page.evaluate(()=>window.auroraCheck.callbacks),stopped);
- await page.goto(consumers.chartsUrl+'/global.html');await page.waitForFunction(()=>window.globalCheck);assert.equal(await page.evaluate(()=>window.globalCheck.registered),true);assert.ok(await page.evaluate(()=>window.globalCheck.option.color.length>0&&window.globalCheck.read.fg));assert.deepEqual(errors,[]);
+ await assertAngularCharts(page, consumers.chartsUrl);
+ assert.deepEqual(errors,[]);
+}
+
+export async function assertAngularCharts(page, url) {
+  await page.goto(url + '/index.html');
+  await page.waitForFunction(() => window.auroraCheck);
+  assert.equal(await page.evaluate(() => window.auroraCheck.sameTheme), true);
+  const panel = page.locator('#panel');
+  for (const theme of ['DEFAULT', 'RED2']) {
+    for (const [appearance, density] of [['light', 'cozy'], ['dark', 'compact']]) {
+      const before = await panel.evaluate((element, scope) => {
+        const { callbacks, read } = window.auroraCheck;
+        Object.assign(element.dataset, scope);
+        return { callbacks, fg: read.fg };
+      }, { dsTheme: theme, dsAppearance: appearance, dsDensity: density });
+      await page.waitForFunction(({ callbacks, fg }) =>
+        window.auroraCheck.callbacks > callbacks && window.auroraCheck.read.fg !== fg, before);
+      for (const zoom of [false, true]) {
+        const options = await page.evaluate(zoom => window.auroraCheck.options(zoom), zoom);
+        assert.deepEqual(options.angular, options.standalone, [theme, appearance, density, zoom].join('/'));
+      }
+    }
+  }
+  assert.equal(await page.locator('canvas').count(), 1);
+  const stopped = await panel.evaluate(element => {
+    window.auroraCheck.stop();
+    element.dataset.dsAppearance = 'light';
+    return window.auroraCheck.callbacks;
+  });
+  assert.equal(await page.evaluate(() => window.auroraCheck.callbacks), stopped);
+  await page.goto(url + '/global.html');
+  await page.waitForFunction(() => window.globalCheck);
+  assert.equal(await page.evaluate(() => window.globalCheck.registered), true);
+  assert.ok(await page.evaluate(() => window.globalCheck.option.color.length > 0 && window.globalCheck.read.fg));
 }
 export async function assertAngularTree(page, url) {
   await page.goto(url + '/index.html');
@@ -150,7 +181,7 @@ export async function assertAngularSkeleton(page, url) {
   const block = demo.locator('ds-skeleton-block');
   const text = demo.locator('ds-skeleton-text');
   await expect(block).toHaveCSS('border-radius', '50%');
-  await expect(block).toHaveCSS('animation-name', 'ds-pulse');
+  await expect(block).toHaveCSS('animation-name', /(?:^|_)ds-pulse$/);
   await expect(text).toHaveCSS('animation-name', 'none');
   await demo.evaluate(el => { el.style.width = '280px'; });
   await expect(text).toHaveCSS('height', '160px');
@@ -391,8 +422,7 @@ export async function assertAngularFab(page, url) {
   assert.equal(await spinner.evaluate(el => getComputedStyle(el).color),
     await fab.evaluate(el => getComputedStyle(el).color));
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  assert.equal(await spinner.locator('[data-ds-spinner-ring]')
-    .evaluate(el => getComputedStyle(el).animationName), 'ds-spin');
+  await expect(spinner.locator('[data-ds-spinner-ring]')).toHaveCSS('animation-name', /(?:^|_)ds-spin$/);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await fab.evaluate(el => el.click());
   await expect(page.locator('#fab-count')).toHaveText('1');
@@ -411,6 +441,8 @@ export async function assertAngularSwitch(page, url) {
   await expect(tracks).not.toBeChecked();
   await tracks.focus();
   await tracks.press('Enter');
+  await expect(tracks.locator('..')).toHaveCSS('outline-style', 'none');
+  await expect(tracks.locator('..').locator('[data-ds-switch-track]')).toHaveCSS('outline-style', 'solid');
   await expect(tracks).not.toBeChecked();
   await tracks.press('Space');
   await expect(tracks).toBeChecked();
@@ -433,6 +465,8 @@ export async function assertAngularCheckbox(page, url) {
   await expect(page.locator('#checkbox-events')).toHaveText('1');
   await direct.focus();
   await page.keyboard.press('Enter');
+  await expect(page.locator('#checkbox-direct .hit')).toHaveCSS('outline-style', 'none');
+  await expect(page.locator('#checkbox-direct .mark')).toHaveCSS('outline-style', 'solid');
   await expect(page.locator('#checkbox-events')).toHaveText('1');
   await page.keyboard.press('Space');
   await expect(direct).not.toBeChecked();
@@ -504,6 +538,8 @@ export async function assertAngularRadioGroup(page, url) {
   await allRadio.focus();
   await page.keyboard.press('ArrowDown');
   await expect(importantRadio).toBeChecked();
+  await expect(notify.locator('.hit').nth(1)).toHaveCSS('outline-style', 'none');
+  await expect(notify.locator('.mark').nth(1)).toHaveCSS('outline-style', 'solid');
   await expect(value).toHaveText('important');
   await page.keyboard.press('ArrowDown');
   // The disabled option is skipped: wrapping past it lands back on the first option.
@@ -599,12 +635,7 @@ export async function assertAngularSpinner(page, url) {
       .evaluate((el) => getComputedStyle(el).animationName),
     'none',
   );
-  assert.equal(
-    await spinner
-      .locator('[data-ds-spinner-ring]')
-      .evaluate((el) => getComputedStyle(el).animationName),
-    'ds-spin',
-  );
+  await expect(spinner.locator('[data-ds-spinner-ring]')).toHaveCSS('animation-name', /(?:^|_)ds-spin$/);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.locator('#spinner-delay-restart').click();
   await page.locator('#spinner-show').click();

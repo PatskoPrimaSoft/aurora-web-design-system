@@ -412,12 +412,12 @@ export async function checkSkeletonPage({ page, url, modes }) {
       await page.evaluate(() => document.fonts.ready);
       const circle = shapes.locator('ds-skeleton-block').last();
       await expect(circle).toHaveCSS('border-radius', '50%');
-      await expect(circle).toHaveCSS('animation-name', 'ds-pulse');
+      await expect(circle).toHaveCSS('animation-name', /(?:^|_)ds-pulse$/);
       await shapes.getByRole('switch').press('Space');
       await expect(circle).toHaveCSS('animation-name', 'none');
 
       const text = profile.locator('ds-skeleton-text.bio');
-      await expect(text).toHaveCSS('animation-name', 'ds-pulse');
+      await expect(text).toHaveCSS('animation-name', /(?:^|_)ds-pulse$/);
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await expect(text).toHaveCSS('animation-name', 'none');
       await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -672,7 +672,7 @@ async function checkToastModalMotion(page) {
       const expandsSlot =
         event.propertyName === 'grid-template-rows' &&
         event.target.matches('[data-ds-toast-item]:not([data-exiting])');
-      if (event.animationName === 'ds-toast-enter' || expandsSlot) {
+      if (/(?:^|_)ds-toast-enter$/.test(event.animationName) || expandsSlot) {
         starts.push([
           event.type,
           event.target.querySelector('[data-ds-toast-body]').textContent.trim(),
@@ -1512,7 +1512,7 @@ export async function checkSpinnerPage({ page, url, modes }) {
       await expect(decorative).toHaveAttribute('aria-hidden', 'true');
       await page.emulateMedia({ reducedMotion: 'reduce' });
       const ring = page.locator('#spinner-sizes-demo [data-ds-spinner-ring]').first();
-      assert.equal(await ring.evaluate((el) => getComputedStyle(el).animationName), 'ds-spin');
+      await expect(ring).toHaveCSS('animation-name', /(?:^|_)ds-spin$/);
       assert.equal(
         await page
           .locator('#spinner-sizes-demo [data-ds-spinner-intro]')

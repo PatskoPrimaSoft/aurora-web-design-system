@@ -15,7 +15,7 @@ import { skeletonLength } from './skeleton-length';
       <span></span>
     }
   `,
-  styleUrl: './skeleton-text.component.css',
+  styleUrls: ['./skeleton-text.component.css', './skeleton-motion.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     'aria-hidden': 'true',

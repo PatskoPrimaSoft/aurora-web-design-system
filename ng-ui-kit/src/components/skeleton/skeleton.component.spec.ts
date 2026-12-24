@@ -17,6 +17,7 @@ import { DsSkeletonTextComponent } from './skeleton-text.component';
       width: 500px;
       font: 14px/20px sans-serif;
       --ds-skeleton-bg: rgb(210, 216, 225);
+      --ds-ease: linear;
       --ds-radius-xs: 4px;
       --ds-radius-circle: 50%;
       --ds-radius-md: 8px;
@@ -58,17 +59,22 @@ describe('Skeleton', () => {
     expect(getComputedStyle(avatar).borderRadius).toBe('8px');
   });
 
-  it('keeps placeholders decorative and passes animation changes to the shared CSS', () => {
+  it('keeps placeholders decorative and controls their pulse with local styles', () => {
     const { fixture, bar, avatar, name, bio } = setup();
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     for (const element of [bar, avatar, name, bio]) {
       expect(element.getAttribute('aria-hidden')).toBe('true');
       expect(element.tabIndex).toBe(-1);
       expect(element.hasAttribute('data-ds-skeleton')).toBeTrue();
       expect(element.getAttribute('data-animated')).toBe(String(element !== avatar));
+      expect(getComputedStyle(element).animationDuration).toBe(
+        element === avatar || reduced ? '0s' : '1.4s',
+      );
     }
     fixture.componentInstance.pulse.set(false);
     fixture.detectChanges();
     expect(bio.getAttribute('data-animated')).toBe('false');
+    expect(getComputedStyle(bio).animationName).toBe('none');
   });
 
   it('wraps with its own width in both directions and follows the parent line height', () => {

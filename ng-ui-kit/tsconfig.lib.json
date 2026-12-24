@@ -15,12 +15,7 @@
     "lib": [
       "ES2022",
       "DOM"
-    ],
-    "paths": {
-      "@primasoftllc/design-system/echarts-theme": [
-        "../design-system/components/src/components/charts/echartsTheme.d.mts"
-      ]
-    }
+    ]
   },
   "angularCompilerOptions": {
     "compilationMode": "partial",

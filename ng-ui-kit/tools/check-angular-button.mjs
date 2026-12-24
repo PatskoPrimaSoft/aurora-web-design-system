@@ -33,8 +33,7 @@ export async function assertAngularButton(page, url) {
   await expect(action.locator('[data-ds-button-spinner]')).toHaveAttribute('aria-hidden', 'true');
   assert.equal(await spinner.evaluate(el => getComputedStyle(el).color),
     await action.evaluate(el => getComputedStyle(el).color));
-  assert.equal(await spinner.locator('[data-ds-spinner-ring]')
-    .evaluate(el => getComputedStyle(el).animationName), 'ds-spin');
+  await expect(spinner.locator('[data-ds-spinner-ring]')).toHaveCSS('animation-name', /(?:^|_)ds-spin$/);
   const during = await action.boundingBox();
   assert.equal(during.width, before.width);
   assert.equal(during.height, before.height);

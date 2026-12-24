@@ -1,18 +1,15 @@
-/* v2 → ECharts bridge.
-   The product builds its graphs with ECharts. This is the one place the design
-   tokens are translated into an `EChartsOption`, so a real chart and a v2 mock
-   cannot drift. Values are READ FROM THE DOM at call time, which is what makes it
-   survive the three v2 scopes: call it again after [data-ds-theme],
-   [data-ds-appearance] or [data-ds-density] changes and re-`setOption`.
+/* Standalone JavaScript theme for the catalogue and /echarts-theme.
+   The independent Angular entry lives in ng-ui-kit/src/echarts/.
+   The installed consumer test compares both themes across all four modes.
 
-   Angular usage (typed wrapper: templates/angular/aurora-echarts.ts):
+   JavaScript usage:
      import { dsEChartsTheme } from '@primasoftllc/design-system/echarts-theme';
      const opt = {...dsEChartsTheme(this.host.nativeElement), series: [...]};
      this.chart.setOption(opt, true);
 
    This file itself is a plain global script so it can also be dropped in with a
    <script src>. The ES-module entry point is the sibling echartsTheme.mjs, which is
-   what the package export map and every TS import resolve to.
+   what the /echarts-theme package export resolves to.
 
    Do not hand-write colours into an option object. Do not use echarts.registerTheme
    with a static JSON theme — it cannot follow the appearance attribute. */

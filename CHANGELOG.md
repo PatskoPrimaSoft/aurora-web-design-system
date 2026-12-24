@@ -5,6 +5,12 @@ Policy: [Versions and publishing](docs/release.md#versioning).
 
 ## [Unreleased]
 
+- Angular Switch, Spinner, Skeleton и Toast содержат собственные стили состояний
+  и анимаций. У Checkbox и Radio group при навигации с клавиатуры остаётся один
+  контур фокуса вокруг индикатора.
+- Вход `/angular/echarts` читает токены напрямую и больше не подключает глобальный
+  скрипт `dsEChartsTheme`. Для самостоятельного использования JavaScript сохранён
+  вход `/echarts-theme`.
 - Angular Checkbox корректно отражает синхронный сброс формы. Select передаёт
   ID и доступное имя интерактивному полю и однократно уведомляет форму при закрытии.
   Menu и Panel учитывают смену триггера. Недоступные пункты меню блокируют

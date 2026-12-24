@@ -6,7 +6,7 @@ export type DsSkeletonRadius = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'pill' | 'circ
 @Component({
   selector: 'ds-skeleton-block',
   template: '',
-  styleUrl: './skeleton-block.component.css',
+  styleUrls: ['./skeleton-block.component.css', './skeleton-motion.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     'aria-hidden': 'true',

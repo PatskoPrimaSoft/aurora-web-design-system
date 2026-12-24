@@ -20,19 +20,7 @@ const icons: Record<DsToastTone, string> = {
     '(focusin)': 'focus(true)',
     '(focusout)': 'focus(host.contains($event.relatedTarget))',
   },
-  styles: `
-    :host {
-      box-sizing: border-box;
-      width: 100%;
-      min-width: 0;
-      min-height: var(--ds-control-h-lg);
-      padding: var(--ds-pad-tight) var(--ds-pad-sm) var(--ds-pad-tight) var(--ds-pad-md);
-      border-radius: var(--ds-radius-md);
-      background: var(--ds-surface-inverse);
-      color: var(--ds-fg-on-inverse);
-      box-shadow: var(--ds-shadow-lg);
-    }
-  `,
+  styleUrl: './toast-card.component.css',
   template: `
     <span data-ds-toast-icon [style.color]="'var(--ds-' + entry().tone + '-fg-on-inverse)'">
       <ds-icon [name]="icons[entry().tone]" />
