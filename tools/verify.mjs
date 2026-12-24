@@ -4,6 +4,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const sharedChecks=new Set(['verification-plan','guard-command','guard-hook','ci-toolchain','package','changelog-section','clean-build','deterministic-build','ci-artifact']);
 export const verificationSteps=[
  ['build-package',['tools/build.js']],
+ ['build-catalogue',['design-system/tools/catalog/build.mjs']],
  ['lint',['design-system/lint/test/run.js']],
  ['angular-package',['ng-ui-kit/tests/angular-package.test.js']],
  ['angular-unit',['ng-ui-kit/tools/test-unit.mjs','library']],
@@ -16,9 +17,6 @@ export const verificationSteps=[
  ['docs-links',['design-system/tests/docs-links.test.js']],
  ['release-check',['tests/release-check.test.js']],
  ['catalog-search',['design-system/tests/catalog-search.test.js']],
- ['react-build',['design-system/tests/react-build.test.mjs']],
- ['react19-consumer',['tools/check-react19.mjs']],
- ['react-consumer-inputs',['design-system/tests/react-consumer-inputs.test.mjs']],
  ['pages',['tests/pages.test.js']],
  ['raster-match',['design-system/tests/raster-match.test.js']],
  ['radio-progress',['design-system/tests/radio-progress.test.js']],
@@ -38,11 +36,11 @@ export function stepsForGroup(group){
  if(!group)return verificationSteps;
  if(!verificationGroups.includes(group))throw Error(`Unknown verify group: ${group}`);
  const browser=verificationSteps.find(([name])=>name==='browser');
- if(group==='build')return verificationSteps.filter(([name])=>name==='build-package');
+ if(group==='build')return verificationSteps.filter(([name])=>name==='build-package'||name==='build-catalogue');
  if(group==='catalogue')return [[browser[0],[...browser[1],'--project=catalogue']],verificationSteps.find(([name])=>name==='browser-compat'),...verificationSteps.filter(([name])=>name.startsWith('documentation-site-'))];
  if(group==='raster')return [[browser[0],[...browser[1],'--project=raster']]];
  if(group==='angular')return [...verificationSteps.filter(([name])=>name.startsWith('angular-')),[browser[0],[...browser[1],'--project=angular']]];
- return verificationSteps.filter(([name])=>name!=='build-package'&&!name.startsWith('angular-')&&!name.startsWith('documentation-site-')&&!['browser','browser-compat'].includes(name));
+ return verificationSteps.filter(([name])=>name!=='build-package'&&name!=='build-catalogue'&&!name.startsWith('angular-')&&!name.startsWith('documentation-site-')&&!['browser','browser-compat'].includes(name));
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
 const group=process.argv[2];

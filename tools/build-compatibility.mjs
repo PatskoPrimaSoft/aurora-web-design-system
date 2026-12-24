@@ -4,7 +4,10 @@ import {dirname, join, posix} from 'node:path';
 // Published source and asset paths predate the repository directory layout.
 // These copies are generated; the editable originals live in design-system/.
 export function buildCompatibility({root, outDir}) {
-  const entries = ['fonts', 'assets/fonts', 'components/src', 'components/DsButton/README.md',
+  const entries = ['fonts', 'assets/fonts',
+    'components/src/components/charts/echartsTheme.js',
+    'components/src/components/charts/echartsTheme.mjs',
+    'components/src/components/charts/echartsTheme.d.mts',
     'docs/usage.md', 'docs/design.md', 'docs/tokens.md', 'docs/migration.md',
     'lint/config.js', 'lint/index.js', 'lint/lib', 'lint/rules', 'lint/scripts', 'lint/naming.config.json',
     'lint/README.md', 'lint/tokens.allowed.json'];

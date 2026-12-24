@@ -27,7 +27,22 @@ try {
   const packed = JSON.parse(sh(['pack', '--json', '--ignore-scripts', '--pack-destination', work], join(root,'.tmp/package')))[0];
   assert.equal(packed.files.some(f=>f.path!=='design-system/lint/README.md'&&/^(?:design-system\/(?:tests|tools|lint)|site|catalog|tests|tools|\.tmp)\//.test(f.path)),false,'catalogue and build/test tooling must not ship');
   assert.ok(packed.files.some(f=>f.path==='design-system/lint/README.md'),'canonical lint guide linked from usage documentation must ship');
-  for(const path of ['dist/styles.css','dist/tokens.css','tokens.json','dist/react/index.mjs','dist/react/index.d.ts','dist/angular/core.mjs','dist/angular/core.d.mts','dist/angular/datepicker.mjs','dist/angular/datepicker.d.mts','dist/angular/echarts.mjs','dist/angular/echarts.d.mts'])assert.ok(packed.files.some(f=>f.path===path),path);
+  const files = packed.files.map(file => file.path);
+  for (const file of ['dist/styles.css', 'dist/tokens.css', 'tokens.json']) {
+    assert.ok(files.includes(file), file);
+  }
+  for (const entry of ['core', 'datepicker', 'echarts']) {
+    for (const ext of ['mjs', 'd.mts']) {
+      const file = 'dist/angular/' + entry + '.' + ext;
+      assert.ok(files.includes(file), file);
+    }
+  }
+  assert.deepEqual(files.filter(file => /^(?:components|design-system\/components)\//.test(file)).sort(), [
+    'components/src/components/charts/echartsTheme.d.mts',
+    'components/src/components/charts/echartsTheme.js',
+    'components/src/components/charts/echartsTheme.mjs',
+  ]);
+  assert.deepEqual(files.filter(file => /^dist\/react\/|\.[jt]sx$/.test(file)), []);
   const tgz = packed.filename;
   writeFileSync(join(work, 'package.json'), JSON.stringify({ name: 'consumer', private: true, type: 'module' }));
   sh(['install', '--offline', '--no-audit', '--no-fund', join(work, tgz)], work);
@@ -76,28 +91,22 @@ try {
     for (const dep of ['react', 'react-dom', 'echarts', '@angular']) assert.ok(!installed.includes(dep), dep);
     assert.ok(!existsSync(join(pkgDir, 'lint/test')));
   });
-  await check('React: импорт и рендер установленного tarball без JSX-loader и ECharts', () => {
-    for(const name of ['react','react-dom','@types','csstype'])
-      symlinkSync(join(root,'node_modules',name),join(work,'node_modules',name),'junction');
-    writeFileSync(join(work,'react-runtime.mjs'),`
-      import assert from 'node:assert/strict';
-      import React from 'react';
-      import {renderToStaticMarkup} from 'react-dom/server';
-      import {DsButton,DsSkeleton,DsStringsProvider,dsStringsEn,dsTabIds} from '@primasoftllc/design-system';
-      const html=renderToStaticMarkup(React.createElement(DsStringsProvider,{strings:dsStringsEn},React.createElement(DsButton,null,'Save')));
-      assert.match(html,/<button/);assert.match(html,/Save/);
-      assert.equal(typeof DsSkeleton,'function');assert.equal(dsTabIds('tabs','one').panelId,'tabs-panel-one');
-    `);
-    const result=spawnSync(process.execPath,[join(work,'react-runtime.mjs')],{cwd:work,encoding:'utf8'});
-    assert.equal(result.status,0,result.stdout+result.stderr);
-    assert.ok(!existsSync(join(work,'node_modules/echarts')));
+  await check('корневой импорт закрыт, React отсутствует в манифесте', () => {
+    const pkg = JSON.parse(readFileSync(join(pkgDir, 'package.json'), 'utf8'));
+    assert.throws(() => req.resolve(pkg.name), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' });
+    for (const key of ['main', 'types', 'module', 'devDependencies']) {
+      assert.equal(pkg[key], undefined, key);
+    }
+    for (const key of ['dependencies', 'peerDependencies', 'peerDependenciesMeta']) {
+      for (const name of ['react', 'react-dom']) assert.ok(!(name in (pkg[key] ?? {})), name);
+    }
   });
-  await check('React: строгие типы потребителя и отклонение неверных props', () => {
-    writeFileSync(join(work,'react-consumer.tsx'),readFileSync(join(root,'design-system/tests/fixtures/react-consumer.tsx'),'utf8'));
-    const result=spawnSync(process.execPath,[join(root,'node_modules/typescript/bin/tsc'),
-      '--strict','--noEmit','--skipLibCheck','false','--module','NodeNext','--moduleResolution','NodeNext',
-      '--target','ES2022','--jsx','react-jsx','--types','react,react-dom','react-consumer.tsx'],{cwd:work,encoding:'utf8'});
-    assert.equal(result.status,0,result.stdout+result.stderr);
+  await check('JS-тема ECharts работает без React и Angular', async () => {
+    const path = req.resolve('@primasoftllc/design-system/echarts-theme');
+    const theme = await import(pathToFileURL(path).href);
+    assert.equal(typeof theme.dsEChartsTheme, 'function');
+    assert.equal(theme.default, theme.dsEChartsTheme);
+    assert.equal(typeof theme.default.read, 'function');
   });
 } finally {
   rmSync(work, { recursive: true, force: true });

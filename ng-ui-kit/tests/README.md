@@ -73,6 +73,6 @@ Forms, ngModel, touched, ошибки, disabled/readonly, reset, проекци�
 Полный npm run verify по-прежнему объединяет существующие проверки. В него
 добавлены только два Karma-шага: angular-unit и documentation-site-unit.
 Самостоятельный запуск unit-тестов не означает прохождение полного verify.
-React и старый сайт этой работой не перерабатываются.
+Пакет собирается без React. Для тестов прежнего каталога в CI отдельно выполняется `npm run build:catalog`.
 
 Текущие результаты — в [статусе](../../docs/plans/angular-ui-kit-status.md).

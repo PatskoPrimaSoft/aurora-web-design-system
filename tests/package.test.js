@@ -26,9 +26,10 @@ check('версия semver и совпадает с lock', () => {
   assert.equal(lock.packages[''].version, pkg.version);
 });
 check('входы', () => {
-  assert.equal(pkg.main, 'dist/react/index.mjs');
-  assert.equal(pkg.types, 'dist/react/index.d.ts');
-  assert.deepEqual(pkg.exports['.'], {types:'./dist/react/index.d.ts',import:'./dist/react/index.mjs',default:'./dist/react/index.mjs'});
+  assert.equal(pkg.main, undefined);
+  assert.equal(pkg.types, undefined);
+  assert.ok(!('.' in pkg.exports));
+  assert.equal(pkg.exports['./echarts-theme'], './components/src/components/charts/echartsTheme.mjs');
   assert.equal(pkg.exports['./styles.css'], './dist/styles.css');
   assert.equal(pkg.exports['./tokens.css'], './dist/tokens.css');
   assert.equal(pkg.exports['./stylelint-config'], './lint/config.js');
@@ -38,14 +39,22 @@ check('peer-зависимости необязательны', () => {
   for (const dep of Object.keys(pkg.peerDependencies ?? {})) {
     assert.equal(pkg.peerDependenciesMeta?.[dep]?.optional, true, `${dep} должен быть optional`);
   }
-  for (const dep of ['react', 'react-dom', 'echarts', '@angular/core', '@angular/common', 'stylelint']) {
+  for (const dep of ['react', 'react-dom']) {
+    for (const manifest of [pkg, lock.packages['']]) {
+      assert.ok(!(dep in manifest.peerDependencies));
+      assert.ok(!(dep in manifest.peerDependenciesMeta));
+    }
+  }
+  for (const dep of ['echarts', '@angular/core', '@angular/common', 'stylelint']) {
     assert.ok(pkg.peerDependencies?.[dep], `peer ${dep} объявлен`);
   }
 });
 check('состав пакета', () => {
-  for (const entry of ['dist/', 'fonts/', 'assets/fonts/', 'components/src/', 'lint/', 'tokens.json']) {
+  for (const entry of ['dist/angular/', 'dist/styles.css', 'dist/tokens.css', 'fonts/', 'assets/fonts/', 'components/src/components/charts/', 'lint/', 'tokens.json']) {
     assert.ok(pkg.files.includes(entry), `files: ${entry}`);
   }
+  assert.ok(!pkg.files.includes('dist/'), 'only named distribution files may ship');
+  assert.ok(!pkg.files.includes('components/src/'), 'catalogue sources must stay local');
   assert.ok(pkg.files.includes('!lint/test/'), 'фикстуры линтера не публикуются');
 });
 check('staging сохраняет контракт и не создаёт копии в корне', () => {

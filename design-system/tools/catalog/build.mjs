@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, readdirSync,existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, mkdtempSync, renameSync, rmSync } from 'node:fs';
 import { join, dirname, resolve, relative, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readCards } from './index.mjs';
@@ -112,7 +112,38 @@ export async function buildCatalogue({ root, outDir }) {
   if(problems.length)throw Error(problems.map(p=>`${p.source}: ${p.target}: ${p.reason}`).join('\n'));
   return cards;
 }
+// The legacy browser tests still need the catalogue and its runtime, independently of npm pack.
+export async function buildLegacyCatalogue({ root }) {
+  const temporary = join(root, '.tmp');
+  mkdirSync(temporary, { recursive: true });
+  const stage = mkdtempSync(join(temporary, 'catalogue-build-'));
+  const previous = join(stage, 'previous-site');
+  let cards;
+  try {
+    cards = await buildCatalogue({ root, outDir: join(stage, 'site') });
+    if (existsSync(join(root, 'site'))) renameSync(join(root, 'site'), previous);
+    try {
+      renameSync(join(stage, 'site'), join(root, 'site'));
+    } catch (error) {
+      if (existsSync(previous)) renameSync(previous, join(root, 'site'));
+      throw error;
+    }
+    const runtime = join(root, '.tmp/runtime');
+    mkdirSync(runtime, { recursive: true });
+    for (const name of ['runtime.js', 'components.js'])
+      writeFileSync(join(runtime, name), readFileSync(join(root, 'site', name)));
+    writeFileSync(
+      join(root, 'design-system/components/bundle.js'),
+      readFileSync(join(runtime, 'components.js')),
+    );
+  } finally {
+    rmSync(stage, { recursive: true, force: true });
+  }
+  return cards;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const root = fileURLToPath(new URL('../../../', import.meta.url));
-  console.log(`Catalogue: ${(await buildCatalogue({ root, outDir: join(root, 'site') })).length} cards`);
+  const cards = await buildLegacyCatalogue({ root });
+  console.log(`Catalogue: ${cards.length} cards`);
 }

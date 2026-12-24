@@ -12,7 +12,8 @@
 - `npm run build` создаёт результаты в `dist/`; генерируемые файлы не правятся вручную.
   `npm run dev` запускает Angular-сайт на `127.0.0.1:4200` с обновлением при правках.
   `npm run build:pages -- /site-check/` готовит статическую сборку в `.tmp/pages/browser/`.
-  Прежний React-каталог создаётся в `site/`, команда `npm run dev:react` запускает его
+  Прежний React-каталог собирается отдельно командой `npm run build:catalog` в `site/`.
+  Команда `npm run dev:react` запускает его
   на `127.0.0.1:5173`.
   Токены редактируются в `design-system/tokens/source.json`, компоненты — в `design-system/components/src`,
   примеры — в `design-system/components/*/preview.html`, общие стили — в `design-system/styles/`.

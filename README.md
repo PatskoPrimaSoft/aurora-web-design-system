@@ -8,7 +8,8 @@
 [Angular UI kit](ng-ui-kit/README.md). Их тесты и инструменты находятся рядом
 с исходниками. Общая сборка, проверки поставки/CI и выпуск пакета находятся в корне.
 
-`npm run build` готовит npm-пакет в `.tmp/package/` и прежний React-каталог в `site/`.
+`npm run build` готовит npm-пакет в `.tmp/package/`. Прежний каталог в `site/`
+собирается отдельно командой `npm run build:catalog`.
 `npm run pack` создаёт архив пакета. Команды основного
 Angular-сайта подготавливают CSS и шрифты в `.tmp/documentation-site-resources/`,
 сохраняя относительные пути ресурсов. Корневые копии шрифтов не создаются.
@@ -52,9 +53,10 @@ mise exec -- npm run dev
 
 ## Что поставляется приложению
 
-CSS, шрифты, токены, конфиг stylelint и Angular-сервис скоупов с директивой;
-интеграция ECharts подключается отдельно. React-компоненты поставляются готовыми
-и служат эталоном поведения. В этот же пакет входит [Angular UI kit](ng-ui-kit/README.md).
+В пакет входят [Angular UI kit](ng-ui-kit/README.md), CSS, шрифты, токены,
+конфиг stylelint и интеграция ECharts. Используйте именованные точки входа.
+Корневой импорт и React-компоненты удалены.
+
 Среди доступных компонентов — [Button](ng-ui-kit/src/components/button/README.md),
 [Icon](ng-ui-kit/src/components/icon/README.md),
 [FAB](ng-ui-kit/src/components/fab/README.md),
@@ -76,30 +78,14 @@ Peer range — `^19.2.25 || >=20.3.34`; более новые major требую
 Архитектура и критерии готовности — в [правилах UI kit](ng-ui-kit/docs/development.md).
 Стили и токены можно использовать без этих зависимостей.
 
-Для React 18.3 и 19.3.1 корневой импорт поставляет скомпилированный ESM и TypeScript-типы:
-
-```tsx
-import { DsButton } from '@primasoftllc/design-system';
-import '@primasoftllc/design-system/styles.css';
-
-export function SaveButton() {
-  return <DsButton tone="primary">Сохранить</DsButton>;
-}
+```ts
+import { DsButtonComponent, provideAurora } from '@primasoftllc/design-system/ui-kit';
+import { DsDatepickerComponent } from '@primasoftllc/design-system/ui-kit/datepicker';
+import { auroraChartChrome } from '@primasoftllc/design-system/ui-kit/echarts';
 ```
 
-Транспиляция JSX внутри пакета не требуется. React, React DOM и их типы устанавливает
-React-приложение; для потребителя только CSS они остаются необязательными.
-Проверенные версии: React / React DOM 18.3.1 и 19.3.1, типы 18.3.31 / 18.3.7
-и 19.3.0 / 19.3.0 соответственно. React 19 проверяется установкой tarball,
-строгой компиляцией типов, SSR/hydration и интерактивными контролами в Chromium;
-Next.js 15.5.28 — production-сборкой и работающим клиентским маршрутом.
-Дополнительно development React проверяет `DsButton`, `DsIconButton` и `DsFab`
-в светлой и тёмной теме: цвета и слои наведения/нажатия, клавиатуру,
-disabled/loading, refs, события и приоритет пользовательских `style.background` /
-`backgroundColor` без ошибок консоли. Эта проверка входит в
-`npm run check:react19` и `npm run verify`; четыре режима SSR/hydration сохраняются.
-Та же development-проверка отдельно монтирует checkbox/radio, `DsChip`, `DsTable`,
-`DsListRow` и `DsTreeRow` и проверяет семантические фоны и слои при наведении,
-выборе, нажатии и сбросе состояния без конфликтов CSS-свойств.
-В Next.js импортируйте компоненты внутри границы `'use client'`.
+Для Angular подключите `@primasoftllc/design-system/styles.css` один раз.
+Если нужны только CSS-переменные, достаточно `@primasoftllc/design-system/tokens.css`.
+Для JavaScript сохранён отдельный вход `@primasoftllc/design-system/echarts-theme`.
+
 Браузерные цели и проверки описаны в [правилах разработки](CONTRIBUTING.md#browser-support).

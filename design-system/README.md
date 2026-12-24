@@ -23,7 +23,8 @@ Angular-компоненты используют эти основы и раз�
 ```sh
 mise exec -- npm run dev          # сайт документации на Angular
 mise exec -- npm run dev:react    # прежний каталог компонентов
-mise exec -- npm run build
+mise exec -- npm run build        # npm-пакет
+mise exec -- npm run build:catalog # прежний каталог и среда его тестов
 mise exec -- npm run verify
 ```
 

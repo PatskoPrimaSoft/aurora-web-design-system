@@ -172,7 +172,7 @@ and reference screens are documentation — they never drive the number alone.
   narrows; a default changes what is already on screen.
 - A value of `data-ds-theme` / `-appearance` / `-density` is dropped.
 - An entry point moves.
-- The minimum React version rises.
+- The minimum supported Angular version rises.
 
 ### MINOR — new surface, nothing breaks
 

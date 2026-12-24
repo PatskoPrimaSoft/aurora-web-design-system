@@ -11,20 +11,25 @@
     "registry": "https://npm.pkg.github.com"
   },
   "type": "module",
-  "main": "dist/react/index.mjs",
   "files": [
-    "dist/",
+    "dist/angular/",
+    "dist/styles.css",
+    "dist/tokens.css",
+    "dist/tokens.json",
+    "dist/legacy-tokens.css",
     "fonts/",
     "assets/fonts/",
-    "components/src/",
+    "components/src/components/charts/",
     "lint/",
     "!lint/test/",
     "tokens.json",
     "CHANGELOG.md",
     "design-system/README.md",
-    "design-system/docs/",
+    "design-system/docs/usage.md",
+    "design-system/docs/design.md",
+    "design-system/docs/tokens.md",
+    "design-system/docs/migration.md",
     "design-system/lint/README.md",
-    "design-system/components/DsButton/README.md",
     "docs/usage.md",
     "ng-ui-kit/README.md",
     "ng-ui-kit/docs/development.md",
@@ -56,7 +61,6 @@
     "ng-ui-kit/src/components/spinner/README.md",
     "ng-ui-kit/src/components/skeleton/README.md",
     "ng-ui-kit/src/components/form-field/README.md",
-    "components/DsButton/README.md",
     "docs/design.md",
     "docs/tokens.md",
     "docs/migration.md",
@@ -77,11 +81,6 @@
       "types": "./dist/angular/echarts.d.mts",
       "default": "./dist/angular/echarts.mjs"
     },
-    ".": {
-      "types": "./dist/react/index.d.ts",
-      "import": "./dist/react/index.mjs",
-      "default": "./dist/react/index.mjs"
-    },
     "./styles.css": "./dist/styles.css",
     "./tokens.css": "./dist/tokens.css",
     "./tokens.json": "./tokens.json",
@@ -100,10 +99,9 @@
     "build:design-system": "node tools/build-design-system.mjs",
     "build:ui-kit-angular": "node ng-ui-kit/tools/build-angular.mjs",
     "check:angular": "node ng-ui-kit/tools/check-angular.mjs",
-    "check:react19": "node tools/check-react19.mjs",
     "test": "npm run test:lint && npm run test:ui",
     "test:lint": "node design-system/lint/test/run.js",
-    "test:ui": "node design-system/tests/DsFilterMenu.test.js && node design-system/tests/a11y-tokens.test.js && node design-system/tests/checkbox.test.js && node design-system/tests/radio-progress.test.js && node design-system/tests/date-controls.test.js && node design-system/tests/switch.test.js && node design-system/tests/rows-buttons.test.js && node design-system/tests/nav-dialog-i18n.test.js && node design-system/tests/page-layout.test.js && node design-system/tests/field.test.js && node design-system/tests/select.test.js && node tests/guard-command.test.js && node tests/release-check.test.js && node tests/package.test.js && node design-system/tests/fonts.test.js && node tests/changelog-section.test.js && node design-system/tests/react-build.test.mjs && node design-system/tests/react-consumer-inputs.test.mjs && node tests/verification-plan.test.js",
+    "test:ui": "node design-system/tests/DsFilterMenu.test.js && node design-system/tests/a11y-tokens.test.js && node design-system/tests/checkbox.test.js && node design-system/tests/radio-progress.test.js && node design-system/tests/date-controls.test.js && node design-system/tests/switch.test.js && node design-system/tests/rows-buttons.test.js && node design-system/tests/nav-dialog-i18n.test.js && node design-system/tests/page-layout.test.js && node design-system/tests/field.test.js && node design-system/tests/select.test.js && node tests/guard-command.test.js && node tests/release-check.test.js && node tests/package.test.js && node design-system/tests/fonts.test.js && node tests/changelog-section.test.js && node tests/verification-plan.test.js",
     "check:names": "node design-system/lint/scripts/check-names.js",
     "check:delivery": "node design-system/lint/scripts/check-delivery.js",
     "build:allowlist": "node design-system/lint/scripts/build-allowlist.js",
@@ -113,7 +111,7 @@
     "check:pack": "node tools/check-pack.js",
     "prepack": "node tools/pack.mjs --reject-root",
     "verify": "node tools/verify.mjs",
-    "pretest": "npm run build",
+    "pretest": "npm run build && npm run build:catalog",
     "build:catalog": "node design-system/tools/catalog/build.mjs",
     "pack": "npm run build && node tools/pack.mjs",
     "test:angular": "node ng-ui-kit/tools/test-unit.mjs library",
@@ -125,18 +123,10 @@
     "@angular/forms": "^19.2.25 || >=20.3.34",
     "@js-joda/core": "^5.7.0",
     "echarts": "^6.1.0",
-    "react": "^18.3.0 || ^19.3.1",
-    "react-dom": "^18.3.0 || ^19.3.1",
     "stylelint": "^16.10.0 || ^17.0.0"
   },
   "peerDependenciesMeta": {
     "@js-joda/core": {
-      "optional": true
-    },
-    "react": {
-      "optional": true
-    },
-    "react-dom": {
       "optional": true
     },
     "echarts": {
@@ -195,6 +185,5 @@
   },
   "engines": {
     "node": ">=20"
-  },
-  "types": "dist/react/index.d.ts"
+  }
 }

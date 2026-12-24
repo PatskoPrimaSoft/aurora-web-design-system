@@ -116,9 +116,6 @@ jobs:
           npm ci --prefix ng-ui-kit/tests/consumers/angular-19
           npm ci --prefix ng-ui-kit/tests/consumers/angular-base
           npm ci --prefix ng-ui-kit/tests/consumers/angular-charts
-      - name: Prepare React 19 consumer cache
-        if: matrix.group == 'components'
-        run: npm ci --prefix design-system/tests/consumers/react19 --ignore-scripts
       - name: Install catalogue browsers
         if: matrix.group == 'catalogue'
         run: npx playwright install --with-deps chromium firefox webkit
@@ -140,9 +137,6 @@ jobs:
             .tmp/migration/
             .tmp/browser-results/
             .tmp/browser-compat-results/
-            .tmp/react19/**/command-*.log
-            .tmp/react19/**/next-*.log
-            .tmp/react19/**/scope-*.html
 
   verified:
     name: Certify verified package

@@ -62,8 +62,7 @@ function markdownGuide(markdown, source) {
   const snippets = tokens.filter((token) => token.type === 'fence').map((token) => token.content);
   const cells = [];
   const collect = (node) => {
-    // The setup guide omits the rows describing the other framework.
-    if (node.tagName === 'td' && !plain(node.parentNode).includes('React')) cells.push(plain(node));
+    if (node.tagName === 'td') cells.push(plain(node));
     for (const child of node.childNodes ?? []) collect(child);
   };
   collect(parseFragment(markdown.render(source)));
