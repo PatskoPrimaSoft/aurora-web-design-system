@@ -23,7 +23,7 @@ export function buildPackage({root}) {
       const source = join(root, path), target = join(stage, path);
       if (!existsSync(source)) continue;
       // Compatibility copies are made only from their canonical sources below.
-      if (/^(?:fonts|assets\/fonts|components|lint|templates\/angular)(?:\/|$)/.test(path) || /^docs\/(?:usage|design|tokens|migration)\.md$/.test(path) || path === 'tokens.json') continue;
+      if (/^(?:fonts|assets\/fonts|components|lint)(?:\/|$)/.test(path) || /^docs\/(?:usage|design|tokens|migration)\.md$/.test(path) || path === 'tokens.json') continue;
       mkdirSync(dirname(target), {recursive: true});
       copy(source, target);
     }

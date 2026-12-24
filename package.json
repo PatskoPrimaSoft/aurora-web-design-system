@@ -19,7 +19,6 @@
     "components/src/",
     "lint/",
     "!lint/test/",
-    "templates/angular/",
     "tokens.json",
     "CHANGELOG.md",
     "design-system/README.md",

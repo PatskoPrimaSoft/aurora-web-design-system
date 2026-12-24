@@ -74,7 +74,6 @@ mise exec -- npx playwright install chromium firefox webkit
 mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-19
 mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-base
 mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-charts
-mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-legacy
 mise exec -- npm ci --prefix design-system/tests/consumers/react19 --ignore-scripts
 mise exec -- npm run verify
 ```

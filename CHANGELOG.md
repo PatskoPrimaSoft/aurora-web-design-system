@@ -5,6 +5,13 @@ Policy: [Versions and publishing](docs/release.md#versioning).
 
 ## [Unreleased]
 
+- **Ломающее изменение.** Из пакета удалены исходные адаптеры
+  `components/src/templates/angular/` и каталог `templates/angular/` с файлом
+  `_aurora.scss`. Удалите старый алиас и запись о его `index.ts` из `tsconfig`.
+  Для компонентов используйте `@primasoftllc/design-system/angular`, для графиков
+  — `@primasoftllc/design-system/angular/echarts`. Замените вызовы миксинов
+  `aurora-panel`, `aurora-row` и `aurora-scroll` локальными стилями с токенами.
+  [Инструкция по переходу](design-system/docs/usage.md#переход-со-старого-алиаса).
 - Angular Switch, Spinner, Skeleton и Toast содержат собственные стили состояний
   и анимаций. У Checkbox и Radio group при навигации с клавиатуры остаётся один
   контур фокуса вокруг индикатора.

@@ -116,7 +116,6 @@ jobs:
           npm ci --prefix ng-ui-kit/tests/consumers/angular-19
           npm ci --prefix ng-ui-kit/tests/consumers/angular-base
           npm ci --prefix ng-ui-kit/tests/consumers/angular-charts
-          npm ci --prefix ng-ui-kit/tests/consumers/angular-legacy
       - name: Prepare React 19 consumer cache
         if: matrix.group == 'components'
         run: npm ci --prefix design-system/tests/consumers/react19 --ignore-scripts

@@ -168,9 +168,9 @@
     <section aria-labelledby="5-публичные-входы-пакета">
       <h2 id="5-публичные-входы-пакета" tabindex="-1">5. Публичные входы пакета</h2>
       <p>
-        Пакет содержит скомпилированную Angular-библиотеку с типами. Для нового проекта алиас в
-        <code>tsconfig.paths</code>
-        не нужен. Используйте публичные входы:
+        Пакет содержит скомпилированную Angular-библиотеку с типами. Используйте публичные входы без
+        перенаправления через
+        <code>tsconfig.paths</code>.
       </p>
       <div class="table-scroll">
         <table>
@@ -246,11 +246,11 @@
         — внутренняя директория подготовки поставки: копировать её файлы в приложение или ссылаться
         на неё из
         <code>tsconfig</code>
-        не нужно. Прежние исходные TypeScript-адаптеры оставлены только для
+        не нужно. Если приложение использовало исходные файлы пакета, выполните
         <a routerLink="."
           fragment="переход-со-старого-алиаса"
           [queryParams]="settings.queryParams()">
-          миграции существующих алиасов
+          переход со старого алиаса
         </a>.
       </p>
     </section>
@@ -469,8 +469,7 @@
       <aurora-code-block [snippet]="snippets.rowStyles"></aurora-code-block>
       <p>
         Цвета задаются токенами, размеры — в px. Фокус и рамки полей включены в
-        <code>dist/styles.css</code>; собственное кольцо фокуса не требуется. Необязательный SCSS-партиал с миксинами сохранён:
-        <code>design-system/templates/angular/README.md</code>.
+        <code>dist/styles.css</code>. В собственной разметке используйте CSS-переменные напрямую.
       </p>
     </section>
     <section aria-labelledby="echarts">
@@ -494,15 +493,9 @@
         отписки. Статическая зарегистрированная JSON-тема не отслеживает смену атрибутов.
       </p>
       <p>
-        Самостоятельный JS-вход
-        <code>/echarts-theme</code>, глобальный
-        <code>dsEChartsTheme</code>
-        и старые TypeScript-адаптеры сохранены. Механический переход со старого алиаса описан в
-        <a routerLink="."
-          fragment="переход-со-старого-алиаса"
-          [queryParams]="settings.queryParams()">
-          переходе со старого алиаса
-        </a>.
+        Angular-вход работает самостоятельно и не регистрирует глобальную функцию
+        <code>dsEChartsTheme</code>. Для JavaScript доступен отдельный вход
+        <code>/echarts-theme</code>.
       </p>
     </section>
     <section aria-labelledby="что-проверяет-линтер">
@@ -789,32 +782,39 @@
     <section aria-labelledby="переход-со-старого-алиаса">
       <h2 id="переход-со-старого-алиаса" tabindex="-1">Переход со старого алиаса</h2>
       <p>
-        Существующий алиас
-        <code>/angular</code>
-        на
-        <code>components/src/templates/angular/index.ts</code>
-        внутри пакета сохранён. Старые адаптеры используют тот же сервис и InjectionToken, что и
-        новые входы. Для Angular application-builder старый исходный
-        <code>index.ts</code>
-        должен быть включён в
-        <code>tsconfig.files</code>:
+        Исходные адаптеры Angular и файл SCSS-миксинов удалены. Если приложение их использовало,
+        обновите подключение.
       </p>
-      <aurora-code-block [snippet]="snippets.legacyAlias"></aurora-code-block>
-      <p>
-        Для перехода удалите только алиас
-        <code>&#64;primasoftllc/design-system/angular</code>
-        из
-        <code>paths</code>. Импорты сервиса и директивы оставьте;
-        <code>auroraChartChrome</code>
-        и
-        <code>auroraWatchScopes</code>
-        перенесите на
-        <code>/angular/echarts</code>. Запись совместимого
-        <code>index.ts</code>
-        в
-        <code>files</code>
-        после перехода можно удалить. CSS-путь, имена токенов и SCSS-партиал сохраняются.
-      </p>
+      <ol>
+        <li>
+          В
+          <code>tsconfig.json</code>
+          удалите перенаправление
+          <code>&#64;primasoftllc/design-system/angular</code>
+          из
+          <code>compilerOptions.paths</code>
+          и запись о старом
+          <code>index.ts</code>
+          пакета из
+          <code>files</code>.
+        </li>
+        <li>
+          Импортируйте сервис и директиву из
+          <code>/angular</code>, а
+          <code>auroraChartChrome</code>
+          и
+          <code>auroraWatchScopes</code>
+          из
+          <code>/angular/echarts</code>.
+        </li>
+        <li>
+          Уберите импорт
+          <code>_aurora.scss</code>. Замените вызовы миксинов локальными стилями с токенами, как в разделе
+          <a routerLink="." fragment="стили-компонентов" [queryParams]="settings.queryParams()">
+            «Стили компонентов»
+          </a>. Путь к CSS и имена токенов сохранились.
+        </li>
+      </ol>
     </section>
     <section aria-labelledby="если-что-то-не-так">
       <h2 id="если-что-то-не-так" tabindex="-1">Если что-то не так</h2>

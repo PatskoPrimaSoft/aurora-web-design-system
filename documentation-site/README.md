@@ -346,11 +346,19 @@ node documentation-site/tests/smoke.mjs
 - `tests/components.mjs` — страницы компонентов и их интерактивные примеры;
 - `tests/fixture.mjs` — общий сервер и браузер с единым закрытием ресурсов.
 
+Ожидаемые результаты хранятся в `tests/fixtures/`. Для 19 статей
+в `articles.mjs` зафиксированы заголовки, начало дополнительных разделов,
+обязательные упоминания токенов и словарь иконок. В `breakpoints.mjs` сохранены
+заголовки и решения из таблицы миграции. При намеренном изменении правил
+обновляйте соответствующие ожидания вручную. Тесты не читают старый каталог
+и не получают ожидаемый результат из проверяемого шаблона.
+
 Без аргументов `smoke.mjs` выполняет все группы, как и раньше. После сборки
 можно запустить только нужные проверки, не меняя тестовые файлы:
 
 ```sh
 node documentation-site/tests/smoke.mjs shell tokens
+node documentation-site/tests/smoke.mjs guides articles
 node documentation-site/tests/smoke.mjs components
 node documentation-site/tests/smoke.mjs spinner
 node documentation-site/tests/smoke.mjs skeleton
@@ -407,10 +415,10 @@ Angular-шаблон и поисковые метаданные в игнори�
 node documentation-site/tests/palette-calculator.mjs
 ```
 
-Тест также запускается из браузерного smoke перед проверкой интерфейса.
-На время миграции он сравнивает пять пар цветов с исходным калькулятором,
-включая светлые, тёмные и близкие к статусам цвета. При удалении старого
-калькулятора эту проверку потребуется перевести на зафиксированные эталоны.
+Тест также запускается перед браузерными проверками. Для пяти пар цветов,
+включая белый, чёрный и совпадающие оттенки, в `tests/fixtures/palettes.mjs`
+сохранены результаты исходного калькулятора. Проверяются цвета каждой роли,
+пояснения и результаты проверок контраста, итоговая сводка и CSS обеих тем.
 
 ## Кодовые фрагменты
 
@@ -448,7 +456,7 @@ node documentation-site/tests/palette-calculator.mjs
 - `/angular/setup` — `pages/angular/setup/`, источник `design-system/docs/usage.md`;
 - `/angular/localization` — `pages/angular/localization/`, инструкция `ng-ui-kit/docs/localization.md` и словари `ng-ui-kit/src/locale/`;
 - `/angular/adding-components` — `pages/angular/adding-components/`, источник `ng-ui-kit/docs/adding-components.md`;
-- `/migration/breakpoints` — `pages/migration/breakpoints/`, исходные preview и README `DsBreakpointsDecisions`.
+- `/migration/breakpoints` — `pages/migration/breakpoints/`, решения по миграции проверяются по `tests/fixtures/breakpoints.mjs`.
 
 Инструкция подключения ведёт в каталог `/components`, где собраны доступные компоненты.
 На странице миграции примечание уточняет, какие решения относятся только к locator-front.

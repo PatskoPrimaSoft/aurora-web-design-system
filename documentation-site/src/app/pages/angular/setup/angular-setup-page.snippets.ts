@@ -163,11 +163,4 @@ const stop = auroraWatchScopes(host, () => chart.setOption(chartOption(host), tr
 // В ngOnDestroy: stop(); chart.dispose();
 `,
   },
-  legacyAlias: {
-    language: 'json',
-    code: `{
-  "files": ["node_modules/@primasoftllc/design-system/components/src/templates/angular/index.ts"]
-}
-`,
-  },
 } satisfies Record<string, CodeSnippet>;

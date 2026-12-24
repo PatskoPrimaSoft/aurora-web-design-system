@@ -22,4 +22,4 @@
 и метку в контейнер с `position: relative` и привяжите метку к углу через `position: absolute`.
 Пример с доступным именем кнопки и счётчиком есть на `/components/badge#counters`.
 
-В основе оформления — [токены меток дизайн-системы](../../../../design-system/components/DsLozenge/API.md).
+Токены фона, текста, рамки и скругления перечислены на странице `/components/badge#tokens`.

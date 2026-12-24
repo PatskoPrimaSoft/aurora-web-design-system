@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import MarkdownIt from 'markdown-it';
 import { parseFragment } from 'parse5';
 import { expect } from '@playwright/test';
+import { breakpointDecisions } from './fixtures/breakpoints.mjs';
 import { pageViolations } from './accessibility.mjs';
 
 const pages = [
@@ -11,7 +12,7 @@ const pages = [
     path: 'angular/setup',
     title: 'Подключение Angular',
     source: 'design-system/docs/usage.md',
-    codes: 17,
+    codes: 16,
   },
   {
     path: 'angular/localization',
@@ -28,8 +29,7 @@ const pages = [
   {
     path: 'migration/breakpoints',
     title: 'Брейкпоинты: решения по миграции',
-    source: 'design-system/components/DsBreakpointsDecisions/README.md',
-    preview: 'design-system/components/DsBreakpointsDecisions/preview.html',
+    expected: breakpointDecisions,
     codes: 0,
   },
 ];
@@ -52,39 +52,29 @@ async function expectHeadings(locator, headings) {
     .toEqual(headings);
 }
 
+function markdownGuide(markdown, source) {
+  const tokens = markdown.parse(source, {});
+  const headings = tokens.flatMap((token, index) =>
+    token.type === 'heading_open' && ['h2', 'h3'].includes(token.tag)
+      ? [tokens[index + 1].children.map((child) => child.content).join('')]
+      : [],
+  );
+  const snippets = tokens.filter((token) => token.type === 'fence').map((token) => token.content);
+  const cells = [];
+  const collect = (node) => {
+    // The setup guide omits the rows describing the other framework.
+    if (node.tagName === 'td' && !plain(node.parentNode).includes('React')) cells.push(plain(node));
+    for (const child of node.childNodes ?? []) collect(child);
+  };
+  collect(parseFragment(markdown.render(source)));
+  return { headings, cells, snippets };
+}
+
 export async function checkGuides({ root, page, url, modes }) {
   const markdown = new MarkdownIt();
   for (const guide of pages) {
-    const source = readFileSync(join(root, guide.source), 'utf8');
-    const tokens = markdown.parse(source, {});
-    const headings = tokens.flatMap((token, index) =>
-      token.type === 'heading_open' && ['h2', 'h3'].includes(token.tag)
-        ? [tokens[index + 1].children.map((child) => child.content).join('')]
-        : [],
-    );
-    const fragments = [parseFragment(markdown.render(source))];
-    if (guide.preview) {
-      const preview = readFileSync(join(root, guide.preview), 'utf8').match(
-        /<body[^>]*>([\s\S]*?)<\/body>/,
-      )[1];
-      const tree = parseFragment(preview);
-      const originalHeadings = [];
-      const collect = (node) => {
-        if (node.tagName === 'h2') originalHeadings.push(plain(node));
-        for (const child of node.childNodes ?? []) collect(child);
-      };
-      collect(tree);
-      headings.unshift(...originalHeadings);
-      fragments.push(tree);
-    }
-    const paragraphs = [];
-    const collect = (node) => {
-      // Keep reference-table contents; prose is intentionally edited for the Angular site.
-      if (node.tagName === 'td' && !plain(node.parentNode).includes('React'))
-        paragraphs.push(compact(plain(node)));
-      for (const child of node.childNodes ?? []) collect(child);
-    };
-    for (const fragment of fragments) collect(fragment);
+    const { headings, cells, snippets } =
+      guide.expected ?? markdownGuide(markdown, readFileSync(join(root, guide.source), 'utf8'));
     for (const [theme, appearance, density] of modes) {
       await page.goto(
         url + guide.path + `?theme=${theme}&appearance=${appearance}&density=${density}`,
@@ -95,18 +85,17 @@ export async function checkGuides({ root, page, url, modes }) {
       await expect(page.locator('body')).toHaveAttribute('data-ds-appearance', 'light');
       await expect(page.locator('aurora-code-block')).toHaveCount(guide.codes);
       const text = compact(await page.locator('article').textContent());
-      for (const paragraph of paragraphs)
+      for (const cell of cells)
         assert.ok(
-          text.includes(paragraph),
-          guide.path + ': source paragraph or table cell missing: ' + paragraph.slice(0, 80),
+          text.includes(compact(cell)),
+          guide.path + ': missing table cell: ' + cell.slice(0, 80),
         );
       assert.doesNotMatch(text, /React-компоненты|ReactDOM|Next\.js|\.jsx|onApply|onClear/);
     }
     if (guide.path === 'angular/localization') await checkLocalization(root, page);
-    const fences = tokens.filter((token) => token.type === 'fence');
     assert.deepEqual(
       await page.locator('aurora-code-block pre code').allTextContents(),
-      fences.map((token) => token.content),
+      snippets,
       guide.path + ': code must retain source indentation and placeholders',
     );
     const ids = await page

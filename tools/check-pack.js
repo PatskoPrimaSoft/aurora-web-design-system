@@ -5,7 +5,7 @@
  * Запуск: `npm run check:pack` (после `npm run build`), часть `npm run verify`.
  */
 import { mkdtempSync, rmSync, writeFileSync, readFileSync, existsSync, readdirSync, symlinkSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -27,7 +27,7 @@ try {
   const packed = JSON.parse(sh(['pack', '--json', '--ignore-scripts', '--pack-destination', work], join(root,'.tmp/package')))[0];
   assert.equal(packed.files.some(f=>f.path!=='design-system/lint/README.md'&&/^(?:design-system\/(?:tests|tools|lint)|site|catalog|tests|tools|\.tmp)\//.test(f.path)),false,'catalogue and build/test tooling must not ship');
   assert.ok(packed.files.some(f=>f.path==='design-system/lint/README.md'),'canonical lint guide linked from usage documentation must ship');
-  for(const path of ['dist/styles.css','dist/tokens.css','tokens.json','dist/react/index.mjs','dist/react/index.d.ts','dist/angular/core.mjs','dist/angular/core.d.mts','dist/angular/echarts.mjs','dist/angular/echarts.d.mts'])assert.ok(packed.files.some(f=>f.path===path),path);
+  for(const path of ['dist/styles.css','dist/tokens.css','tokens.json','dist/react/index.mjs','dist/react/index.d.ts','dist/angular/core.mjs','dist/angular/core.d.mts','dist/angular/datepicker.mjs','dist/angular/datepicker.d.mts','dist/angular/echarts.mjs','dist/angular/echarts.d.mts'])assert.ok(packed.files.some(f=>f.path===path),path);
   const tgz = packed.filename;
   writeFileSync(join(work, 'package.json'), JSON.stringify({ name: 'consumer', private: true, type: 'module' }));
   sh(['install', '--offline', '--no-audit', '--no-fund', join(work, tgz)], work);
@@ -52,13 +52,10 @@ try {
     assert.ok(urls.length >= 7);
     for (const url of urls) assert.ok(existsSync(join(pkgDir, 'dist', url)), `битый url(${url})`);
   });
-  await check('Angular-слой по пути алиаса', () => {
-    const index = join(pkgDir, 'components/src/templates/angular/index.ts');
-    assert.ok(existsSync(index));
-    for (const [, spec] of readFileSync(index, 'utf8').matchAll(/from '(\.[^']+)'/g)) {
-      assert.ok(existsSync(join(dirname(index), spec)), spec);
-    }
-    assert.ok(existsSync(join(pkgDir, 'components/src/components/charts/echartsTheme.mjs')));
+  await check('в архиве нет прежних адаптеров Angular и SCSS-миксинов', () => {
+    const retired = packed.files.map(file => file.path).filter(path =>
+      /^(?:design-system\/)?(?:components\/src\/)?templates\/angular\//.test(path));
+    assert.deepEqual(retired, []);
   });
   await check('stylelint-конфиг ловит литерал и пропускает токен', async () => {
     const configFile = req.resolve('@primasoftllc/design-system/stylelint-config');

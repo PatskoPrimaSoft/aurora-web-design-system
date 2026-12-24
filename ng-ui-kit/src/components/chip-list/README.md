@@ -35,4 +35,5 @@ export class RecipientsComponent {
 к предыдущей. После удаления последнего значения фокус остаётся на `ds-chip-list`.
 Пустой список освобождает место в раскладке. Добавление и восстановление значений выполняет родитель.
 
-Примеры доступны на `/components/chip-list`. Оформление следует [правилам Chip](../../../../design-system/components/DsChip/README.md).
+Примеры доступны на `/components/chip-list`. Правила применения и токены оформления
+собраны в разделах `/components/chip-list#rules` и `/components/chip-list#tokens`.

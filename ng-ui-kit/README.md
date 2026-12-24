@@ -50,7 +50,6 @@ mise exec -- npm run verify
 mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-19
 mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-base
 mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-charts
-mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-legacy
 ```
 
 ## Подключение и общие ресурсы
@@ -67,8 +66,8 @@ Angular-вход работает самостоятельно и не реги�
 Отдельный JavaScript-вход `/echarts-theme` сохраняется для совместимости.
 
 Токены, стили, шрифты, npm-зависимости и CI общие для дизайн-системы.
-Прежние пути `components/src/templates/angular/` и `templates/angular/`
-сохранены для совместимости поставки; новые компоненты создаются здесь.
+Если в приложении остался алиас на исходники пакета, выполните
+[переход на публичные входы](../design-system/docs/usage.md#переход-со-старого-алиаса).
 
 - [Правила разработки](docs/development.md)
 - [Локализация служебных подписей через provideDsLocale](docs/localization.md)

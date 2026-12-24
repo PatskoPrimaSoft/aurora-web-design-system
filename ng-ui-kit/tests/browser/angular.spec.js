@@ -15,7 +15,7 @@ const test = base.extend({
   }, { timeout: phaseTimeout }],
 });
 
-test('installed Angular consumers preserve base, charts and legacy contracts', async ({ installedConsumers, page }) => {
+test('installed Angular consumers support components, dates and charts', async ({ installedConsumers, page }) => {
   test.setTimeout(phaseTimeout);
   await assertConsumers(page, installedConsumers);
 });

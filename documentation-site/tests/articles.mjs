@@ -2,64 +2,15 @@ import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
 import { pageViolations } from './accessibility.mjs';
 import { join } from 'node:path';
-import { readFileSync } from 'node:fs';
-import { parseFragment } from 'parse5';
+import { articles, iconNames } from './fixtures/articles.mjs';
 
 export async function checkArticles({ root, page, url, modes }, selectedPages) {
-  const migratedFoundations = [
-    ['colors', 'DsNeutrals', 'Нейтральные цвета'],
-    ['shape', 'DsShape', 'Форма и глубина'],
-    ['spacing', 'DsSpacing', 'Отступы и группировка'],
-    ['breakpoints', 'DsBreakpoints', 'Адаптивность и брейкпоинты'],
-    ['appearance', 'DsAppearance', 'Светлый и тёмный режим'],
-    ['density', 'DsDensity', 'Плотность интерфейса'],
-    ['hover', 'DsHover', 'Наведение и нажатие'],
-    ['focus', 'DsFocus', 'Фокус'],
-    ['iconography', 'DsIconography', 'Иконографика'],
-    ['status', 'DsStatus', 'Цвета статусов'],
-    ['motion', 'DsMotion', 'Анимация и переходы'],
-    ['accessibility', 'DsAccessibility', 'Доступность'],
-    ['content', 'DsContent', 'Тексты интерфейса'],
-    ['layout', 'DsLayout', 'Сетка и компоновка'],
-    ['sorting', 'DsSortingMenu', 'Сортировка вне таблицы'],
-    ['themes', 'DsBrandThemes', 'Цветовые темы'],
-    ['theme-colors', 'DsBrandPick', 'Подбор цветов темы'],
-    ['charts', 'DsCharts', 'Цвета и оформление графиков'],
-    ['logo', 'BrandLogoLockup', 'Логотип бренда'],
-  ];
-  if (selectedPages) {
-    for (const slug of selectedPages) {
-      assert.ok(
-        migratedFoundations.some(([name]) => name === slug),
-        'Unknown article: ' + slug,
-      );
-    }
+  for (const slug of selectedPages ?? []) {
+    assert.ok(Object.hasOwn(articles, slug), 'Unknown article: ' + slug);
   }
-  const pages = selectedPages
-    ? migratedFoundations.filter(([slug]) => selectedPages.includes(slug))
-    : migratedFoundations;
   let lightContrast;
-  for (const [slug, sourceId, title] of pages) {
-    const original = readFileSync(
-      join(root, 'design-system/components', sourceId, 'preview.html'),
-      'utf8',
-    );
-    const main = original.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1];
-    const headings = [...main.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map((match) => match[1]);
-    const supplementalHeadings = [
-      ...readFileSync(
-        join(root, 'design-system/components', sourceId, 'README.md'),
-        'utf8',
-      ).matchAll(/^## (.+)$/gm),
-    ].map((match) => match[1].trim());
-    const originalParagraphs = [];
-    const textOf = (node) =>
-      node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(textOf).join('');
-    const collectParagraphs = (node) => {
-      if (node.tagName === 'p') originalParagraphs.push(textOf(node));
-      for (const child of node.childNodes ?? []) collectParagraphs(child);
-    };
-    collectParagraphs(parseFragment(main));
+  for (const [slug, { title, headings, supplementId, tokens = [] }] of Object.entries(articles)) {
+    if (selectedPages && !selectedPages.includes(slug)) continue;
     for (const [theme, appearance, density] of modes) {
       await page.goto(
         url + `foundations/${slug}?theme=${theme}&appearance=${appearance}&density=${density}`,
@@ -99,14 +50,10 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
             }),
           ),
         )
-        .toEqual([...headings, ...supplementalHeadings]);
-      const codeSection = page.locator(
-        'section[aria-labelledby="' +
-          supplementalHeadings[0].toLowerCase().replaceAll(' ', '-') +
-          '"]',
-      );
-      assert.equal(await codeSection.evaluate((el) => getComputedStyle(el).marginTop), '40px');
-      assert.equal(await codeSection.evaluate((el) => getComputedStyle(el).paddingTop), '32px');
+        .toEqual(headings);
+      const supplement = page.locator('section[aria-labelledby="' + supplementId + '"]');
+      assert.equal(await supplement.evaluate((el) => getComputedStyle(el).marginTop), '40px');
+      assert.equal(await supplement.evaluate((el) => getComputedStyle(el).paddingTop), '32px');
       if (slug === 'colors') {
         const selection = page.locator('#interaction-demo');
         const select = selection.getByRole('button', { name: 'МАЗ 5440', exact: true });
@@ -137,15 +84,11 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
           'No whitespace may separate the token and its semicolon',
         );
       }
-      const migratedText = (await page.locator('article').textContent()).replace(/\s/g, '');
-      // Copy is adapted for Angular; preserve the token contract, not legacy React API wording.
-      const documentedTokens = new Set(
-        originalParagraphs.flatMap((paragraph) => paragraph.match(/--ds-[a-z][a-z0-9-]*/g) ?? []),
-      );
-      for (const token of documentedTokens)
-        assert.ok(migratedText.includes(token), `${slug}: documented token must remain: ${token}`);
+      const articleText = (await page.locator('article').textContent()).replace(/\s/g, '');
+      for (const token of tokens)
+        assert.ok(articleText.includes(token), `${slug}: documented token must remain: ${token}`);
       assert.doesNotMatch(
-        migratedText,
+        articleText,
         /React|DsAppHeader|DsUserMenu|DsPageLayout|DsFilterMenu|DsIconButton|onApply|onClear/,
         `${slug}: do not expose legacy API or promise unapproved components`,
       );
@@ -219,7 +162,7 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         assert.equal(circle.height, 64, 'Circle radius sample must have equal sides');
         await page.locator('#shadow-reference summary').click();
         await expect(page.locator('#shadow-values li')).toHaveCount(5);
-        const code = codeSection.locator('aurora-code-block code');
+        const code = supplement.locator('aurora-code-block code');
         await expect(code.nth(0)).toContainText('<ds-card>');
         await expect(code.nth(0)).toContainText('[dsMenuTrigger]="actions"');
         await expect(code.nth(1)).toContainText('border-radius: var(--ds-radius-lg)');
@@ -468,12 +411,8 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         await expect(action).toHaveAttribute('aria-expanded', 'false');
         await expect(explanation).toBeHidden();
         const dictionary = page.locator('#icon-dictionary');
-        const groupSource = original.match(/const groups=(\[[\s\S]*?\]);/)[1];
-        const names = [...groupSource.matchAll(/'([a-z_ ]+)'/g)].flatMap((match) =>
-          match[1].split(' '),
-        );
-        await expect(dictionary.locator('.glyph code')).toHaveText(names);
-        await expect(dictionary.locator('.glyph ds-icon')).toHaveCount(names.length);
+        await expect(dictionary.locator('.glyph code')).toHaveText(iconNames);
+        await expect(dictionary.locator('.glyph ds-icon')).toHaveCount(iconNames.length);
         const search = dictionary.getByRole('searchbox');
         await search.fill('delete');
         await expect(dictionary.locator('.glyph code')).toHaveText(['delete']);
@@ -968,7 +907,7 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
       }
       if (slug === 'themes' || slug === 'appearance') {
         const settings = page.locator('#ready-interface ds-card');
-        await expect(codeSection.locator('details aurora-code-block code')).toContainText(
+        await expect(supplement.locator('details aurora-code-block code')).toContainText(
           '<ds-card',
         );
         await expect(settings.locator('ds-badge')).toHaveText('На связи');
@@ -982,18 +921,12 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
         [],
         `${slug}/${theme}/${appearance}/${density}: accessibility`,
       );
+      const lastId = headings.at(-1).toLowerCase().replaceAll(' ', '-');
+      const lastHeading = page.locator('h2[id="' + lastId + '"]');
       await page.locator('.page-contents a').last().click();
-      await expect(
-        page.locator(
-          'h2[id="' + supplementalHeadings.at(-1).toLowerCase().replaceAll(' ', '-') + '"]',
-        ),
-      ).toBeFocused();
+      await expect(lastHeading).toBeFocused();
       await page.reload();
-      await expect(
-        page.locator(
-          'h2[id="' + supplementalHeadings.at(-1).toLowerCase().replaceAll(' ', '-') + '"]',
-        ),
-      ).toBeFocused();
+      await expect(lastHeading).toBeFocused();
       if (theme === 'DEFAULT' && appearance === 'light') {
         await page.locator('#catalog-main').evaluate((el) => el.scrollTo(0, 0));
         await expect(page.locator('.page-contents a[aria-current="location"]')).toHaveText(

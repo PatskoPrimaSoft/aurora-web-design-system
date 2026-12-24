@@ -23,7 +23,6 @@ site/
 /components/
 /fonts/
 /assets/fonts/
-/templates/angular/
 /docs/usage.md
 /docs/design.md
 /docs/tokens.md

@@ -52,7 +52,7 @@ check('staging сохраняет контракт и не создаёт коп
   const staged = JSON.parse(readFileSync(join(root, '.tmp/package/package.json'), 'utf8'));
   for (const key of ['name','version','exports','main','types','peerDependencies','peerDependenciesMeta','publishConfig','files']) assert.deepEqual(staged[key], pkg[key], key);
   assert.equal(staged.scripts, undefined, 'published package must not execute repository hooks');
-  for (const path of ['fonts','assets/fonts','components','lint','templates/angular','tokens.json','tokens.css','docs/usage.md','docs/design.md','docs/tokens.md','docs/migration.md']) assert.equal(existsSync(join(root,path)),false,`generated root copy: ${path}`);
+  for (const path of ['fonts','assets/fonts','components','lint','tokens.json','tokens.css','docs/usage.md','docs/design.md','docs/tokens.md','docs/migration.md']) assert.equal(existsSync(join(root,path)),false,`generated root copy: ${path}`);
 });
 check('старого имени нет в коде и документах', () => {
   const skip = ['node_modules', '.git', '.tmp', '.worktrees', 'site', 'assets/notes', 'dist', 'docs/plans', '.superpowers'];

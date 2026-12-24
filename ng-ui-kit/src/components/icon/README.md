@@ -1,7 +1,7 @@
 # DsIconComponent
 
-Standalone-компонент `ds-icon` из Angular UI kit. Общие правила
-выбора символов, размеров и доступности — в [Иконографике](../../../../design-system/components/DsIconography/preview.html).
+Standalone-компонент `ds-icon` из Angular UI kit. Словарь иконок, правила выбора
+символов, размеров и доступности собраны в «Иконографике» на `/foundations/iconography`.
 Подключите пакетный `styles.css` по [руководству](../../../../design-system/docs/usage.md):
 он поставляет локальный Material Symbols Outlined, без CDN.
 

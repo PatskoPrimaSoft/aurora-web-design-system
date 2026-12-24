@@ -5,7 +5,7 @@ import {dirname, join, posix} from 'node:path';
 // These copies are generated; the editable originals live in design-system/.
 export function buildCompatibility({root, outDir}) {
   const entries = ['fonts', 'assets/fonts', 'components/src', 'components/DsButton/README.md',
-    'templates/angular', 'docs/usage.md', 'docs/design.md', 'docs/tokens.md', 'docs/migration.md',
+    'docs/usage.md', 'docs/design.md', 'docs/tokens.md', 'docs/migration.md',
     'lint/config.js', 'lint/index.js', 'lint/lib', 'lint/rules', 'lint/scripts', 'lint/naming.config.json',
     'lint/README.md', 'lint/tokens.allowed.json'];
   const publicPath = path => path === 'dist/tokens.json' ? 'tokens.json' : path.replace(/^design-system\//, '');
