@@ -16,10 +16,10 @@
 - [Пилот](#пилот) и [внедрение в существующее приложение](#существующее-приложение)
 - [Обновления](#обновление-системы) и [устранение проблем](#если-что-то-не-так)
 
-Для разработки UI kit и сайта используются Angular 20.3.34, CLI 20.3.40 и TypeScript 5.9.3.
-Для новых подключений используйте Angular 20.3.34 с Zone.js.
-Установку в приложении на Angular 19.2.25 проверяем отдельно на время перехода.
-Peer range — `^19.2.25 || >=20.3.34`; более новые major не проверены.
+Для разработки UI kit и сайта используются Angular 21.2.27, CLI 21.2.33 и TypeScript 5.9.3.
+Для новых подключений используйте Angular 21.2.27 с Zone.js.
+На время перехода сохраняем диапазон `^19.2.25 || >=20.3.34` в peerDependencies
+и проверки архива в приложениях Angular 19.2.25 и 20.3.34.
 SSR, hydration и zoneless пока не проверены.
 Для сборки нужны Node 22.12+ и доступ к GitHub.
 Для графиков — ECharts 6.1+; ECharts 5 не поддерживается.
@@ -62,11 +62,14 @@ npm i -D stylelint postcss-scss      # линтер (шаг 8)
 
 ## 4. Стили: `angular.json`
 
-В `projects.<app>.architect.build.options` добавьте или обновите свойство `styles`.
-CSS пакета должен идти перед стилями приложения:
+В приложении на Angular 21 с Zone.js убедитесь, что пакет установлен
+(`npm install zone.js@~0.15.1`). В `projects.<app>.architect.build.options` добавьте
+`zone.js` в `polyfills`, если он ещё не подключён. Сохраните остальные полифилы.
+CSS пакета должен идти перед стилями приложения.
 
 ```json
 {
+  "polyfills": ["zone.js"],
   "styles": [
     "node_modules/@primasoftllc/design-system/dist/styles.css",
     "src/styles.scss"
@@ -100,14 +103,15 @@ CSS пакета должен идти перед стилями приложе�
 
 ## 6. Тема, оформление, плотность
 
-`app.config.ts`:
+В Angular 21 для работы с Zone.js добавьте `provideZoneChangeDetection()` в `app.config.ts`.
+Если провайдер уже есть, сохраните его настройки и добавьте только `provideAurora`.
 
 ```ts
-import {ApplicationConfig} from '@angular/core';
+import {ApplicationConfig, provideZoneChangeDetection} from '@angular/core';
 import {provideAurora} from '@primasoftllc/design-system/ui-kit';
 
 export const appConfig: ApplicationConfig = {
-  providers: [...provideAurora({theme: 'DEFAULT'})],
+  providers: [provideZoneChangeDetection(), ...provideAurora({theme: 'DEFAULT'})],
 };
 ```
 

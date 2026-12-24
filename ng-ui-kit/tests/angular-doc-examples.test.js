@@ -4,7 +4,8 @@ const read=path=>readFileSync(new URL('../../'+path,import.meta.url),'utf8');
 const guide=read('design-system/docs/usage.md');
 const stylesBlock=[...guide.matchAll(/```json\s*\n([\s\S]*?)```/g)].map(match=>match[1]).find(block=>block.includes('node_modules/@primasoftllc/design-system/dist/styles.css'));
 assert.ok(stylesBlock,'guide must show Angular styles configuration');
-const styles=JSON.parse(stylesBlock).styles;
+const { styles, polyfills } = JSON.parse(stylesBlock);
+assert.ok(polyfills.includes('zone.js'), 'Angular 21 setup loads Zone.js for provideZoneChangeDetection');
 assert.deepEqual(styles,['node_modules/@primasoftllc/design-system/dist/styles.css','src/styles.scss'],
   'Angular build options use styles and load package CSS before application styles');
 const blocks=[...guide.matchAll(/```ts\s*\n([\s\S]*?)```/g)].map(match=>match[1]);

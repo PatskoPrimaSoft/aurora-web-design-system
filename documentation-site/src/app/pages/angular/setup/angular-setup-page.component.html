@@ -78,12 +78,13 @@
         </li>
       </ul>
       <p>
-        Для разработки UI kit и сайта используются Angular 20.3.34, CLI 20.3.40 и TypeScript 5.9.3.
-        Для новых подключений используйте Angular 20.3.34 с Zone.js. Установку в приложении на
-        Angular 19.2.25 проверяем отдельно на время перехода. Peer range —
-        <code>^19.2.25 || &gt;=20.3.34</code>; более новые major не проверены. SSR, hydration и zoneless пока не проверены. Для сборки
-        нужны Node 22.12+ и доступ к GitHub. Для графиков — ECharts 6.1+; ECharts 5 не
-        поддерживается. Правила компонентов и критерии совместимости описаны в
+        Для разработки UI kit и сайта используются Angular 21.2.27, CLI 21.2.33 и TypeScript 5.9.3.
+        Для новых подключений используйте Angular 21.2.27 с Zone.js. На время перехода сохраняем
+        диапазон
+        <code>^19.2.25 || &gt;=20.3.34</code>
+        в peerDependencies и проверки архива в приложениях Angular 19.2.25 и 20.3.34. SSR, hydration
+        и zoneless пока не проверены. Для сборки нужны Node 22.12+ и доступ к GitHub. Для графиков
+        используйте ECharts 6.1 или новее. Правила компонентов и критерии совместимости описаны в
         <a routerLink="/documents/angular-ui-kit" [queryParams]="settings.queryParams()">
           правилах UI kit
         </a>.
@@ -152,10 +153,15 @@
         <code>angular.json</code>
       </h2>
       <p>
-        В
+        Для работы с Zone.js в Angular 21 убедитесь, что пакет установлен (
+        <code>npm install zone.js&#64;~0.15.1</code>
+        ). В
         <code>projects.&lt;app&gt;.architect.build.options</code>
-        добавьте или обновите свойство
-        <code>styles</code>. CSS пакета должен идти перед стилями приложения:
+        добавьте
+        <code>zone.js</code>
+        в
+        <code>polyfills</code>, если он ещё не подключён. Сохраните остальные полифилы. CSS пакета должен идти перед
+        стилями приложения.
       </p>
       <aurora-code-block [snippet]="snippets.globalStyles"></aurora-code-block>
       <p>
@@ -258,7 +264,11 @@
     <section aria-labelledby="6-тема-оформление-плотность">
       <h2 id="6-тема-оформление-плотность" tabindex="-1">6. Тема, оформление, плотность</h2>
       <p>
-        <code>app.config.ts</code>:
+        Для работы с Zone.js в Angular 21 добавьте
+        <code>provideZoneChangeDetection()</code>
+        в
+        <code>app.config.ts</code>. Если провайдер уже есть, сохраните его настройки и добавьте только
+        <code>provideAurora</code>.
       </p>
       <aurora-code-block [snippet]="snippets.appConfig"></aurora-code-block>
       <p>

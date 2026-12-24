@@ -410,8 +410,8 @@ import { DsCalendarComponent } from '@primasoftllc/design-system/ui-kit/datepick
       <ds-switch label="Всегда шесть недель" [(checked)]="fixed" />
       <strong aria-live="polite">{{ title(sample()) }}</strong>
       <ds-calendar [(month)]="sample" [(selected)]="tripDate" [fixedSixWeeks]="fixed()"
-        [dayContent]="trips" [today]="null" />
-      <ng-template #trips let-day>
+        [dayContent]="wednesdayTrips" [today]="null" />
+      <ng-template #wednesdayTrips let-day>
         @if (day.dayOfWeek().value() === 3) {
           <span role="img" aria-label="Два рейса">+2</span>
         }

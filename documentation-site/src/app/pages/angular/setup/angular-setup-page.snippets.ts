@@ -17,6 +17,7 @@ npm i -D stylelint postcss-scss      # линтер (шаг 8)
   globalStyles: {
     language: 'json',
     code: `{
+  "polyfills": ["zone.js"],
   "styles": [
     "node_modules/@primasoftllc/design-system/dist/styles.css",
     "src/styles.scss"
@@ -26,11 +27,11 @@ npm i -D stylelint postcss-scss      # линтер (шаг 8)
   },
   appConfig: {
     language: 'typescript',
-    code: `import {ApplicationConfig} from '@angular/core';
+    code: `import {ApplicationConfig, provideZoneChangeDetection} from '@angular/core';
 import {provideAurora} from '@primasoftllc/design-system/ui-kit';
 
 export const appConfig: ApplicationConfig = {
-  providers: [...provideAurora({theme: 'DEFAULT'})],
+  providers: [provideZoneChangeDetection(), ...provideAurora({theme: 'DEFAULT'})],
 };
 `,
   },

@@ -340,9 +340,9 @@
             <ds-calendar [(month)]="sample"
               [(selected)]="tripDate"
               [fixedSixWeeks]="fixed()"
-              [dayContent]="trips"
+              [dayContent]="wednesdayTrips"
               [today]="null" />
-            <ng-template #trips let-day>
+            <ng-template #wednesdayTrips let-day>
               @if (day.dayOfWeek().value() === 3) {
                 <span role="img" aria-label="Два рейса">+2</span>
               }

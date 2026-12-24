@@ -5,8 +5,9 @@ Policy: [Versions and publishing](docs/release.md#versioning).
 
 ## [Unreleased]
 
-- UI kit и сайт документации собираются на Angular 20.3.34. Публичные импорты
-  и диапазоны peerDependencies сохранены. Для новых подключений используйте Angular 20.3.34.
+- UI kit и сайт документации собираются на Angular 21.2.27 с Zone.js. В инструкции
+  подключения добавлен `provideZoneChangeDetection()`. Публичные импорты и диапазоны
+  peerDependencies сохранены на время перехода.
 
 - Каталог и примеры на GitHub Pages теперь собираются из Angular-сайта. Для локального запуска используйте `npm run dev`.
 

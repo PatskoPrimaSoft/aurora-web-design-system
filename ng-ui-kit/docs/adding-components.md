@@ -25,7 +25,7 @@ ng-ui-kit/src/components/<name>/
   README.md
 ```
 
-Используйте Angular 20.3, standalone, `ChangeDetectionStrategy.OnPush` и строгие
+Используйте Angular 21.2, standalone, `ChangeDetectionStrategy.OnPush` и строгие
 типы. Для нативного контрола выбирайте атрибутный селектор с ограничением по
 тегу, как `button[dsButton]`. Для составного виджета подходит `ds-<name>`.
 

@@ -1,4 +1,4 @@
-import { DOCUMENT, inject } from '@angular/core';
+import { DOCUMENT, inject, provideZoneChangeDetection } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { provideDsLocale, provideDsToast } from '@primasoftllc/design-system/ui-kit';
@@ -7,6 +7,7 @@ import { routes } from './app/app.routes';
 
 bootstrapApplication(AppComponent, {
   providers: [
+    provideZoneChangeDetection(),
     provideRouter(routes),
     provideDsLocale({ locale: 'ru-RU' }),
     provideDsToast({

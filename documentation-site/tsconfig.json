@@ -9,7 +9,6 @@
     "noUnusedParameters": true,
     "skipLibCheck": false,
     "types": [],
-    "lib": ["ES2022", "DOM"],
     "outDir": "./out-tsc",
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true
