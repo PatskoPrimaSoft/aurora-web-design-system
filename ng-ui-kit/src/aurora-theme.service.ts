@@ -1,5 +1,4 @@
-import { DOCUMENT } from '@angular/common';
-import { inject, Injectable, InjectionToken, signal, effect, APP_INITIALIZER, type Provider } from '@angular/core';
+import { inject, DOCUMENT, Injectable, InjectionToken, signal, effect, APP_INITIALIZER, type Provider } from '@angular/core';
 import {
   AURORA_ATTR, AURORA_DEFAULTS, AURORA_STORAGE,
   type AuroraScopes, type DsAppearance, type DsDensity, type DsTheme,

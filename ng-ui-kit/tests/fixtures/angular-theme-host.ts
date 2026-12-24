@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
-import {ApplicationInitStatus, type Provider} from '@angular/core';
-import {DOCUMENT} from '@angular/common';
+import {ApplicationInitStatus, DOCUMENT, type Provider} from '@angular/core';
 import {TestBed} from '@angular/core/testing';
 import {provideAurora,AuroraThemeService,type AuroraScopes} from '@primasoftllc/design-system/ui-kit';
 

@@ -50,21 +50,23 @@ documentation-site/coverage/documentation-site/. Они исключены из 
 Menu и Select в Chromium, Firefox и WebKit. Для обеих команд нужна сборка
 `npm run build:pages -- /site-check/`.
 
-После `npm run build` команда `npm run check:angular` проверяет установленный
-tarball в Angular 19.2.25 и 20.3.34. При запуске через Playwright отдельная фикстура
-устанавливает tarball и собирает приложения-потребители. Время подготовки учитывается
-отдельно от проверки поведения страниц. Общая фикстура `consumers/shared/menu-demo.ts`
+После `npm run build` команда `npm run check:angular` устанавливает архив пакета
+в два независимых приложения Angular 21.2.27. Оба используют Zone.js и
+`provideZoneChangeDetection()`. В Chromium проверяем, что приложения
+запустились в Angular-зоне. В `angular-base` проверяем компоненты и выбор дат
+без ECharts, в `angular-charts` — графики. При запуске через Playwright отдельная
+фикстура устанавливает архив и собирает приложения. Время подготовки учитывается
+отдельно от проверки поведения страниц. Пример `consumers/angular-base/src/menu-demo.ts`
 показывает навигацию Menu от фактического фокуса, одиночный Select с проекцией
 вариантов и закрытие Panel с возвратом фокуса к триггеру.
 
-В `consumers/shared/tree-demo.ts` проверяются публичные импорты Tree, типизированный
+В `consumers/angular-base/src/tree-demo.ts` проверяются публичные импорты Tree, типизированный
 шаблон строки, навигация с клавиатуры и связь `expandedKeys` и `nodeClick` с приложением.
 На собранном сайте группу `tree` можно запустить отдельно командой
 `node documentation-site/tests/smoke.mjs tree`.
 
-Form field/dsInput проверяются общим примером `consumers/shared/form-field-demo.*`,
-который копируется в независимые приложения Angular 19.2.25 и 20.3.34. Он импортирует
-только публичный вход установленного tarball; алиасов на исходники библиотеки нет.
+Для Form field и dsInput пример `consumers/angular-base/src/form-field-demo.*`
+импортирует только публичный вход установленного пакета без алиасов на исходники.
 Временные приложения создаются вне репозитория, чтобы Node не подхватывал
 его родительские node_modules. Размер поля сравнивается с опубликованным токеном
 `--ds-field-h`, а не с размерами кнопки или вручную скопированным числом.

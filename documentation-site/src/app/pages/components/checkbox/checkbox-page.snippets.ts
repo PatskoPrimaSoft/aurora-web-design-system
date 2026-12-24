@@ -310,9 +310,7 @@ export class CheckboxExampleComponent {
     else control.disable();
   }
   resetForm(): void {
-    // Angular 19 FormGroup.reset accepts values; restore disabled separately.
-    this.form.reset({ showTracks: false, sendCommands: true });
-    this.form.controls.sendCommands.disable({ emitEvent: false });
+    this.form.reset({ showTracks: false, sendCommands: { value: true, disabled: true } });
     this.formMessage.set('Форма сброшена.');
   }
   submitForm(event: Event): void {

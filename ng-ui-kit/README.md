@@ -1,8 +1,7 @@
 # Angular UI kit
 
 Исходники, документация, инструменты сборки и проверки Angular UI kit находятся
-в этой директории. Библиотека собирается на Angular 21.2.27. На время перехода сохраняем
-проверки архива в приложениях Angular 19.2.25 и 20.3.34.
+в этой директории. Библиотека поддерживает Angular `^21.2.27` с Zone.js.
 
 ## Структура
 
@@ -15,7 +14,7 @@
 | `docs/development.md` | Правила разработки Angular-компонентов |
 | `tools/` | Сборка библиотеки и проверки установленного пакета |
 | `tests/` | Проверки API, темы, документации и браузерного поведения |
-| `tests/consumers/` | Независимые приложения-потребители и общие примеры |
+| `tests/consumers/` | Тестовые приложения для компонентов и графиков |
 | `packaging/` | Настройки ng-packagr, общей локализации и трёх публичных входов |
 | `tsconfig.lib.json` | Конфигурация partial compilation |
 
@@ -29,9 +28,10 @@
 Страницы компонентов содержат примеры, правила применения, API и токены.
 Оболочка ds-form-field и директива dsInput представлены вместе на `/components/form-field`;
 нативный ввод использует стандартные Angular Forms value accessors без отдельного CVA.
-Приложения-потребители на Angular 19 и 20 устанавливают собранный tarball.
-В обоих приложениях [пример со списком получателей](tests/consumers/shared/labels-demo.ts)
+Два приложения на Angular 21.2.27 устанавливают собранный архив.
+В `angular-base` [пример со списком получателей](tests/consumers/angular-base/src/labels-demo.ts)
 проверяет обновление счётчика Badge при удалении значения из Chip list.
+Приложение `angular-charts` проверяет интеграцию с ECharts.
 
 [Устройство и команды сайта](../documentation-site/README.md).
 [Согласованное направление](../docs/plans/angular-ui-kit-vision.md).
@@ -49,7 +49,6 @@ mise exec -- npm run verify
 Для подготовки кеша перед проверками потребителей:
 
 ```sh
-mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-19
 mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-base
 mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-charts
 ```

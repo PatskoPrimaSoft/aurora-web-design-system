@@ -97,9 +97,9 @@
     "test:site-angular": "node ng-ui-kit/tools/test-unit.mjs site"
   },
   "peerDependencies": {
-    "@angular/common": "^19.2.25 || >=20.3.34",
-    "@angular/core": "^19.2.25 || >=20.3.34",
-    "@angular/forms": "^19.2.25 || >=20.3.34",
+    "@angular/common": "^21.2.27",
+    "@angular/core": "^21.2.27",
+    "@angular/forms": "^21.2.27",
     "@js-joda/core": "^5.7.0",
     "echarts": "^6.1.0",
     "stylelint": "^16.10.0 || ^17.0.0"

@@ -1,5 +1,4 @@
-import { DOCUMENT } from '@angular/common';
-import { DestroyRef, inject, numberAttribute, type OutputEmitterRef } from '@angular/core';
+import { DestroyRef, DOCUMENT, inject, numberAttribute, type OutputEmitterRef } from '@angular/core';
 
 /** Причина отказа для всей группы или конкретного файла. */
 export type DsFileRejection =

@@ -23,7 +23,7 @@ assert.equal(normalize(chartExample),normalize(read('ng-ui-kit/tests/consumers/a
 console.log('angular-doc-examples: documented bootstrap matches compiled consumer');
 const buttonGuide=read('ng-ui-kit/src/components/button/README.md');
 const buttonExample=[...buttonGuide.matchAll(/```ts\s*\n([\s\S]*?)```/g)][0][1];
-assert.equal(normalize(buttonExample),normalize(read('ng-ui-kit/tests/consumers/shared/button-example.ts')),
+assert.equal(normalize(buttonExample),normalize(read('ng-ui-kit/tests/consumers/angular-base/src/button-example.ts')),
   'button guide must match the independently compiled Angular example');
 const connectionButton=blocks.find(block=>block.includes('export class SaveExample'));
 assert.ok(connectionButton,'connection guide must include a complete standalone button example');

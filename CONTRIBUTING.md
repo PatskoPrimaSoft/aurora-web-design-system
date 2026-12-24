@@ -6,9 +6,10 @@ changes to the design system itself.
 
 Angular UI kit development follows [its component rules](ng-ui-kit/docs/development.md).
 The library and site use Angular 21.2.27, CLI 21.2.33, TypeScript 5.9.3 and Zone.js.
-During migration, the tarball checks still cover Angular 19.2.25 and 20.3.34.
-Do not expand compatibility by changing peer
-dependencies alone; add a real tarball/AOT consumer check.
+Both Angular 21.2.27 applications install the tarball and run with Zone.js.
+The base application tests components and dates without ECharts. The charts
+application tests the ECharts integration. When changing the supported Angular
+range (`^21.2.27`), update the fixtures and verify AOT builds and browser behavior.
 
 ## Development
 
@@ -52,7 +53,7 @@ To reproduce one job locally, run `mise exec -- npm run build` first, then
 | --- | --- |
 | `components` | Lint, token model, CSS cascade and focus, fonts, documentation links, package, reproducibility, CI and release guards |
 | `catalogue` | Angular site formatting, static Pages build, Karma, navigation, examples and browser compatibility |
-| `angular` | Angular library tests, API examples and installed Angular 19 and 20 consumers |
+| `angular` | Angular library tests, API examples and two Angular 21 applications using the installed package |
 
 ### Package and catalogue
 
@@ -64,10 +65,9 @@ The site and library have separate outputs. See [the copy rules](design-system/d
 
 ## Dependency security
 
-The root and all three Angular consumer locks are audited separately. Consumer
-fixtures use Angular 19.2.25 / 20.3.34 and ECharts 6.1.0; their development toolchains are part
-of the audit too. Update fixtures together with the package and check real tarball
-installation/AOT compilation, not just dependency resolution.
+Audit the root and both Angular consumer locks separately, including their
+development toolchains. Keep the fixtures on the same Angular and CLI versions
+as the library. The charts fixture also includes ECharts 6.1.0.
 
 One upstream issue currently has no patched release: nested untrusted glob patterns
 can exhaust the stack in `braces` 3.0.3, used by Stylelint through `fast-glob` and

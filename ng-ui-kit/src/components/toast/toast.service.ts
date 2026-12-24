@@ -1,6 +1,6 @@
-import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import {
-  ApplicationRef, ComponentRef, createComponent, DestroyRef, EnvironmentInjector, inject,
+  ApplicationRef, ComponentRef, createComponent, DestroyRef, DOCUMENT, EnvironmentInjector, inject,
   Injectable, InjectionToken, Injector, PLATFORM_ID, type Provider,
 } from '@angular/core';
 import { ToastStackComponent } from './toast-stack.component';

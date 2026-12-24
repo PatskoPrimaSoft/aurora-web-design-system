@@ -2,18 +2,44 @@ import{spawnSync}from'node:child_process';import{mkdtempSync,mkdirSync,readFileS
 import{serveRoot}from'../../tools/serve-root.mjs';import{chromium,expect}from'@playwright/test';
 import{assertAngularButton}from'./check-angular-button.mjs';
 const toolRoot=fileURLToPath(new URL('../../',import.meta.url));
-const supportedConsumers = ['19', 'base', 'charts'];
-export function validateConsumerInputs(root=toolRoot){
- for(const name of supportedConsumers){
-  const folder=join(root,'ng-ui-kit/tests/consumers/angular-'+name),pkg=JSON.parse(readFileSync(join(folder,'package.json'))),lock=JSON.parse(readFileSync(join(folder,'package-lock.json')));
-  const tsconfig = JSON.parse(readFileSync(join(folder,'tsconfig.json'),'utf8'));
-  assert.equal(tsconfig.compilerOptions.paths, undefined, name + ': use public package entries without aliases');
-  assert.equal(pkg.dependencies['@primasoftllc/design-system'],undefined,`${name}: design system must be installed from tarball after fixture lock`);
-  assert.ok(!lock.packages['node_modules/@primasoftllc/design-system'],`${name}: fixture lock contains design system`);
-  assert.ok(Object.entries(lock.packages).every(([path,value])=>(path===''||path.startsWith('node_modules/'))&&!value.link),`${name}: fixture lock must not link to workspace sources`);
-  if(name==='base'||name==='19')assert.ok(!lock.packages['node_modules/echarts'],'base lock must not contain ECharts');
- }
+const supportedConsumers = ['base', 'charts'];
+export function validateConsumerInputs(root = toolRoot) {
+  const { devDependencies } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+  for (const name of supportedConsumers) {
+    const folder = join(root, 'ng-ui-kit/tests/consumers/angular-' + name),
+      pkg = JSON.parse(readFileSync(join(folder, 'package.json'))),
+      lock = JSON.parse(readFileSync(join(folder, 'package-lock.json')));
+    const tsconfig = JSON.parse(readFileSync(join(folder, 'tsconfig.json'), 'utf8'));
+    for (const [dep, version] of Object.entries({ ...pkg.dependencies, ...pkg.devDependencies })) {
+      if (!dep.startsWith('@angular/') && dep !== 'zone.js' && dep !== 'typescript') continue;
+      assert.equal(version, devDependencies[dep], name + ': align ' + dep + ' with the UI kit');
+      assert.equal(lock.packages['node_modules/' + dep]?.version, version, name + ': locked ' + dep);
+    }
+    assert.equal(
+      tsconfig.compilerOptions.paths,
+      undefined,
+      name + ': use public package entries without aliases',
+    );
+    assert.equal(
+      pkg.dependencies['@primasoftllc/design-system'],
+      undefined,
+      `${name}: design system must be installed from tarball after fixture lock`,
+    );
+    assert.ok(
+      !lock.packages['node_modules/@primasoftllc/design-system'],
+      `${name}: fixture lock contains design system`,
+    );
+    assert.ok(
+      Object.entries(lock.packages).every(
+        ([path, value]) => (path === '' || path.startsWith('node_modules/')) && !value.link,
+      ),
+      `${name}: fixture lock must not link to workspace sources`,
+    );
+    if (name === 'base')
+      assert.ok(!lock.packages['node_modules/echarts'], 'base lock must not contain ECharts');
+  }
 }
+
 function npmCli(){const base=dirname(process.execPath);const candidates=[process.env.npm_execpath,join(base,'node_modules/npm/bin/npm-cli.js'),join(base,'../lib/node_modules/npm/bin/npm-cli.js')].filter(Boolean);const path=candidates.find(existsSync);if(!path)throw Error('Cannot locate npm CLI; run through npm run check:angular');return path;}
 function npm(args,cwd,log){const result=spawnSync(process.execPath,[npmCli(),...args],{cwd,encoding:'utf8',maxBuffer:64*1024*1024,env:{...process.env,NG_CLI_ANALYTICS:'false'}});if(log)writeFileSync(log,(result.stdout??'')+(result.stderr??''));if(result.error||result.status!==0)throw Error(`${cwd}: npm ${args.join(' ')} failed (${result.status}): ${result.error?.message??result.stdout+result.stderr}`);return result.stdout;}
 function copy(from,to){mkdirSync(to,{recursive:true});for(const entry of readdirSync(from,{withFileTypes:true})){if(['node_modules','dist','.angular'].includes(entry.name))continue;const source=join(from,entry.name),target=join(to,entry.name);if(entry.isDirectory())copy(source,target);else copyFileSync(source,target);}}
@@ -28,15 +54,10 @@ export async function checkAngular({root=toolRoot,tarball,workRoot,consumerNames
   const result={close,work};
   for(const name of consumerNames){
    const consumer=join(work,name);copy(join(root,'ng-ui-kit/tests/consumers/angular-'+name),consumer);
-   if(name==='19'||name==='base'){
-    for(const file of ['accordion-demo.ts','calendar-demo.ts','timepicker-demo.ts','file-picker-demo.ts','tree-demo.ts','card-demo.ts','skeleton-demo.ts','button-demo.ts','button-example.ts','icon-demo.ts','icon-demo.html','fab-demo.ts','checkbox-demo.ts','radio-group-demo.ts','menu-demo.ts','stepper-demo.ts','tabs-demo.ts','labels-demo.ts','banner-demo.ts','toast-demo.ts','switch-demo.ts','spinner-demo.ts','spinner-demo.html','form-field-demo.ts','form-field-demo.html','form-field-demo.css']){
-     copyFileSync(join(root,'ng-ui-kit/tests/consumers/shared',file),join(consumer,'src',file));
-    }
-   }
    npm(['ci','--offline','--no-audit','--no-fund'],consumer,join(logRoot,name+'-install.log'));
    npm(['install','--offline','--ignore-scripts','--no-audit','--no-fund',resolve(tarball)],consumer,join(logRoot,name+'-package.log'));
    assert.equal(realpathSync(join(consumer,'node_modules/@primasoftllc/design-system')),join(realpathSync(consumer),'node_modules/@primasoftllc/design-system'),'installed package must be a real tarball directory, not a source link');
-   if(name==='base'||name==='19'){const req=createRequire(join(consumer,'package.json'));assert.throws(()=>req.resolve('echarts'),{code:'MODULE_NOT_FOUND'});}
+   if(name==='base'){const req=createRequire(join(consumer,'package.json'));assert.throws(()=>req.resolve('echarts'),{code:'MODULE_NOT_FOUND'});}
    npm(['run','build'],consumer,join(logRoot,name+'-build.log'));
    const served=await serveRoot(join(consumer,'dist/browser'));servers.push(served);result[name+'Url']=served.url;result[name+'Root']=consumer;
    console.log(`angular-consumer: ${name} offline tarball install and optimized AOT build passed`);
@@ -44,43 +65,69 @@ export async function checkAngular({root=toolRoot,tarball,workRoot,consumerNames
   return result;
  }catch(error){await close();throw error;}
 }
-export async function assertConsumers(page,consumers){
- const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
- page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
- const consumerUrls = supportedConsumers.map(name => consumers[name + 'Url']);
- await page.route('**/*',route=>{const url=route.request().url();if(consumerUrls.some(origin=>url.startsWith(origin+'/'))||/^(data:|blob:)/.test(url))return route.continue();errors.push('external request: '+url);return route.abort();});
- for(const url of [consumers['19Url'],consumers.baseUrl]){
- await page.goto(url+'/index.html');await page.waitForSelector('app-root[data-ready]');assert.equal(await page.locator('body').getAttribute('data-ds-theme'),'RED2');assert.equal(await page.locator('#theme-toggle').locator('..').getAttribute('data-ds-density'),'compact');
- await page.locator('#theme-toggle').click();await page.waitForFunction(()=>document.body.getAttribute('data-ds-appearance')==='dark');
- await page.evaluate(()=>{localStorage.setItem('ds-appearance','dark');localStorage.setItem('ds-density','compact');});await page.reload();await page.waitForSelector('app-root[data-ready]');assert.equal(await page.locator('body').getAttribute('data-ds-appearance'),'dark');assert.equal(await page.locator('body').getAttribute('data-ds-density'),'compact');
- await assertAngularButton(page,url);
- await assertAngularIcon(page,url);
- await assertAngularFab(page,url);
- await assertAngularCheckbox(page,url);
- await assertAngularRadioGroup(page,url);
- await assertAngularMenu(page,url);
- await assertAngularTabs(page,url);
- await assertAngularLabels(page,url);
- await assertAngularBanner(page,url);
- await assertAngularToast(page,url);
- await assertAngularSwitch(page,url);
- await assertAngularSpinner(page,url);
- await assertAngularFormField(page,url);
- await assertAngularAccordion(page,url);
- await assertAngularStepper(page,url);
- await assertAngularCard(page,url);
- await assertAngularSkeleton(page,url);
- await assertAngularCalendar(page,url);
- await assertAngularTimepicker(page,url);
- await assertAngularFilePicker(page,url);
- await assertAngularTree(page,url);
- }
- await assertAngularCharts(page, consumers.chartsUrl);
- assert.deepEqual(errors,[]);
+export async function assertConsumers(page, consumers) {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('response', (r) => {
+    if (r.status() >= 400) errors.push(r.status() + ' ' + r.url());
+  });
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  const consumerUrls = supportedConsumers.map((name) => consumers[name + 'Url']);
+  await page.route('**/*', (route) => {
+    const url = route.request().url();
+    if (consumerUrls.some((origin) => url.startsWith(origin + '/')) || /^(data:|blob:)/.test(url))
+      return route.continue();
+    errors.push('external request: ' + url);
+    return route.abort();
+  });
+  const url = consumers.baseUrl;
+  await page.goto(url + '/index.html');
+  await expect(page.locator('app-root')).toHaveAttribute('data-zone', 'true');
+  assert.equal(await page.locator('body').getAttribute('data-ds-theme'), 'RED2');
+  assert.equal(
+    await page.locator('#theme-toggle').locator('..').getAttribute('data-ds-density'),
+    'compact',
+  );
+  await page.locator('#theme-toggle').click();
+  await page.waitForFunction(() => document.body.getAttribute('data-ds-appearance') === 'dark');
+  await page.evaluate(() => {
+    localStorage.setItem('ds-appearance', 'dark');
+    localStorage.setItem('ds-density', 'compact');
+  });
+  await page.reload();
+  await expect(page.locator('app-root')).toHaveAttribute('data-zone', 'true');
+  assert.equal(await page.locator('body').getAttribute('data-ds-appearance'), 'dark');
+  assert.equal(await page.locator('body').getAttribute('data-ds-density'), 'compact');
+  await assertAngularButton(page, url);
+  await assertAngularIcon(page, url);
+  await assertAngularFab(page, url);
+  await assertAngularCheckbox(page, url);
+  await assertAngularRadioGroup(page, url);
+  await assertAngularMenu(page, url);
+  await assertAngularTabs(page, url);
+  await assertAngularLabels(page, url);
+  await assertAngularBanner(page, url);
+  await assertAngularToast(page, url);
+  await assertAngularSwitch(page, url);
+  await assertAngularSpinner(page, url);
+  await assertAngularFormField(page, url);
+  await assertAngularAccordion(page, url);
+  await assertAngularStepper(page, url);
+  await assertAngularCard(page, url);
+  await assertAngularSkeleton(page, url);
+  await assertAngularCalendar(page, url);
+  await assertAngularTimepicker(page, url);
+  await assertAngularFilePicker(page, url);
+  await assertAngularTree(page, url);
+  await assertAngularCharts(page, consumers.chartsUrl);
+  assert.deepEqual(errors, []);
 }
 
 export async function assertAngularCharts(page, url) {
   await page.goto(url + '/index.html');
+  await expect(page.locator('app-root')).toHaveAttribute('data-zone', 'true');
   await page.waitForFunction(() => window.auroraCheck);
   assert.equal(await page.evaluate(() => window.auroraCheck.sameTheme), true);
   const panel = page.locator('#panel');

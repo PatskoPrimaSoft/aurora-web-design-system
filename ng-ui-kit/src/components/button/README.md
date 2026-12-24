@@ -1,6 +1,6 @@
 # DsButtonComponent
 
-Кнопка для Angular 19.2.25 и 20.3.34 на нативном элементе `button[dsButton]`.
+Кнопка для Angular 21 на нативном элементе `button[dsButton]`.
 Страница с примерами нового сайта: `/components/button`.
 
 Подключите пакетный `styles.css` и `provideAurora` по [руководству](../../../../design-system/docs/usage.md).
@@ -89,9 +89,9 @@ export class SaveExample {
 
 ## Проверка
 
-`npm run check:angular` устанавливает tarball в независимые приложения Angular 19/20,
-компилирует этот пример и запускает браузерные проверки. Общая интерактивная
-демонстрация — `ng-ui-kit/tests/consumers/shared/button-demo.ts` в репозитории.
+`npm run check:angular` устанавливает архив в приложение Angular 21, компилирует
+этот пример и запускает браузерные проверки. Интерактивная демонстрация
+находится в `ng-ui-kit/tests/consumers/angular-base/src/button-demo.ts`.
 Поддержка SSR, hydration и zoneless пока не проверена.
 
 Внутренний индикатор loading использует DsSpinnerComponent: цвет наследуется

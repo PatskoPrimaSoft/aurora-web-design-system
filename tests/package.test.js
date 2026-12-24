@@ -50,7 +50,10 @@ check('peer-зависимости необязательны', () => {
       assert.ok(!(dep in manifest.peerDependenciesMeta));
     }
   }
-  for (const dep of ['echarts', '@angular/core', '@angular/common', 'stylelint']) {
+  for (const dep of ['@angular/core', '@angular/common', '@angular/forms']) {
+    assert.equal(pkg.peerDependencies[dep], '^' + pkg.devDependencies[dep], dep + ' поддерживается с версии сборки в пределах одного major');
+  }
+  for (const dep of ['echarts', 'stylelint']) {
     assert.ok(pkg.peerDependencies?.[dep], `peer ${dep} объявлен`);
   }
 });

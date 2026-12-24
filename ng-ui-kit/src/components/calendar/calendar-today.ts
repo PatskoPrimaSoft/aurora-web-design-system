@@ -1,5 +1,4 @@
-import { DOCUMENT } from '@angular/common';
-import { computed, effect, inject, NgZone, signal, type Signal } from '@angular/core';
+import { computed, DOCUMENT, effect, inject, NgZone, signal, type Signal } from '@angular/core';
 import { LocalDate } from '@js-joda/core';
 
 /** Автоматическая отметка нужна только при отсутствии явно заданной даты. */

@@ -89,8 +89,9 @@ company.hasError('required')`, где `#company="ngModel"` — ссылка на
 Required сам по себе не задаёт момент появления сообщения или красной рамки.
 Form field и dsInput также используются в поиске сайта и живых примерах статей.
 Unit-тесты находятся рядом в form-field.component.spec.ts и запускаются обычной
-командой test:angular с --include. Общий пример consumers/shared/form-field-demo.*
-также проверяет установленный tarball в Angular 19.2.25 и 20.3.34 через существующий
-check:angular: production AOT, Forms, нативный ввод, проекцию, доступные связи и стили.
+командой `npm run test:angular` с `--include`. Пример в
+`ng-ui-kit/tests/consumers/angular-base/src/form-field-demo.*` использует установленный
+пакет в Angular 21. Команда `npm run check:angular` проверяет production AOT,
+Forms, нативный ввод, проекцию, доступные связи и стили.
 Актуальные результаты — в
 [статусе](../../../../docs/plans/angular-ui-kit-status.md).

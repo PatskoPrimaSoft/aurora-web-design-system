@@ -37,7 +37,8 @@
 ## Страницы компонентов
 
 Для Angular UI kit применять [правила Angular-компонентов](ng-ui-kit/docs/development.md).
-Сборка — Angular 21.2.27 с Zone.js. Tarball проверяется в потребителях Angular 19.2.25 и 20.3.34.
+Сборка — Angular 21.2.27 с Zone.js. Архив проверяется на той же версии Angular
+в двух независимых приложениях, с ECharts и без него.
 
 Эталон — [Checkbox](documentation-site/src/app/pages/components/checkbox/checkbox-page.component.html).
 Применять [стандарт страниц](design-system/docs/component-pages.md) при создании и переработке

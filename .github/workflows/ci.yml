@@ -113,7 +113,6 @@ jobs:
       - name: Prepare Angular consumer caches
         if: matrix.group == 'angular'
         run: |
-          npm ci --prefix ng-ui-kit/tests/consumers/angular-19
           npm ci --prefix ng-ui-kit/tests/consumers/angular-base
           npm ci --prefix ng-ui-kit/tests/consumers/angular-charts
       - name: Install catalogue browsers

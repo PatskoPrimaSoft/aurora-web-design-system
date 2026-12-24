@@ -73,7 +73,6 @@ export class DsInputDirective implements DoCheck, DsFieldControl {
   }
 
   // Native properties and CVA writes do not pass through directive inputs.
-  // DoCheck is shared by supported Angular 19/20; the render callback API differs between them.
   ngDoCheck(): void {
     const control = this.ngControl?.control;
     if (control !== this.observedControl || (!this.statusSubscription && control)) {
