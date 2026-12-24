@@ -4,11 +4,13 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { buildTokenPage } from './build-token-page.mjs';
 import { buildDesignSystem } from '../../tools/build-design-system.mjs';
+import { pagesBaseHref, preparePages } from '../../tools/pages.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const site = join(root, 'documentation-site');
 const mode = process.argv[2];
-if (!['dev', 'build'].includes(mode)) throw new Error('Expected dev or build');
+if (!['dev', 'build', 'pages'].includes(mode)) throw new Error('Expected dev, build or pages');
+const baseHref = mode === 'pages' ? pagesBaseHref(process.argv[3]) : undefined;
 
 const children = new Set();
 function run(script, args = [], cwd = root) {
@@ -97,11 +99,14 @@ if (mode === 'dev') {
 }
 
 try {
-  await run(
-    join(root, 'node_modules/@angular/cli/bin/ng.js'),
-    [mode === 'dev' ? 'serve' : 'build', ...process.argv.slice(3)],
-    site,
-  );
+  const args = baseHref
+    ? ['build', '--base-href', baseHref, '--output-path', '../.tmp/pages']
+    : [mode === 'dev' ? 'serve' : 'build', ...process.argv.slice(3)];
+  await run(join(root, 'node_modules/@angular/cli/bin/ng.js'), args, site);
+  if (baseHref) {
+    const count = await preparePages(join(root, '.tmp/pages/browser'), baseHref);
+    console.log(`Pages: ${count} routes under ${baseHref}`);
+  }
 } finally {
   stop();
 }

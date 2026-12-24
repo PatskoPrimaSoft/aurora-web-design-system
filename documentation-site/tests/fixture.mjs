@@ -6,10 +6,11 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 import { checkPaletteCalculator } from './palette-calculator.mjs';
 import { listenForBrowser } from '../../tools/listen-for-browser.mjs';
+import { readRoutePaths } from '../../tools/pages.mjs';
 
 export async function createSiteFixture() {
   const root = fileURLToPath(new URL('../../', import.meta.url));
-  const output = join(root, '.tmp/documentation-site-check/browser');
+  const output = join(root, '.tmp/pages/browser');
   const base = '/site-check/';
   checkPaletteCalculator(root);
   const navigationSource = readFileSync(
@@ -17,12 +18,13 @@ export async function createSiteFixture() {
     'utf8',
   ).split('export const componentNavigation')[0];
   const routeSource = readFileSync(join(root, 'documentation-site/src/app/app.routes.ts'), 'utf8');
-  const implementedPaths = new Set(
-    [...routeSource.matchAll(/path: '([^']*)'/g)].map((match) => '/' + match[1]),
-  );
+  const implementedPaths = await readRoutePaths(routeSource);
+  for (const path of implementedPaths) {
+    assert.ok(existsSync(join(output, path, 'index.html')), 'Missing Pages index for /' + path);
+  }
   for (const [, path] of navigationSource.matchAll(/path: '([^']+)'/g)) {
     assert.ok(
-      implementedPaths.has(path),
+      implementedPaths.has(path.slice(1)),
       'Guide menu item must have an explicit page route: ' + path,
     );
   }
@@ -31,9 +33,10 @@ export async function createSiteFixture() {
     'Build the site for /site-check/ before running this check',
   );
 
-  // Emulates a static host with SPA fallback, not GitHub Pages' 404 behaviour.
+  // Serve real directory indexes, including the redirect for a missing trailing slash.
   const server = createServer((request, response) => {
-    const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+    const requestUrl = new URL(request.url, 'http://localhost');
+    const pathname = decodeURIComponent(requestUrl.pathname);
     if (!pathname.startsWith(base)) {
       response.writeHead(404).end();
       return;
@@ -44,12 +47,17 @@ export async function createSiteFixture() {
       response.writeHead(403).end();
       return;
     }
-    if (!existsSync(file) || statSync(file).isDirectory()) {
-      if (extname(file)) {
-        response.writeHead(404).end();
+    if (existsSync(file) && statSync(file).isDirectory()) {
+      if (!pathname.endsWith('/')) {
+        response.writeHead(301, { Location: requestUrl.pathname + '/' + requestUrl.search }).end();
         return;
       }
-      file = join(output, 'index.html');
+      file = join(file, 'index.html');
+    }
+    if (!existsSync(file)) {
+      response.writeHead(404, { 'Content-Type': 'text/html' });
+      response.end(readFileSync(join(output, '404.html')));
+      return;
     }
     const type =
       {
@@ -74,12 +82,13 @@ export async function createSiteFixture() {
     browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || undefined });
     const context = await browser.newContext({ viewport: { width: 1472, height: 1000 } });
     const page = await context.newPage();
+    const url = `http://127.0.0.1:${server.address().port}${base}`;
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('response', (response) => {
+      if (response.status() === 404 && response.url() === url + 'missing-page') return;
       if (response.status() >= 400) errors.push(`${response.status()}: ${response.url()}`);
     });
-    const url = `http://127.0.0.1:${server.address().port}${base}`;
     const modes = [
       ['DEFAULT', 'light', 'cozy'],
       ['DEFAULT', 'dark', 'compact'],

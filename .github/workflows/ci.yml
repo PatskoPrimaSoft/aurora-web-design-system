@@ -242,7 +242,7 @@ jobs:
           gh release create "v$VERSION" --title "v$VERSION" --notes-file release-notes.md
 
   pages:
-    name: Publish version catalogue
+    name: Publish version site
     needs: publish
     if: "!cancelled() && needs.publish.result == 'success' && github.ref == 'refs/heads/master' && github.event_name != 'pull_request'"
     permissions:

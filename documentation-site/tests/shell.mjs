@@ -2,6 +2,23 @@ import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+export async function checkPages({ page, url }) {
+  const query = '?theme=RED2&appearance=dark&density=compact';
+  const target = url + 'components/datepicker' + query + '#single';
+  for (const navigate of [() => page.goto(target), () => page.reload()]) {
+    const response = await navigate();
+    assert.equal(response.status(), 200);
+    await expect(page.locator('h1')).toHaveText('Datepicker');
+    await expect(page.locator('#single')).toBeFocused();
+    const demo = page.locator('#datepicker-single-demo');
+    await expect(demo).toHaveAttribute('data-ds-theme', 'RED2');
+    await expect(demo.locator('ds-calendar')).toBeVisible();
+    const current = new URL(page.url());
+    assert.equal(current.pathname.replace(/\/$/, ''), new URL(target).pathname);
+    assert.equal(current.search + current.hash, query + '#single');
+  }
+}
+
 export async function checkShell({ page, url, modes, browser }) {
   const demo = page.locator('#basic-demo');
   for (const [theme, appearance, density] of modes) {
@@ -196,7 +213,8 @@ export async function checkShell({ page, url, modes, browser }) {
   await page.goto(url + 'foundations/colors');
   await expect(page.locator('h1')).toHaveText('Нейтральные цвета');
   await expect(page.locator('#contrast-values td')).toHaveCount(12);
-  await page.goto(url + 'missing-page');
+  const missing = await page.goto(url + 'missing-page');
+  assert.equal(missing.status(), 404);
   await expect(page.locator('h1')).toHaveText('Страница не найдена');
   await page.getByRole('link', { name: 'Aurora Design — главная' }).click();
   await expect(page.locator('h1')).toHaveText('Прочитать первым');

@@ -145,7 +145,7 @@ React `.d.ts` описывает React API; Angular-декларации ген�
 
 Публичные демонстрации размещаются в `documentation-site/` и не входят в библиотеку.
 Сайт импортирует локально собранную библиотеку через её публичный Angular-вход.
-`npm run dev:site-angular` подготавливает зависимости и отслеживает изменения;
+`npm run dev` подготавливает зависимости и отслеживает изменения;
 `npm run build:site-angular` выполняет production-сборку.
 Подробности — [README сайта](../../documentation-site/README.md),
 направление миграции — [договорённости](../../docs/plans/angular-ui-kit-vision.md).

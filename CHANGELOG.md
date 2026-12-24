@@ -5,6 +5,9 @@ Policy: [Versions and publishing](docs/release.md#versioning).
 
 ## [Unreleased]
 
+- Основной сайт документации и примеров переведён на Angular. Для страниц
+  компонентов доступны прямые ссылки с режимом оформления и якорем примера.
+
 - **Ломающее изменение.** В импортах и реэкспортах замените
   `@primasoftllc/design-system/angular` на `@primasoftllc/design-system/ui-kit`.
   Для календаря и выбора даты используйте `/ui-kit/datepicker`, для графиков

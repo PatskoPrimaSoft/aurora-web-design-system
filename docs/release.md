@@ -59,8 +59,9 @@ CHANGELOG. Скомпилированные файлы остаются поба
 
 Опубликованный каталог: https://primasoftllc.github.io/aurora-web-design-system/.
 Источник в Settings → Pages → Build and deployment — **GitHub Actions**.
-Workflow `.github/workflows/pages.yml` собирает `site/` из тега `vX.Y.Z`,
-проверяет совпадение с `package.json` и публикует каталог с учётом пути репозитория.
+Workflow `.github/workflows/pages.yml` проверяет совпадение тега `vX.Y.Z` с версией
+в `package.json` и собирает Angular-сайт командой `npm run build:pages`
+с учётом пути репозитория. На Pages попадает содержимое `.tmp/pages/browser/`.
 Обычные push в develop и pull request сайт не обновляют.
 
 Релизный CI после создания тега вызывает этот workflow напрямую: события,
@@ -68,7 +69,8 @@ Workflow `.github/workflows/pages.yml` собирает `site/` из тега `v
 Отдельный триггер `push.tags: v*` поддерживает теги, отправленные человеком;
 правило проекта о создании релизных тегов только через CI сохраняется.
 Для повторной публикации существующей версии используйте Actions → GitHub Pages →
-Run workflow, укажите тег в поле `tag`. Это не публикует npm-пакет повторно.
+Run workflow, укажите тег в поле `tag`. Теги до перехода на Angular используют
+свою сборку каталога. Повторная публикация сайта не затрагивает npm-пакет.
 Environment `github-pages` должен разрешать master, develop (ручной повторный запуск)
 и теги `v*`. Теги версий не перемещаются: следующая публикация получает новый тег.
 

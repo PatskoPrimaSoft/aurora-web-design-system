@@ -112,13 +112,14 @@
     Settings → Pages → Build and deployment —
     <strong>GitHub Actions</strong>. Workflow
     <code>.github/workflows/pages.yml</code>
-    собирает
-    <code>site/</code>
-    из тега
-    <code>vX.Y.Z</code>, проверяет совпадение с
+    проверяет совпадение тега
+    <code>vX.Y.Z</code>
+    с версией в
     <code>package.json</code>
-    и публикует каталог с учётом пути репозитория. Обычные push в develop и pull request сайт не
-    обновляют.
+    и собирает Angular-сайт командой
+    <code>npm run build:pages</code>
+    с учётом пути репозитория. На Pages попадает содержимое
+    <code>.tmp/pages/browser/</code>. Обычные push в develop и pull request сайт не обновляют.
   </p>
   <p>
     Релизный CI после создания тега вызывает этот workflow напрямую: события, созданные через
@@ -127,7 +128,8 @@
     поддерживает теги, отправленные человеком; правило проекта о создании релизных тегов только
     через CI сохраняется. Для повторной публикации существующей версии используйте Actions → GitHub
     Pages → Run workflow, укажите тег в поле
-    <code>tag</code>. Это не публикует npm-пакет повторно. Environment
+    <code>tag</code>. Теги до перехода на Angular используют свою сборку каталога. Повторная публикация сайта не
+    затрагивает npm-пакет. Environment
     <code>github-pages</code>
     должен разрешать master, develop (ручной повторный запуск) и теги
     <code>v*</code>. Теги версий не перемещаются: следующая публикация получает новый тег.

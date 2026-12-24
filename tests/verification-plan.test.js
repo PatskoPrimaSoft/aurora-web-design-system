@@ -17,6 +17,14 @@ assert.match(workflow,/name: Install isolated browser\s+if: matrix.group == 'com
 assert.equal(new Set(verificationSteps.map(([name])=>name)).size,verificationSteps.length,'verification step names must be unique');
 assert.deepEqual(stepsForGroup('catalogue').filter(([name])=>name.startsWith('documentation-site-')).map(([name])=>name),
  ['documentation-site-format','documentation-site-build','documentation-site-unit','documentation-site-browser'],'catalogue CI must format-check, build and exercise the Angular documentation site');
+const [, siteBuild] = stepsForGroup('catalogue').find(([name]) => name === 'documentation-site-build');
+assert.equal('node ' + siteBuild.slice(0, -1).join(' '), pkg.scripts['build:pages'],
+  'CI must exercise the same static build as the Pages workflow');
+assert.equal(siteBuild.at(-1), '/site-check/');
+const pages = readFileSync(new URL('../.github/workflows/pages.yml', import.meta.url), 'utf8');
+assert.match(pages, /npm run build:pages -- "\$BASE_PATH"/);
+assert.match(pages, /path=\.tmp\/pages\/browser/);
+assert.match(pages, /upload-pages-artifact@\S+\s+with:\s+path: \$\{\{ steps\.site\.outputs\.path \}\}/);
 const partition=verificationGroups.flatMap(group=>stepsForGroup(group));
 for(const [name]of verificationSteps)assert.equal(partition.filter(([candidate])=>candidate===name).length,name==='browser'?3:1,`${name}: CI group coverage`);
 for(const group of ['catalogue','raster','angular'])assert.ok(stepsForGroup(group).some(([name,args])=>name==='browser'&&args.includes(`--project=${group}`)));

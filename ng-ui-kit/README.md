@@ -20,9 +20,9 @@ Angular 19.2.25 и 20.3.34.
 
 ## Команды
 
-`npm run dev` запускает существующий сайт дизайн-системы с React-примерами.
-Новый Angular-сайт находится в `documentation-site/`: `npm run dev:site-angular`
-запускает его на http://127.0.0.1:4200, `npm run build:site-angular` собирает отдельно.
+`npm run dev` запускает Angular-сайт из `documentation-site/`
+на http://127.0.0.1:4200. Сохранена команда `npm run dev:site-angular`.
+Для отдельной production-сборки используйте `npm run build:site-angular`.
 Команды подготавливают стили и Angular-библиотеку; dev-режим отслеживает их исходники.
 Сайт использует публичный вход `@primasoftllc/design-system/ui-kit`.
 Страницы компонентов содержат примеры, правила применения, API и токены.

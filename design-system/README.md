@@ -21,7 +21,8 @@ Angular-компоненты используют эти основы и раз�
 Команды запускаются из корня репозитория:
 
 ```sh
-mise exec -- npm run dev
+mise exec -- npm run dev          # сайт документации на Angular
+mise exec -- npm run dev:react    # прежний каталог компонентов
 mise exec -- npm run build
 mise exec -- npm run verify
 ```

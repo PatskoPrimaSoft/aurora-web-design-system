@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createSiteFixture } from './fixture.mjs';
 import { checkArticles } from './articles.mjs';
 import { checkTokens } from './tokens.mjs';
-import { checkShell } from './shell.mjs';
+import { checkPages, checkShell } from './shell.mjs';
 import { checkDocuments, checkGuides } from './guides.mjs';
 import {
   checkAccordionPage,
@@ -22,6 +22,7 @@ import {
 } from './components.mjs';
 
 const checks = {
+  pages: checkPages,
   articles: checkArticles,
   tokens: checkTokens,
   shell: checkShell,

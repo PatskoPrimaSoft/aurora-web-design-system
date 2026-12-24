@@ -58,20 +58,29 @@ jobs:
         run: node tools/pages.mjs validate-tag "$RELEASE_TAG"
 
       - run: npm ci
-      - run: npm run build:catalog
 
       - name: Configure Pages
         id: pages
         uses: actions/configure-pages@v5
 
-      - name: Prepare project subdirectory URLs
+      - name: Build version site
+        id: site
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-        run: node tools/pages.mjs prepare "$BASE_PATH"
+        run: |
+          # A manually selected older tag still contains its own catalogue tooling.
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]] && ! node -e "process.exitCode = require('./package.json').scripts['build:pages'] ? 0 : 1"; then
+            npm run build:catalog
+            node tools/pages.mjs prepare "$BASE_PATH"
+            echo "path=site" >> "$GITHUB_OUTPUT"
+          else
+            npm run build:pages -- "$BASE_PATH"
+            echo "path=.tmp/pages/browser" >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: site
+          path: ${{ steps.site.outputs.path }}
 
   deploy:
     needs: build
@@ -84,6 +93,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy version catalogue
+      - name: Deploy version site
         id: deployment
         uses: actions/deploy-pages@v4

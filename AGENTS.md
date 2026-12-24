@@ -10,8 +10,10 @@
 - `npm test` — линтер, UI, поставка и release guard. `npm run verify` — полная проверка,
   включая CSS-каскад в браузере и tarball глазами потребителя.
 - `npm run build` создаёт результаты в `dist/`; генерируемые файлы не правятся вручную.
-  Каталог создаётся в `site/`; `npm run dev` открывает его на `127.0.0.1:5173`
-  и обновляет страницы при правках, явно показывает ошибки сборки.
+  `npm run dev` запускает Angular-сайт на `127.0.0.1:4200` с обновлением при правках.
+  `npm run build:pages -- /site-check/` готовит статическую сборку в `.tmp/pages/browser/`.
+  Прежний React-каталог создаётся в `site/`, команда `npm run dev:react` запускает его
+  на `127.0.0.1:5173`.
   Токены редактируются в `design-system/tokens/source.json`, компоненты — в `design-system/components/src`,
   примеры — в `design-system/components/*/preview.html`, общие стили — в `design-system/styles/`.
 - Проверки дизайн-системы и фикстуры находятся в `design-system/tests/`, её

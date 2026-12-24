@@ -18,7 +18,9 @@ mise exec -- npm ci
 mise exec -- npm run dev
 ```
 
-The catalogue runs at http://127.0.0.1:5173 and rebuilds when sources change.
+The Angular documentation site runs at http://127.0.0.1:4200 and rebuilds when sources change.
+Use `npm run dev:react` for the previous catalogue at http://127.0.0.1:5173.
+For the static Pages build and browser checks, see the [site guide](documentation-site/README.md).
 
 | Source | Purpose |
 |---|---|
@@ -32,7 +34,7 @@ The catalogue runs at http://127.0.0.1:5173 and rebuilds when sources change.
 | `design-system/tests/`, `design-system/tools/`, `design-system/lint/` | Design-system checks, fixtures, tooling and lint rules |
 | `tests/`, `tools/` | Shared build orchestration, package delivery, CI, release and Pages checks |
 
-The catalogue discovers previews automatically and derives API props from public
+The React catalogue discovers previews automatically and derives API props from public
 sources and declarations. A prop change updates the implementation, `.d.ts` and
 `@dsCard` together. Preserve public names, paths, CSS variables and behaviour.
 
