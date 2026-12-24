@@ -2,7 +2,7 @@
 
 Нативные input type="radio" с общим name внутри `<ds-radio-group>`: выбор ровно одного
 варианта из заранее известного набора, снять выбор нельзя. Публичный импорт:
-`@primasoftllc/design-system/angular`. Общий styles.css подключается один раз.
+`@primasoftllc/design-system/ui-kit`. Общий styles.css подключается один раз.
 Страница примеров: `/components/radio-group`, меню «Компоненты → Поля и выбор → Radio group».
 
 ```html

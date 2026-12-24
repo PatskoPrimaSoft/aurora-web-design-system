@@ -9,7 +9,7 @@ export const buttonSnippets = {
   component: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsButtonComponent } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-button-example',
@@ -28,7 +28,7 @@ export class ButtonExampleComponent {
   tones: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsButtonComponent, type DsButtonTone } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, type DsButtonTone } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-button-tones',
@@ -55,7 +55,7 @@ export class ButtonTonesComponent {
   sizes: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsButtonComponent, type DsButtonSize } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, type DsButtonSize } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-button-sizes',
@@ -77,7 +77,7 @@ export class ButtonSizesComponent {
   icons: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsButtonComponent } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-button-icons',
@@ -104,7 +104,7 @@ export class ButtonIconsComponent {
   disabled: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsButtonComponent } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-button-disabled',
@@ -128,7 +128,7 @@ export class ButtonDisabledComponent {
   loading: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsButtonComponent } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-button-loading',
@@ -180,7 +180,7 @@ import {
   DsFormFieldComponent,
   DsInputDirective,
   DsErrorDirective,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-button-example',

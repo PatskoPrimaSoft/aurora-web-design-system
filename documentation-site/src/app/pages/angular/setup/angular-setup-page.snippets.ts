@@ -27,7 +27,7 @@ npm i -D stylelint postcss-scss      # линтер (шаг 8)
   appConfig: {
     language: 'typescript',
     code: `import {ApplicationConfig} from '@angular/core';
-import {provideAurora} from '@primasoftllc/design-system/angular';
+import {provideAurora} from '@primasoftllc/design-system/ui-kit';
 
 export const appConfig: ApplicationConfig = {
   providers: [...provideAurora({theme: 'DEFAULT'})],
@@ -61,7 +61,7 @@ bootstrapApplication(AppComponent, appConfig).catch(console.error);
   },
   chartImports: {
     language: 'typescript',
-    code: `import {auroraChartChrome, auroraWatchScopes} from '@primasoftllc/design-system/angular/echarts';
+    code: `import {auroraChartChrome, auroraWatchScopes} from '@primasoftllc/design-system/ui-kit/echarts';
 `,
   },
   stylelint: {
@@ -75,7 +75,7 @@ bootstrapApplication(AppComponent, appConfig).catch(console.error);
   button: {
     language: 'typescript',
     code: `import {Component, signal} from '@angular/core';
-import {DsButtonComponent} from '@primasoftllc/design-system/angular';
+import {DsButtonComponent} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-save-example',
@@ -142,7 +142,7 @@ steps:
   chartOptions: {
     language: 'typescript',
     code: `import type {EChartsOption} from 'echarts/types/dist/echarts';
-import {auroraChartChrome} from '@primasoftllc/design-system/angular/echarts';
+import {auroraChartChrome} from '@primasoftllc/design-system/ui-kit/echarts';
 
 export function chartOption(host: HTMLElement): EChartsOption {
   const chrome = auroraChartChrome(host);
@@ -156,7 +156,7 @@ export function chartOption(host: HTMLElement): EChartsOption {
   },
   watchScopes: {
     language: 'typescript',
-    code: `import {auroraWatchScopes} from '@primasoftllc/design-system/angular/echarts';
+    code: `import {auroraWatchScopes} from '@primasoftllc/design-system/ui-kit/echarts';
 
 chart.setOption(chartOption(host), true);
 const stop = auroraWatchScopes(host, () => chart.setOption(chartOption(host), true));

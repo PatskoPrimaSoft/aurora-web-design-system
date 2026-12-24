@@ -2,7 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { inject } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
-import { provideDsLocale, provideDsToast } from '@primasoftllc/design-system/angular';
+import { provideDsLocale, provideDsToast } from '@primasoftllc/design-system/ui-kit';
 import { AppComponent } from './app/app.component';
 import { routes } from './app/app.routes';
 

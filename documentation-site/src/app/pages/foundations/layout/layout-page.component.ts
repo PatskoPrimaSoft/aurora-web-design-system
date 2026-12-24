@@ -9,7 +9,7 @@ import {
   DsSwitchComponent,
   DsTabsComponent,
   DsTabPanelComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 import { RouterLink } from '@angular/router';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';

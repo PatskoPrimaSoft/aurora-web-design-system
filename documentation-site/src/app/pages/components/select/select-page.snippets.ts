@@ -6,7 +6,7 @@ export const selectSnippets = {
   basic: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { DsFormFieldComponent, DsSelectComponent } from '@primasoftllc/design-system/angular';
+import { DsFormFieldComponent, DsSelectComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-select-example',
@@ -40,7 +40,7 @@ export class SelectExampleComponent {
   placeholder: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsFormFieldComponent, DsSelectComponent } from '@primasoftllc/design-system/angular';
+import { DsFormFieldComponent, DsSelectComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-select-example',
@@ -67,7 +67,7 @@ export class SelectExampleComponent {
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
   DsButtonComponent, DsErrorDirective, DsFormFieldComponent, DsSelectComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-select-example',
@@ -137,7 +137,7 @@ import {
   DsIconComponent,
   DsSelectComponent,
   DsSelectItemDirective,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-select-example',
@@ -182,7 +182,7 @@ export class SelectExampleComponent {
   usage: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsSelectComponent } from '@primasoftllc/design-system/angular';
+import { DsSelectComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-report-group',

@@ -1,6 +1,6 @@
 # DsSwitchComponent
 
-Импортируйте `DsSwitchComponent` из `@primasoftllc/design-system/angular` и добавьте
+Импортируйте `DsSwitchComponent` из `@primasoftllc/design-system/ui-kit` и добавьте
 в `imports` компонента приложения. Подключите общие стили Aurora.
 
 Switch меняет настройку сразу. Для выбора, который применяется общей кнопкой

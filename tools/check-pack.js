@@ -42,8 +42,15 @@ try {
   symlinkSync(join(root, 'node_modules/stylelint'), join(work, 'node_modules/stylelint'), 'junction');
 
   await check('входы резолвятся', () => {
-    for (const entry of ['styles.css', 'tokens.css', 'stylelint-config', 'tokens.json', 'package.json','echarts-theme','angular','angular/echarts','angular/datepicker']) {
+    for (const entry of ['styles.css', 'tokens.css', 'stylelint-config', 'tokens.json', 'package.json','echarts-theme','ui-kit','ui-kit/echarts','ui-kit/datepicker']) {
       assert.ok(existsSync(req.resolve(`@primasoftllc/design-system/${entry}`)), entry);
+    }
+  });
+  await check('старые входы Angular не экспортируются', () => {
+    for (const entry of ['angular', 'angular/datepicker', 'angular/echarts']) {
+      assert.throws(() => req.resolve(`@primasoftllc/design-system/${entry}`), {
+        code: 'ERR_PACKAGE_PATH_NOT_EXPORTED',
+      });
     }
   });
   await check('url() из dist/styles.css ведут к файлам', () => {

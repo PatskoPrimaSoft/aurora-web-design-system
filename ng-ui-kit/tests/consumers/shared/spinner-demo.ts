@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsSpinnerComponent, type DsSpinnerTone } from '@primasoftllc/design-system/angular';
+import { DsSpinnerComponent, type DsSpinnerTone } from '@primasoftllc/design-system/ui-kit';
 
 /** Consumer harness imports the installed package, never the library's source files. */
 @Component({

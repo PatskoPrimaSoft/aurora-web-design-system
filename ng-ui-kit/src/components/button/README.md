@@ -4,14 +4,14 @@
 Страница с примерами нового сайта: `/components/button`.
 
 Подключите пакетный `styles.css` и `provideAurora` по [руководству](../../../../design-system/docs/usage.md).
-Компонент импортируется из `@primasoftllc/design-system/angular` и применяется
+Компонент импортируется из `@primasoftllc/design-system/ui-kit` и применяется
 к нативному `<button>`. Вложенные интерактивные элементы в подписи недопустимы.
 
 ## Пример подключения
 
 ```ts
 import {Component, signal} from '@angular/core';
-import {DsButtonComponent} from '@primasoftllc/design-system/angular';
+import {DsButtonComponent} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-save-example',

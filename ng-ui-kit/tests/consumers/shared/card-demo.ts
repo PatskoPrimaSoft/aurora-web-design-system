@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { AuroraScopeDirective, DsCardComponent } from '@primasoftllc/design-system/angular';
+import { AuroraScopeDirective, DsCardComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'card-demo',

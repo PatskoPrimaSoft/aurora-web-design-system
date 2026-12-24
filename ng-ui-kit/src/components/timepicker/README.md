@@ -6,7 +6,7 @@
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { DsTimepickerComponent } from '@primasoftllc/design-system/angular';
+import { DsTimepickerComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-shift',

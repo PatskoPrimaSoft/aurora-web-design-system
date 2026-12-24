@@ -4,7 +4,7 @@ export const tabsSnippets = {
   period: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsTabsComponent } from '@primasoftllc/design-system/angular';
+import { DsTabsComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-period-tabs',
@@ -26,7 +26,7 @@ export class PeriodTabs {
   details: {
     language: 'typescript',
     code: `import { Component } from '@angular/core';
-import { DsTabsComponent, DsTabPanelComponent, DsFormFieldComponent, DsInputDirective } from '@primasoftllc/design-system/angular';
+import { DsTabsComponent, DsTabPanelComponent, DsFormFieldComponent, DsInputDirective } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-details-tabs',
@@ -52,7 +52,7 @@ export class DetailsTabs {
   mail: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsTabsComponent, DsTabLabelDirective, DsTabPanelComponent, DsIconComponent, DsButtonComponent } from '@primasoftllc/design-system/angular';
+import { DsTabsComponent, DsTabLabelDirective, DsTabPanelComponent, DsIconComponent, DsButtonComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-mail-tabs',
@@ -141,7 +141,7 @@ export class MailTabs {
   usage: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsTabsComponent } from '@primasoftllc/design-system/angular';
+import { DsTabsComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-object',

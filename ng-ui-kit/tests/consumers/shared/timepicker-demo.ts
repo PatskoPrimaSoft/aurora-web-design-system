@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { DsTimepickerComponent } from '@primasoftllc/design-system/angular';
+import { DsTimepickerComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'timepicker-demo',

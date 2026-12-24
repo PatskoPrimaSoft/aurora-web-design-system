@@ -4,7 +4,7 @@ export const menuSnippets = {
   basic: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { DsButtonComponent, DsMenuComponent, DsMenuItem, DsMenuTriggerDirective } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, DsMenuComponent, DsMenuItem, DsMenuTriggerDirective } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-menu-example',
@@ -44,7 +44,7 @@ import {
   DsMenuComponent,
   DsMenuItemDirective,
   DsMenuTriggerDirective,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-menu-example',
@@ -91,7 +91,7 @@ export class MenuExampleComponent {
   disabled: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsButtonComponent, DsMenuComponent, DsMenuItem, DsMenuTriggerDirective } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, DsMenuComponent, DsMenuItem, DsMenuTriggerDirective } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-menu-example',
@@ -127,7 +127,7 @@ export class MenuExampleComponent {
   overflow: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { DsButtonComponent, DsMenuComponent, DsMenuItem, DsMenuTriggerDirective } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, DsMenuComponent, DsMenuItem, DsMenuTriggerDirective } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-menu-example',
@@ -160,7 +160,7 @@ export class MenuExampleComponent {
   usage: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsMenuComponent, DsMenuTriggerDirective } from '@primasoftllc/design-system/angular';
+import { DsMenuComponent, DsMenuTriggerDirective } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-report-period',

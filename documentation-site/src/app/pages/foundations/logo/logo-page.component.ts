@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { DsBadgeComponent, DsCardComponent } from '@primasoftllc/design-system/angular';
+import { DsBadgeComponent, DsCardComponent } from '@primasoftllc/design-system/ui-kit';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { SiteSettingsService } from '../../../site-settings.service';

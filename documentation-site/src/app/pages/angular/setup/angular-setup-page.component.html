@@ -138,7 +138,7 @@
         Для Calendar и Datepicker выполните
         <code>npm install &#64;js-joda/core&#64;^5.7.0</code>. Для графиков установите
         <code>echarts</code>. Оба пакета необязательны для базового входа
-        <code>/angular</code>.
+        <code>/ui-kit</code>.
       </p>
       <p>
         Выбирайте выпущенную версию, в которой уже есть нужный Angular-компонент: наличие компонента
@@ -185,7 +185,7 @@
           </thead>
           <tbody>
             <tr>
-              <td><code>/angular</code></td>
+              <td><code>/ui-kit</code></td>
               <td>
                 Базовые компоненты и директивы,
                 <code>provideAurora</code>,
@@ -195,7 +195,7 @@
               </td>
             </tr>
             <tr>
-              <td><code>/angular/datepicker</code></td>
+              <td><code>/ui-kit/datepicker</code></td>
               <td>
                 <code>DsCalendarComponent</code>,
                 <code>DsDatepickerComponent</code>
@@ -204,7 +204,7 @@
               </td>
             </tr>
             <tr>
-              <td><code>/angular/echarts</code></td>
+              <td><code>/ui-kit/echarts</code></td>
               <td>Angular-интеграция графиков; требует отдельной установки ECharts</td>
             </tr>
             <tr>
@@ -383,7 +383,7 @@
           Литералы цветов в TypeScript (конфиги ECharts) линтер не видит — берите
           <code>auroraChartChrome</code>
           из
-          <code>&#64;primasoftllc/design-system/angular/echarts</code>
+          <code>&#64;primasoftllc/design-system/ui-kit/echarts</code>
           и перестраивайте график при смене скоупа (
           <code>auroraWatchScopes</code>,
           <a routerLink="." fragment="echarts" [queryParams]="settings.queryParams()">графики</a>
@@ -407,7 +407,7 @@
       </p>
       <p>
         Импортируйте компоненты и директивы из
-        <code>&#64;primasoftllc/design-system/angular</code>
+        <code>&#64;primasoftllc/design-system/ui-kit</code>
         и добавьте их в
         <code>imports</code>
         каждого компонента, чей шаблон их использует. Провайдер темы не регистрирует их
@@ -451,7 +451,7 @@
         Добавьте standalone-директиву
         <code>AuroraScopeDirective</code>
         из
-        <code>&#64;primasoftllc/design-system/angular</code>
+        <code>&#64;primasoftllc/design-system/ui-kit</code>
         в
         <code>imports</code>
         компонента. Например, вместе с кнопкой:
@@ -782,8 +782,13 @@
     <section aria-labelledby="переход-со-старого-алиаса">
       <h2 id="переход-со-старого-алиаса" tabindex="-1">Переход со старого алиаса</h2>
       <p>
-        Исходные адаптеры Angular и файл SCSS-миксинов удалены. Если приложение их использовало,
-        обновите подключение.
+        В импортах и реэкспортах замените
+        <code>&#64;primasoftllc/design-system/angular</code>
+        на
+        <code>&#64;primasoftllc/design-system/ui-kit</code>. Сохраните суффиксы
+        <code>/datepicker</code>
+        и
+        <code>/echarts</code>. Если вы использовали исходные адаптеры или SCSS-миксины, удалите старые настройки.
       </p>
       <ol>
         <li>
@@ -800,12 +805,12 @@
         </li>
         <li>
           Импортируйте сервис и директиву из
-          <code>/angular</code>, а
+          <code>/ui-kit</code>, а
           <code>auroraChartChrome</code>
           и
           <code>auroraWatchScopes</code>
           из
-          <code>/angular/echarts</code>.
+          <code>/ui-kit/echarts</code>.
         </li>
         <li>
           Уберите импорт
@@ -857,7 +862,7 @@
               </td>
               <td>
                 установите ECharts при использовании
-                <code>/angular/echarts</code>
+                <code>/ui-kit/echarts</code>
               </td>
             </tr>
             <tr>
@@ -869,13 +874,13 @@
                 установите
                 <code>&#64;js-joda/core&#64;^5.7.0</code>
                 в приложении, которое импортирует
-                <code>/angular/datepicker</code>
+                <code>/ui-kit/datepicker</code>
               </td>
             </tr>
             <tr>
               <td>
                 Не найден
-                <code>/angular</code>
+                <code>/ui-kit</code>
               </td>
               <td>
                 проверьте установленную версию и оставшийся старый

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsTreeComponent, DsTreeNodeDirective } from '@primasoftllc/design-system/angular';
+import { DsTreeComponent, DsTreeNodeDirective } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'tree-demo',

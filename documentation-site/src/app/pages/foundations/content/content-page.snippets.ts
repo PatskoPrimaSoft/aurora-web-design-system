@@ -4,7 +4,7 @@ export const contentSnippets = {
   situations: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DsTabPanelComponent, DsTabsComponent } from '@primasoftllc/design-system/angular';
+import { DsTabPanelComponent, DsTabsComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-content-example',

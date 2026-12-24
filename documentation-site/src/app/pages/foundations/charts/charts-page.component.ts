@@ -9,8 +9,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { DsButtonComponent, DsCardComponent } from '@primasoftllc/design-system/angular';
-import { auroraChartChrome, auroraWatchScopes } from '@primasoftllc/design-system/angular/echarts';
+import { DsButtonComponent, DsCardComponent } from '@primasoftllc/design-system/ui-kit';
+import { auroraChartChrome, auroraWatchScopes } from '@primasoftllc/design-system/ui-kit/echarts';
 import { init, use, type EChartsType } from 'echarts/core';
 import { LineChart, type LineSeriesOption } from 'echarts/charts';
 import { GridComponent, LegendComponent, TooltipComponent } from 'echarts/components';

@@ -1,7 +1,7 @@
 # Badge
 
 `DsBadgeComponent` показывает короткий текст, число или проецируемую иконку с подписью.
-Добавьте компонент в standalone `imports` из `@primasoftllc/design-system/angular`.
+Добавьте компонент в standalone `imports` из `@primasoftllc/design-system/ui-kit`.
 
 ```html
 <ds-badge tone="success">Согласовано</ds-badge>

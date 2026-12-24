@@ -1,5 +1,5 @@
 import {Component, signal} from '@angular/core';
-import {DsButtonComponent} from '@primasoftllc/design-system/angular';
+import {DsButtonComponent} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-save-example',

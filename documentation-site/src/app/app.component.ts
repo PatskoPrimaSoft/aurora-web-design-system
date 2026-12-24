@@ -1,4 +1,4 @@
-import { DsFormFieldComponent, DsInputDirective } from '@primasoftllc/design-system/angular';
+import { DsFormFieldComponent, DsInputDirective } from '@primasoftllc/design-system/ui-kit';
 import { HeadingAnchorsDirective } from './shared/heading-anchor/heading-anchors.directive';
 import {
   ChangeDetectionStrategy,

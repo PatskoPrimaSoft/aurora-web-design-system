@@ -18,7 +18,7 @@ Standalone-компонент `ds-icon` из Angular UI kit. Словарь ик
 
 ```ts
 import {ChangeDetectionStrategy, Component} from '@angular/core';
-import {DsIconComponent} from '@primasoftllc/design-system/angular';
+import {DsIconComponent} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-icon-example',
@@ -33,7 +33,7 @@ export class IconExample {}
 
 ## Angular API
 
-Публичные экспорты: `DsIconComponent` и тип `DsIconSize` из `/angular`.
+Публичные экспорты: `DsIconComponent` и тип `DsIconSize` из `/ui-kit`.
 
 | Input | Тип | По умолчанию | Назначение |
 | --- | --- | --- | --- |

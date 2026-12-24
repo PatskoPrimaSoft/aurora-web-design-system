@@ -7,7 +7,7 @@ export const stepperSnippets = {
 import {
   DsButtonComponent,
   DsStepperComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-stepper-basic',
@@ -50,7 +50,7 @@ import {
   DsCheckboxComponent,
   DsStepContentDirective,
   DsStepperComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-stepper-content',
@@ -105,7 +105,7 @@ import {
   DsInputDirective,
   DsStepContentDirective,
   DsStepperComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-stepper-vertical',
@@ -193,7 +193,7 @@ export class VerticalExample {
 import {
   DsCheckboxComponent,
   DsStepperComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-stepper-access',
@@ -233,7 +233,7 @@ export class AccessExample {
 import {
   DsButtonComponent,
   DsStepperComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-stepper-progress',
@@ -271,7 +271,7 @@ export class ProgressExample {
     code: `import { Component, signal } from '@angular/core';
 import {
   DsStepperComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-stepper-usage',

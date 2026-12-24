@@ -12,7 +12,7 @@ import {
   DsBadgeComponent,
   DsButtonComponent,
   DsCardComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { ObjectSettingsExampleComponent } from '../../../shared/object-settings-example/object-settings-example.component';
 import { objectSettingsSnippets } from '../../../shared/object-settings-example/object-settings.snippets';

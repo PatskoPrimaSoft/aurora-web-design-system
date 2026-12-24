@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { DsCheckboxComponent } from '@primasoftllc/design-system/angular';
+import { DsCheckboxComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'checkbox-demo',

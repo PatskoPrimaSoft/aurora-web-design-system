@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { DsBannerComponent, type DsBannerAnnouncement, type DsBannerTone } from '@primasoftllc/design-system/angular';
+import { DsBannerComponent, type DsBannerAnnouncement, type DsBannerTone } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'banner-demo',

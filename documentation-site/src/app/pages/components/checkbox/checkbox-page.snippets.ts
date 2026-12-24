@@ -4,7 +4,7 @@ export const checkboxSnippets = {
   basic: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsCheckboxComponent } from '@primasoftllc/design-system/angular';
+import { DsCheckboxComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-checkbox-example',
@@ -31,7 +31,7 @@ export class CheckboxExampleComponent {
   tree: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsCheckboxComponent } from '@primasoftllc/design-system/angular';
+import { DsCheckboxComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-checkbox-example',
@@ -131,7 +131,7 @@ export class CheckboxExampleComponent {
   disabled: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DsCheckboxComponent } from '@primasoftllc/design-system/angular';
+import { DsCheckboxComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-checkbox-example',
@@ -167,7 +167,7 @@ export class CheckboxExampleComponent {}
   unlabelled: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsCheckboxComponent } from '@primasoftllc/design-system/angular';
+import { DsCheckboxComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-checkbox-example',
@@ -202,7 +202,7 @@ export class CheckboxExampleComponent {
   alignment: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DsCheckboxComponent } from '@primasoftllc/design-system/angular';
+import { DsCheckboxComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-checkbox-example',
@@ -235,7 +235,7 @@ export class CheckboxExampleComponent {}
   forms: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsCheckboxComponent, DsButtonComponent } from '@primasoftllc/design-system/angular';
+import { DsCheckboxComponent, DsButtonComponent } from '@primasoftllc/design-system/ui-kit';
 import { JsonPipe } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
@@ -325,7 +325,7 @@ export class CheckboxExampleComponent {
   states: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DsCheckboxComponent } from '@primasoftllc/design-system/angular';
+import { DsCheckboxComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-checkbox-example',
@@ -397,7 +397,7 @@ export class CheckboxExampleComponent {
   usage: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsCheckboxComponent } from '@primasoftllc/design-system/angular';
+import { DsCheckboxComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-track-setting',

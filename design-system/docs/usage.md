@@ -55,7 +55,7 @@ npm i -D stylelint postcss-scss      # линтер (шаг 8)
 ```
 
 Для Calendar и Datepicker выполните `npm install @js-joda/core@^5.7.0`.
-Для графиков установите `echarts`. Оба пакета необязательны для базового входа `/angular`.
+Для графиков установите `echarts`. Оба пакета необязательны для базового входа `/ui-kit`.
 Выбирайте выпущенную версию, в которой уже есть нужный Angular-компонент:
 наличие компонента в ветке разработки не означает его наличие в реестре.
 
@@ -83,14 +83,14 @@ CSS пакета должен идти перед стилями приложе�
 
 | Импорт от `@primasoftllc/design-system` | Что подключает |
 |---|---|
-| `/angular` | Базовые компоненты и директивы, `provideAurora`, `AuroraThemeService`, `AuroraScopeDirective`, настройка локализации через `provideDsLocale` |
-| `/angular/datepicker` | `DsCalendarComponent`, `DsDatepickerComponent` и типы для работы с датами. Требуется `@js-joda/core@^5.7.0` |
-| `/angular/echarts` | Angular-интеграция графиков; требует отдельной установки ECharts |
+| `/ui-kit` | Базовые компоненты и директивы, `provideAurora`, `AuroraThemeService`, `AuroraScopeDirective`, настройка локализации через `provideDsLocale` |
+| `/ui-kit/datepicker` | `DsCalendarComponent`, `DsDatepickerComponent` и типы для работы с датами. Требуется `@js-joda/core@^5.7.0` |
+| `/ui-kit/echarts` | Angular-интеграция графиков; требует отдельной установки ECharts |
 | `/styles.css` | Общие стили, токены, шрифты и иконки; физический путь для `angular.json` показан выше |
 | `/tokens.css`, `/tokens.json` | Отдельные CSS-токены и JSON-справочник; для обычного UI kit достаточно `styles.css` |
 | `/stylelint-config` | Конфиг линтера для CSS/SCSS приложения |
 | `/echarts-theme` | Самостоятельный JavaScript-мост токенов к ECharts |
-| Корень пакета | React-компоненты; Angular-приложение использует `/angular` |
+| Корень пакета | React-компоненты; Angular-приложение использует `/ui-kit` |
 
 Каталоги `design-system/` и `ng-ui-kit/` разделяют исходники в этом репозитории,
 но не меняют npm-импорты. `.tmp/package/` — внутренняя директория подготовки
@@ -104,7 +104,7 @@ CSS пакета должен идти перед стилями приложе�
 
 ```ts
 import {ApplicationConfig} from '@angular/core';
-import {provideAurora} from '@primasoftllc/design-system/angular';
+import {provideAurora} from '@primasoftllc/design-system/ui-kit';
 
 export const appConfig: ApplicationConfig = {
   providers: [...provideAurora({theme: 'DEFAULT'})],
@@ -158,7 +158,7 @@ npm i echarts
 ```
 
 ```ts
-import {auroraChartChrome, auroraWatchScopes} from '@primasoftllc/design-system/angular/echarts';
+import {auroraChartChrome, auroraWatchScopes} from '@primasoftllc/design-system/ui-kit/echarts';
 ```
 
 Стройте опции от DOM-узла графика и перестраивайте их при смене скоупа.
@@ -185,7 +185,7 @@ import {auroraChartChrome, auroraWatchScopes} from '@primasoftllc/design-system/
 - Свой `:focus`, рамку текстового поля и `box-shadow` не рисовать: кольцо фокуса и рамка уже в системе.
 - Шрифт — ролью: `font: var(--ds-type-body)`.
 - Литералы цветов в TypeScript (конфиги ECharts) линтер не видит — берите `auroraChartChrome` из
-  `@primasoftllc/design-system/angular/echarts` и перестраивайте график при смене скоупа (`auroraWatchScopes`,
+  `@primasoftllc/design-system/ui-kit/echarts` и перестраивайте график при смене скоупа (`auroraWatchScopes`,
   [графики](#echarts)).
 
 Пример — [стили компонентов](#стили-компонентов).
@@ -193,7 +193,7 @@ import {auroraChartChrome, auroraWatchScopes} from '@primasoftllc/design-system/
 ## 10. Компоненты
 
 Выберите компонент в [каталоге Angular UI kit](../../ng-ui-kit/README.md).
-Импортируйте компоненты и директивы из `@primasoftllc/design-system/angular`
+Импортируйте компоненты и директивы из `@primasoftllc/design-system/ui-kit`
 по [правилам UI kit](../../ng-ui-kit/docs/development.md).
 
 Корневой импорт пакета уже поставляет скомпилированные React-компоненты.
@@ -212,7 +212,7 @@ Standalone-компоненты UI kit добавляются в `imports` ка�
 
 ```ts
 import {Component, signal} from '@angular/core';
-import {DsButtonComponent} from '@primasoftllc/design-system/angular';
+import {DsButtonComponent} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-save-example',
@@ -277,7 +277,7 @@ steps:
 ## Локальные скоупы
 
 Добавьте standalone-директиву `AuroraScopeDirective` из
-`@primasoftllc/design-system/angular` в `imports` компонента.
+`@primasoftllc/design-system/ui-kit` в `imports` компонента.
 Например, вместе с кнопкой: `imports: [DsButtonComponent, AuroraScopeDirective]`.
 После этого в шаблоне доступны локальные скоупы:
 
@@ -315,7 +315,7 @@ steps:
 
 ```ts
 import type {EChartsOption} from 'echarts/types/dist/echarts';
-import {auroraChartChrome} from '@primasoftllc/design-system/angular/echarts';
+import {auroraChartChrome} from '@primasoftllc/design-system/ui-kit/echarts';
 
 export function chartOption(host: HTMLElement): EChartsOption {
   const chrome = auroraChartChrome(host);
@@ -331,7 +331,7 @@ export function chartOption(host: HTMLElement): EChartsOption {
 и `chrome.yAxis`, когда добавляете тип оси, категории или пределы:
 
 ```ts
-import {auroraWatchScopes} from '@primasoftllc/design-system/angular/echarts';
+import {auroraWatchScopes} from '@primasoftllc/design-system/ui-kit/echarts';
 
 chart.setOption(chartOption(host), true);
 const stop = auroraWatchScopes(host, () => chart.setOption(chartOption(host), true));
@@ -494,13 +494,14 @@ Patch и minor не должны ломать приложение; major пла
 
 ## Переход со старого алиаса
 
-Исходные адаптеры Angular и файл SCSS-миксинов удалены. Если приложение их использовало,
-обновите подключение.
+В импортах и реэкспортах замените `@primasoftllc/design-system/angular` на
+`@primasoftllc/design-system/ui-kit`. Сохраните суффиксы `/datepicker` и `/echarts`.
+Если вы использовали исходные адаптеры или SCSS-миксины, удалите старые настройки.
 
 1. В `tsconfig.json` удалите перенаправление `@primasoftllc/design-system/angular`
    из `compilerOptions.paths` и запись о старом `index.ts` пакета из `files`.
-2. Импортируйте сервис и директиву из `/angular`, а `auroraChartChrome`
-   и `auroraWatchScopes` из `/angular/echarts`.
+2. Импортируйте сервис и директиву из `/ui-kit`, а `auroraChartChrome`
+   и `auroraWatchScopes` из `/ui-kit/echarts`.
 3. Уберите импорт `_aurora.scss`. Замените вызовы миксинов локальными стилями
    с токенами, как в разделе [«Стили компонентов»](#стили-компонентов).
    Путь к CSS и имена токенов сохранились.
@@ -511,9 +512,9 @@ Patch и minor не должны ломать приложение; major пла
 |---|---|
 | `npm i` — 401/403 от `npm.pkg.github.com` | проверьте `NODE_AUTH_TOKEN`, PAT classic со scope `read:packages` и права на пакет; публичность исходников не отменяет авторизацию npm |
 | `npm i` — ERESOLVE по `echarts` или `stylelint` | проверьте диапазоны: echarts 6.1+, stylelint 16–17 |
-| `Cannot find module 'echarts'` при сборке | установите ECharts при использовании `/angular/echarts` |
-| `Cannot find module '@js-joda/core'` при сборке | установите `@js-joda/core@^5.7.0` в приложении, которое импортирует `/angular/datepicker` |
-| Не найден `/angular` | проверьте установленную версию и оставшийся старый `paths` |
+| `Cannot find module 'echarts'` при сборке | установите ECharts при использовании `/ui-kit/echarts` |
+| `Cannot find module '@js-joda/core'` при сборке | установите `@js-joda/core@^5.7.0` в приложении, которое импортирует `/ui-kit/datepicker` |
+| Не найден `/ui-kit` | проверьте установленную версию и оставшийся старый `paths` |
 | Интерфейс в Helvetica, иконки — текстом | проверьте массив `styles` в `angular.json`, порядок CSS и загрузку шрифтов; путь — `node_modules/@primasoftllc/design-system/dist/styles.css` |
 | Angular не распознаёт `dsButton`, `loading` или `auroraScope` | проверьте версию пакета и наличие `DsButtonComponent` / `AuroraScopeDirective` в `imports` компонента |
 | Тема не меняется, на `<body>` нет `data-ds-*` | проверьте включение `...provideAurora(...)` в bootstrap-конфигурацию |

@@ -9,7 +9,7 @@
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { DsTreeComponent, DsTreeNodeDirective, type DsTreeNode } from '@primasoftllc/design-system/angular';
+import { DsTreeComponent, DsTreeNodeDirective, type DsTreeNode } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-documents',

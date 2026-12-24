@@ -8,7 +8,7 @@ import {
   DsFormFieldComponent,
   DsInputDirective,
   DsHintDirective,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-field-example',
@@ -47,7 +47,7 @@ import {
   DsSuffixDirective,
   DsIconComponent,
   DsButtonComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-field-example',
@@ -126,7 +126,7 @@ import {
   DsHintDirective,
   DsErrorDirective,
   DsButtonComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-field-example',
@@ -220,7 +220,7 @@ import {
   DsInputDirective,
   DsHintDirective,
   DsButtonComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-field-example',
@@ -295,7 +295,7 @@ import {
   DsHintDirective,
   DsErrorDirective,
   DsButtonComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-field-example',
@@ -359,7 +359,7 @@ import {
   DsInputDirective,
   DsHintDirective,
   DsButtonComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-field-example',
@@ -428,7 +428,7 @@ import {
   DsInputDirective,
   DsHintDirective,
   DsErrorDirective,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-field-example',

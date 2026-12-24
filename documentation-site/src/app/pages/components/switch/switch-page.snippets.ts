@@ -4,7 +4,7 @@ export const switchSnippets = {
   basic: {
     language: 'typescript',
     code: `import { Component } from '@angular/core';
-import { DsSwitchComponent } from '@primasoftllc/design-system/angular';
+import { DsSwitchComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-switch-example',
@@ -22,7 +22,7 @@ export class SwitchExampleComponent {
     language: 'typescript',
     code: `import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { DsSwitchComponent, DsButtonComponent } from '@primasoftllc/design-system/angular';
+import { DsSwitchComponent, DsButtonComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-switch-example',
@@ -49,7 +49,7 @@ export class SwitchExampleComponent {
   states: {
     language: 'typescript',
     code: `import { Component } from '@angular/core';
-import { DsSwitchComponent } from '@primasoftllc/design-system/angular';
+import { DsSwitchComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-switch-example',

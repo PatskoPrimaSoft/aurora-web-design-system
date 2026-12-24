@@ -58,9 +58,9 @@
             "port": 4200,
             "prebundle": {
               "exclude": [
-                "@primasoftllc/design-system/angular",
-                "@primasoftllc/design-system/angular/datepicker",
-                "@primasoftllc/design-system/angular/echarts"
+                "@primasoftllc/design-system/ui-kit",
+                "@primasoftllc/design-system/ui-kit/datepicker",
+                "@primasoftllc/design-system/ui-kit/echarts"
               ]
             }
           },

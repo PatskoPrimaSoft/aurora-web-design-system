@@ -4,7 +4,7 @@ import {
   DsCalendarComponent,
   DsDatepickerComponent,
   type DsDatepickerValue,
-} from '@primasoftllc/design-system/angular/datepicker';
+} from '@primasoftllc/design-system/ui-kit/datepicker';
 
 @Component({
   selector: 'calendar-demo',

@@ -24,7 +24,7 @@ Angular 19.2.25 и 20.3.34.
 Новый Angular-сайт находится в `documentation-site/`: `npm run dev:site-angular`
 запускает его на http://127.0.0.1:4200, `npm run build:site-angular` собирает отдельно.
 Команды подготавливают стили и Angular-библиотеку; dev-режим отслеживает их исходники.
-Сайт использует публичный вход `@primasoftllc/design-system/angular`.
+Сайт использует публичный вход `@primasoftllc/design-system/ui-kit`.
 Страницы компонентов содержат примеры, правила применения, API и токены.
 Оболочка ds-form-field и директива dsInput представлены вместе на `/components/form-field`;
 нативный ввод использует стандартные Angular Forms value accessors без отдельного CVA.
@@ -54,9 +54,9 @@ mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-charts
 
 ## Подключение и общие ресурсы
 
-Основной вход — `@primasoftllc/design-system/angular`. Графики подключаются
-через `@primasoftllc/design-system/angular/echarts`, Datepicker и Calendar — через
-`@primasoftllc/design-system/angular/datepicker` вместе с `@js-joda/core@^5.7.0`.
+Основной вход — `@primasoftllc/design-system/ui-kit`. Графики подключаются
+через `@primasoftllc/design-system/ui-kit/echarts`, Datepicker и Calendar — через
+`@primasoftllc/design-system/ui-kit/datepicker` вместе с `@js-joda/core@^5.7.0`.
 Результат сборки находится в `dist/angular/` в корне репозитория.
 
 `auroraChartChrome(host)` читает CSS-переменные с узла графика. При смене бренда,
@@ -71,8 +71,8 @@ Angular-вход работает самостоятельно и не реги�
 
 - [Правила разработки](docs/development.md)
 - [Локализация служебных подписей через provideDsLocale](docs/localization.md)
-- [Datepicker — выбор даты или периода, вход `/angular/datepicker`](src/components/datepicker/README.md)
-- [Calendar — сетка месяца, вход `/angular/datepicker`](src/components/calendar/README.md)
+- [Datepicker — выбор даты или периода, вход `/ui-kit/datepicker`](src/components/datepicker/README.md)
+- [Calendar — сетка месяца, вход `/ui-kit/datepicker`](src/components/calendar/README.md)
 - [Добавление компонентов](docs/adding-components.md)
 - [Кнопка DsButtonComponent](src/components/button/README.md)
 - [Иконка DsIconComponent](src/components/icon/README.md)

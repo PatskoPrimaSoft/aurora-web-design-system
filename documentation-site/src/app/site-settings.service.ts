@@ -1,5 +1,5 @@
 import { Injectable, computed, signal } from '@angular/core';
-import type { DsTheme, DsAppearance, DsDensity } from '@primasoftllc/design-system/angular';
+import type { DsTheme, DsAppearance, DsDensity } from '@primasoftllc/design-system/ui-kit';
 /** Settings apply to demonstrations; documentation stays DEFAULT/light/cozy. */
 @Injectable({ providedIn: 'root' })
 export class SiteSettingsService {

@@ -5,8 +5,8 @@ import {
   DsButtonComponent,
   DsCardComponent,
   DsIconComponent,
-} from '@primasoftllc/design-system/angular';
-import type { DsIconSize } from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
+import type { DsIconSize } from '@primasoftllc/design-system/ui-kit';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';

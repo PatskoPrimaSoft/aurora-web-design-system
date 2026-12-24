@@ -4,7 +4,7 @@ export const radioGroupSnippets = {
   basic: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsRadioGroupComponent, type DsRadioOption } from '@primasoftllc/design-system/angular';
+import { DsRadioGroupComponent, type DsRadioOption } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-radio-example',
@@ -39,7 +39,7 @@ export class RadioExampleComponent {
   required: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { DsButtonComponent, DsRadioGroupComponent, type DsRadioOption } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, DsRadioGroupComponent, type DsRadioOption } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-radio-example',
@@ -97,7 +97,7 @@ export class RadioExampleComponent {
   horizontal: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsRadioGroupComponent, type DsRadioOption } from '@primasoftllc/design-system/angular';
+import { DsRadioGroupComponent, type DsRadioOption } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-radio-example',
@@ -134,7 +134,7 @@ export class RadioExampleComponent {
   disabled: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsRadioGroupComponent, type DsRadioOption } from '@primasoftllc/design-system/angular';
+import { DsRadioGroupComponent, type DsRadioOption } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-radio-example',
@@ -162,7 +162,7 @@ export class RadioExampleComponent {
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { DsButtonComponent, DsRadioGroupComponent, type DsRadioOption } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, DsRadioGroupComponent, type DsRadioOption } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-radio-example',
@@ -239,7 +239,7 @@ export class RadioExampleComponent {
   states: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsRadioGroupComponent, type DsRadioOption } from '@primasoftllc/design-system/angular';
+import { DsRadioGroupComponent, type DsRadioOption } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-radio-example',
@@ -279,7 +279,7 @@ export class RadioExampleComponent {
   usage: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsRadioGroupComponent, type DsRadioOption } from '@primasoftllc/design-system/angular';
+import { DsRadioGroupComponent, type DsRadioOption } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-report-format',

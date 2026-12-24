@@ -1,7 +1,7 @@
 # DsCheckboxComponent
 
 Нативный input type="checkbox" внутри `<ds-checkbox>`. Публичный импорт:
-`@primasoftllc/design-system/angular`. Общий styles.css подключается один раз.
+`@primasoftllc/design-system/ui-kit`. Общий styles.css подключается один раз.
 Страница примеров: `/components/checkbox`, меню «Компоненты → Поля и выбор → Checkbox».
 
 ```html

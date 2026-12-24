@@ -1,7 +1,7 @@
 import {Component,AfterViewInit} from '@angular/core';
 import {bootstrapApplication} from '@angular/platform-browser';
-import {provideAurora} from '@primasoftllc/design-system/angular';
-import {auroraChartChrome,auroraWatchScopes} from '@primasoftllc/design-system/angular/echarts';
+import {provideAurora} from '@primasoftllc/design-system/ui-kit';
+import {auroraChartChrome,auroraWatchScopes} from '@primasoftllc/design-system/ui-kit/echarts';
 import theme,{dsEChartsTheme} from '@primasoftllc/design-system/echarts-theme';
 import{init,use}from'echarts/core';import{LineChart}from'echarts/charts';import{GridComponent,TooltipComponent,LegendComponent,DataZoomComponent}from'echarts/components';import{CanvasRenderer}from'echarts/renderers';
 use([LineChart,GridComponent,TooltipComponent,LegendComponent,DataZoomComponent,CanvasRenderer]);

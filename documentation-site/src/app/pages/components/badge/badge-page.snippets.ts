@@ -4,7 +4,7 @@ export const badgeSnippets = {
   tones: {
     language: 'typescript',
     code: `import { Component } from '@angular/core';
-import { DsBadgeComponent, DsIconComponent } from '@primasoftllc/design-system/angular';
+import { DsBadgeComponent, DsIconComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-badge-tones',
@@ -27,7 +27,7 @@ export class ExampleComponent {}`,
   color: {
     language: 'typescript',
     code: `import { Component } from '@angular/core';
-import { DsBadgeComponent } from '@primasoftllc/design-system/angular';
+import { DsBadgeComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-badge-color',
@@ -47,7 +47,7 @@ export class ExampleComponent {}`,
   counters: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsBadgeComponent, DsButtonComponent } from '@primasoftllc/design-system/angular';
+import { DsBadgeComponent, DsButtonComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-badge-counters',
@@ -96,7 +96,7 @@ export class ExampleComponent {
   usage: {
     language: 'typescript',
     code: `import { Component } from '@angular/core';
-import { DsBadgeComponent } from '@primasoftllc/design-system/angular';
+import { DsBadgeComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-badge-usage',

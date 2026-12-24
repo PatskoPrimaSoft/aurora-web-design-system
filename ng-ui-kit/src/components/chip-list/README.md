@@ -5,7 +5,7 @@
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { DsChipListComponent, type DsChipListItem } from '@primasoftllc/design-system/angular';
+import { DsChipListComponent, type DsChipListItem } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-recipients',

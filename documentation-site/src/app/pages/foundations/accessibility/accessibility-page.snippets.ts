@@ -9,7 +9,7 @@ import {
   DsFormFieldComponent,
   DsInputDirective,
   DsErrorDirective,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-accessibility-example',

@@ -4,7 +4,7 @@ export const panelSnippets = {
   compose: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsButtonComponent, DsCheckboxComponent, DsPanelComponent, DsTriggerDirective } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, DsCheckboxComponent, DsPanelComponent, DsTriggerDirective } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-panel-example',
@@ -74,7 +74,7 @@ export class PanelExampleComponent {
   usage: {
     language: 'typescript',
     code: `import { Component } from '@angular/core';
-import { DsPanelComponent, DsTriggerDirective } from '@primasoftllc/design-system/angular';
+import { DsPanelComponent, DsTriggerDirective } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-notes-popup',

@@ -11,12 +11,12 @@ import {
   DsSuffixDirective,
   DsPanelComponent,
   DsTriggerDirective,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 import {
   DsCalendarComponent,
   DsDatepickerComponent,
   type DsDatepickerValue,
-} from '@primasoftllc/design-system/angular/datepicker';
+} from '@primasoftllc/design-system/ui-kit/datepicker';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';

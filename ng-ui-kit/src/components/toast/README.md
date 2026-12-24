@@ -4,7 +4,7 @@
 
 ```ts
 import { Component, inject, type ApplicationConfig } from '@angular/core';
-import { DsToastService, provideDsToast } from '@primasoftllc/design-system/angular';
+import { DsToastService, provideDsToast } from '@primasoftllc/design-system/ui-kit';
 
 export const appConfig: ApplicationConfig = { providers: [provideDsToast()] };
 

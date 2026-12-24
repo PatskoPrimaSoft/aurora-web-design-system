@@ -8,7 +8,7 @@ import {
   DsSkeletonBlockComponent,
   DsSwitchComponent,
   type DsSkeletonRadius,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-skeleton-shapes',
@@ -55,7 +55,7 @@ import {
   DsSkeletonBlockComponent,
   DsSkeletonTextComponent,
   DsSwitchComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-skeleton-profile',
@@ -205,7 +205,7 @@ export class ProfileExample {
 import {
   DsButtonComponent,
   DsSkeletonBlockComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-skeleton-table',
@@ -291,7 +291,7 @@ export class TableExample {
   usage: {
     language: 'typescript',
     code: `import { Component, input } from '@angular/core';
-import { DsSkeletonTextComponent } from '@primasoftllc/design-system/angular';
+import { DsSkeletonTextComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-skeleton-usage',

@@ -17,7 +17,7 @@
 </ds-form-field>
 ```
 
-Все сущности импортируются из @primasoftllc/design-system/angular: DsFormFieldComponent,
+Все сущности импортируются из @primasoftllc/design-system/ui-kit: DsFormFieldComponent,
 DsInputDirective, DsPrefixDirective, DsSuffixDirective, DsHintDirective, DsErrorDirective.
 Общие styles.css подключаются один раз: в них находятся токены и правила рамки/фокуса.
 

@@ -4,7 +4,7 @@ export const cardSnippets = {
   basic: {
     language: 'typescript',
     code: `import { Component } from '@angular/core';
-import { DsCardComponent } from '@primasoftllc/design-system/angular';
+import { DsCardComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-card-basic',
@@ -40,7 +40,7 @@ import {
   DsMenuComponent,
   DsMenuItemDirective,
   DsMenuTriggerDirective,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-card-actions',
@@ -106,7 +106,7 @@ import {
   DsCardComponent,
   DsFormFieldComponent,
   DsInputDirective,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-card-form',
@@ -158,7 +158,7 @@ export class FormExample {
 import {
   DsCardComponent,
   DsCheckboxComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-card-padding',
@@ -234,7 +234,7 @@ export class PaddingExample {
   grid: {
     language: 'typescript',
     code: `import { Component } from '@angular/core';
-import { DsCardComponent } from '@primasoftllc/design-system/angular';
+import { DsCardComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-card-grid',
@@ -275,7 +275,7 @@ export class GridExample {
   usage: {
     language: 'typescript',
     code: `import { Component } from '@angular/core';
-import { DsCardComponent } from '@primasoftllc/design-system/angular';
+import { DsCardComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-card-usage',

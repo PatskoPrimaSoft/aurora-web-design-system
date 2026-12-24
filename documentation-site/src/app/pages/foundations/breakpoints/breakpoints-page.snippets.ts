@@ -4,7 +4,7 @@ export const breakpointsSnippets = {
   interactive: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsButtonComponent, DsCardComponent } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, DsCardComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-breakpoints-example',

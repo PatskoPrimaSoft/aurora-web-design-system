@@ -1,7 +1,7 @@
 # Banner
 
 Сообщение внутри страницы. Импортируйте `DsBannerComponent` из
-`@primasoftllc/design-system/angular` и добавьте в `imports` приложения.
+`@primasoftllc/design-system/ui-kit` и добавьте в `imports` приложения.
 
 ```html
 @if (periodTooLong()) {

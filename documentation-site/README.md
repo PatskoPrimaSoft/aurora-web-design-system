@@ -256,7 +256,7 @@ Disclosure сохраняет оформление того места, для �
 в `design-system/` и `ng-ui-kit/src/`, исходники сайта — в `documentation-site/src/`.
 Очищайте `.tmp/documentation-site-resources/` при остановленном dev-сервере.
 
-Страницы импортируют компоненты из `@primasoftllc/design-system/angular`.
+Страницы импортируют компоненты из `@primasoftllc/design-system/ui-kit`.
 В dev-режиме `tsconfig.dev.json` связывает публичные импорты с отдельной сборкой
 для наблюдения за изменениями. В production пути определяет `exports` корневого
 `package.json`.
@@ -271,7 +271,7 @@ Angular CLI переносит относительные шрифты из эт
 
 Страница графиков загружает ECharts при переходе на `/foundations/charts`. График скорости
 и [спарклайн уровня топлива](http://127.0.0.1:4200/foundations/charts#sparkline) используют
-вход `@primasoftllc/design-system/angular/echarts`. Он читает токены с узла графика.
+вход `@primasoftllc/design-system/ui-kit/echarts`. Он читает токены с узла графика.
 Данные и настройки конкретных серий остаются на странице. Для разработки и production
 достаточно собранного UI-kit и ECharts, отдельное подключение скрипта темы не требуется.
 

@@ -9,7 +9,7 @@ import {
   DsInputDirective,
   DsButtonComponent,
   DsCheckboxComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-focus-example',
@@ -74,7 +74,7 @@ import {
   DsMenuTriggerDirective,
   DsTabPanelComponent,
   DsTabsComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-focus-navigation',

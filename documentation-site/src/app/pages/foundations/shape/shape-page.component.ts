@@ -9,7 +9,7 @@ import {
   DsMenuComponent,
   DsMenuItemDirective,
   DsMenuTriggerDirective,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 import { RouterLink } from '@angular/router';
 import { radiusSamples, shadowSamples } from '../../../data/reference-samples';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';

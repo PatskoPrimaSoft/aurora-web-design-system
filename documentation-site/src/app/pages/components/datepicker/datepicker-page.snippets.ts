@@ -47,8 +47,8 @@ export const datepickerSnippets = {
   single: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsButtonComponent } from '@primasoftllc/design-system/angular';
-import { DsDatepickerComponent, type DsDatepickerValue } from '@primasoftllc/design-system/angular/datepicker';
+import { DsButtonComponent } from '@primasoftllc/design-system/ui-kit';
+import { DsDatepickerComponent, type DsDatepickerValue } from '@primasoftllc/design-system/ui-kit/datepicker';
 
 @Component({
   selector: 'app-datepicker-single',
@@ -72,7 +72,7 @@ export class SingleExample {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
 import { LocalDate } from '@js-joda/core';
-import { DsDatepickerComponent, type DsDatepickerValue } from '@primasoftllc/design-system/angular/datepicker';
+import { DsDatepickerComponent, type DsDatepickerValue } from '@primasoftllc/design-system/ui-kit/datepicker';
 
 @Component({
   selector: 'app-datepicker-double',
@@ -109,8 +109,8 @@ export class DoubleExample {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
 import { LocalDate } from '@js-joda/core';
-import { DsFormFieldComponent, DsInputDirective, DsSuffixDirective, DsButtonComponent, DsPanelComponent, DsTriggerDirective } from '@primasoftllc/design-system/angular';
-import { DsDatepickerComponent, type DsDatepickerValue } from '@primasoftllc/design-system/angular/datepicker';
+import { DsFormFieldComponent, DsInputDirective, DsSuffixDirective, DsButtonComponent, DsPanelComponent, DsTriggerDirective } from '@primasoftllc/design-system/ui-kit';
+import { DsDatepickerComponent, type DsDatepickerValue } from '@primasoftllc/design-system/ui-kit/datepicker';
 
 @Component({
   selector: 'app-datepicker-field',
@@ -167,7 +167,7 @@ export class FieldExample {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
 import { LocalDate } from '@js-joda/core';
-import { DsDatepickerComponent, type DsDatepickerValue } from '@primasoftllc/design-system/angular/datepicker';
+import { DsDatepickerComponent, type DsDatepickerValue } from '@primasoftllc/design-system/ui-kit/datepicker';
 
 @Component({
   selector: 'app-datepicker-limits',
@@ -194,7 +194,7 @@ export class LimitsExample {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
 import { LocalDate } from '@js-joda/core';
-import { DsDatepickerComponent, type DsDatepickerValue } from '@primasoftllc/design-system/angular/datepicker';
+import { DsDatepickerComponent, type DsDatepickerValue } from '@primasoftllc/design-system/ui-kit/datepicker';
 
 @Component({
   selector: 'app-datepicker-fixedstart',
@@ -219,7 +219,7 @@ export class FixedStartExample {
   annual: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsDatepickerComponent, type DsDatepickerValue } from '@primasoftllc/design-system/angular/datepicker';
+import { DsDatepickerComponent, type DsDatepickerValue } from '@primasoftllc/design-system/ui-kit/datepicker';
 
 @Component({
   selector: 'app-datepicker-annual',
@@ -248,7 +248,7 @@ export class AnnualExample {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
 import { LocalDate } from '@js-joda/core';
-import { DsDatepickerComponent, type DsDatepickerValue } from '@primasoftllc/design-system/angular/datepicker';
+import { DsDatepickerComponent, type DsDatepickerValue } from '@primasoftllc/design-system/ui-kit/datepicker';
 
 @Component({
   selector: 'app-datepicker-schedule',
@@ -304,8 +304,8 @@ export class ScheduleExample {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
 import { LocalDate } from '@js-joda/core';
-import { DsButtonComponent, DsSwitchComponent } from '@primasoftllc/design-system/angular';
-import { DsCalendarComponent } from '@primasoftllc/design-system/angular/datepicker';
+import { DsButtonComponent, DsSwitchComponent } from '@primasoftllc/design-system/ui-kit';
+import { DsCalendarComponent } from '@primasoftllc/design-system/ui-kit/datepicker';
 
 @Component({
   selector: 'app-calendar-example',
@@ -338,8 +338,8 @@ ${monthTitle}
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
 import { LocalDate } from '@js-joda/core';
-import { DsButtonComponent } from '@primasoftllc/design-system/angular';
-import { DsCalendarComponent, type DsDatepickerValue } from '@primasoftllc/design-system/angular/datepicker';
+import { DsButtonComponent } from '@primasoftllc/design-system/ui-kit';
+import { DsCalendarComponent, type DsDatepickerValue } from '@primasoftllc/design-system/ui-kit/datepicker';
 
 @Component({
   selector: 'app-calendar-example',
@@ -392,8 +392,8 @@ ${monthTitle}
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
 import { LocalDate } from '@js-joda/core';
-import { DsButtonComponent, DsSwitchComponent } from '@primasoftllc/design-system/angular';
-import { DsCalendarComponent } from '@primasoftllc/design-system/angular/datepicker';
+import { DsButtonComponent, DsSwitchComponent } from '@primasoftllc/design-system/ui-kit';
+import { DsCalendarComponent } from '@primasoftllc/design-system/ui-kit/datepicker';
 
 @Component({
   selector: 'app-calendar-example',
@@ -438,7 +438,7 @@ ${monthTitle}
   usage: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsDatepickerComponent, type DsDatepickerValue } from '@primasoftllc/design-system/angular/datepicker';
+import { DsDatepickerComponent, type DsDatepickerValue } from '@primasoftllc/design-system/ui-kit/datepicker';
 
 @Component({
   selector: 'app-datepicker',

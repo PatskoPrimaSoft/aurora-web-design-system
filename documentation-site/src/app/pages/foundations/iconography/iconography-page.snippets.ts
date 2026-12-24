@@ -4,7 +4,7 @@ export const iconographySnippets = {
   accessible: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsButtonComponent, DsIconComponent, DsTooltipDirective } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, DsIconComponent, DsTooltipDirective } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-iconography-example',
@@ -57,7 +57,7 @@ import {
   DsButtonComponent,
   DsPrefixDirective,
   DsIconComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-iconography-example',

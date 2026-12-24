@@ -1,5 +1,5 @@
 import type {EChartsOption} from 'echarts/types/dist/echarts';
-import {auroraChartChrome} from '@primasoftllc/design-system/angular/echarts';
+import {auroraChartChrome} from '@primasoftllc/design-system/ui-kit/echarts';
 
 export function chartOption(host: HTMLElement): EChartsOption {
   const chrome = auroraChartChrome(host);

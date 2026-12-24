@@ -10,7 +10,7 @@
 ```ts
 import { Component, signal } from '@angular/core';
 import { LocalDate } from '@js-joda/core';
-import { DsCalendarComponent } from '@primasoftllc/design-system/angular/datepicker';
+import { DsCalendarComponent } from '@primasoftllc/design-system/ui-kit/datepicker';
 
 @Component({
   selector: 'app-calendar',

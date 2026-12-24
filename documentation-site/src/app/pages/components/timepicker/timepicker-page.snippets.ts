@@ -4,7 +4,7 @@ export const timepickerSnippets = {
   basic: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsTimepickerComponent, DsButtonComponent } from '@primasoftllc/design-system/angular';
+import { DsTimepickerComponent, DsButtonComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-timepicker-basic',
@@ -31,7 +31,7 @@ export class TimepickerBasicExample {
     language: 'typescript',
     code: `import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { DsTimepickerComponent } from '@primasoftllc/design-system/angular';
+import { DsTimepickerComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-timepicker-seconds',
@@ -54,7 +54,7 @@ export class TimepickerSecondsExample {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
 import { FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
-import { DsTimepickerComponent, DsButtonComponent } from '@primasoftllc/design-system/angular';
+import { DsTimepickerComponent, DsButtonComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-timepicker-form',
@@ -94,7 +94,7 @@ export class TimepickerFormExample {
   states: {
     language: 'typescript',
     code: `import { Component, computed, signal } from '@angular/core';
-import { DsTimepickerComponent } from '@primasoftllc/design-system/angular';
+import { DsTimepickerComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-timepicker-states',
@@ -139,7 +139,7 @@ export class TimepickerStatesExample {
   embedded: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsTimepickerComponent } from '@primasoftllc/design-system/angular';
+import { DsTimepickerComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-timepicker-embedded',
@@ -177,8 +177,8 @@ export class TimepickerEmbeddedExample {
     language: 'typescript',
     code: `import { Component, signal, computed } from '@angular/core';
 import { LocalDate, LocalTime } from '@js-joda/core';
-import { DsDatepickerComponent, type DsDatepickerValue } from '@primasoftllc/design-system/angular/datepicker';
-import { DsTimepickerComponent, DsButtonComponent, DsPanelComponent, DsTriggerDirective } from '@primasoftllc/design-system/angular';
+import { DsDatepickerComponent, type DsDatepickerValue } from '@primasoftllc/design-system/ui-kit/datepicker';
+import { DsTimepickerComponent, DsButtonComponent, DsPanelComponent, DsTriggerDirective } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-timepicker-range',
@@ -300,7 +300,7 @@ export class TimepickerRangeExample {
   usage: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsTimepickerComponent } from '@primasoftllc/design-system/angular';
+import { DsTimepickerComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-timepicker-usage',

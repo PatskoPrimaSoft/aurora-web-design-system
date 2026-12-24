@@ -14,7 +14,7 @@ export function objectSettingsSnippets(page: 'themes' | 'appearance') {
   return {
     scope: {
       language: 'html',
-      code: `<!-- В imports компонента добавьте DsBadgeComponent из @primasoftllc/design-system/angular. -->
+      code: `<!-- В imports компонента добавьте DsBadgeComponent из @primasoftllc/design-system/ui-kit. -->
 <section data-ds-theme="${theme}" data-ds-appearance="dark" style="background: var(--ds-bg); padding: 24px">
   <ds-badge tone="success">На связи</ds-badge>
 </section>`,
@@ -27,7 +27,7 @@ import {
   DsButtonComponent,
   DsCardComponent,
   DsCheckboxComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-object-settings',

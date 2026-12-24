@@ -1,10 +1,19 @@
 import assert from 'node:assert/strict';
 import{readFileSync,existsSync,readdirSync}from'node:fs';import{join,dirname,resolve}from'node:path';import{fileURLToPath}from'node:url';
 const root=fileURLToPath(new URL('../../',import.meta.url)),read=path=>readFileSync(join(root,path),'utf8'),pkg=JSON.parse(read('package.json'));
-for(const [entry,name]of[['./angular','core'],['./angular/echarts','echarts'],['./angular/datepicker','datepicker']])assert.deepEqual(pkg.exports[entry],{types:`./dist/angular/${name}.d.mts`,default:`./dist/angular/${name}.mjs`});
+for (const [entry, name] of [
+  ['./ui-kit', 'core'],
+  ['./ui-kit/datepicker', 'datepicker'],
+  ['./ui-kit/echarts', 'echarts'],
+]) {
+  assert.deepEqual(pkg.exports[entry], {
+    types: `./dist/angular/${name}.d.mts`,
+    default: `./dist/angular/${name}.mjs`,
+  });
+}
 const core=read('dist/angular/core.mjs');assert.doesNotMatch(core,/from\s*['"]echarts/);assert.match(core,/ɵɵngDeclareInjectable/);assert.match(core,/ɵɵngDeclareDirective/);
 await import('@angular/compiler');
-const publicApi=await import('../../dist/angular/core.mjs');
+const publicApi = await import('@primasoftllc/design-system/ui-kit');
 for (const name of ['DsPanelComponent', 'DsTriggerDirective', 'DsMenuComponent', 'DsSelectComponent']) {
   assert.equal(typeof publicApi[name], 'function', name);
 }
@@ -23,10 +32,10 @@ assert.equal(publicApi.TreeController, undefined);
 assert.equal(typeof publicApi.DsFilePickerDirective, 'function');
 assert.equal(typeof publicApi.DsFileDropzoneComponent, 'function');
 assert.equal(publicApi.FilePickerController, undefined);
-const dates = await import('../../dist/angular/datepicker.mjs');
+const dates = await import('@primasoftllc/design-system/ui-kit/datepicker');
 assert.equal(typeof dates.DsCalendarComponent, 'function');
 assert.equal(typeof dates.DsDatepickerComponent, 'function');
-const charts = await import('../../dist/angular/echarts.mjs');
+const charts = await import('@primasoftllc/design-system/ui-kit/echarts');
 assert.equal(typeof charts.auroraChartChrome, 'function');
 assert.equal(typeof charts.auroraWatchScopes, 'function');
 assert.equal(globalThis.dsEChartsTheme, undefined, 'Angular charts must not load the global JS bridge');

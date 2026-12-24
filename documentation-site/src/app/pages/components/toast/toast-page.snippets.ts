@@ -4,7 +4,7 @@ export const toastSnippets = {
   tones: {
     language: 'typescript',
     code: `import { Component, inject } from '@angular/core';
-import { DsButtonComponent, DsToastService } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, DsToastService } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-toast-tones',
@@ -21,7 +21,7 @@ export class ToastTones { readonly toast = inject(DsToastService); }`,
   queue: {
     language: 'typescript',
     code: `import { Component, inject } from '@angular/core';
-import { DsButtonComponent, DsToastService } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, DsToastService } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-toast-queue',
@@ -45,7 +45,7 @@ export class ToastQueue {
 import {
   DsButtonComponent, DsFormFieldComponent, DsInputDirective, DsSelectComponent,
   DsToastService, type DsToastTone,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-toast-editor',
@@ -76,7 +76,7 @@ export class ToastEditor {
   dialog: {
     language: 'typescript',
     code: `import { Component, inject } from '@angular/core';
-import { DsToastService } from '@primasoftllc/design-system/angular';
+import { DsToastService } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-report-dialog',
@@ -93,7 +93,7 @@ export class ReportDialog { readonly toast = inject(DsToastService); }`,
   usage: {
     language: 'typescript',
     code: `import { Component, inject, type ApplicationConfig } from '@angular/core';
-import { DsButtonComponent, DsToastService, provideDsToast } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, DsToastService, provideDsToast } from '@primasoftllc/design-system/ui-kit';
 
 export const appConfig: ApplicationConfig = {
   providers: [provideDsToast()],

@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { AuroraScopeDirective, DsIconComponent } from '@primasoftllc/design-system/angular';
+import { AuroraScopeDirective, DsIconComponent } from '@primasoftllc/design-system/ui-kit';
 import type {
   DsAppearance,
   DsDensity,
   DsIconSize,
   DsTheme,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 /** Consumer harness: all icons and types come from the installed public package. */
 @Component({

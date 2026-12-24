@@ -1,7 +1,7 @@
 # Добавление компонентов в Angular UI kit
 
 Новый компонент разрабатывается в `ng-ui-kit/` и поставляется из
-`@primasoftllc/design-system/angular`. Этот порядок дополняет
+`@primasoftllc/design-system/ui-kit`. Этот порядок дополняет
 [правила Angular UI kit](development.md). Для подключения библиотеки в приложение
 используйте [руководство подключения](../../design-system/docs/usage.md).
 
@@ -80,8 +80,8 @@ export class DsExampleComponent {}
 - Освобождайте обработчики и наблюдатели при уничтожении компонента.
 
 Базовый вход не должен импортировать React, ECharts, js-joda или код приложения.
-Графики подключаются через `/angular/echarts`, Calendar и Datepicker — через
-`/angular/datepicker`. Так приложения устанавливают только нужные им зависимости.
+Графики подключаются через `/ui-kit/echarts`, Calendar и Datepicker — через
+`/ui-kit/datepicker`. Так приложения устанавливают только нужные им зависимости.
 
 ## 4. Откройте публичный экспорт
 

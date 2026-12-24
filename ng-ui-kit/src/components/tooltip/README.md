@@ -1,7 +1,7 @@
 # Tooltip
 
 `DsTooltipDirective` добавляет короткое текстовое пояснение к фокусируемому элементу.
-Импортируйте директиву из `@primasoftllc/design-system/angular`. Страница с примерами
+Импортируйте директиву из `@primasoftllc/design-system/ui-kit`. Страница с примерами
 доступна в «Компоненты → Панели и попапы → Tooltip» по адресу `/components/tooltip`.
 
 ```html

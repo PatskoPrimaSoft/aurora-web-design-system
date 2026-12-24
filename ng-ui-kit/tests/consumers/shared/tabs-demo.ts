@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import {
   DsTabLabelDirective, DsTabPanelComponent, DsTabsComponent, type DsTabItem,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'tabs-demo',

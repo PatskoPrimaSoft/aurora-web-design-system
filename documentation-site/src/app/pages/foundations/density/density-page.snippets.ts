@@ -9,7 +9,7 @@ import {
   DsInputDirective,
   DsButtonComponent,
   AuroraScopeDirective,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-density-example',
@@ -56,7 +56,7 @@ import {
   DsIconComponent,
   DsInputDirective,
   DsPrefixDirective,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 type SortColumn = 'name' | 'speed';
 

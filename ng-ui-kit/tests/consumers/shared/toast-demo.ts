@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { DsToastService } from '@primasoftllc/design-system/angular';
+import { DsToastService } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'toast-demo',

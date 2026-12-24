@@ -5,17 +5,22 @@ Policy: [Versions and publishing](docs/release.md#versioning).
 
 ## [Unreleased]
 
+- **Ломающее изменение.** В импортах и реэкспортах замените
+  `@primasoftllc/design-system/angular` на `@primasoftllc/design-system/ui-kit`.
+  Для календаря и выбора даты используйте `/ui-kit/datepicker`, для графиков
+  — `/ui-kit/echarts`. Прежние три пути больше не экспортируются.
+
 - **Ломающее изменение.** Из пакета удалены исходные адаптеры
   `components/src/templates/angular/` и каталог `templates/angular/` с файлом
   `_aurora.scss`. Удалите старый алиас и запись о его `index.ts` из `tsconfig`.
-  Для компонентов используйте `@primasoftllc/design-system/angular`, для графиков
-  — `@primasoftllc/design-system/angular/echarts`. Замените вызовы миксинов
+  Для компонентов используйте `@primasoftllc/design-system/ui-kit`, для графиков
+  — `@primasoftllc/design-system/ui-kit/echarts`. Замените вызовы миксинов
   `aurora-panel`, `aurora-row` и `aurora-scroll` локальными стилями с токенами.
   [Инструкция по переходу](design-system/docs/usage.md#переход-со-старого-алиаса).
 - Angular Switch, Spinner, Skeleton и Toast содержат собственные стили состояний
   и анимаций. У Checkbox и Radio group при навигации с клавиатуры остаётся один
   контур фокуса вокруг индикатора.
-- Вход `/angular/echarts` читает токены напрямую и больше не подключает глобальный
+- Вход `/ui-kit/echarts` читает токены напрямую и больше не подключает глобальный
   скрипт `dsEChartsTheme`. Для самостоятельного использования JavaScript сохранён
   вход `/echarts-theme`.
 - Angular Checkbox корректно отражает синхронный сброс формы. Select передаёт
@@ -37,7 +42,7 @@ Policy: [Versions and publishing](docs/release.md#versioning).
   ввести с клавиатуры или выбрать в колонках часов, минут и секунд. Поле работает
   с Angular Forms и двусторонней привязкой, поддерживает русские и английские подписи.
 
-- В `@primasoftllc/design-system/angular/datepicker` добавлены Datepicker и Calendar.
+- В `@primasoftllc/design-system/ui-kit/datepicker` добавлены Datepicker и Calendar.
   Datepicker поддерживает выбор даты или периода на одном и двух месяцах,
   навигацию по годам, ограничения и шаблоны. Calendar предоставляет сетку
   месяца отдельно. Для этого входа установите `@js-joda/core@^5.7.0`.

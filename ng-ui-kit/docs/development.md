@@ -3,7 +3,7 @@
 [Начало](../README.md) · [Подключение](../../design-system/docs/usage.md) · [Дизайн-правила](../../design-system/docs/design.md)
 
 UI kit разрабатывается в этом репозитории и поставляется как библиотека через
-`@primasoftllc/design-system/angular`. Приложения устанавливают пакет и импортируют
+`@primasoftllc/design-system/ui-kit`. Приложения устанавливают пакет и импортируют
 готовые компоненты. Общие токены, состояния и правила применения остаются едиными
 с дизайн-системой; Angular API описывается отдельно от React API.
 
@@ -21,10 +21,10 @@ Peer range — `^19.2.25 || >=20.3.34`: поддержка ветки 19.2 до�
 прежнего диапазона. Реально проверяются 19.2.25 и 20.3.34, не все будущие major.
 Версия 5.1.0 была собрана на Angular 20; описанный переход относится к Unreleased.
 
-Компоненты и директивы Angular экспортируются через `@primasoftllc/design-system/angular`.
+Компоненты и директивы Angular экспортируются через `@primasoftllc/design-system/ui-kit`.
 Список компонентов и ссылки на их API находятся в [README библиотеки](../README.md).
-Интеграция ECharts доступна через отдельный вход `@primasoftllc/design-system/angular/echarts`.
-Calendar и Datepicker импортируются из `@primasoftllc/design-system/angular/datepicker`, которому
+Интеграция ECharts доступна через отдельный вход `@primasoftllc/design-system/ui-kit/echarts`.
+Calendar и Datepicker импортируются из `@primasoftllc/design-system/ui-kit/datepicker`, которому
 нужен `@js-joda/core` версии `^5.7.0`. Сборка сохраняет общую локализацию с основным входом.
 React-компоненты поставляются из корневого входа до завершения миграции. Архив пакета
 устанавливается в три независимых приложения. Основной вход и компоненты выбора дат
@@ -123,7 +123,7 @@ DOM-доступ остаётся локальным, обработчики и 
 </button>
 ```
 
-Импорт в standalone-компоненте приложения — `DsButtonComponent` из `/angular`.
+Импорт в standalone-компоненте приложения — `DsButtonComponent` из `/ui-kit`.
 Сохраняются семь тонов эталона, размеры sm/md/lg, fullWidth, иконки слева/справа,
 disabled и loading. Тип по умолчанию — `button`; `submit` задаётся явно.
 Loading сохраняет размер, подпись и фокус, выставляет aria-busy/aria-disabled и

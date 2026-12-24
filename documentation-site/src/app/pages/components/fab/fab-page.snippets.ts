@@ -4,7 +4,7 @@ export const fabSnippets = {
   basic: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsFabComponent } from '@primasoftllc/design-system/angular';
+import { DsFabComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-fab-example',
@@ -31,7 +31,7 @@ export class FabExampleComponent {
   tones: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsFabComponent, type DsFabTone } from '@primasoftllc/design-system/angular';
+import { DsFabComponent, type DsFabTone } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-fab-example',
@@ -66,7 +66,7 @@ export class FabExampleComponent {
   sizes: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsFabComponent, type DsFabSize } from '@primasoftllc/design-system/angular';
+import { DsFabComponent, type DsFabSize } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-fab-example',
@@ -101,7 +101,7 @@ export class FabExampleComponent {
   states: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
-import { DsFabComponent, DsButtonComponent } from '@primasoftllc/design-system/angular';
+import { DsFabComponent, DsButtonComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-fab-example',
@@ -155,7 +155,7 @@ export class FabExampleComponent {
   tooltip: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsFabComponent } from '@primasoftllc/design-system/angular';
+import { DsFabComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-fab-example',
@@ -184,7 +184,7 @@ export class FabExampleComponent {
   usage: {
     language: 'typescript',
     code: `import { Component } from '@angular/core';
-import { DsFabComponent } from '@primasoftllc/design-system/angular';
+import { DsFabComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-create-action',

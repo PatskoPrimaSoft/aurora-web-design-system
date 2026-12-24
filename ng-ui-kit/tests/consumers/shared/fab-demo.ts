@@ -4,7 +4,7 @@ import {
   DsTooltipDirective,
   type DsFabSize,
   type DsFabTone,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 /** Installed-package harness, deliberately independent of the documentation application. */
 @Component({

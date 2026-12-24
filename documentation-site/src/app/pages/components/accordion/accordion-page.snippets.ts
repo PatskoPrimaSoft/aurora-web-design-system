@@ -6,7 +6,7 @@ export const accordionSnippets = {
     code: `import { Component } from '@angular/core';
 import {
   DsExpansionPanelComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-accordion-single',
@@ -25,7 +25,7 @@ export class SingleExample {}`,
 import {
   DsAccordionComponent,
   DsExpansionPanelComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-accordion-group',
@@ -53,7 +53,7 @@ import {
   DsAccordionComponent,
   DsButtonComponent,
   DsExpansionPanelComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-accordion-multiple',
@@ -84,7 +84,7 @@ export class MultipleExample {}`,
 import {
   DsAccordionComponent,
   DsExpansionPanelComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-accordion-disabled',
@@ -110,7 +110,7 @@ import {
   DsButtonComponent,
   DsExpansionPanelComponent,
   DsIconComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-accordion-header',
@@ -148,7 +148,7 @@ import {
   DsExpansionPanelComponent,
   DsFormFieldComponent,
   DsInputDirective,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-accordion-form',
@@ -184,7 +184,7 @@ import {
   DsExpansionPanelComponent,
   DsFormFieldComponent,
   DsInputDirective,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-accordion-lazy',
@@ -210,7 +210,7 @@ export class LazyExample {
 import {
   DsAccordionComponent,
   DsExpansionPanelComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-accordion-usage',

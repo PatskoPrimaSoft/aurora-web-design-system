@@ -19,7 +19,7 @@ import {
   DsButtonComponent,
   DsMenuComponent,
   DsMenuTriggerDirective,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 import { RouterLink } from '@angular/router';
 import { neutralPalette } from '../../../data/reference-samples';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';

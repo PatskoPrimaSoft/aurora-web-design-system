@@ -3,13 +3,13 @@
 `DsDatepickerComponent` управляет выбором даты или периода и переходами между
 днями, месяцами и годами. Если нужна только сетка месяца со своей шапкой,
 используйте [Calendar](../calendar/README.md). Оба компонента доступны через
-`@primasoftllc/design-system/angular/datepicker`. Установите
+`@primasoftllc/design-system/ui-kit/datepicker`. Установите
 `npm install @js-joda/core@^5.7.0` в приложении, где они используются.
 
 ```ts
 import { Component, signal } from '@angular/core';
 import { LocalDate } from '@js-joda/core';
-import { DsDatepickerComponent, type DsDatepickerValue } from '@primasoftllc/design-system/angular/datepicker';
+import { DsDatepickerComponent, type DsDatepickerValue } from '@primasoftllc/design-system/ui-kit/datepicker';
 
 @Component({
   selector: 'app-trip',
@@ -76,7 +76,7 @@ Page Up и Page Down листают страницы. Enter и Пробел по
 и смене периода. По этому событию можно запрашивать данные для `dayContent`.
 
 Служебные подписи задаются через [provideDsLocale](../../../docs/localization.md)
-из `@primasoftllc/design-system/angular`. Без настройки используется `LOCALE_ID` Angular.
+из `@primasoftllc/design-system/ui-kit`. Без настройки используется `LOCALE_ID` Angular.
 Привязку к форме и подтверждение значения организует приложение через `selected`
 и `selectedChange`. Компонент не реализует `ControlValueAccessor`.
 Примеры с полем, панелью и подтверждением выбора доступны на `/components/datepicker`.

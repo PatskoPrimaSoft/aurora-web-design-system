@@ -1,7 +1,7 @@
 # DsSpinnerComponent
 
 Нефокусируемый индикатор операции с неизвестным прогрессом. Селектор
-`ds-spinner`, публичный импорт — `@primasoftllc/design-system/angular`.
+`ds-spinner`, публичный импорт — `@primasoftllc/design-system/ui-kit`.
 Компонент не запускает запросы, не блокирует интерфейс и не определяет завершение.
 
 ```html

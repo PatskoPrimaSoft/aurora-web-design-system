@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { DsRadioGroupComponent } from '@primasoftllc/design-system/angular';
+import { DsRadioGroupComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'radio-group-demo',

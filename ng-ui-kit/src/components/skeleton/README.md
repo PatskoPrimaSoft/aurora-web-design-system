@@ -9,7 +9,7 @@ import { Component, input } from '@angular/core';
 import {
   DsSkeletonBlockComponent,
   DsSkeletonTextComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-driver',

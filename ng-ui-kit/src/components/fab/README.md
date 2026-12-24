@@ -1,7 +1,7 @@
 # DsFabComponent
 
 Кнопка главного действия области, селектор `button[dsFab]`. Импортируется из
-`@primasoftllc/design-system/angular`; общий styles.css подключается один раз.
+`@primasoftllc/design-system/ui-kit`; общий styles.css подключается один раз.
 Примеры нового сайта: **Компоненты → FAB**, маршрут `/components/fab`.
 
 ```html

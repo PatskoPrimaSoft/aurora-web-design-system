@@ -11,7 +11,7 @@ export const bannerSnippets = {
   actions: {
     language: 'typescript',
     code: `import { Component, ElementRef, signal, viewChild } from '@angular/core';
-import { DsBannerComponent, DsButtonComponent } from '@primasoftllc/design-system/angular';
+import { DsBannerComponent, DsButtonComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-banner-example',
@@ -43,7 +43,7 @@ export class BannerExample {
   dismiss: {
     language: 'typescript',
     code: `import { Component, ElementRef, signal, viewChild } from '@angular/core';
-import { DsBannerComponent, DsButtonComponent } from '@primasoftllc/design-system/angular';
+import { DsBannerComponent, DsButtonComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-banner-example',
@@ -64,7 +64,7 @@ export class BannerExample {
   announce: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsBannerComponent, DsButtonComponent, DsRadioGroupComponent, type DsBannerAnnouncement } from '@primasoftllc/design-system/angular';
+import { DsBannerComponent, DsButtonComponent, DsRadioGroupComponent, type DsBannerAnnouncement } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-banner-example',
@@ -95,7 +95,7 @@ export class BannerExample {
   usage: {
     language: 'typescript',
     code: `import { Component } from '@angular/core';
-import { DsBannerComponent } from '@primasoftllc/design-system/angular';
+import { DsBannerComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-report',

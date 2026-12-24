@@ -4,7 +4,7 @@
     "outDir": "../.tmp/karma/site",
     "types": ["jasmine"],
     "paths": {
-      "@primasoftllc/design-system/angular": ["../ng-ui-kit/src/core.ts"]
+      "@primasoftllc/design-system/ui-kit": ["../ng-ui-kit/src/core.ts"]
     }
   },
   "files": [],

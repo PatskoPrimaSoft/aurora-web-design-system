@@ -4,7 +4,7 @@ export const spinnerSnippets = {
   basic: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
-import { DsSpinnerComponent, DsButtonComponent } from '@primasoftllc/design-system/angular';
+import { DsSpinnerComponent, DsButtonComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-spinner-example',
@@ -74,7 +74,7 @@ export class SpinnerExampleComponent {
   sizes: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DsSpinnerComponent } from '@primasoftllc/design-system/angular';
+import { DsSpinnerComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-spinner-example',
@@ -115,7 +115,7 @@ export class SpinnerExampleComponent {
   tones: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DsSpinnerComponent } from '@primasoftllc/design-system/angular';
+import { DsSpinnerComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-spinner-example',
@@ -173,7 +173,7 @@ export class SpinnerExampleComponent {}
   delay: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
-import { DsSpinnerComponent, DsButtonComponent } from '@primasoftllc/design-system/angular';
+import { DsSpinnerComponent, DsButtonComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-spinner-example',
@@ -243,7 +243,7 @@ export class SpinnerExampleComponent {
   retry: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
-import { DsSpinnerComponent, DsButtonComponent } from '@primasoftllc/design-system/angular';
+import { DsSpinnerComponent, DsButtonComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-spinner-example',
@@ -325,7 +325,7 @@ export class SpinnerExampleComponent {
   accessibility: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DsSpinnerComponent } from '@primasoftllc/design-system/angular';
+import { DsSpinnerComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-spinner-example',
@@ -362,7 +362,7 @@ export class SpinnerExampleComponent {}
   usage: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsSpinnerComponent } from '@primasoftllc/design-system/angular';
+import { DsSpinnerComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-loading-report',

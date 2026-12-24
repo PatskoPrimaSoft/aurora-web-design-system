@@ -9,7 +9,7 @@ export const iconSnippets = {
   component: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DsIconComponent } from '@primasoftllc/design-system/angular';
+import { DsIconComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-icon-example',
@@ -23,8 +23,8 @@ export class IconExampleComponent {}
   sizes: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DsIconComponent } from '@primasoftllc/design-system/angular';
-import type { DsIconSize } from '@primasoftllc/design-system/angular';
+import { DsIconComponent } from '@primasoftllc/design-system/ui-kit';
+import type { DsIconSize } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-icon-sizes',
@@ -73,7 +73,7 @@ export class IconSizesComponent {
   rotation: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { DsButtonComponent, DsIconComponent } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, DsIconComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-icon-direction',

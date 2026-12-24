@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { RouterLink, type UrlTree } from '@angular/router';
-import { DsIconComponent } from '@primasoftllc/design-system/angular';
+import { DsIconComponent } from '@primasoftllc/design-system/ui-kit';
 
 /** Internal documentation link; it is not part of the published UI kit. */
 @Component({

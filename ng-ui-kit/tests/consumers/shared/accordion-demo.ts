@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import {
   DsAccordionComponent, DsExpansionPanelComponent, DsExpansionContentDirective,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'accordion-demo',

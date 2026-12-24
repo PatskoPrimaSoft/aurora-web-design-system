@@ -4,7 +4,7 @@ export const tooltipSnippets = {
   usage: {
     language: 'typescript',
     code: `import { Component } from '@angular/core';
-import { DsTooltipDirective } from '@primasoftllc/design-system/angular';
+import { DsTooltipDirective } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-export-link',
@@ -16,7 +16,7 @@ export class ExportLink {}`,
   button: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsButtonComponent, DsTooltipDirective } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, DsTooltipDirective } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-save-view',
@@ -34,7 +34,7 @@ export class SaveView {
   icon: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsButtonComponent, DsTooltipDirective } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, DsTooltipDirective } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-zoom',
@@ -55,7 +55,7 @@ export class Zoom {
 import {
   DsFormFieldComponent, DsSelectComponent, DsTooltipDirective,
   type DsSelectOption, type DsTooltipPlacement,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-focus-link',

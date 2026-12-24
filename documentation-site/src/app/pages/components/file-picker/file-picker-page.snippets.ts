@@ -7,7 +7,7 @@ export const filePickerSnippets = {
 import {
   DsButtonComponent,
   DsFilePickerDirective,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-files-basic',
@@ -40,7 +40,7 @@ import {
   DsFileDropzoneComponent,
   DsButtonComponent,
   type DsFileRejection,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-files-attachments',
@@ -139,7 +139,7 @@ import {
   DsSuffixDirective,
   DsHintDirective,
   DsErrorDirective,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-files-field',
@@ -177,7 +177,7 @@ import { timer } from 'rxjs';
 import {
   DsButtonComponent,
   DsFilePickerDirective,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-files-processing',
@@ -217,7 +217,7 @@ import {
   DsButtonComponent,
   DsFilePickerDirective,
   DsFileDropzoneComponent,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-files-disabled',
@@ -254,7 +254,7 @@ export class DisabledExample {
   usage: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsFileDropzoneComponent } from '@primasoftllc/design-system/angular';
+import { DsFileDropzoneComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-import',

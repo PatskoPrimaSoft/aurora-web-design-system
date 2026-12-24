@@ -7,7 +7,7 @@ import {
   DsInputDirective,
   DsPrefixDirective,
   DsSuffixDirective,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 /** Compiled against the installed tarball in both supported Angular consumers. */
 @Component({

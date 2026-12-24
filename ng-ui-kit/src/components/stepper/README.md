@@ -9,7 +9,7 @@ import {
   DsStepContentDirective,
   DsStepperComponent,
   type DsStep,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-import',

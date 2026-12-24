@@ -3,7 +3,7 @@
 Меню — список действий или одиночный выбор, раскрывающийся у триггера. Панель —
 общая ds-panel: верхний слой браузера, позиция у триггера, первый Escape достаётся
 меню. Пункты задаются массивом items либо проекцией ds-menu-item — один способ
-наполнения на экземпляр. Публичный импорт: `@primasoftllc/design-system/angular`.
+наполнения на экземпляр. Публичный импорт: `@primasoftllc/design-system/ui-kit`.
 Общий styles.css подключается один раз. Страница примеров: `/components/menu`,
 меню сайта «Компоненты → Меню и действия».
 
@@ -24,7 +24,7 @@ readonly periodLabel = computed(() => this.items().find(item => item.checked)?.l
 ```
 
 Импортируйте `computed` и `signal` из `@angular/core`, а `DsMenuItem`, `DsButtonComponent`,
-`DsMenuComponent` и `DsMenuTriggerDirective` из `@primasoftllc/design-system/angular`.
+`DsMenuComponent` и `DsMenuTriggerDirective` из `@primasoftllc/design-system/ui-kit`.
 Добавьте компоненты и директиву в `imports`.
 Триггер ставится на любую нативную кнопку (включая DsButton); доступное имя
 панели — содержимое кнопки.

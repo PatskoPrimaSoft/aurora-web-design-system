@@ -4,7 +4,7 @@ export const chipListSnippets = {
   basic: {
     language: 'typescript',
     code: `import { Component } from '@angular/core';
-import { DsChipListComponent } from '@primasoftllc/design-system/angular';
+import { DsChipListComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-chip-list-basic',
@@ -26,7 +26,7 @@ export class ExampleComponent {
   removal: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsChipListComponent, DsButtonComponent, type DsChipListItem } from '@primasoftllc/design-system/angular';
+import { DsChipListComponent, DsButtonComponent, type DsChipListItem } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-chip-list-removal',
@@ -51,7 +51,7 @@ export class ExampleComponent {
   usage: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsChipListComponent, type DsChipListItem } from '@primasoftllc/design-system/angular';
+import { DsChipListComponent, type DsChipListItem } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-chip-list-usage',

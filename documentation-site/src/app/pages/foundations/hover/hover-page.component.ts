@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { DsButtonComponent, DsCardComponent } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent, DsCardComponent } from '@primasoftllc/design-system/ui-kit';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { hoverSnippets } from './hover-page.snippets';
 import { RouterLink } from '@angular/router';

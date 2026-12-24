@@ -4,7 +4,7 @@ export const treeSnippets = {
   basic: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsTreeComponent } from '@primasoftllc/design-system/angular';
+import { DsTreeComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-tree-basic',
@@ -35,7 +35,7 @@ export class TreeBasicExample {
   control: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsTreeComponent, DsButtonComponent } from '@primasoftllc/design-system/angular';
+import { DsTreeComponent, DsButtonComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-tree-control',
@@ -75,7 +75,7 @@ export class TreeControlExample {
   custom: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsTreeComponent, DsTreeNodeDirective, DsIconComponent, DsButtonComponent } from '@primasoftllc/design-system/angular';
+import { DsTreeComponent, DsTreeNodeDirective, DsIconComponent, DsButtonComponent } from '@primasoftllc/design-system/ui-kit';
 
 interface Vehicle {
   code: string;
@@ -152,7 +152,7 @@ export class TreeCustomExample {
   selection: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsTreeComponent, DsTreeNodeDirective, DsCheckboxComponent } from '@primasoftllc/design-system/angular';
+import { DsTreeComponent, DsTreeNodeDirective, DsCheckboxComponent } from '@primasoftllc/design-system/ui-kit';
 
 interface Model {
   id: string;
@@ -208,7 +208,7 @@ export class TreeSelectionExample {
   permissions: {
     language: 'typescript',
     code: `import { Component, signal } from '@angular/core';
-import { DsTreeComponent, DsTreeNodeDirective, DsSwitchComponent } from '@primasoftllc/design-system/angular';
+import { DsTreeComponent, DsTreeNodeDirective, DsSwitchComponent } from '@primasoftllc/design-system/ui-kit';
 
 interface Permission {
   id: string;
@@ -250,7 +250,7 @@ export class TreePermissionsExample {
   usage: {
     language: 'typescript',
     code: `import { Component } from '@angular/core';
-import { DsTreeComponent } from '@primasoftllc/design-system/angular';
+import { DsTreeComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-tree-usage',

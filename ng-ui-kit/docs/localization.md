@@ -15,7 +15,7 @@
 
 ```ts
 import { type ApplicationConfig } from '@angular/core';
-import { provideDsLocale } from '@primasoftllc/design-system/angular';
+import { provideDsLocale } from '@primasoftllc/design-system/ui-kit';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -61,7 +61,7 @@ export const appConfig: ApplicationConfig = {
 
 ```ts
 import { type ApplicationConfig, signal } from '@angular/core';
-import { type DsTranslationOverrides, provideDsLocale } from '@primasoftllc/design-system/angular';
+import { type DsTranslationOverrides, provideDsLocale } from '@primasoftllc/design-system/ui-kit';
 
 export const language = signal('ru-RU');
 export const translations = signal<DsTranslationOverrides>({});

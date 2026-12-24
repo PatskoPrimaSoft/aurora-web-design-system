@@ -3,7 +3,7 @@ import {
   DsButtonComponent,
   type DsButtonTone,
   type DsButtonSize,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'button-demo',

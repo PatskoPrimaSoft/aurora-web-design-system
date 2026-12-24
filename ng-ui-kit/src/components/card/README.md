@@ -5,7 +5,7 @@
 
 ```ts
 import { Component } from '@angular/core';
-import { DsCardComponent } from '@primasoftllc/design-system/angular';
+import { DsCardComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-route',

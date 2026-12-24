@@ -10,7 +10,7 @@ import {
   DsPanelComponent,
   DsPrefixDirective,
   DsSuffixDirective,
-} from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'aurora-object-picker-example',

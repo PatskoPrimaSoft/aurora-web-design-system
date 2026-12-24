@@ -12,7 +12,7 @@ export const hoverSnippets = {
   component: {
     language: 'typescript',
     code: `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DsButtonComponent } from '@primasoftllc/design-system/angular';
+import { DsButtonComponent } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'app-action-feedback',

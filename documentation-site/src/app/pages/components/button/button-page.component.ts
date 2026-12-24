@@ -7,8 +7,8 @@ import {
   DsFormFieldComponent,
   DsInputDirective,
   DsErrorDirective,
-} from '@primasoftllc/design-system/angular';
-import type { DsButtonSize, DsButtonTone } from '@primasoftllc/design-system/angular';
+} from '@primasoftllc/design-system/ui-kit';
+import type { DsButtonSize, DsButtonTone } from '@primasoftllc/design-system/ui-kit';
 import { ArticleLayoutComponent } from '../../../shared/article-layout/article-layout.component';
 import { CodeBlockComponent } from '../../../shared/code-block/code-block.component';
 import { SiteSettingsService } from '../../../site-settings.service';

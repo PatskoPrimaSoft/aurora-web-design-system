@@ -10,18 +10,18 @@
 
 ## Готово
 
-- [Tree](../../ng-ui-kit/src/components/tree/README.md) доступен через `/angular`.
+- [Tree](../../ng-ui-kit/src/components/tree/README.md) доступен через `/ui-kit`.
   На странице `/components/tree` в группе «Навигация» показаны раскрытие по ключам,
   навигация с клавиатуры, обновление данных и свой шаблон строки. Приложение
   хранит выбор и определяет зависимость прав. Дерево выводит все раскрытые строки.
 - [File picker](../../ng-ui-kit/src/components/file-picker/README.md) доступен через
-  `/angular`. Директива кнопки и Dropzone проверяют каждую попытку выбора целиком.
+  `/ui-kit`. Директива кнопки и Dropzone проверяют каждую попытку выбора целиком.
   Приложение хранит список, показывает ошибки и отправляет файлы. Сценарии с формой
   и удалением отдельных файлов показаны на `/components/file-picker`.
 - [Calendar](../../ng-ui-kit/src/components/calendar/README.md) и
   [Datepicker](../../ng-ui-kit/src/components/datepicker/README.md) доступны через
-  `/angular/datepicker`, [Timepicker](../../ng-ui-kit/src/components/timepicker/README.md)
-  через основной вход `/angular`. Приложение связывает даты и время и проверяет
+  `/ui-kit/datepicker`, [Timepicker](../../ng-ui-kit/src/components/timepicker/README.md)
+  через основной вход `/ui-kit`. Приложение связывает даты и время и проверяет
   порядок границ, как в примере `/components/timepicker#range`.
 - [Card](../../ng-ui-kit/src/components/card/README.md) доступна на `/components/card`
   в группе «Панели и попапы». Карточка оформляет содержимое, `tightPadding`
@@ -99,7 +99,7 @@
   дополнительная система запуска, кеширования и разбиения по файлам удалена.
   Инструкции — в [руководстве проверок](../../ng-ui-kit/tests/README.md).
 - Проведена ревизия публичного Angular API, примеров и проверок. Вход
-  `/angular/echarts` читает токены напрямую. Стили состояний и анимаций
+  `/ui-kit/echarts` читает токены напрямую. Стили состояний и анимаций
   Switch, Spinner, Skeleton и Toast находятся в Angular UI kit.
 - Проверки статей, иконок, решений по брейкпоинтам и расчёта палитры используют
   эталоны из `documentation-site/tests/fixtures/`. Для их запуска

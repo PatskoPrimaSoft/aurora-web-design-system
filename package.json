@@ -65,15 +65,15 @@
     "AGENTS.md"
   ],
   "exports": {
-    "./angular": {
+    "./ui-kit": {
       "types": "./dist/angular/core.d.mts",
       "default": "./dist/angular/core.mjs"
     },
-    "./angular/datepicker": {
+    "./ui-kit/datepicker": {
       "types": "./dist/angular/datepicker.d.mts",
       "default": "./dist/angular/datepicker.mjs"
     },
-    "./angular/echarts": {
+    "./ui-kit/echarts": {
       "types": "./dist/angular/echarts.d.mts",
       "default": "./dist/angular/echarts.mjs"
     },

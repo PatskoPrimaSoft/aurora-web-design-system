@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { DsBadgeComponent, DsChipListComponent, type DsChipListItem } from '@primasoftllc/design-system/angular';
+import { DsBadgeComponent, DsChipListComponent, type DsChipListItem } from '@primasoftllc/design-system/ui-kit';
 
 @Component({
   selector: 'labels-demo',

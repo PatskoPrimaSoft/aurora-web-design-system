@@ -22,7 +22,11 @@ test('Angular connection guide is readable, searchable and linkable with copyabl
   const guide=page.locator('#card-description');
   await expect(guide.getByRole('heading',{name:'4. Стили: angular.json',exact:true})).toBeVisible();
   await expect(guide.locator('pre').filter({hasText:'"styles"'})).toContainText('src/styles.scss');
-  await expect(guide.locator('pre').filter({hasText:'export class SaveExample'})).toContainText('DsButtonComponent');
+  const saveExample = guide.locator('pre').filter({hasText:'export class SaveExample'});
+  await expect(saveExample).toContainText('DsButtonComponent');
+  await expect(saveExample).toContainText('@primasoftllc/design-system/ui-kit');
+  await expect(guide.locator('pre').filter({hasText:'export function chartOption'}))
+    .toContainText('@primasoftllc/design-system/ui-kit/echarts');
   await guide.locator('.code-copy').first().click();
   await expect(guide.locator('.code-block').first().locator('[role=status]')).toContainText(/Скопировано|скопир/);
   for(const [theme,appearance,density]of [['DEFAULT','light','cozy'],['DEFAULT','dark','compact'],['RED2','light','cozy'],['RED2','dark','compact']])for(const width of [1440,390]){
