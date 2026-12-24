@@ -251,7 +251,11 @@ const cliCases = [];
   const cfg = JSON.parse(readFileSync(fileURLToPath(new URL('../naming.config.json', import.meta.url)), 'utf8'));
   const root = fileURLToPath(new URL('../../..', import.meta.url));
   const read = (f) => readFileSync(join(root, f), 'utf8');
-  const bundleCss = read('dist/styles.css'), tokensCss = read('dist/legacy-tokens.css'), bundleJs = ['core', 'datepicker', 'echarts'].map(name => read('dist/angular/' + name + '.mjs')).join('\n');
+  const bundleCss = read('dist/styles.css'), tokensCss = read('dist/legacy-tokens.css');
+  const { exports, imports } = JSON.parse(read('package.json'));
+  const bundleJs = Object.values({ ...exports, ...imports })
+    .filter(entry => entry.default?.startsWith('./dist/angular/'))
+    .map(entry => read(entry.default)).join('\n');
   for (const { old, new: next } of cfg.aliases ?? []) {
     const decl = new RegExp('--' + old + ':\\s*([^;]+);', 'g');
     const values = [...(bundleCss + tokensCss).matchAll(decl)].map((m) => m[1].trim());

@@ -14,7 +14,7 @@ import {
   signal,
   viewChildren,
 } from '@angular/core';
-import { DsLocaleService } from '../../locale/locale.service';
+import { DsLocaleService } from '#ds-locale';
 import { DsIconComponent } from '../icon/icon.component';
 import { DsTreeNodeDirective, type DsTreeKey, type DsTreeNode } from './tree-node.directive';
 import { TreeController, type TreeRow } from './tree.controller';

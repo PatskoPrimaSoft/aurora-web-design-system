@@ -16,6 +16,7 @@
 | `tools/` | Сборка библиотеки и проверки установленного пакета |
 | `tests/` | Проверки API, темы, документации и браузерного поведения |
 | `tests/consumers/` | Независимые приложения-потребители и общие примеры |
+| `packaging/` | Настройки ng-packagr, общей локализации и трёх публичных входов |
 | `tsconfig.lib.json` | Конфигурация partial compilation |
 
 ## Команды
@@ -39,6 +40,7 @@
 Выполняются из корня репозитория:
 
 ```sh
+mise exec -- npm run build:ui-kit-angular
 mise exec -- npm run build
 mise exec -- npm run check:angular
 mise exec -- npm run verify
@@ -57,7 +59,9 @@ mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-charts
 Основной вход — `@primasoftllc/design-system/ui-kit`. Графики подключаются
 через `@primasoftllc/design-system/ui-kit/echarts`, Datepicker и Calendar — через
 `@primasoftllc/design-system/ui-kit/datepicker` вместе с `@js-joda/core@^5.7.0`.
-Результат сборки находится в `dist/angular/` в корне репозитория.
+Сборка через `ng-packagr` создаёт модули в `dist/angular/fesm2022/` и декларации в
+`dist/angular/types/`. Подключайте их по публичным именам из `exports` корневого
+`package.json`. Для установки по-прежнему нужен один пакет дизайн-системы.
 
 `auroraChartChrome(host)` читает CSS-переменные с узла графика. При смене бренда,
 оформления или плотности вызовите его снова в обработчике `auroraWatchScopes` и обновите

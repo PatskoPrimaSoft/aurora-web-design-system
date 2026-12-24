@@ -5,7 +5,9 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "rootDir": "src",
-    "outDir": "../dist/angular/esm",
+    "paths": {
+      "#ds-locale": ["./src/locale/locale.service.ts"]
+    },
     "declaration": true,
     "stripInternal": true,
     "strict": true,

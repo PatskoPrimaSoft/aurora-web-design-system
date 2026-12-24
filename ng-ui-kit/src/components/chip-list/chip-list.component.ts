@@ -8,7 +8,7 @@ import {
   model,
   viewChildren,
 } from '@angular/core';
-import { DsLocaleService } from '../../locale/locale.service';
+import { DsLocaleService } from '#ds-locale';
 import { DsIconComponent } from '../icon/icon.component';
 
 export interface DsChipListItem {

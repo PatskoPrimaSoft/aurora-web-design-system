@@ -4,6 +4,7 @@
     "outDir": "../.tmp/karma/site",
     "types": ["jasmine"],
     "paths": {
+      "#ds-locale": ["../ng-ui-kit/src/locale/locale.service.ts"],
       "@primasoftllc/design-system/ui-kit": ["../ng-ui-kit/src/core.ts"]
     }
   },

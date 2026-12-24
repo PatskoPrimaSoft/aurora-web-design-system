@@ -1,0 +1,8 @@
+{
+  "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "../../.tmp/ng-package",
+  "lib": {
+    "entryFile": "../src/locale/locale.service.ts",
+    "flatModuleFile": "locale"
+  }
+}

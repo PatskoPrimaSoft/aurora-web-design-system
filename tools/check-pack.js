@@ -38,12 +38,16 @@ try {
   for (const file of ['dist/styles.css', 'dist/tokens.css', 'tokens.json']) {
     assert.ok(files.includes(file), file);
   }
-  for (const entry of ['core', 'datepicker', 'echarts']) {
-    for (const ext of ['mjs', 'd.mts']) {
-      const file = 'dist/angular/' + entry + '.' + ext;
-      assert.ok(files.includes(file), file);
+  const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+  for (const entry of ['./ui-kit', './ui-kit/datepicker', './ui-kit/echarts', '#ds-locale']) {
+    const { types, default: js } = manifest.exports[entry] ?? manifest.imports[entry];
+    for (const file of [js, types]) {
+      assert.ok(files.includes(file.slice(2)), file);
     }
   }
+  assert.ok(files.filter(file => file.startsWith('dist/angular/')).every(file =>
+    /^dist\/angular\/(?:fesm2022\/[^/]+\.mjs(?:\.map)?|types\/[^/]+\.d\.ts)$/.test(file)),
+    'Angular output contains only flat ES modules, maps and bundled types');
   assert.deepEqual(files.filter(file => /^(?:components|design-system\/components)\//.test(file)).sort(), [
     'components/src/components/charts/echartsTheme.d.mts',
     'components/src/components/charts/echartsTheme.js',

@@ -4,7 +4,7 @@ import {
   ElementRef, inject, InjectionToken, input, output, signal, type TemplateRef, untracked, viewChildren,
 } from '@angular/core';
 import { LocalDate } from '@js-joda/core';
-import { DsLocaleService } from '../../locale/locale.service';
+import { DsLocaleService } from '#ds-locale';
 import { isSelectable, monthWeeks, navigate } from './calendar-dates';
 import { calendarLocale } from './calendar-locale';
 import { calendarToday } from './calendar-today';

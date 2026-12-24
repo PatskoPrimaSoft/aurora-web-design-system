@@ -33,7 +33,9 @@ check('входы', () => {
   assert.equal(pkg.exports['./styles.css'], './dist/styles.css');
   assert.equal(pkg.exports['./tokens.css'], './dist/tokens.css');
   assert.equal(pkg.exports['./stylelint-config'], './lint/config.js');
-  assert.deepEqual(pkg.exports['./ui-kit'], {types:'./dist/angular/core.d.mts',default:'./dist/angular/core.mjs'});
+  assert.deepEqual(Object.keys(pkg.exports).filter(key => key.startsWith('./ui-kit')).sort(),
+    ['./ui-kit', './ui-kit/datepicker', './ui-kit/echarts']);
+  assert.ok(pkg.imports['#ds-locale'], 'общая локализация подключается внутри пакета');
 });
 check('peer-зависимости необязательны', () => {
   for (const dep of Object.keys(pkg.peerDependencies ?? {})) {
@@ -62,7 +64,7 @@ check('состав пакета', () => {
 });
 check('staging сохраняет контракт и не создаёт копии в корне', () => {
   const staged = JSON.parse(readFileSync(join(root, '.tmp/package/package.json'), 'utf8'));
-  for (const key of ['name','version','exports','main','types','peerDependencies','peerDependenciesMeta','publishConfig','files']) assert.deepEqual(staged[key], pkg[key], key);
+  for (const key of ['name','version','exports','imports','main','types','peerDependencies','peerDependenciesMeta','publishConfig','files']) assert.deepEqual(staged[key], pkg[key], key);
   assert.equal(staged.scripts, undefined, 'published package must not execute repository hooks');
   for (const path of ['fonts','assets/fonts','components','lint','tokens.json','tokens.css','docs/usage.md','docs/design.md','docs/tokens.md','docs/migration.md']) assert.equal(existsSync(join(root,path)),false,`generated root copy: ${path}`);
 });

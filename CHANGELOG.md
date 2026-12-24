@@ -5,6 +5,10 @@ Policy: [Versions and publishing](docs/release.md#versioning).
 
 ## [Unreleased]
 
+- UI kit собирается через `ng-packagr`. Имена импортов `/ui-kit`, `/ui-kit/datepicker`
+  и `/ui-kit/echarts` сохранены. Модули и декларации типов теперь поставляются
+  в формате Angular Package Format.
+
 - UI kit и сайт документации собираются на Angular 21.2.27 с Zone.js. В инструкции
   подключения добавлен `provideZoneChangeDetection()`. Публичные импорты и диапазоны
   peerDependencies сохранены на время перехода.

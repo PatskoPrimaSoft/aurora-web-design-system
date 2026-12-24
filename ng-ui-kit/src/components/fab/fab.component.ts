@@ -10,7 +10,7 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { DsLocaleService } from '../../locale/locale.service';
+import { DsLocaleService } from '#ds-locale';
 import { DsIconComponent } from '../icon/icon.component';
 import { DsSpinnerComponent } from '../spinner/spinner.component';
 import { DsTooltipDirective } from '../tooltip/tooltip.directive';

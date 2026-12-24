@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, input, NgZone, output } from '@angular/core';
-import { DsLocaleService } from '../../locale/locale.service';
+import { DsLocaleService } from '#ds-locale';
 import { ToastCardComponent } from './toast-card.component';
 import type { ToastEntry } from './toast.types';
 

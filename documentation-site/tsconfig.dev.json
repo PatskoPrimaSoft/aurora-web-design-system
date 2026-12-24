@@ -2,12 +2,13 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "paths": {
-      "@primasoftllc/design-system/ui-kit": ["../.tmp/documentation-site-resources/angular/core"],
+      "#ds-locale": ["../.tmp/documentation-site-resources/angular"],
+      "@primasoftllc/design-system/ui-kit": ["../.tmp/documentation-site-resources/angular/ui-kit"],
       "@primasoftllc/design-system/ui-kit/datepicker": [
-        "../.tmp/documentation-site-resources/angular/datepicker"
+        "../.tmp/documentation-site-resources/angular/ui-kit/datepicker"
       ],
       "@primasoftllc/design-system/ui-kit/echarts": [
-        "../.tmp/documentation-site-resources/angular/echarts"
+        "../.tmp/documentation-site-resources/angular/ui-kit/echarts"
       ]
     }
   }

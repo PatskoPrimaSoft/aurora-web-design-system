@@ -1,5 +1,5 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
-import { DsLocaleService } from '../../locale/locale.service';
+import { DsLocaleService } from '#ds-locale';
 import { DsButtonComponent } from '../button/button.component';
 import { DsIconComponent } from '../icon/icon.component';
 import { DsTooltipDirective } from '../tooltip/tooltip.directive';

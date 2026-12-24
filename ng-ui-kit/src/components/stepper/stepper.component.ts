@@ -13,7 +13,7 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
-import { DsLocaleService } from '../../locale/locale.service';
+import { DsLocaleService } from '#ds-locale';
 import { DsIconComponent } from '../icon/icon.component';
 import { type DsStep, DsStepContentDirective } from './step-content.directive';
 

@@ -4,6 +4,10 @@
     "outDir": "../.tmp/karma/ui-kit",
     "rootDir": "./src",
     "types": ["jasmine"],
+    "paths": {
+      "#ds-locale": ["./src/locale/locale.service.ts"],
+      "@primasoftllc/design-system/ui-kit": ["./src/core.ts"]
+    },
     "declaration": false
   },
   "angularCompilerOptions": {

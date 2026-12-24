@@ -1,5 +1,5 @@
 import { LocalDate } from '@js-joda/core';
-import type { DsCalendarLabels } from '../../locale/locale.service';
+import type { DsCalendarLabels } from '#ds-locale';
 
 // Intl форматирует момент времени. Полночь UTC сохраняет календарный день в любой зоне.
 const utc = (day: LocalDate) => day.toEpochDay() * 86_400_000;

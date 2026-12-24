@@ -5,7 +5,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgControl, type ControlValueAccessor } from '@angular/forms';
-import { DsLocaleService } from '../../locale/locale.service';
+import { DsLocaleService } from '#ds-locale';
 import { DsIconComponent } from '../icon/icon.component';
 import { DsPanelComponent } from '../panel/panel.component';
 import { DsTriggerDirective } from '../panel/panel-trigger.directive';

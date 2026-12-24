@@ -19,12 +19,12 @@ import {
   viewChildren,
 } from '@angular/core';
 import { LocalDate } from '@js-joda/core';
-import { DsLocaleService } from '../../locale/locale.service';
+import { DsLocaleService } from '#ds-locale';
 import { CALENDAR_NAVIGATION, DsCalendarComponent } from '../calendar/calendar.component';
 import { calendarToday } from '../calendar/calendar-today';
 import { calendarLocale } from '../calendar/calendar-locale';
 import { hasSelectableDay, isSelectable } from '../calendar/calendar-dates';
-import { DsIconComponent } from '../icon/icon.component';
+import { DsIconComponent } from '@primasoftllc/design-system/ui-kit';
 import * as navigation from './datepicker-navigation';
 import type {
   DsAnchorMonthPosition,

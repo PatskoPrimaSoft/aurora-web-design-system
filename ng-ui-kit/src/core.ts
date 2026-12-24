@@ -15,7 +15,7 @@ export {
   type DsLocaleConfig,
   type DsTranslations,
   type DsTranslationOverrides,
-} from './locale/locale.service';
+} from '#ds-locale';
 export { DsAccordionComponent } from './components/accordion/accordion.component';
 export { DsExpansionPanelComponent } from './components/accordion/expansion-panel.component';
 export { DsExpansionContentDirective } from './components/accordion/expansion-content.directive';

@@ -26,17 +26,8 @@ function run(script, args = [], cwd = root) {
   });
 }
 
-// A clean package build replaces dist/angular. Keep the dev server's watched files
-// in their own directory for the lifetime of the server.
 const buildAngular = () =>
-  mode === 'dev'
-    ? run(join(root, 'node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js'), [
-        '-p',
-        join(root, 'ng-ui-kit/tsconfig.lib.json'),
-        '--outDir',
-        join(root, '.tmp/documentation-site-resources/angular'),
-      ])
-    : run(join(root, 'ng-ui-kit/tools/build-angular.mjs'));
+  run(join(root, 'ng-ui-kit/tools/build-angular.mjs'), mode === 'dev' ? ['--dev'] : []);
 buildDesignSystem();
 buildTokenPage();
 await buildAngular();

@@ -247,7 +247,9 @@ Disclosure сохраняет оформление того места, для �
   с установленным пакетом; в корень репозитория шрифты не копируются.
 - Angular-библиотека для dev-сервера — `.tmp/documentation-site-resources/angular/`,
   для production-сборки и упаковки — `dist/angular/`. В обоих случаях
-  Angular-компилятор использует `ng-ui-kit/tsconfig.lib.json`.
+  `ng-packagr` использует `ng-ui-kit/tsconfig.lib.json` и конфигурацию из
+  `ng-ui-kit/packaging/`. Для dev-сервера готовая сборка копируется из
+  `.tmp/ng-package-dev/`. При ошибке компиляции предыдущая сборка остаётся доступной.
 
 Это генерируемые, игнорируемые Git файлы. Исходники редактируются только
 в `design-system/` и `ng-ui-kit/src/`, исходники сайта — в `documentation-site/src/`.

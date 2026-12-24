@@ -2,7 +2,7 @@ import {
   booleanAttribute, ChangeDetectionStrategy, Component, computed, ElementRef, inject, input,
   output, signal, viewChild,
 } from '@angular/core';
-import { DsLocaleService } from '../../locale/locale.service';
+import { DsLocaleService } from '#ds-locale';
 import { DsIconComponent } from '../icon/icon.component';
 import { type DsFileRejection, fileLimit, FilePickerController } from './file-picker.controller';
 
