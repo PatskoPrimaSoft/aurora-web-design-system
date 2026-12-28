@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
-import { pageViolations } from './accessibility.mjs';
+import { pageViolations, waitForCssTransitions } from './accessibility.mjs';
 import { join } from 'node:path';
 import { articles, iconNames } from './fixtures/articles.mjs';
 
@@ -852,6 +852,10 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
             await expect(fuelLine(darkColors[0])).toBeAttached();
             await expect(line(darkColors[0])).toHaveCount(0);
             await setting.selectOption(appearance);
+            await expect(page.locator('#ready-interface')).toHaveAttribute(
+              'data-ds-appearance',
+              appearance,
+            );
           }
           await maz.press('Enter');
           await expect(line(colors[0])).toBeAttached();
@@ -873,6 +877,8 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
             .evaluateAll((items) => items.map((el) => getComputedStyle(el).backgroundColor));
           assert.equal(new Set(swatches).size, 8);
           assert.ok(swatches.every((color) => color !== 'rgba(0, 0, 0, 0)'));
+          // Chart data updates before the hovered legend button finishes changing theme.
+          await waitForCssTransitions(page.locator('.chart-legend'));
         } else {
           const full = page.locator('#ready-interface');
           const compact = page.locator('#compact-interface');

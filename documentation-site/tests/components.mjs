@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
-import { pageViolations } from './accessibility.mjs';
+import { pageViolations, waitForCssTransitions } from './accessibility.mjs';
 
 export async function checkTreePage({ page, url, modes }) {
   const basic = page.locator('#tree-basic-demo');
@@ -69,9 +69,6 @@ export async function checkFilePickerPage({ page, url, modes }) {
   const disabled = page.locator('#file-picker-disabled-demo');
   const pickerButton = disabled.locator('button[dsFilePicker]');
   const dropzoneButton = disabled.locator('ds-file-dropzone button');
-  const transitionCount = (demo) =>
-    demo.getAnimations({ subtree: true }).filter((animation) => animation instanceof CSSTransition)
-      .length;
   const choose = async (button, name, key) => {
     const [chooser] = await Promise.all([
       page.waitForEvent('filechooser', { timeout: 5000 }),
@@ -123,7 +120,7 @@ export async function checkFilePickerPage({ page, url, modes }) {
       await expect(pickerButton).toBeEnabled();
       await expect(dropzoneButton).toBeEnabled();
       // The controls become enabled before their foreground and background colors settle.
-      await expect.poll(() => disabled.evaluate(transitionCount)).toBe(0);
+      await waitForCssTransitions(disabled);
       assert.equal(
         await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
         false,
