@@ -3,8 +3,9 @@ import { chromium, firefox, webkit, expect } from '@playwright/test';
 import { createSiteFixture } from './fixture.mjs';
 
 for (const engine of [chromium, firefox, webkit]) {
-  const { page, url, modes, errors, close } = await createSiteFixture(engine);
+  const fixture = await createSiteFixture(engine);
   try {
+    const { page, url, modes, errors } = await fixture.openSession();
     for (const [theme, appearance, density] of modes) {
       const params = new URLSearchParams({ theme, appearance, density });
       await page.goto(url + 'components/menu/?' + params);
@@ -54,6 +55,6 @@ for (const engine of [chromium, firefox, webkit]) {
     assert.deepEqual(errors, []);
     console.log('documentation-site: menu and select passed in ' + engine.name());
   } finally {
-    await close();
+    await fixture.close();
   }
 }

@@ -39,15 +39,24 @@ mise exec -- npm run check:angular
 
 `npm test` builds the package before checking lint, design tokens, documentation,
 Angular contracts and release rules. The two Karma commands run library and site
-unit tests. Use [the consumer instructions](ng-ui-kit/tests/README.md) to prepare
-the offline dependencies for installed Angular apps. For a full local run install
-the Playwright browsers and run `mise exec -- npm run verify`.
+unit tests. Each [consumer app](ng-ui-kit/tests/README.md) installs its locked
+dependencies once in a temporary directory. Missing dependencies can be fetched
+from the registry. The UI kit tarball itself is installed offline.
+
+Install the browsers with `mise exec -- npx playwright install chromium firefox webkit`.
+Use `mise exec -- npm run verify -- --list` to print the plan without executing it.
+For a full run use `mise exec -- npm run verify`. Each step reports its duration.
+The full run includes the build and the checks above.
 
 ### Independent CI groups
 
 CI runs `node tools/verify.mjs build` once. The following jobs use that build.
 To reproduce one job locally, run `mise exec -- npm run build` first, then
 `mise exec -- node tools/verify.mjs <group>`.
+The catalogue group uses the existing `dist/` files. Rebuild after changing
+tokens, styles or library sources. The standalone `build:pages` command always
+builds these dependencies from source. For individual browser checks see
+[site checks](documentation-site/README.md#проверка-сайта).
 
 | Group | Coverage |
 | --- | --- |

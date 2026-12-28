@@ -46,12 +46,10 @@ mise exec -- npm run check:angular
 mise exec -- npm run verify
 ```
 
-Для подготовки кеша перед проверками потребителей:
-
-```sh
-mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-base
-mise exec -- npm ci --prefix ng-ui-kit/tests/consumers/angular-charts
-```
+Отдельно устанавливать зависимости в `tests/consumers/` не нужно.
+`check:angular` готовит каждое приложение в отдельной временной папке.
+Для зависимостей из lock-файла npm использует кеш и при необходимости реестр.
+Сам архив UI kit устанавливается с `--offline`.
 
 ## Подключение и общие ресурсы
 

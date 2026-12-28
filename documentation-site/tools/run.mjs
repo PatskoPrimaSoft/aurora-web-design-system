@@ -3,7 +3,7 @@ import { watch } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { buildTokenPage } from './build-token-page.mjs';
-import { buildDesignSystem } from '../../tools/build-design-system.mjs';
+import { buildDesignSystem, prepareSiteStyles } from '../../tools/build-design-system.mjs';
 import { pagesBaseHref, preparePages } from '../../tools/pages.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -11,6 +11,7 @@ const site = join(root, 'documentation-site');
 const mode = process.argv[2];
 if (!['dev', 'build', 'pages'].includes(mode)) throw new Error('Expected dev, build or pages');
 const baseHref = mode === 'pages' ? pagesBaseHref(process.argv[3]) : undefined;
+const fromBuild = mode === 'pages' && process.argv[4] === '--from-build';
 
 const children = new Set();
 function run(script, args = [], cwd = root) {
@@ -28,9 +29,11 @@ function run(script, args = [], cwd = root) {
 
 const buildAngular = () =>
   run(join(root, 'ng-ui-kit/tools/build-angular.mjs'), mode === 'dev' ? ['--dev'] : []);
-buildDesignSystem();
+// CI and verify already prepared dist. Standalone and release builds always start from sources.
+if (fromBuild) prepareSiteStyles();
+else buildDesignSystem();
 buildTokenPage();
-await buildAngular();
+if (!fromBuild) await buildAngular();
 
 const watchers = [];
 let timer;

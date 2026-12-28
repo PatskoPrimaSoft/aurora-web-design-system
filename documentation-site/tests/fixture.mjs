@@ -82,24 +82,29 @@ export async function createSiteFixture(engine = chromium) {
     browser = await engine.launch({
       channel: engine === chromium ? process.env.PLAYWRIGHT_CHANNEL || undefined : undefined,
     });
+  } catch (error) {
+    await close();
+    throw error;
+  }
+  const url = `http://127.0.0.1:${server.address().port}${base}`;
+  const modes = [
+    ['DEFAULT', 'light', 'cozy'],
+    ['DEFAULT', 'dark', 'compact'],
+    ['RED2', 'light', 'cozy'],
+    ['RED2', 'dark', 'compact'],
+  ];
+
+  // Keep the server and browser warm, but never share storage, clocks or focus between checks.
+  async function openSession() {
     const context = await browser.newContext({ viewport: { width: 1472, height: 1000 } });
     const page = await context.newPage();
-    const url = `http://127.0.0.1:${server.address().port}${base}`;
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('response', (response) => {
       if (response.status() === 404 && response.url() === url + 'missing-page') return;
       if (response.status() >= 400) errors.push(`${response.status()}: ${response.url()}`);
     });
-    const modes = [
-      ['DEFAULT', 'light', 'cozy'],
-      ['DEFAULT', 'dark', 'compact'],
-      ['RED2', 'light', 'cozy'],
-      ['RED2', 'dark', 'compact'],
-    ];
-    return { root, page, url, modes, browser, errors, close };
-  } catch (error) {
-    await close();
-    throw error;
+    return { root, page, url, modes, browser, errors, close: () => context.close() };
   }
+  return { openSession, close };
 }

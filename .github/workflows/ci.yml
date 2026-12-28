@@ -102,6 +102,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+          cache-dependency-path: ${{ matrix.group == 'angular' && '**/package-lock.json' || 'package-lock.json' }}
       - uses: jdx/mise-action@v5
         if: matrix.group == 'components'
       - run: npm ci
@@ -110,11 +111,6 @@ jobs:
           name: build
           path: .tmp/build-input
       - run: tar -xf .tmp/build-input/build.tar
-      - name: Prepare Angular consumer caches
-        if: matrix.group == 'angular'
-        run: |
-          npm ci --prefix ng-ui-kit/tests/consumers/angular-base
-          npm ci --prefix ng-ui-kit/tests/consumers/angular-charts
       - name: Install catalogue browsers
         if: matrix.group == 'catalogue'
         run: npx playwright install --with-deps chromium firefox webkit

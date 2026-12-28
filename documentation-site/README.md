@@ -335,7 +335,9 @@ Workflow `.github/workflows/pages.yml` получает базовый путь 
 Существующие браузерные проверки сайта запускаются командами ниже.
 
 `npm run verify` включает форматирование, сборку и браузерную проверку Angular-сайта.
-В CI группа `catalogue` дополнительно проверяет Menu и Select в Chromium, Firefox и WebKit
+Группа `catalogue` использует готовые стили и UI kit из общей сборки. Отдельная
+команда `build:pages` и публикация сайта из тега собирают зависимости заново.
+В группу также входит проверка Menu и Select в Chromium, Firefox и WebKit
 (`node documentation-site/tests/compat.mjs`). Отдельные шаги запускаются из корня.
 
 ```sh
@@ -348,12 +350,13 @@ node documentation-site/tests/smoke.mjs
 
 - `tests/articles.mjs` — содержание статей, режимы и примеры;
 - `tests/guides.mjs` — инструкции Angular и решения по миграции: текст, код, ссылки и адаптивность;
-- `tests/accessibility.mjs` — общая проверка доступности с узким исключением для временных отметок;
+- `tests/accessibility.mjs` — общая проверка доступности с помощью axe;
 - `tests/tokens.mjs` — справочник токенов, фильтры и копирование;
 - `tests/shell.mjs` — прямые ссылки Pages, перезагрузка, оболочка, навигация и оглавление;
 - `tests/components.mjs` — страницы компонентов и их интерактивные примеры;
 - `tests/compat.mjs` — клавиатура и возврат фокуса в Menu, выбор в Select, валидация, отправка и сброс формы на узком экране в четырёх режимах и трёх браузерах;
-- `tests/fixture.mjs` — общий сервер и браузер с единым закрытием ресурсов.
+- `tests/fixture.mjs` — общий сервер и браузер с изолированным контекстом для каждого сценария;
+- `tests/plan.mjs` — выбор групп и статей без повторных запусков.
 
 Ожидаемые результаты хранятся в `tests/fixtures/`. Для 19 статей
 в `articles.mjs` зафиксированы заголовки, начало дополнительных разделов,
@@ -361,10 +364,15 @@ node documentation-site/tests/smoke.mjs
 заголовки и решения из таблицы миграции. При намеренном изменении правил
 обновляйте соответствующие ожидания вручную. Результаты не извлекаются из проверяемого шаблона.
 
-Без аргументов `smoke.mjs` выполняет все группы, как и раньше. После сборки
-можно запустить только нужные проверки, не меняя тестовые файлы:
+Без аргументов `smoke.mjs` выполняет все группы последовательно. В `verify` одновременно
+работают две проверки. При отладке можно указать `--workers=1` или `--workers=2`.
+Аргумент `--list` выводит план без запуска браузера. Каждая статья проверяется отдельно.
+Сокращение `components` включает Icon, Button, FAB, Checkbox, Spinner, Form field, Tabs,
+Badge и Chip list. Отдельно указанные группы не повторяются.
 
 ```sh
+node documentation-site/tests/smoke.mjs --list
+node documentation-site/tests/smoke.mjs button fab --workers=2
 node documentation-site/tests/smoke.mjs shell tokens
 node documentation-site/tests/smoke.mjs guides articles
 node documentation-site/tests/smoke.mjs components

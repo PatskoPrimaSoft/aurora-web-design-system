@@ -996,7 +996,7 @@ export async function checkTooltipPage({ page, url, modes }) {
 }
 
 /** Public component pages: behaviour and documentation, independent of shell smoke checks. */
-export async function checkComponents({ page, url, modes }) {
+export async function checkIconPage({ page, url, modes }) {
   for (const width of [1472, 390]) {
     await page.setViewportSize({ width, height: 1000 });
     for (const [theme, appearance, density] of modes) {
@@ -1077,13 +1077,6 @@ export async function checkComponents({ page, url, modes }) {
   await page.goto(url + 'components/icon#rotation');
   await expect(page.locator('#rotation')).toBeFocused();
   await expect(page.locator('.page-contents a[aria-current="location"]')).toHaveText('Поворот');
-  await checkButtonPage({ page, url, modes });
-  await checkFabPage({ page, url, modes });
-  await checkCheckboxPage({ page, url, modes });
-  await checkSpinnerPage({ page, url, modes });
-  await checkFormFieldPage({ page, url, modes });
-  await checkTabsPage({ page, url, modes });
-  await checkLabelPages({ page, url, modes });
 }
 
 export async function checkLabelPages({ page, url, modes }) {
@@ -1183,7 +1176,8 @@ export async function checkTabsPage({ page, url, modes }) {
   }
 }
 
-async function checkButtonPage({ page, url, modes }) {
+export async function checkButtonPage({ page, url, modes }) {
+  await page.clock.install();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const width of [1472, 390]) {
     await page.setViewportSize({ width, height: 1000 });
@@ -1258,10 +1252,8 @@ async function checkButtonPage({ page, url, modes }) {
 
       const save = page.getByRole('button', { name: 'Сохранить изменения', exact: true });
       const before = await save.boundingBox();
-      const saveTime = new Date();
-      // The clock starts ticking on install. Start an hour earlier so pauseAt moves forward.
-      await page.clock.install({ time: new Date(saveTime.getTime() - 60 * 60 * 1000) });
-      await page.clock.pauseAt(saveTime);
+      const now = await page.evaluate(() => Date.now());
+      await page.clock.pauseAt(now + 60_000);
       await save.click();
       await expect(save).toHaveAttribute('aria-busy', 'true');
       await expect(save).toHaveAttribute('aria-disabled', 'true');
@@ -1316,7 +1308,7 @@ async function checkButtonPage({ page, url, modes }) {
   await page.setViewportSize({ width: 1472, height: 1000 });
 }
 
-async function checkFabPage({ page, url, modes }) {
+export async function checkFabPage({ page, url, modes }) {
   for (const width of [1472, 390]) {
     await page.setViewportSize({ width, height: 1000 });
     for (const [theme, appearance, density] of modes) {
@@ -1455,6 +1447,8 @@ export async function checkCheckboxPage({ page, url, modes }) {
 }
 
 export async function checkSpinnerPage({ page, url, modes }) {
+  // Install before Angular loads so Zone.js observes the test timers.
+  await page.clock.install();
   for (const width of [1472, 390]) {
     await page.setViewportSize({ width, height: 1000 });
     for (const [theme, appearance, density] of modes) {
@@ -1487,6 +1481,8 @@ export async function checkSpinnerPage({ page, url, modes }) {
         [48, 48],
       ]);
       const refresh = page.locator('#spinner-basic-demo button');
+      const now = await page.evaluate(() => Date.now());
+      await page.clock.pauseAt(now + 60_000);
       await refresh.click();
       await expect(page.locator('#spinner-basic-demo ds-spinner')).toHaveAccessibleName(
         'Обновление отчёта',
@@ -1496,17 +1492,20 @@ export async function checkSpinnerPage({ page, url, modes }) {
         'true',
       );
       await expect(refresh).toBeFocused();
+      await page.clock.runFor(1500);
       await expect(page.locator('#spinner-basic-demo p[role="status"]')).toHaveText(
         'Обновление завершено.',
       );
       await expect(page.locator('#spinner-basic-demo ds-spinner')).toHaveCount(0);
       const retry = page.locator('#spinner-retry-demo button');
       await retry.click();
+      await page.clock.runFor(1200);
       await expect(page.locator('#spinner-retry-demo p[role="status"]')).toContainText(
         'Не удалось',
       );
       await expect(retry).toHaveText('Повторить загрузку');
       await retry.click();
+      await page.clock.runFor(1200);
       await expect(page.locator('#spinner-retry-demo p[role="status"]')).toHaveText(
         'Отчёт загружен.',
       );
@@ -1514,9 +1513,13 @@ export async function checkSpinnerPage({ page, url, modes }) {
       const long = page.getByRole('button', { name: 'Длинная операция · 1500 ms', exact: true });
       await long.click();
       const delayed = page.locator('#spinner-delay-demo ds-spinner');
+      await page.clock.runFor(499);
       await expect(delayed.locator('[data-ds-spinner-ring]')).toHaveCount(0);
+      await page.clock.runFor(1);
       await expect(delayed).toHaveRole('status');
+      await page.clock.runFor(1000);
       await expect(delayed).toHaveCount(0);
+      await page.clock.resume();
       const decorative = page.locator('#spinner-accessibility-demo [role="status"] ds-spinner');
       await expect(decorative).toHaveAttribute('aria-hidden', 'true');
       await page.emulateMedia({ reducedMotion: 'reduce' });

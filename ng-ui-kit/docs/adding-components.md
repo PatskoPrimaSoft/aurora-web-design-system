@@ -129,9 +129,9 @@ mise exec -- npm run check:angular
 ```
 
 `build` готовит библиотеку и пакет в `.tmp/package/`. `check:angular` устанавливает
-tarball без сети в независимые приложения и запускает production AOT и браузерные
-проверки. До первого запуска подготовьте кеши по
-[инструкции UI kit](../README.md#команды). Чтобы получить локальный tarball после
+зависимости двух тестовых приложений из кеша npm или реестра, затем устанавливает
+сам архив без сети и запускает production AOT и браузерные проверки.
+Чтобы получить локальный tarball после
 сборки, выполните `mise exec -- npm pack ./.tmp/package --ignore-scripts` из корня репозитория.
 
 Проверьте четыре режима: DEFAULT/light/cozy, DEFAULT/dark/compact,

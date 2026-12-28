@@ -42,10 +42,18 @@ const groups = {
     ],
     [
       "documentation-site-build",
-      ["documentation-site/tools/run.mjs", "pages", "/site-check/"],
+      [
+        "documentation-site/tools/run.mjs",
+        "pages",
+        "/site-check/",
+        "--from-build",
+      ],
     ],
     ["documentation-site-unit", ["ng-ui-kit/tools/test-unit.mjs", "site"]],
-    ["documentation-site-browser", ["documentation-site/tests/smoke.mjs"]],
+    [
+      "documentation-site-browser",
+      ["documentation-site/tests/smoke.mjs", "--workers=2"],
+    ],
     ["documentation-site-compat", ["documentation-site/tests/compat.mjs"]],
   ],
   angular: [
@@ -62,26 +70,41 @@ const groups = {
 export const verificationGroups = Object.keys(groups);
 export const verificationSteps = Object.values(groups).flat();
 export function stepsForGroup(group) {
-  if (!group) return verificationSteps;
+  if (group === undefined) return verificationSteps;
   if (!Object.hasOwn(groups, group))
     throw Error("Unknown verify group: " + group);
   return groups[group];
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const group = process.argv[2];
-  for (const [name, args] of stepsForGroup(group)) {
-    console.log(`\nverify: ${name}`);
-    const run = spawnSync(process.execPath, args, {
+  const args = process.argv.slice(2);
+  const list = args.includes("--list");
+  const requested = args.filter((arg) => arg !== "--list");
+  if (requested.length > 1) throw Error("Specify a single verification group");
+  const steps = stepsForGroup(requested[0]);
+  const start = performance.now();
+  const elapsed = (since) =>
+    ((performance.now() - since) / 1000).toFixed(1) + "s";
+  for (const [index, [name, command]] of steps.entries()) {
+    const label = `verify: [${index + 1}/${steps.length}] ${name}`;
+    if (list) {
+      console.log(label, "node", ...command);
+      continue;
+    }
+    console.log("\n" + label);
+    const stepStart = performance.now();
+    const run = spawnSync(process.execPath, command, {
       cwd: root,
       stdio: "inherit",
     });
     if (run.error || run.signal || run.status !== 0) {
       console.error(
-        `verify: ${name} failed (${run.error?.message ?? run.signal ?? run.status})`,
+        `${label} failed after ${elapsed(stepStart)} (${run.error?.message ?? run.signal ?? run.status})`,
       );
       process.exit(run.status || 1);
     }
+    console.log(`${label} passed in ${elapsed(stepStart)}`);
   }
-  console.log("\nverify: all checks passed");
+  if (!list)
+    console.log(`\nverify: ${steps.length} checks passed in ${elapsed(start)}`);
 }

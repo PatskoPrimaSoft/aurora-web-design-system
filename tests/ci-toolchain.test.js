@@ -11,6 +11,8 @@ assert.match(workflow,/if \[ "\$registry_state" = present \]; then[\s\S]*else\s+
 assert.match(workflow,/npm publish \.\/\.tmp\/package --ignore-scripts/,'CI must publish the verified staging directory without rebuilding');
 assert.match(workflow,/group: \[components, catalogue, angular\]/,'three independent verification jobs');
 assert.match(workflow,/fail-fast: false/,'one failed group must not cancel others');
+assert.doesNotMatch(workflow,/npm ci --prefix ng-ui-kit\/tests\/consumers/,'install each fixture once, in its isolated workspace');
+assert.match(workflow,/cache-dependency-path: .*matrix\.group == 'angular'.*\*\*\/package-lock\.json/,'cache Angular dependencies by root and fixture locks');
 assert.match(workflow,/name: Upload diagnostics[\s\S]*?\.tmp\/migration\/angular\//,'keep Angular consumer install and build logs on failure');
 assert.match(workflow,/tar -cf \.tmp\/build\.tar dist \.tmp\/package design-system\/tokens\/scoped\.css design-system\/lint\/tokens\.allowed\.json\s*$/m,'shared build contains only package outputs, scoped CSS and allowlist');
 assert.match(workflow,/needs: \[plan, build, checks\]/,'certification must wait for every verification job');

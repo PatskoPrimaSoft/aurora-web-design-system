@@ -6,6 +6,8 @@ import {
   stepsForGroup,
 } from "../tools/verify.mjs";
 import browserConfig from "../playwright.config.mjs";
+import { planSiteChecks } from "../documentation-site/tests/plan.mjs";
+import { articles } from "../documentation-site/tests/fixtures/articles.mjs";
 
 const pkg = JSON.parse(
   readFileSync(new URL("../package.json", import.meta.url), "utf8"),
@@ -58,11 +60,69 @@ const [, siteBuild] = stepsForGroup("catalogue").find(
   ([name]) => name === "documentation-site-build",
 );
 assert.equal(
-  "node " + siteBuild.slice(0, -1).join(" "),
+  "node " + siteBuild.slice(0, -2).join(" "),
   pkg.scripts["build:pages"],
   "CI must exercise the same static build as the Pages workflow",
 );
-assert.equal(siteBuild.at(-1), "/site-check/");
+assert.deepEqual(siteBuild.slice(-2), ["/site-check/", "--from-build"]);
+assert.ok(!pkg.scripts["build:pages"].includes("--from-build"));
+const [, smoke] = stepsForGroup("catalogue").find(
+  ([name]) => name === "documentation-site-browser",
+);
+const { tasks, workers } = planSiteChecks(smoke.slice(1));
+const names = tasks.map(({ name }) => name);
+assert.equal(workers, 2);
+assert.equal(new Set(names).size, names.length);
+assert.deepEqual(
+  names.filter((name) => name.startsWith("articles/")),
+  Object.keys(articles).map((slug) => "articles/" + slug),
+);
+const focused = planSiteChecks([
+  "components",
+  "checkbox",
+  "spinner",
+  "--workers=1",
+]);
+assert.equal(focused.workers, 1);
+assert.deepEqual(
+  focused.tasks.map(({ name }) => name),
+  [
+    "icon",
+    "button",
+    "fab",
+    "checkbox",
+    "spinner",
+    "form-field",
+    "tabs",
+    "labels",
+  ],
+);
+for (const { name } of focused.tasks) assert.ok(names.includes(name), name);
+assert.deepEqual(
+  planSiteChecks(["--pages=colors"]).tasks.map(({ name }) => name),
+  names.filter(
+    (name) => !name.startsWith("articles/") || name === "articles/colors",
+  ),
+  "An article filter without explicit groups keeps the other default checks",
+);
+assert.deepEqual(
+  planSiteChecks([
+    "articles",
+    "--pages=colors,colors,shape",
+    "articles/shape",
+  ]).tasks.map(({ name }) => name),
+  ["articles/colors", "articles/shape"],
+);
+assert.throws(
+  () => planSiteChecks(["articles", "--pages=unknown"]),
+  /Unknown article/,
+);
+assert.throws(
+  () => planSiteChecks(["tree", "--pages=colors"]),
+  /articles group/,
+);
+assert.throws(() => planSiteChecks(["--workers=0"]), /workers/);
+assert.throws(() => planSiteChecks(["unknown"]), /Unknown site test/);
 const pages = readFileSync(
   new URL("../.github/workflows/pages.yml", import.meta.url),
   "utf8",
@@ -96,6 +156,7 @@ for (const [group, project] of [
   assert.ok(browserConfig.projects.some((p) => p.name === project));
 }
 assert.throws(() => stepsForGroup("unknown"), /Unknown verify group/);
+assert.throws(() => stepsForGroup(""), /Unknown verify group/);
 assert.equal(
   browserConfig.projects.find((project) => project.name === "angular").workers,
   1,

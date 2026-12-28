@@ -1,7 +1,24 @@
-import{spawnSync}from'node:child_process';import{mkdtempSync,mkdirSync,readFileSync,writeFileSync,copyFileSync,readdirSync,rmSync,existsSync,realpathSync}from'node:fs';import{tmpdir}from'node:os';import{join,dirname,resolve,relative,isAbsolute}from'node:path';import{fileURLToPath}from'node:url';import{createRequire}from'node:module';import assert from'node:assert/strict';
-import{serveRoot}from'../../tools/serve-root.mjs';import{chromium,expect}from'@playwright/test';
-import{assertAngularButton}from'./check-angular-button.mjs';
-const toolRoot=fileURLToPath(new URL('../../',import.meta.url));
+import { spawnSync } from 'node:child_process';
+import {
+  mkdtempSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+  copyFileSync,
+  readdirSync,
+  rmSync,
+  existsSync,
+  realpathSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname, resolve, relative, isAbsolute } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
+import { serveRoot } from '../../tools/serve-root.mjs';
+import { chromium, expect } from '@playwright/test';
+import { assertAngularButton } from './check-angular-button.mjs';
+const toolRoot = fileURLToPath(new URL('../../', import.meta.url));
 const supportedConsumers = ['base', 'charts'];
 export function validateConsumerInputs(root = toolRoot) {
   const { devDependencies } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
@@ -40,31 +57,124 @@ export function validateConsumerInputs(root = toolRoot) {
   }
 }
 
-function npmCli(){const base=dirname(process.execPath);const candidates=[process.env.npm_execpath,join(base,'node_modules/npm/bin/npm-cli.js'),join(base,'../lib/node_modules/npm/bin/npm-cli.js')].filter(Boolean);const path=candidates.find(existsSync);if(!path)throw Error('Cannot locate npm CLI; run through npm run check:angular');return path;}
-function npm(args,cwd,log){const result=spawnSync(process.execPath,[npmCli(),...args],{cwd,encoding:'utf8',maxBuffer:64*1024*1024,env:{...process.env,NG_CLI_ANALYTICS:'false'}});if(log)writeFileSync(log,(result.stdout??'')+(result.stderr??''));if(result.error||result.status!==0)throw Error(`${cwd}: npm ${args.join(' ')} failed (${result.status}): ${result.error?.message??result.stdout+result.stderr}`);return result.stdout;}
-function copy(from,to){mkdirSync(to,{recursive:true});for(const entry of readdirSync(from,{withFileTypes:true})){if(['node_modules','dist','.angular'].includes(entry.name))continue;const source=join(from,entry.name),target=join(to,entry.name);if(entry.isDirectory())copy(source,target);else copyFileSync(source,target);}}
-export async function checkAngular({root=toolRoot,tarball,workRoot,consumerNames=supportedConsumers}={}){
- assert.ok(consumerNames.length && consumerNames.every(name=>supportedConsumers.includes(name)), 'Unknown Angular consumer');
- validateConsumerInputs(root);
- const parent=resolve(workRoot??tmpdir());mkdirSync(parent,{recursive:true});const work=mkdtempSync(join(parent,'aurora-angular-'));const servers=[];
- const close=async()=>{for(const served of servers){served.server.closeAllConnections();await new Promise(r=>served.server.close(r));}const rel=relative(parent,resolve(work));if(rel==='..'||rel.startsWith('..')||isAbsolute(rel)||!rel.startsWith('aurora-angular-'))throw Error('Unsafe Angular consumer cleanup');rmSync(work,{recursive:true,force:true});};
- try{
-  const logRoot=join(root,'.tmp/migration/angular');mkdirSync(logRoot,{recursive:true});
-  if(!tarball){const packed=JSON.parse(npm(['pack','--json','--ignore-scripts','--pack-destination',work],join(root,'.tmp/package')))[0];tarball=join(work,packed.filename);}
-  const result={close,work};
-  for(const name of consumerNames){
-   const consumer=join(work,name);copy(join(root,'ng-ui-kit/tests/consumers/angular-'+name),consumer);
-   npm(['ci','--offline','--no-audit','--no-fund'],consumer,join(logRoot,name+'-install.log'));
-   npm(['install','--offline','--ignore-scripts','--no-audit','--no-fund',resolve(tarball)],consumer,join(logRoot,name+'-package.log'));
-   assert.equal(realpathSync(join(consumer,'node_modules/@primasoftllc/design-system')),join(realpathSync(consumer),'node_modules/@primasoftllc/design-system'),'installed package must be a real tarball directory, not a source link');
-   if(name==='base'){const req=createRequire(join(consumer,'package.json'));assert.throws(()=>req.resolve('echarts'),{code:'MODULE_NOT_FOUND'});}
-   npm(['run','build'],consumer,join(logRoot,name+'-build.log'));
-   const served=await serveRoot(join(consumer,'dist/browser'));servers.push(served);result[name+'Url']=served.url;result[name+'Root']=consumer;
-   console.log(`angular-consumer: ${name} offline tarball install and optimized AOT build passed`);
-  }
-  return result;
- }catch(error){await close();throw error;}
+function npmCli() {
+  const base = dirname(process.execPath);
+  const candidates = [
+    process.env.npm_execpath,
+    join(base, 'node_modules/npm/bin/npm-cli.js'),
+    join(base, '../lib/node_modules/npm/bin/npm-cli.js'),
+  ].filter(Boolean);
+  const path = candidates.find(existsSync);
+  if (!path) throw Error('Cannot locate npm CLI; run through npm run check:angular');
+  return path;
 }
+function npm(args, cwd, log) {
+  const result = spawnSync(process.execPath, [npmCli(), ...args], {
+    cwd,
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+    env: { ...process.env, NG_CLI_ANALYTICS: 'false' },
+  });
+  if (log) writeFileSync(log, (result.stdout ?? '') + (result.stderr ?? ''));
+  if (result.error || result.status !== 0)
+    throw Error(
+      `${cwd}: npm ${args.join(' ')} failed (${result.status}): ${result.error?.message ?? result.stdout + result.stderr}`,
+    );
+  return result.stdout;
+}
+function copy(from, to) {
+  mkdirSync(to, { recursive: true });
+  for (const entry of readdirSync(from, { withFileTypes: true })) {
+    if (['node_modules', 'dist', '.angular'].includes(entry.name)) continue;
+    const source = join(from, entry.name),
+      target = join(to, entry.name);
+    if (entry.isDirectory()) copy(source, target);
+    else copyFileSync(source, target);
+  }
+}
+export async function checkAngular({
+  root = toolRoot,
+  tarball,
+  workRoot,
+  consumerNames = supportedConsumers,
+} = {}) {
+  assert.ok(
+    consumerNames.length && consumerNames.every((name) => supportedConsumers.includes(name)),
+    'Unknown Angular consumer',
+  );
+  validateConsumerInputs(root);
+  const parent = resolve(workRoot ?? tmpdir());
+  mkdirSync(parent, { recursive: true });
+  const work = mkdtempSync(join(parent, 'aurora-angular-'));
+  const servers = [];
+  const close = async () => {
+    for (const served of servers) {
+      served.server.closeAllConnections();
+      await new Promise((r) => served.server.close(r));
+    }
+    const rel = relative(parent, resolve(work));
+    if (rel === '..' || rel.startsWith('..') || isAbsolute(rel) || !rel.startsWith('aurora-angular-'))
+      throw Error('Unsafe Angular consumer cleanup');
+    rmSync(work, { recursive: true, force: true });
+  };
+  try {
+    const logRoot = join(root, '.tmp/migration/angular');
+    mkdirSync(logRoot, { recursive: true });
+    if (!tarball) {
+      const packed = JSON.parse(
+        npm(
+          ['pack', '--json', '--ignore-scripts', '--pack-destination', work],
+          join(root, '.tmp/package'),
+        ),
+      )[0];
+      tarball = join(work, packed.filename);
+    }
+    const result = { close, work };
+    for (const name of consumerNames) {
+      const consumer = join(work, name);
+      copy(join(root, 'ng-ui-kit/tests/consumers/angular-' + name), consumer);
+      // Resolve registry dependencies from the lock first. Install the package itself offline.
+      const started = performance.now();
+      console.log(`angular-consumer: ${name} installing locked dependencies`);
+      npm(
+        ['ci', '--prefer-offline', '--no-audit', '--no-fund'],
+        consumer,
+        join(logRoot, name + '-install.log'),
+      );
+      npm(
+        ['install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund', resolve(tarball)],
+        consumer,
+        join(logRoot, name + '-package.log'),
+      );
+      assert.equal(
+        realpathSync(join(consumer, 'node_modules/@primasoftllc/design-system')),
+        join(realpathSync(consumer), 'node_modules/@primasoftllc/design-system'),
+        'installed package must be a real tarball directory, not a source link',
+      );
+      if (name === 'base') {
+        const req = createRequire(join(consumer, 'package.json'));
+        assert.throws(() => req.resolve('echarts'), { code: 'MODULE_NOT_FOUND' });
+      }
+      const installed = performance.now();
+      console.log(
+        `angular-consumer: ${name} installed in ${((installed - started) / 1000).toFixed(1)}s, building AOT`,
+      );
+      npm(['run', 'build'], consumer, join(logRoot, name + '-build.log'));
+      const served = await serveRoot(join(consumer, 'dist/browser'));
+      servers.push(served);
+      result[name + 'Url'] = served.url;
+      result[name + 'Root'] = consumer;
+      console.log(
+        `angular-consumer: ${name} offline tarball install and optimized AOT build passed (build ${((performance.now() - installed) / 1000).toFixed(1)}s)`,
+      );
+    }
+    return result;
+  } catch (error) {
+    await close();
+    throw error;
+  }
+}
+
 export async function assertConsumers(page, consumers) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));

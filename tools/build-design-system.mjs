@@ -3,9 +3,14 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeTokenOutputs } from '../design-system/tools/tokens/build.mjs';
 
+const root = fileURLToPath(new URL('../', import.meta.url));
+
 export function buildDesignSystem() {
-  const root = fileURLToPath(new URL('../', import.meta.url));
   writeTokenOutputs({ root });
+  prepareSiteStyles();
+}
+
+export function prepareSiteStyles() {
   // The site consumes assembled CSS with the published relative font layout.
   // Repository-first forbids compatibility copies in the repository root.
   const resources = join(root, '.tmp/documentation-site-resources');
