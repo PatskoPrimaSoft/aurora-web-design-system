@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { chooseOption } from './select.mjs';
 
 export async function checkPages({ page, url }) {
   const query = '?theme=RED2&appearance=dark&density=compact';
@@ -192,15 +193,29 @@ export async function checkShell({ page, url, modes, browser }) {
   );
   await collapsibleCode.locator('summary').click();
   await expect(collapsibleCode.locator('pre')).not.toBeVisible();
-  await page.getByRole('combobox', { name: 'Бренд демонстраций' }).selectOption('DEFAULT');
+  await chooseOption(page, 'Бренд демонстраций', 'DEFAULT');
   await expect(demo).toHaveAttribute('data-ds-theme', 'DEFAULT');
-  await page.getByRole('combobox', { name: 'Оформление демонстраций' }).selectOption('light');
+  const viewport = page.viewportSize();
+  await page.setViewportSize({ width: 320, height: 844 });
+  const controls = page.locator('.catalog-controls').getByRole('combobox');
+  await expect(controls).toHaveText(['DEFAULT', 'dark', 'compact']);
+  await page.evaluate(() => document.fonts.ready);
+  const heights = await controls.evaluateAll((fields) => fields.map((field) => field.offsetHeight));
+  assert.deepEqual(heights, [32, 32, 32], 'Header settings must stay compact on narrow screens');
+  await page.setViewportSize(viewport);
+  await chooseOption(page, 'Оформление демонстраций', 'light');
   await expect(demo).toHaveAttribute('data-ds-appearance', 'light');
-  await page.getByRole('combobox', { name: 'Плотность демонстраций' }).selectOption('cozy');
+  const density = page.getByRole('combobox', { name: 'Плотность демонстраций' });
+  await density.press('ArrowDown');
+  await density.press('Home');
+  await density.press('Enter');
   await expect(demo).toHaveAttribute('data-ds-density', 'cozy');
+  await expect(density).toHaveCSS('height', '32px');
+  await expect(density).toHaveCSS('border-top-width', '1px');
+  await expect(density).toHaveCSS('border-radius', '8px');
   await expect(page).toHaveURL(/density=cozy/);
   await page.reload();
-  await expect(page.getByRole('combobox', { name: 'Плотность демонстраций' })).toHaveValue('cozy');
+  await expect(density).toHaveText('cozy');
   await page.goto(url + 'components/icon?theme=unknown&appearance=unknown&density=unknown');
   await expect(demo).toHaveAttribute('data-ds-theme', 'DEFAULT');
   await expect(demo).toHaveAttribute('data-ds-appearance', 'light');

@@ -5,6 +5,12 @@ Policy: [Versions and publishing](docs/release.md#versioning).
 
 ## [Unreleased]
 
+- У самостоятельного `ds-select` рамка и скругление теперь такие же, как у
+  `ds-form-field` (1 px и 8 px).
+- На сайте документации настройки демонстраций и фильтры справочника токенов
+  используют `ds-select`. В шапке селекты всегда компактные. В примерах File picker
+  и Radio group уточнены отступы и оформление подсказок.
+
 - UI kit собирается через `ng-packagr`. Имена импортов `/ui-kit`, `/ui-kit/datepicker`
   и `/ui-kit/echarts` сохранены. Модули и декларации типов теперь поставляются
   в формате Angular Package Format.

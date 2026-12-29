@@ -1,4 +1,9 @@
-import { DsFormFieldComponent, DsInputDirective } from '@primasoftllc/design-system/ui-kit';
+import {
+  AuroraScopeDirective,
+  DsFormFieldComponent,
+  DsInputDirective,
+  DsSelectComponent,
+} from '@primasoftllc/design-system/ui-kit';
 import { HeadingAnchorsDirective } from './shared/heading-anchor/heading-anchors.directive';
 import {
   ChangeDetectionStrategy,
@@ -17,8 +22,10 @@ import { SiteSettingsService } from './site-settings.service';
 @Component({
   selector: 'aurora-documentation',
   imports: [
+    AuroraScopeDirective,
     DsFormFieldComponent,
     DsInputDirective,
+    DsSelectComponent,
     RouterLink,
     RouterLinkActive,
     RouterOutlet,
@@ -85,8 +92,7 @@ export class AppComponent {
       onCleanup(() => clearTimeout(timer));
     });
   }
-  protected updateSetting(key: 'theme' | 'appearance' | 'density', event: Event) {
-    const value = (event.target as HTMLSelectElement).value;
+  protected updateSetting(key: 'theme' | 'appearance' | 'density', value: string) {
     void this.router.navigate([], {
       queryParams: { [key]: value },
       queryParamsHandling: 'merge',

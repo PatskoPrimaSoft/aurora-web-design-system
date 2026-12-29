@@ -8,6 +8,12 @@
   overflow-wrap: anywhere;
 }
 
+#file-picker-basic-demo [role='status'] {
+  margin-top: max(8px, var(--ds-gap-sm));
+  font: var(--ds-type-caption);
+  color: var(--ds-fg-muted);
+}
+
 .demo [role='alert'] {
   color: var(--ds-danger-fg);
 }

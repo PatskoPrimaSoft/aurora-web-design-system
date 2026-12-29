@@ -7,6 +7,9 @@
   flex-wrap: wrap;
   gap: var(--ds-gap-sm);
 }
+#radio-required-demo .row {
+  margin-top: 4px;
+}
 .form-actions {
   margin-top: var(--ds-gap-md);
 }

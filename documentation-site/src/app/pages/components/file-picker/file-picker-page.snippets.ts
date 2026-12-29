@@ -19,7 +19,9 @@ import {
   \`,
   styles: \`
     p {
-      margin: var(--ds-gap-sm) 0 0;
+      margin: max(8px, var(--ds-gap-sm)) 0 0;
+      font: var(--ds-type-caption);
+      color: var(--ds-fg-muted);
       overflow-wrap: anywhere;
     }
   \`,

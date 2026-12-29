@@ -58,10 +58,10 @@ import { DsButtonComponent, DsRadioGroupComponent, type DsRadioOption } from '@p
   \`,
   styles: \`
     button {
-      margin-top: var(--ds-gap-md);
+      margin-top: 4px;
     }
     p {
-      margin: var(--ds-gap-xs) 0 0;
+      margin: var(--ds-gap-sm) 0 0;
     }
   \`,
 })

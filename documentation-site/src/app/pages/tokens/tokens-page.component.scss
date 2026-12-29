@@ -66,14 +66,16 @@
   flex-wrap: wrap;
   margin: 12px 0;
 }
-.token-filters select {
-  font: inherit;
-  max-width: 100%;
-  padding: 6px 10px;
-  border: 1px solid var(--ds-border-strong);
-  border-radius: 5px;
-  background: var(--ds-surface);
-  color: var(--ds-fg);
+.token-filters ds-select {
+  width: 120px;
+}
+.token-filters .category-select {
+  width: 228px;
+}
+.category-heading {
+  padding: var(--ds-gap-sm) 10px var(--ds-gap-xs);
+  font: var(--ds-type-caption);
+  color: var(--ds-fg-muted);
 }
 .token-count,
 .token-copy-status {
@@ -142,8 +144,7 @@
   text-decoration: underline;
 }
 .token-copy:focus-visible,
-.token-motion:focus-visible,
-.token-filters select:focus-visible {
+.token-motion:focus-visible {
   outline: 2px solid var(--ds-brand-text);
   outline-offset: 3px;
 }

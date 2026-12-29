@@ -3,6 +3,7 @@ import { expect } from '@playwright/test';
 import { pageViolations, waitForCssTransitions } from './accessibility.mjs';
 import { join } from 'node:path';
 import { articles, iconNames } from './fixtures/articles.mjs';
+import { chooseOption } from './select.mjs';
 
 export async function checkArticles({ root, page, url, modes }, selectedPages) {
   for (const slug of selectedPages ?? []) {
@@ -834,8 +835,7 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
           await expect(line(colors[1])).toHaveCount(0);
           await volvo.click();
           if (appearance === 'light' && theme === 'DEFAULT') {
-            const setting = page.getByRole('combobox', { name: 'Оформление демонстраций' });
-            await setting.selectOption('dark');
+            await chooseOption(page, 'Оформление демонстраций', 'dark');
             await expect(page.locator('#ready-interface')).toHaveAttribute(
               'data-ds-appearance',
               'dark',
@@ -851,7 +851,7 @@ export async function checkArticles({ root, page, url, modes }, selectedPages) {
             await expect(line(darkColors[1])).toBeAttached();
             await expect(fuelLine(darkColors[0])).toBeAttached();
             await expect(line(darkColors[0])).toHaveCount(0);
-            await setting.selectOption(appearance);
+            await chooseOption(page, 'Оформление демонстраций', appearance);
             await expect(page.locator('#ready-interface')).toHaveAttribute(
               'data-ds-appearance',
               appearance,

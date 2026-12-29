@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { DsSelectComponent, DsSelectItemDirective } from '@primasoftllc/design-system/ui-kit';
 import metadata from '../../../../.tmp/tokens-page.generated.json';
 import { SiteSettingsService } from '../../site-settings.service';
 
@@ -22,7 +23,7 @@ const descriptions: Record<string, string> = {
 
 @Component({
   selector: 'aurora-tokens-page',
-  imports: [RouterLink],
+  imports: [RouterLink, DsSelectComponent, DsSelectItemDirective],
   templateUrl: '../../../../.tmp/tokens-page.generated.html',
   styleUrl: './tokens-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

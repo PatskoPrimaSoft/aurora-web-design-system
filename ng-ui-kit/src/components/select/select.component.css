@@ -22,8 +22,8 @@
   min-width: 0;
   min-height: var(--ds-field-h);
   padding: 0 10px;
-  border: var(--ds-border-width-control) solid var(--ds-border-field);
-  border-radius: var(--ds-radius-sm);
+  border: var(--ds-border-width) solid var(--ds-border-field);
+  border-radius: var(--ds-radius-md);
   background: var(--ds-surface);
   color: var(--ds-fg);
   font: var(--ds-type-body);

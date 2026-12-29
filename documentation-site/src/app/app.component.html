@@ -13,25 +13,19 @@
     [attr.aria-current]="isComponents() ? 'page' : null">
     Компоненты
   </a>
-  <div class="catalog-controls" aria-label="Настройки демонстраций">
-    <select aria-label="Бренд демонстраций"
+  <div class="catalog-controls" auroraScope density="compact" aria-label="Настройки демонстраций">
+    <ds-select aria-label="Бренд демонстраций"
+      [options]="settings.themeOptions"
       [value]="settings.theme()"
-      (change)="updateSetting('theme', $event)">
-      <option>DEFAULT</option>
-      <option>RED2</option>
-    </select>
-    <select aria-label="Оформление демонстраций"
+      (valueChange)="updateSetting('theme', $event)" />
+    <ds-select aria-label="Оформление демонстраций"
+      [options]="settings.appearanceOptions"
       [value]="settings.appearance()"
-      (change)="updateSetting('appearance', $event)">
-      <option>light</option>
-      <option>dark</option>
-    </select>
-    <select aria-label="Плотность демонстраций"
+      (valueChange)="updateSetting('appearance', $event)" />
+    <ds-select aria-label="Плотность демонстраций"
+      [options]="settings.densityOptions"
       [value]="settings.density()"
-      (change)="updateSetting('density', $event)">
-      <option>cozy</option>
-      <option>compact</option>
-    </select>
+      (valueChange)="updateSetting('density', $event)" />
   </div>
   @if (!isDocument()) {
     <button class="mobile-menu"

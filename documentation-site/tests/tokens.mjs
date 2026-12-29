@@ -4,6 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { chooseOption } from './select.mjs';
 
 export async function checkTokens({ root, page, url, modes }) {
   // Token samples intentionally show primitive values, including low-contrast text.
@@ -85,7 +86,30 @@ export async function checkTokens({ root, page, url, modes }) {
   await expect(tokenPage.locator('[data-token-row]:visible')).toHaveCount(0);
   await tokenPage.locator('[data-token-group="base"]').click();
   await expect(searchTokens).toHaveValue('');
-  await tokenPage.getByRole('combobox', { name: 'Категория', exact: true }).selectOption('radius');
+  const category = tokenPage.getByRole('combobox', { name: 'Категория' });
+  await category.press('Enter');
+  const categories = tokenPage.getByRole('listbox', { name: 'Категория' });
+  const options = categories.getByRole('option');
+  await expect(options).toHaveCount(tokenMetadata.categories.length + 1);
+  await expect(categories.getByRole('option', { name: 'Скругления' })).toHaveAccessibleDescription(
+    'Основные',
+  );
+  // The field keeps focus while the active option scrolls into view in the panel.
+  for (const [key, option] of [
+    ['End', options.last()],
+    ['Home', options.first()],
+  ]) {
+    await category.press(key);
+    await expect(category).toBeFocused();
+    await expect(category).toHaveAttribute(
+      'aria-activedescendant',
+      await option.getAttribute('id'),
+    );
+    await expect(option).toBeInViewport({ ratio: 0.95 });
+  }
+  await category.press('Escape');
+  await expect(category).toBeFocused();
+  await chooseOption(tokenPage, 'Категория', 'Скругления');
   await expect(tokenPage.locator('[data-token-row]:visible')).toHaveCount(
     tokenMetadata.entries.filter((entry) => entry.category === 'radius').length,
   );
@@ -99,9 +123,7 @@ export async function checkTokens({ root, page, url, modes }) {
         '&density=' +
         density,
     );
-    await expect(tokenPage.getByRole('combobox', { name: 'Бренд', exact: true })).toHaveValue(
-      theme,
-    );
+    await expect(tokenPage.getByRole('combobox', { name: 'Бренд', exact: true })).toHaveText(theme);
     await expect(
       tokenPage.locator('[data-theme-value="' + theme + '.light"]:visible').first(),
     ).toBeVisible();
@@ -120,8 +142,8 @@ export async function checkTokens({ root, page, url, modes }) {
       theme + ' token page UI accessibility',
     );
   }
-  await tokenPage.getByRole('combobox', { name: 'Бренд', exact: true }).selectOption('DEFAULT');
-  await expect(page.getByRole('combobox', { name: 'Бренд демонстраций' })).toHaveValue('DEFAULT');
+  await chooseOption(tokenPage, 'Бренд', 'DEFAULT');
+  await expect(page.getByRole('combobox', { name: 'Бренд демонстраций' })).toHaveText('DEFAULT');
   await page.goto(url + 'tokens?group=chart&q=series#ds-n-400');
   await expect(page.locator('#ds-n-400')).toBeVisible();
   await expect(page.locator('#ds-n-400')).toBeFocused();
@@ -129,7 +151,7 @@ export async function checkTokens({ root, page, url, modes }) {
   await expect(page).toHaveURL(/group=base/);
   await page.reload();
   await expect(page.locator('#ds-n-400')).toBeFocused();
-  await tokenPage.getByRole('combobox', { name: 'Категория', exact: true }).selectOption('motion');
+  await chooseOption(tokenPage, 'Категория', 'Движение');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const motionButton = tokenPage.locator('.token-motion:visible').first();
   await motionButton.focus();

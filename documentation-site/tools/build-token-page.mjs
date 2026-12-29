@@ -4,6 +4,27 @@ import { join } from 'node:path';
 import { renderTokenReference } from '../../design-system/tools/docs/tokens.mjs';
 import { readTokenModel } from '../../design-system/tools/tokens/model.mjs';
 
+// Keep the reference's grouping, but let only actual options participate in keyboard navigation.
+function categorySelect(_, options) {
+  let heading = '';
+  const items = options.replace(
+    /<optgroup label="([^"]+)">|<option value="([^"]+)">([^<]+)<\/option>|<\/optgroup>/g,
+    (tag, group, id, label, offset) => {
+      if (group) {
+        heading = `token-category-group-${offset}`;
+        return `<div ngProjectAs="[dsSelectItem]" class="category-heading" id="${heading}" aria-hidden="true">${group}</div>`;
+      }
+      if (tag === '</optgroup>') {
+        heading = '';
+        return '';
+      }
+      const description = heading ? ` aria-describedby="${heading}"` : '';
+      return `<div dsSelectItem value="${id}" label="${label}"${description}>${label}</div>`;
+    },
+  );
+  return `<ds-select class="category-select" aria-label="Категория" [value]="category()" (valueChange)="selectCategory($event)">${items}</ds-select>`;
+}
+
 // Build the searchable reference from the same model as the published CSS.
 export function buildTokenPage() {
   const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -47,13 +68,10 @@ export function buildTokenPage() {
     '<input type="search"',
     '<input type="search" [value]="query()" (input)="selectQuery($any($event.target).value)"',
   );
+  html = html.replace(/<select aria-label="Категория">([\s\S]*?)<\/select>/, categorySelect);
   html = html.replace(
-    '<select aria-label="Категория">',
-    '<select aria-label="Категория" [value]="category()" (change)="selectCategory($any($event.target).value)">',
-  );
-  html = html.replace(
-    '<select aria-label="Бренд">',
-    '<select aria-label="Бренд" [value]="settings.theme()" (change)="selectBrand($any($event.target).value)">',
+    /<select aria-label="Бренд">[\s\S]*?<\/select>/,
+    '<ds-select aria-label="Бренд" [options]="settings.themeOptions" [value]="settings.theme()" (valueChange)="selectBrand($event)" />',
   );
   html = html.replace(
     '<p class="token-count" role="status"></p>',
@@ -91,8 +109,8 @@ export function buildTokenPage() {
   const requiredBindings = [
     '(click)="handleClick($event)"',
     '(input)="selectQuery(',
-    '(change)="selectCategory(',
-    '(change)="selectBrand(',
+    '(valueChange)="selectCategory(',
+    '(valueChange)="selectBrand(',
     '[textContent]="description()"',
     '[textContent]="status()"',
     '[hidden]="count() > 0"',
@@ -109,7 +127,6 @@ export function buildTokenPage() {
   ) {
     throw new Error('Token page: category sections and contents links are out of sync');
   }
-  // These examples explain token primitives using native HTML; no UI-kit component is substituted.
   mkdirSync(out, { recursive: true });
   writeFileSync(
     join(out, 'tokens-page.generated.html'),
